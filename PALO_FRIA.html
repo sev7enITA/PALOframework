@@ -169,6 +169,10 @@
         }
 
         .progress-step {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            font: inherit;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -547,15 +551,14 @@
 
         <!-- Introduction Section -->
         <div class="main-content" style="margin-bottom: 24px; padding: 24px;">
-            <div style="display: flex; justify-content: space-between; align-items: start; cursor: pointer;"
-                onclick="toggleIntro()">
+            <div style="display: flex; justify-content: space-between; align-items: start;">
                 <div>
                     <h2 style="font-size: 20px; margin-bottom: 8px; color: var(--color-primary);"><span data-palo-icon=book class=palo-icon-inline></span>What is FRIA and
                         How to Use This Tool</h2>
-                    <p style="color: var(--color-text-secondary); font-size: 14px; margin: 0;">Click to expand the guide
+                    <p style="color: var(--color-text-secondary); font-size: 14px; margin: 0;">Use the button to show or hide the guide
                     </p>
                 </div>
-                <span id="introToggle" style="font-size: 24px; color: var(--color-primary);">Collapse</span>
+                <button type="button" id="introToggle" class="btn btn-secondary" aria-expanded="true" aria-controls="introContent" onclick="toggleIntro()">Collapse guide</button>
             </div>
             <div id="introContent" style="display: block; margin-top: 20px;">
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
@@ -617,30 +620,30 @@
         <!-- Progress -->
         <div class="progress-container">
             <div class="progress-steps" id="progressSteps">
-                <div class="progress-step active" onclick="goToStep(1)">
-                    <div class="step-number">1</div>
-                    <div class="step-label">Context</div>
-                </div>
-                <div class="progress-step" onclick="goToStep(2)">
-                    <div class="step-number">2</div>
-                    <div class="step-label">Checklist</div>
-                </div>
-                <div class="progress-step" onclick="goToStep(3)">
-                    <div class="step-number">3</div>
-                    <div class="step-label">Scenarios</div>
-                </div>
-                <div class="progress-step" onclick="goToStep(4)">
-                    <div class="step-number">4</div>
-                    <div class="step-label">Assessment</div>
-                </div>
-                <div class="progress-step" onclick="goToStep(5)">
-                    <div class="step-number">5</div>
-                    <div class="step-label">Mitigation</div>
-                </div>
-                <div class="progress-step" onclick="goToStep(6)">
-                    <div class="step-number">6</div>
-                    <div class="step-label">Decision</div>
-                </div>
+                <button type="button" class="progress-step active" onclick="goToStep(1)" aria-current="step">
+                    <span class="step-number" aria-hidden="true">1</span>
+                    <span class="step-label">Context</span>
+                </button>
+                <button type="button" class="progress-step" onclick="goToStep(2)">
+                    <span class="step-number" aria-hidden="true">2</span>
+                    <span class="step-label">Checklist</span>
+                </button>
+                <button type="button" class="progress-step" onclick="goToStep(3)">
+                    <span class="step-number" aria-hidden="true">3</span>
+                    <span class="step-label">Scenarios</span>
+                </button>
+                <button type="button" class="progress-step" onclick="goToStep(4)">
+                    <span class="step-number" aria-hidden="true">4</span>
+                    <span class="step-label">Assessment</span>
+                </button>
+                <button type="button" class="progress-step" onclick="goToStep(5)">
+                    <span class="step-number" aria-hidden="true">5</span>
+                    <span class="step-label">Mitigation</span>
+                </button>
+                <button type="button" class="progress-step" onclick="goToStep(6)">
+                    <span class="step-number" aria-hidden="true">6</span>
+                    <span class="step-label">Decision</span>
+                </button>
             </div>
         </div>
 
@@ -896,10 +899,12 @@
             const toggle = document.getElementById('introToggle');
             if (content.style.display === 'none') {
                 content.style.display = 'block';
-                toggle.textContent = 'Collapse';
+                toggle.textContent = 'Collapse guide';
+                toggle.setAttribute('aria-expanded', 'true');
             } else {
                 content.style.display = 'none';
-                toggle.textContent = 'Expand';
+                toggle.textContent = 'Expand guide';
+                toggle.setAttribute('aria-expanded', 'false');
             }
         }
 
@@ -1008,8 +1013,11 @@
 
             document.querySelectorAll('.progress-step').forEach((el, idx) => {
                 el.classList.remove('active', 'completed');
-                if (idx + 1 === step) el.classList.add('active');
-                else if (idx + 1 < step) el.classList.add('completed');
+                el.removeAttribute('aria-current');
+                if (idx + 1 === step) {
+                    el.classList.add('active');
+                    el.setAttribute('aria-current', 'step');
+                } else if (idx + 1 < step) el.classList.add('completed');
             });
 
             if (step === 4) renderAssessment();

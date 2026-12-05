@@ -63,7 +63,7 @@ const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       const el = entry.target;
-      const target = parseInt(el.dataset.target);
+      const target = Number.parseInt(el.dataset.target);
       let current = 0;
       const inc = target / 60;
       const timer = setInterval(() => {

@@ -1,5 +1,5 @@
 'use strict';
-(async () => {
+void (async () => {
   const target = document.getElementById('calibration-items');
   const filter = document.getElementById('calibration-filter');
   if (!target || !filter) return;

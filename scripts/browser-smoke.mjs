@@ -1,4 +1,5 @@
 import { createReadStream } from "node:fs";
+import { createHash } from "node:crypto";
 import { readFile, stat } from "node:fs/promises";
 import { createServer } from "node:http";
 import path from "node:path";
@@ -65,6 +66,8 @@ try {
     }
     await route.fulfill({ status: 204, body: "" });
   });
+  const fontAwesomeStylesheet = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css";
+  const emptyStylesheetDigest = createHash("sha512").digest("base64");
   const policyWatcherRequests = [];
   page.on("request", (request) => {
     if (new URL(request.url()).hostname === "www.policywatcher.online") policyWatcherRequests.push({ method: request.method(), url: request.url() });
@@ -72,7 +75,10 @@ try {
   page.on("console", (message) => {
     const text = message.text();
     const isChromiumComputePressureWarning = /^Permissions policy violation: compute-pressure is not allowed in this document\.?$/.test(text);
-    if (message.type() === "error" && !/favicon|cdn\.tailwindcss\.com/i.test(text) && !isChromiumComputePressureWarning) failures.push(`${page.url()}: console error: ${text}`);
+    // The smoke environment serves an empty response for external presentation assets.
+    const expectedFontIntegrityError = text.startsWith("Failed to find a valid digest")
+      && text.includes("'"+fontAwesomeStylesheet+"'") && text.includes("'"+emptyStylesheetDigest+"'");
+    if (message.type() === "error" && !/favicon|cdn\.tailwindcss\.com/i.test(text) && !isChromiumComputePressureWarning && !expectedFontIntegrityError) failures.push(`${page.url()}: console error: ${text}`);
   });
   page.on("pageerror", (error) => failures.push(`${page.url()}: page error: ${error.message}`));
   page.on("requestfailed", (request) => {

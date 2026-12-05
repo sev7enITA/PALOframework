@@ -93,6 +93,8 @@ export const PUBLIC_FILES = [
   "data/seo-pages.json",
   "PALO_FinOps.html",
   "finops/star/index.html",
+  "finops/star/diagnostic.css",
+  "finops/star/diagnostic.js",
   "finops/the-price-of-ai/index.html",
   "assets/palo-finops-learning.js",
   "assets/palo-finops-learning-demo.js",

@@ -1,19 +1,18 @@
 import { readFile } from "node:fs/promises";
+import { DomUtils, parseDocument } from "htmlparser2";
 import path from "node:path";
 import { PUBLIC_SOURCE_HTML, PUBLIC_MARKDOWN } from "./public-files.mjs";
 import { renderDocument } from "./render-public-docs.mjs";
 
 export const SITE_ORIGIN = "https://paloframework.org";
 
-function attributes(tag) {
-  return Object.fromEntries([...tag.matchAll(/([\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)]
-    .map((match) => [match[1].toLowerCase(), match[2] ?? match[3]]));
-}
-
 export function pageIndexability(file, html) {
-  const canonical = [...html.matchAll(/<link\b[^>]*>/gi)].map(([tag]) => attributes(tag))
+  const document = parseDocument(html);
+  const links = DomUtils.getElementsByTagName("link", document.children);
+  const meta = DomUtils.getElementsByTagName("meta", document.children);
+  const canonical = links.map(({ attribs }) => attribs)
     .find((attrs) => attrs.rel?.toLowerCase().split(/\s+/).includes("canonical"))?.href;
-  const noindex = [...html.matchAll(/<meta\b[^>]*>/gi)].map(([tag]) => attributes(tag))
+  const noindex = meta.map(({ attribs }) => attribs)
     .some((attrs) => /^(robots|googlebot)$/i.test(attrs.name || "") && /(?:^|[\s,])(?:noindex|none)(?:$|[\s,])/i.test(attrs.content || ""));
   const ownUrl = new URL(file.replace(/(?:^|\/)index\.html$/, "/").replace(/^\//, ""), `${SITE_ORIGIN}/`).href;
   return { file, canonical, indexable: !noindex && canonical === ownUrl };

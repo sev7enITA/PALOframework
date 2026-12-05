@@ -32,7 +32,7 @@
 		"dev": "node ../n8n-nodes-palo-ai-tooling/run-bin.mjs n8n-node dev",
 		"lint": "node ../n8n-nodes-palo-ai-tooling/run-bin.mjs n8n-node lint",
 		"lint:fix": "node ../n8n-nodes-palo-ai-tooling/run-bin.mjs n8n-node lint --fix",
-		"test": "node test/paloUtils.test.cjs && node test/package.test.cjs",
+		"test": "node --test test/paloUtils.test.cjs test/package.test.cjs",
 		"verify": "npm run lint && npm run build && npm run test",
 		"security:audit": "npm audit --package-lock-only --audit-level=low && npm audit --prefix ../n8n-nodes-palo-ai-tooling --package-lock-only --audit-level=low",
 		"package:check": "npm pack --dry-run",

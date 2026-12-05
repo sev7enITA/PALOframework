@@ -14,21 +14,21 @@ const escapeHtml = (value = "") => String(value)
   .replaceAll("'", "&#039;");
 
 function slugify(value, used) {
-  const base = String(value).toLowerCase().replace(/<[^>]*>/g, "").replace(/[^a-z0-9 _-]/g, "").replace(/ /g, "-").replace(/^-|-$/g, "") || "section";
+  const base = String(value).toLowerCase().replace(/<[^<>]*>/g, "").replace(/[^a-z0-9 _-]/g, "").replace(/ /g, "-").replace(/^-|-$/g, "") || "section";
   const count = used.get(base) || 0;
   used.set(base, count + 1);
   return count ? `${base}-${count + 1}` : base;
 }
 
 function titleFromMarkdown(markdown, file) {
-  const heading = markdown.match(/^#\s+(.+)$/m)?.[1]?.replace(/[*_`]/g, "").trim();
+  const heading = markdown.match(/^#[ \t]+(\S.*)$/m)?.[1]?.replace(/[*_`]/g, "").trim();
   return heading || path.basename(file, ".md").replaceAll("-", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
 function summaryFromMarkdown(markdown) {
   const withoutCode = markdown.replace(/```[\s\S]*?```/g, " ");
   const paragraph = withoutCode.split(/\n\s*\n/).map((part) => part.trim()).find((part) => part && !/^#{1,6}\s/.test(part) && !/^(?:[-*]|\d+\.)\s/.test(part));
-  return String(paragraph || "Public PALO reference document.").replace(/\[[^\]]+\]\([^\)]+\)/g, (match) => match.slice(1, match.indexOf("]"))).replace(/[*_`>#]/g, "").replace(/\s+/g, " ").slice(0, 190);
+  return String(paragraph || "Public PALO reference document.").replace(/\[([^[\]\r\n]+)\]\([^()\r\n]+\)/g, "$1").replace(/[*_`>#]/g, "").replace(/\s+/g, " ").slice(0, 190);
 }
 
 function documentCategory(file) {
@@ -109,7 +109,7 @@ function documentMetadata(file, markdown) {
     level: explicit?.level || inferredLevel,
     audience: explicit?.audience || inferredAudience,
     task: explicit?.task || inferredTask,
-    product: explicit?.product || (lower.includes("palo-ai") || lower.includes("agentic") ? "PALO-AI" : lower.includes("p1-") || lower.includes("p2-") ? "PALO Core" : "PALO Core"),
+    product: explicit?.product || (lower.includes("palo-ai") || lower.includes("agentic") ? "PALO-AI" : "PALO Core"),
     status: explicit?.status || (lower.includes("palo-ai") ? "Developer Preview" : "Current Guidance"),
     readingTime: `${Math.max(1, Math.ceil(words / 220))} min`,
     prerequisite: explicit?.prerequisite || "No specialist prerequisite stated",
@@ -155,8 +155,8 @@ export function renderDocument(markdown, file) {
   renderer.heading = function ({ tokens, depth }) {
     const text = this.parser.parseInline(tokens);
     const id = slugify(text, usedSlugs);
-    if (depth >= 2 && depth <= 3) headings.push({ depth, id, label: text.replace(/<[^>]*>/g, "") });
-    return `<h${depth} id="${id}">${text}<a class="palo-doc-anchor" href="#${id}" aria-label="Link to ${escapeHtml(text.replace(/<[^>]*>/g, ""))}">#</a></h${depth}>`;
+    if (depth >= 2 && depth <= 3) headings.push({ depth, id, label: text.replace(/<[^<>]*>/g, "") });
+    return `<h${depth} id="${id}">${text}<a class="palo-doc-anchor" href="#${id}" aria-label="Link to ${escapeHtml(text.replace(/<[^<>]*>/g, ""))}">#</a></h${depth}>`;
   };
   renderer.link = function ({ href, title: linkTitle, tokens }) {
     const label = this.parser.parseInline(tokens);

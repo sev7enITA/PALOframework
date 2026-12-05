@@ -36,7 +36,8 @@ jobs:
         with:
           go-version: 1.27.1
           cache-dependency-path: packages/palo-ans-verifier/go.sum
-      - run: npm ci
+      - run: npm ci --ignore-scripts
+      - run: npm rebuild better-sqlite3
       - run: npm run ans:build
       - run: npm run validate:ans
       - run: npm run demo:ans

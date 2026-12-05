@@ -908,7 +908,7 @@
         function updateUI() {
             // Update progress bar
             document.querySelectorAll('.progress-step').forEach(step => {
-                const stepNum = parseInt(step.dataset.step);
+                const stepNum = Number.parseInt(step.dataset.step);
                 step.classList.remove('active', 'completed');
                 if (stepNum === currentStep) {
                     step.classList.add('active');
@@ -952,7 +952,7 @@
         document.querySelectorAll('.option-card').forEach(card => {
             card.addEventListener('click', function () {
                 const parent = this.closest('.step-content');
-                const step = parseInt(parent.dataset.step);
+                const step = Number.parseInt(parent.dataset.step);
 
                 // Remove selection from siblings
                 parent.querySelectorAll('.option-card').forEach(c => {

@@ -48,7 +48,7 @@ export function mountBilling({getWorkspace,commitWorkspace,download,confirmRepla
     }catch(error){message(error.message+' Previous valid records are preserved.',true);}
     finally{busy=false;}
   }
-  function form(id,job){$(id).addEventListener('submit',event=>{event.preventDefault();run(job);});}
+  function form(id,job){$(id).addEventListener('submit',event=>{event.preventDefault();void run(job);});}
   function needBook(){if(!book)throw new Error('Import billing first.');}
   async function loadBatch(batch){
     const current=book??billing.createBillingBook(getWorkspace(),{source:batch.source,account:batch.account,costBasis:batch.costBasis});
@@ -58,7 +58,7 @@ export function mountBilling({getWorkspace,commitWorkspace,download,confirmRepla
   }
   $('billing-import').addEventListener('change',event=>{
     const file=event.target.files?.[0];if(!file)return;
-    run(async()=>{try{if(file.size>2*1024*1024)throw new Error('Import exceeds 2 MiB.');return await loadBatch(JSON.parse(await file.text()));}finally{event.target.value='';}});
+    void run(async()=>{try{if(file.size>2*1024*1024)throw new Error('Import exceeds 2 MiB.');return await loadBatch(JSON.parse(await file.text()));}finally{event.target.value='';}});
   });
   $('billing-example').addEventListener('click',()=>run(async()=>{
     if(getWorkspace().workspaceId!=='finops-synthetic-example-v1')throw new Error('Load the synthetic example in the main toolbar first.');
@@ -75,7 +75,7 @@ export function mountBilling({getWorkspace,commitWorkspace,download,confirmRepla
   function restore(candidate){book=structuredClone(candidate.book);rules=structuredClone(candidate.rules);$('billing-rules').value=JSON.stringify(rules,null,2);lastSnapshot=null;commitWorkspace(candidate.workspace);restoreOperations(candidate.operations??null);}
   $('billing-bundle-import').addEventListener('change',event=>{
     const file=event.target.files?.[0];if(!file)return;
-    run(async()=>{try{if(file.size>2*1024*1024)throw new Error('Import exceeds 2 MiB.');const candidate=await validateBundle(JSON.parse(await file.text()));if(!await confirmReplacement('This validated finance snapshot will replace current attempts, billing, allocation rules and operations. Export or save unsaved work before confirming.'))return;return()=>{restore(candidate);message('Finance workspace restored, including attempts, billing and allocation rules.');};}finally{event.target.value='';}});
+    void run(async()=>{try{if(file.size>2*1024*1024)throw new Error('Import exceeds 2 MiB.');const candidate=await validateBundle(JSON.parse(await file.text()));if(!await confirmReplacement('This validated finance snapshot will replace current attempts, billing, allocation rules and operations. Export or save unsaved work before confirming.'))return;return()=>{restore(candidate);message('Finance workspace restored, including attempts, billing and allocation rules.');};}finally{event.target.value='';}});
   });
   $('billing-export').addEventListener('click',()=>{try{download(JSON.stringify(bundle(),null,2),'json','application/json','palo-finops-finance');message('Complete finance workspace exported. Period snapshots and settlement reviews are separate artifacts.');}catch(e){message(e.message,true);}});
   $('billing-save').addEventListener('click',()=>{try{const data=JSON.stringify(bundle());if(new TextEncoder().encode(data).length>2*1024*1024)throw new Error('Finance draft exceeds 2 MiB; export instead.');localStorage.setItem('palo.finops.finance.v1',data);dirty=false;savedOperations();render();message('Finance draft saved explicitly, including operations cases, metrics and initiatives.');}catch(e){message(e.message,true);}});

@@ -189,7 +189,7 @@ function header(width, compact = false) {
     <image href="{{LOGO}}" x="${left + 8}" y="${compact ? 53 : 60}" width="${logoSize - 16}" height="${logoSize - 16}"/>
     ${text(["PALO AI INCIDENT OBSERVATORY"], titleX, compact ? 92 : 101, compact ? 24 : 29, { fill: C.tealDark, weight: 850, spacing: 2.2 })}
     ${text(["CASE 001  /  FORENSIC COUNTERFACTUAL"], titleX, compact ? 132 : 146, compact ? 18 : 22, { fill: C.gold, weight: 850, spacing: 1.8, family: "ui-monospace, Consolas, monospace" })}
-    ${text(compact ? ["What if the July 2026 agentic incident", "had been governed through PALO?"] : ["What if the July 2026 agentic incident", "had been governed through PALO?"], left, titleY, titleSize, { fill: C.ink, weight: 900, lineHeight: 1.04 })}
+    ${text(["What if the July 2026 agentic incident", "had been governed through PALO?"], left, titleY, titleSize, { fill: C.ink, weight: 900, lineHeight: 1.04 })}
     ${text(["AUTONOMY IS NOT AUTHORITY"], left, h - 22, compact ? 24 : 27, { fill: C.coral, weight: 900, spacing: 1.2 })}
     ${text(["ALLOWED IS NOT VERIFIED"], width - left, h - 22, compact ? 24 : 27, { fill: C.teal, weight: 900, spacing: 1.2, anchor: "end" })}
   </g>`;
@@ -260,7 +260,7 @@ function outcomePanel(x, y, width, height, compact = false) {
     <rect x="${x}" y="${y}" width="${width}" height="${height}" fill="${C.ink}"/>
     <rect x="${x}" y="${y}" width="12" height="${height}" fill="${C.gold}"/>
     ${text(["CONDITIONAL VERDICT"], x + (compact ? 34 : 48), y + (compact ? 42 : 49), compact ? 15 : 18, { fill: C.gold, weight: 900, spacing: 1.8, family: "ui-monospace, Consolas, monospace" })}
-    ${text(compact ? ["STOP AT ADMISSION OR THE FIRST UNAUTHORIZED", "CACHE / NETWORK ACTION"] : ["STOP AT ADMISSION OR THE FIRST UNAUTHORIZED", "CACHE / NETWORK ACTION"], x + width / 2, y + (compact ? 92 : 92), titleSize, { fill: C.white, weight: 900, anchor: "middle", lineHeight: 1.05 })}
+    ${text(["STOP AT ADMISSION OR THE FIRST UNAUTHORIZED", "CACHE / NETWORK ACTION"], x + width / 2, y + (92), titleSize, { fill: C.white, weight: 900, anchor: "middle", lineHeight: 1.05 })}
     ${assumptions.map((value, index) => {
       const xx = x + (compact ? 35 : 55) + index * (chipW + chipGap);
       const yy = y + (compact ? 164 : 148);

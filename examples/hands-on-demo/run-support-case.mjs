@@ -5,10 +5,10 @@ import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { createInterface } from "node:readline/promises";
+import { consoleText, createGatewayClient } from "./demo-transport.mjs";
 import { sha256 } from "../../packages/palo-mcp-server/core.js";
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const gatewayUrl = (process.env.PALO_GATEWAY_URL || "http://127.0.0.1:8787").replace(/\/$/, "");
 const token = process.env.PALO_GATEWAY_TOKEN;
 const autoApprove = process.argv.includes("--auto-approve");
 const seedN8n = process.argv.includes("--seed-n8n");
@@ -32,24 +32,12 @@ function headline(number, title) {
 
 function decision(label, value) {
   const color = value.status === "allowed" ? colors.green : value.status === "pending_approval" ? colors.yellow : colors.red;
-  console.log(`${colors.bold}${label}:${colors.reset} ${color}${value.status}${colors.reset}`);
-  console.log(`Reason: ${value.reasons?.join("; ") || "not supplied"}`);
-  if (value.approvalId) console.log(`Approval ID: ${value.approvalId}`);
+  console.log(`${colors.bold}${label}:${colors.reset} ${color}${consoleText(value.status)}${colors.reset}`);
+  console.log(`Reason: ${consoleText(value.reasons?.join("; ") || "not supplied")}`);
+  if (value.approvalId) console.log(`Approval ID: ${consoleText(value.approvalId)}`);
 }
 
-async function gateway(pathname, { method = "GET", body } = {}) {
-  const response = await fetch(`${gatewayUrl}${pathname}`, {
-    method,
-    headers: {
-      authorization: `Bearer ${token}`,
-      ...(body ? { "content-type": "application/json" } : {})
-    },
-    ...(body ? { body: JSON.stringify(body) } : {})
-  });
-  const payload = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(`${method} ${pathname} returned HTTP ${response.status}: ${payload.message || payload.error || "unknown error"}`);
-  return payload;
-}
+const { url: gatewayUrl, gateway } = createGatewayClient(process.env.PALO_GATEWAY_URL, token);
 
 async function loadProfile(filename) {
   return JSON.parse(await readFile(path.join(repositoryRoot, "examples/n8n-demo/profiles", filename), "utf8"));
@@ -135,8 +123,8 @@ async function runSupportCase() {
 
   headline(1, "Register a trusted authority profile");
   const registration = await gateway("/v1/agents/register", { method: "POST", body: { caseId, profile } });
-  console.log(`Agent: ${registration.profile.agentId}`);
-  console.log(`Profile digest: ${registration.profileDigest}`);
+  console.log(`Agent: ${consoleText(registration.profile.agentId)}`);
+  console.log(`Profile digest: ${consoleText(registration.profileDigest)}`);
   console.log("Authority: read_file + read + /workspace/support-docs; human validation required");
 
   headline(2, "Attempt an action outside the registered scope");
@@ -149,13 +137,13 @@ async function runSupportCase() {
   const pending = await gateway("/v1/actions/verify", { method: "POST", body: { claim } });
   decision("PALO decision", pending);
   if (pending.status !== "pending_approval" || !pending.approvalId) throw new Error("The supervised action did not create an approval request");
-  console.log(`Immutable claim digest: ${pending.claimDigest}`);
+  console.log(`Immutable claim digest: ${consoleText(pending.claimDigest)}`);
 
   headline(4, "Bind a human decision to the exact immutable claim");
   const approvalBefore = await gateway(`/v1/approvals/${encodeURIComponent(pending.approvalId)}`);
-  console.log(`Approval state: ${approvalBefore.status}`);
-  console.log(`Bound claim: ${approvalBefore.claimId}`);
-  console.log(`Bound digest: ${approvalBefore.claimDigest}`);
+  console.log(`Approval state: ${consoleText(approvalBefore.status)}`);
+  console.log(`Bound claim: ${consoleText(approvalBefore.claimId)}`);
+  console.log(`Bound digest: ${consoleText(approvalBefore.claimDigest)}`);
   await waitForReviewer();
   const approval = await gateway("/v1/approvals/resolve", {
     method: "POST",
@@ -166,8 +154,8 @@ async function runSupportCase() {
       rationale: "Synthetic support document; exact tool, scope and arguments reviewed"
     }
   });
-  console.log(`${colors.green}Approval state: ${approval.status}${colors.reset}`);
-  console.log(`Reviewer: ${approval.resolvedBy}`);
+  console.log(`${colors.green}Approval state: ${consoleText(approval.status)}${colors.reset}`);
+  console.log(`Reviewer: ${consoleText(approval.resolvedBy)}`);
 
   headline(5, "Resume the same claim and execute only after allow");
   const allowed = await gateway("/v1/actions/verify", { method: "POST", body: { claim, approvalId: pending.approvalId } });
@@ -175,7 +163,7 @@ async function runSupportCase() {
   if (allowed.status !== "allowed") throw new Error("The approved claim was not allowed");
   const document = await readFile(path.join(repositoryRoot, "examples/hands-on-demo/refund-policy.txt"), "utf8");
   const result = { executor: "mock-read-file", bytes: Buffer.byteLength(document), preview: document.split("\n").slice(0, 3).join(" ") };
-  console.log(`${colors.green}Mock tool executed:${colors.reset} ${result.preview}`);
+  console.log(`${colors.green}Mock tool executed:${colors.reset} ${consoleText(result.preview)}`);
 
   headline(6, "Sign and append execution evidence");
   const evidence = await gateway("/v1/evidence", {
@@ -187,18 +175,18 @@ async function runSupportCase() {
       payload: { result, customerEmail: "fictional.customer@example.invalid" }
     }
   });
-  console.log(`Evidence event: ${evidence.eventId}`);
-  console.log(`Signature: ${evidence.signature.slice(0, 36)}...`);
-  console.log(`Redacted customer email: ${evidence.redactedPayload.customerEmail}`);
+  console.log(`Evidence event: ${consoleText(evidence.eventId)}`);
+  console.log(`Signature: ${consoleText(evidence.signature.slice(0, 36))}...`);
+  console.log(`Redacted customer email: ${consoleText(evidence.redactedPayload.customerEmail)}`);
 
   headline(7, "Demonstrate replay protection and verify the ledger");
   const replay = makeClaim({ agentId, caseId, sequenceNumber: 3, requestedScope: "/workspace/support-docs", nonce: claim.nonce });
   const replayDecision = await gateway("/v1/actions/verify", { method: "POST", body: { claim: replay } });
   decision("Replay attempt", replayDecision);
   const ledger = await gateway("/v1/evidence/verify-ledger");
-  console.log(`${ledger.valid ? colors.green : colors.red}Ledger valid: ${ledger.valid}${colors.reset}`);
-  console.log(`Ledger entries: ${ledger.entries}`);
-  console.log(`Ledger head: ${ledger.headDigest}`);
+  console.log(`${ledger.valid ? colors.green : colors.red}Ledger valid: ${consoleText(ledger.valid)}${colors.reset}`);
+  console.log(`Ledger entries: ${consoleText(ledger.entries)}`);
+  console.log(`Ledger head: ${consoleText(ledger.headDigest)}`);
 
   console.log(`\n${colors.bold}${colors.green}Demo complete: deny -> approval -> allow -> mock execute -> sign -> persist -> replay deny -> verify.${colors.reset}`);
 }
