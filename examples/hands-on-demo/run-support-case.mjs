@@ -136,11 +136,17 @@ async function runSupportCase() {
   const claim = makeClaim({ agentId, caseId, sequenceNumber: 2, requestedScope: "/workspace/support-docs" });
   const pending = await gateway("/v1/actions/verify", { method: "POST", body: { claim } });
   decision("PALO decision", pending);
-  if (pending.status !== "pending_approval" || !pending.approvalId) throw new Error("The supervised action did not create an approval request");
+  if (pending.status !== "pending_approval") throw new Error("The supervised action did not create an approval request");
+  const { approvalId } = pending;
+  // The Gateway creates IDs with the approval prefix and a UUIDv4.
+  if (typeof approvalId !== "string" || approvalId.length !== 45
+      || !/^approval-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(approvalId)) {
+    throw new Error("The Gateway returned an invalid approval ID");
+  }
   console.log(`Immutable claim digest: ${consoleText(pending.claimDigest)}`);
 
   headline(4, "Bind a human decision to the exact immutable claim");
-  const approvalBefore = await gateway(`/v1/approvals/${encodeURIComponent(pending.approvalId)}`);
+  const approvalBefore = await gateway(`/v1/approvals/${approvalId}`);
   console.log(`Approval state: ${consoleText(approvalBefore.status)}`);
   console.log(`Bound claim: ${consoleText(approvalBefore.claimId)}`);
   console.log(`Bound digest: ${consoleText(approvalBefore.claimDigest)}`);
@@ -148,7 +154,7 @@ async function runSupportCase() {
   const approval = await gateway("/v1/approvals/resolve", {
     method: "POST",
     body: {
-      approvalId: pending.approvalId,
+      approvalId,
       status: "approved",
       resolvedBy: "demo-reviewer@example.invalid",
       rationale: "Synthetic support document; exact tool, scope and arguments reviewed"
@@ -158,7 +164,7 @@ async function runSupportCase() {
   console.log(`Reviewer: ${consoleText(approval.resolvedBy)}`);
 
   headline(5, "Resume the same claim and execute only after allow");
-  const allowed = await gateway("/v1/actions/verify", { method: "POST", body: { claim, approvalId: pending.approvalId } });
+  const allowed = await gateway("/v1/actions/verify", { method: "POST", body: { claim, approvalId } });
   decision("PALO decision", allowed);
   if (allowed.status !== "allowed") throw new Error("The approved claim was not allowed");
   const document = await readFile(path.join(repositoryRoot, "examples/hands-on-demo/refund-policy.txt"), "utf8");
