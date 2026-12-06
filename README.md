@@ -8,6 +8,18 @@
 [![Website](https://img.shields.io/badge/Website-paloframework.org-21808D)](https://paloframework.org)
 [![GitHub](https://img.shields.io/badge/GitHub-sev7enITA%2FPALOframework-black)](https://github.com/sev7enITA/PALOframework)
 
+**SonarQube Cloud**
+
+**New code on main.** The Quality Gate checks new and changed code.
+
+[![SonarQube Cloud Quality Gate status for new code](https://sonarcloud.io/api/project_badges/measure?project=sev7enITA_PALOframework&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=sev7enITA_PALOframework)
+
+**Overall code on main.** These ratings cover all analysed code, including existing issues.
+
+[![SonarQube Cloud security rating for overall code](https://sonarcloud.io/api/project_badges/measure?project=sev7enITA_PALOframework&metric=security_rating)](https://sonarcloud.io/summary/overall?id=sev7enITA_PALOframework)
+[![SonarQube Cloud reliability rating for overall code](https://sonarcloud.io/api/project_badges/measure?project=sev7enITA_PALOframework&metric=reliability_rating)](https://sonarcloud.io/summary/overall?id=sev7enITA_PALOframework)
+[![SonarQube Cloud maintainability rating for overall code](https://sonarcloud.io/api/project_badges/measure?project=sev7enITA_PALOframework&metric=sqale_rating)](https://sonarcloud.io/summary/overall?id=sev7enITA_PALOframework)
+
 PALO Framework is an open-source project conceived, created and maintained by **[Fabrizio Degni](https://paloframework.org/PALO_Community.html#creator)**. Community contributions and review are welcome.
 
 [Documentation Library](https://paloframework.org/PALO_DocumentationLibrary.html) | [GitHub wiki](https://github.com/sev7enITA/PALOframework/wiki) | [Repository reading guide](docs/palo-repository-reading-guide.md) | [Build and deployment status](https://github.com/sev7enITA/PALOframework/actions/workflows/deploy.yml) | [PolicyWatcher sync status](https://github.com/sev7enITA/PALOframework/actions/workflows/sync-policywatcher-signals.yml)
