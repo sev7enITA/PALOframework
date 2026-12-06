@@ -15,8 +15,12 @@
     $('generation-chart').innerHTML=(data.analysis.by_configuration||data.analysis.by_model).map(row=>{
       const parts=[['match',row.matched_decisions,'Matches draft'],['diverge',row.disagreed_decisions,'Diverges'],['unassessed',row.unassessed_decisions,'Unassessed'],['missing',row.missing_decisions,'Missing']];
       const label=parts.map(([,v,n])=>`${n}: ${v}`).join('; ');
-      return '<div class="gen-chart-row"><strong>'+esc(rowModel(row).name)+'</strong><div class="gen-bar" role="img" aria-label="'+esc(label)+'">'+parts.map(([cls,v,n])=>'<span class="'+cls+'" style="width:'+(100*v/row.assigned_decisions)+'%" title="'+esc(n+': '+v)+'"></span>').join('')+'</div><span class="gen-count">'+fmt(row.matched_decisions)+' / '+fmt(row.assigned_decisions)+' matches</span></div>';
+      return '<div class="gen-chart-row"><strong>'+esc(rowModel(row).name)+'</strong><div class="gen-bar" role="img" aria-label="'+esc(label)+'">'+parts.map(([cls,v,n])=>'<span class="'+cls+'" data-chart-width="'+(100*v/row.assigned_decisions)+'" title="'+esc(n+': '+v)+'"></span>').join('')+'</div><span class="gen-count">'+fmt(row.matched_decisions)+' / '+fmt(row.assigned_decisions)+' matches</span></div>';
     }).join('');
+    $('generation-chart').querySelectorAll('[data-chart-width]').forEach(segment => {
+      const width = Number(segment.dataset.chartWidth);
+      if (Number.isFinite(width)) segment.style.width = `${width}%`;
+    });
   }
   function render(){
     $('run-detail').replaceChildren();

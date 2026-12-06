@@ -43,16 +43,23 @@
     $('campaign-summary').innerHTML=group.map(([label,value])=>`<div class="stat"><strong>${num(value)}</strong><span>${label}</span></div>`).join('');
     if (!assigned) $('load-state').textContent='No request assignments are recorded in this snapshot.';
   }
+  function setBarWidths(container) {
+    container.querySelectorAll('[data-chart-width]').forEach(segment => {
+      segment.style.width = `${Number(segment.dataset.chartWidth)}%`;
+    });
+  }
   function budget() {
     const b=data.budget;
     if (!b) {$('budget').innerHTML='<p>Budget accounting has not been published for this snapshot. No cost is substituted with zero.</p>';return;}
     const max=b.authorised_total_usd, bound=b.conservative_cumulative_bound_usd;
     const width=Number.isFinite(bound)&&Number.isFinite(max)&&max>0?Math.min(100,Math.max(0,bound/max*100)):0;
-    $('budget').innerHTML=`<p><strong>Test charge ${cash(b.campaign_known_usd)}</strong> · authorised total ${cash(max)} · conservative cumulative bound ${cash(bound)} · remaining authorised headroom ${cash(b.remaining_authorised_headroom_usd)}</p><div class="budget-line" aria-hidden="true"><span style="width:${width}%"></span></div><p>Provider-reported account usage ${cash(b.account_usage_usd)}; prior unresolved reserve ${cash(b.previous_unresolved_reserve_usd)}; current unresolved reserve ${cash(b.current_unknown_reserve_usd)}. Reservations are not invoices or proven charges. The test ceiling is ${cash(b.campaign_ceiling_usd)}. The overall ceiling includes earlier work; it is not a separate allowance for each model.</p>`;
+    $('budget').innerHTML=`<p><strong>Test charge ${cash(b.campaign_known_usd)}</strong> · authorised total ${cash(max)} · conservative cumulative bound ${cash(bound)} · remaining authorised headroom ${cash(b.remaining_authorised_headroom_usd)}</p><div class="budget-line" aria-hidden="true"><span data-chart-width="${width}"></span></div><p>Provider-reported account usage ${cash(b.account_usage_usd)}; prior unresolved reserve ${cash(b.previous_unresolved_reserve_usd)}; current unresolved reserve ${cash(b.current_unknown_reserve_usd)}. Reservations are not invoices or proven charges. The test ceiling is ${cash(b.campaign_ceiling_usd)}. The overall ceiling includes earlier work; it is not a separate allowance for each model.</p>`;
+    setBarWidths($('budget'));
   }
   function chart() {
     if (!analysis()) {$('case-chart').innerHTML='<p class="small">Case completion bars appear only after a retained execution record exists.</p>';return;}
-    $('case-chart').innerHTML=data.case_bank.cases.map(c=>{const own=attempts().filter(r=>r.case_id===c.id),total=own.length,complete=own.filter(isComplete).length,notrun=own.filter(r=>r.state==='not_run').length,failed=total-complete-notrun;return `<article class="case-bar"><div class="bar-label"><strong>${esc(c.title)}</strong><span>${complete}/${total} provider completed</span></div><div class="bar" role="img" aria-label="${complete} complete, ${failed} other recorded outcomes, ${notrun} not run out of ${total} assigned requests"><span class="complete" style="width:${total?complete/total*100:0}%"></span><span class="failed" style="width:${total?failed/total*100:0}%"></span><span class="notrun" style="width:${total?notrun/total*100:0}%"></span></div><div class="bar-note">${complete} complete · ${failed} other recorded outcomes · ${notrun} not run. Request completion is not semantic correctness.</div></article>`;}).join('');
+    $('case-chart').innerHTML=data.case_bank.cases.map(c=>{const own=attempts().filter(r=>r.case_id===c.id),total=own.length,complete=own.filter(isComplete).length,notrun=own.filter(r=>r.state==='not_run').length,failed=total-complete-notrun;return `<article class="case-bar"><div class="bar-label"><strong>${esc(c.title)}</strong><span>${complete}/${total} provider completed</span></div><div class="bar" role="img" aria-label="${complete} complete, ${failed} other recorded outcomes, ${notrun} not run out of ${total} assigned requests"><span class="complete" data-chart-width="${total?complete/total*100:0}"></span><span class="failed" data-chart-width="${total?failed/total*100:0}"></span><span class="notrun" data-chart-width="${total?notrun/total*100:0}"></span></div><div class="bar-note">${complete} complete · ${failed} other recorded outcomes · ${notrun} not run. Request completion is not semantic correctness.</div></article>`;}).join('');
+    setBarWidths($('case-chart'));
   }
   function table() {
     const rows=visible();

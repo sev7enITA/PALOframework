@@ -438,13 +438,10 @@
     });
   });
   moduleEntries.forEach(function (entry) {
-    function activate(event) {
-      if (event && event.target.closest("a")) return;
+    entry.addEventListener("click", function (event) {
+      if (event.target.closest("a")) return;
       selectNode(nodeById[entry.getAttribute("data-node-id")], { scroll: false });
-    }
-    entry.addEventListener("click", activate);
-    entry.addEventListener("focus", activate);
-    entry.addEventListener("keydown", function (event) { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); activate(event); } });
+    });
   });
   motionButton.addEventListener("click", function () {
     graphPaused = !graphPaused;

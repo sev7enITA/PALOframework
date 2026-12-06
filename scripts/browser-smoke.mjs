@@ -130,6 +130,37 @@ try {
     return content;
   }
 
+  for (const [file, selector] of [
+    ["PALO_BlueprintBench_Generation.html", "#generation-chart [data-chart-width]"],
+    ["PALO_BlueprintBench_NextCycle.html", "#case-chart [data-chart-width]"],
+    ["PALO_BlueprintBench_Leaderboard.html", "#view-content [data-chart-width]"]
+  ]) {
+    await page.goto(`${baseUrl}/${file}`, { waitUntil: "load" });
+    const policy = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content");
+    if (policy.split(";").map(directive => directive.trim()).find(directive => directive.startsWith("style-src ")) !== "style-src 'self'") {
+      failures.push(`${file}: Content Security Policy must accept only same-origin stylesheets`);
+    }
+    await page.waitForFunction(query => Array.from(document.querySelectorAll(query)).some(bar =>
+      Number(bar.dataset.chartWidth) > 0 && Math.abs(parseFloat(bar.style.width) - Number(bar.dataset.chartWidth)) < 0.001
+    ), selector);
+  }
+  await page.locator("#explore-tab-repetitions").click();
+  await page.waitForFunction(() => Array.from(document.querySelectorAll("[data-chart-height]")).some(bar =>
+    Number(bar.dataset.chartHeight) > 0 && Math.abs(parseFloat(bar.style.height) - Number(bar.dataset.chartHeight)) < 0.001
+  ));
+  await page.waitForFunction(() => Array.from(document.querySelectorAll("button[data-model-color]")).some(key =>
+    key.style.getPropertyValue("--model-color") === key.dataset.modelColor
+  ));
+
+  await page.goto(`${baseUrl}/designs/theory-to-practice-infographic/index.html`, { waitUntil: "load" });
+  const canvasCard = page.locator('.module-entry[data-node-id="model-canvas"]');
+  await canvasCard.getByRole("button", { name: "Inspect AI Model Canvas" }).press("Space");
+  await page.waitForFunction(() => document.getElementById("inspector-title")?.textContent === "AI Model Canvas");
+  await Promise.all([
+    page.waitForURL("**/PALO_ModelCanvasAI.html"),
+    canvasCard.getByRole("link", { name: /Open module/ }).press("Enter")
+  ]);
+
   // Local advisory-agent charts use recorded calls rather than ranking models.
   await page.goto(`${baseUrl}/PALO_BlueprintBench_AgentDiagnostics.html`, { waitUntil: "load" });
   await page.waitForFunction(() => document.querySelector("#result-status")?.textContent.includes("Showing"));
