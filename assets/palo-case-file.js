@@ -272,7 +272,8 @@
 
   function caseMarkdown(caseFile) {
     var lines = ["# PALO case file", "", "- Case ID: " + caseFile.caseId, "- Title: " + caseFile.title, "- Status: " + caseFile.status, "- Updated: " + caseFile.updatedAt, "- Owner: " + markdownValue(caseFile.owner), "", "## Context", ""];
-    Object.keys(caseFile.context || {}).sort().forEach(function (key) { lines.push("- " + key + ": " + markdownValue(caseFile.context[key])); });
+    Object.keys(caseFile.context || {}).sort(function (left, right) { return left.localeCompare(right, "en"); })
+      .forEach(function (key) { lines.push("- " + key + ": " + markdownValue(caseFile.context[key])); });
     lines.push("", "## Assessments", "");
     caseFile.assessments.forEach(function (item) { lines.push("- " + item.module + " (" + item.recordedAt + ")"); });
     lines.push("", "## Evidence", "");
