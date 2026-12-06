@@ -2,6 +2,12 @@
 (() => {
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text != null) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
   const human = value => String(value ?? '').replaceAll('_', ' ').replaceAll('-', ' ');
   const num = value => Number.isFinite(value) ? value.toLocaleString('en-GB') : 'Not recorded';
   const cash = value => Number.isFinite(value) ? '$' + value.toFixed(6) : 'Unknown';
@@ -20,6 +26,15 @@
     return `https://github.com/sev7enITA/PALO-BlueprintBench/blob/${encodeURIComponent(data.source_reference)}/${data.campaign_path}/${path.split('/').map(encodeURIComponent).join('/')}`;
   };
   const link = (path,label) => {const href = safeHref(path); return href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)} ↗</a>` : '';};
+  function appendEvidenceLink(container, path, label) {
+    const href = safeHref(path);
+    if (!href) return;
+    const anchor = element('a', label + ' ↗');
+    anchor.href = href;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener';
+    container.append(anchor);
+  }
   const options = (element, values) => {for (const [id,label] of values) {const option=document.createElement('option');option.value=id;option.textContent=label;element.append(option);}};
   const observationFor = id => data.postrun_semantic_observations?.observations?.find(item=>item.probe_id===id);
   const ambiguityBadge = id => observationFor(id)?'<small class="advisory-marker">Postrun rubric ambiguity noted; both readings defensible. Count retained.</small>':'';
@@ -28,9 +43,10 @@
   const legacyDisplay = id => {const original=data.legacy_identity_map?.items?.find(item=>item.review_item===id)?.original_probe_id;return original?`${id} → ${original}`:id;};
   const packetFor = row => data.task_packets.find(t => t.id === row.task_id)?.packet;
   const unitMap = row => new Map((packetFor(row)?.documents || []).flatMap(d => d.units.map(u => [u.id,u.text])));
+  const stateKind = row => row.state === 'not_run' ? '' : !row.structural_valid || (row.divergences || 0) ? 'warn' : 'good';
+  const stateNote = row => row.structural_valid ? 'Contract accepted' : row.state === 'not_run' ? 'No response assessed' : 'Contract not accepted';
   function stateTag(row) {
-    const kind = row.state === 'not_run' ? '' : !row.structural_valid ? 'warn' : (row.divergences || 0) ? 'warn' : 'good';
-    return `<span class="tag ${kind}">${esc(human(row.state))}</span><small>${row.structural_valid ? 'Contract accepted' : row.state === 'not_run' ? 'No response assessed' : 'Contract not accepted'}</small>`;
+    return `<span class="tag ${stateKind(row)}">${esc(human(row.state))}</span><small>${stateNote(row)}</small>`;
   }
   function summary() {
     const a=analysis();
@@ -40,19 +56,30 @@
     const measured=attempts().filter(r=>r.structural_valid).length;
     const remaining=attempts().filter(r=>r.state==='not_run').length;
     const group=[['Assigned requests',assigned],['Requests recorded',a.recorded_requests],['Provider completed',completed],['Contracts accepted',measured],['Not run',remaining]];
-    $('campaign-summary').innerHTML=group.map(([label,value])=>`<div class="stat"><strong>${num(value)}</strong><span>${label}</span></div>`).join('');
+    $('campaign-summary').replaceChildren(...group.map(([label, value]) => {
+      const item = element('div', null, 'stat');
+      item.append(element('strong', num(value)), element('span', label));
+      return item;
+    }));
     if (!assigned) $('load-state').textContent='No request assignments are recorded in this snapshot.';
+  }
+  function setBarWidths(container) {
+    container.querySelectorAll('[data-chart-width]').forEach(segment => {
+      segment.style.width = `${Number(segment.dataset.chartWidth)}%`;
+    });
   }
   function budget() {
     const b=data.budget;
     if (!b) {$('budget').innerHTML='<p>Budget accounting has not been published for this snapshot. No cost is substituted with zero.</p>';return;}
     const max=b.authorised_total_usd, bound=b.conservative_cumulative_bound_usd;
     const width=Number.isFinite(bound)&&Number.isFinite(max)&&max>0?Math.min(100,Math.max(0,bound/max*100)):0;
-    $('budget').innerHTML=`<p><strong>Test charge ${cash(b.campaign_known_usd)}</strong> · authorised total ${cash(max)} · conservative cumulative bound ${cash(bound)} · remaining authorised headroom ${cash(b.remaining_authorised_headroom_usd)}</p><div class="budget-line" aria-hidden="true"><span style="width:${width}%"></span></div><p>Provider-reported account usage ${cash(b.account_usage_usd)}; prior unresolved reserve ${cash(b.previous_unresolved_reserve_usd)}; current unresolved reserve ${cash(b.current_unknown_reserve_usd)}. Reservations are not invoices or proven charges. The test ceiling is ${cash(b.campaign_ceiling_usd)}. The overall ceiling includes earlier work; it is not a separate allowance for each model.</p>`;
+    $('budget').innerHTML=`<p><strong>Test charge ${cash(b.campaign_known_usd)}</strong> · authorised total ${cash(max)} · conservative cumulative bound ${cash(bound)} · remaining authorised headroom ${cash(b.remaining_authorised_headroom_usd)}</p><div class="budget-line" aria-hidden="true"><span data-chart-width="${width}"></span></div><p>Provider-reported account usage ${cash(b.account_usage_usd)}; prior unresolved reserve ${cash(b.previous_unresolved_reserve_usd)}; current unresolved reserve ${cash(b.current_unknown_reserve_usd)}. Reservations are not invoices or proven charges. The test ceiling is ${cash(b.campaign_ceiling_usd)}. The overall ceiling includes earlier work; it is not a separate allowance for each model.</p>`;
+    setBarWidths($('budget'));
   }
   function chart() {
     if (!analysis()) {$('case-chart').innerHTML='<p class="small">Case completion bars appear only after a retained execution record exists.</p>';return;}
-    $('case-chart').innerHTML=data.case_bank.cases.map(c=>{const own=attempts().filter(r=>r.case_id===c.id),total=own.length,complete=own.filter(isComplete).length,notrun=own.filter(r=>r.state==='not_run').length,failed=total-complete-notrun;return `<article class="case-bar"><div class="bar-label"><strong>${esc(c.title)}</strong><span>${complete}/${total} provider completed</span></div><div class="bar" role="img" aria-label="${complete} complete, ${failed} other recorded outcomes, ${notrun} not run out of ${total} assigned requests"><span class="complete" style="width:${total?complete/total*100:0}%"></span><span class="failed" style="width:${total?failed/total*100:0}%"></span><span class="notrun" style="width:${total?notrun/total*100:0}%"></span></div><div class="bar-note">${complete} complete · ${failed} other recorded outcomes · ${notrun} not run. Request completion is not semantic correctness.</div></article>`;}).join('');
+    $('case-chart').innerHTML=data.case_bank.cases.map(c=>{const own=attempts().filter(r=>r.case_id===c.id),total=own.length,complete=own.filter(isComplete).length,notrun=own.filter(r=>r.state==='not_run').length,failed=total-complete-notrun;return `<article class="case-bar"><div class="bar-label"><strong>${esc(c.title)}</strong><span>${complete}/${total} provider completed</span></div><div class="bar" role="img" aria-label="${complete} complete, ${failed} other recorded outcomes, ${notrun} not run out of ${total} assigned requests"><span class="complete" data-chart-width="${total?complete/total*100:0}"></span><span class="failed" data-chart-width="${total?failed/total*100:0}"></span><span class="notrun" data-chart-width="${total?notrun/total*100:0}"></span></div><div class="bar-note">${complete} complete · ${failed} other recorded outcomes · ${notrun} not run. Request completion is not semantic correctness.</div></article>`;}).join('');
+    setBarWidths($('case-chart'));
   }
   function table() {
     const rows=visible();
@@ -79,20 +106,93 @@
     $('source-cases').innerHTML=data.case_bank.cases.map(c=>`<article class="source-case"><p class="eyebrow">${esc(c.id)}</p><h3>${esc(c.title)}</h3><p>${c.documents.length} fictional documents · ${c.probes.length} draft propositions</p>${c.probes.map(semanticNote).join('')}<details><summary>Read source documents</summary>${c.documents.map(d=>`<h4>${esc(d.id)}</h4>${d.units.map(u=>`<div class="source-unit"><b>${esc(u.id)}</b><p>${esc(u.text)}</p></div>`).join('')}`).join('')}</details><details><summary>Inspect provisional propositions</summary>${c.probes.map(p=>`<div class="probe"><strong>${esc(p.id)}</strong><p>${esc(p.statement)}</p><span>${esc(human(p.dimension))} · draft disposition: ${esc(human(p.draft_disposition))} · human adjudication pending${p.id==='policy-transition-P05'?' · excluded before inference, assigned count retained':''}</span></div>`).join('')}</details></article>`).join('');
   }
   function counterfactualAdvisory() {
-    const review=data.counterfactual_advisory;
-    if(!review) {$('metamorphic-advisory').innerHTML='';return;}
-    const summary=review.summary;
-    $('metamorphic-advisory').innerHTML=`<aside class="semantic-note"><p class="eyebrow">Postrun advisory · threshold counterfactual only</p><h3>Interpret the observed deviations</h3><p>${num(summary.proposed_relations_satisfied)} of ${num(summary.assigned_pairs)} proposed relation pairs were satisfied; ${num(summary.proposed_relations_violated)} deviations remain counted. ${num(summary.scope_sensitive_P01_deviations)} concern the scope of the P01 approval rule; ${num(summary.observed_P07_invariance_deviations)} is a P07 label-invariance deviation. They are not adjudicated model errors.</p><p><strong>Design limitation:</strong> the threshold changed from EUR 12,000 to EUR 15,000, but the request also changed from eight propositions to six. This is not a strict single-variable full-prompt experiment, so the threshold edit alone cannot be assigned as the cause.</p><p>The frozen expected labels, counts and exclusions are unchanged. Human adjudication remains pending; no majority vote supplies gold.</p><details><summary>Read the scope and interpretation notes</summary>${review.observations.map(note=>`<h4>${esc(note.probe_id)}</h4><p>${esc(note.analysis)}</p><p>${esc(note.recommendation)}</p>`).join('')}<p>${esc(review.review_blinding)}</p></details><p>${link('review/counterfactual-advisory-review.md','Read the retained counterfactual advisory on GitHub')}</p></aside>`;
+    const host = $('metamorphic-advisory');
+    const review = data.counterfactual_advisory;
+    if (!review) { host.replaceChildren(); return; }
+    host.innerHTML = '<aside class="semantic-note"><p class="eyebrow">Postrun advisory · threshold counterfactual only</p><h3>Interpret the observed deviations</h3><p data-counts></p><p><strong>Design limitation:</strong> the threshold changed from EUR 12,000 to EUR 15,000, but the request also changed from eight propositions to six. This is not a strict single-variable full-prompt experiment, so the threshold edit alone cannot be assigned as the cause.</p><p>The frozen expected labels, counts and exclusions are unchanged. Human adjudication remains pending; no majority vote supplies gold.</p><details><summary>Read the scope and interpretation notes</summary></details><p data-reference></p></aside>';
+    const counts = review.summary;
+    host.querySelector('[data-counts]').textContent = `${num(counts.proposed_relations_satisfied)} of ${num(counts.assigned_pairs)} proposed relation pairs were satisfied. ${num(counts.proposed_relations_violated)} deviations remain counted. ${num(counts.scope_sensitive_P01_deviations)} concern the scope of the P01 approval rule; ${num(counts.observed_P07_invariance_deviations)} is a P07 label-invariance deviation. They are not adjudicated model errors.`;
+    const details = host.querySelector('details');
+    for (const note of review.observations) {
+      details.append(element('h4', note.probe_id), element('p', note.analysis), element('p', note.recommendation));
+    }
+    details.append(element('p', review.review_blinding));
+    appendEvidenceLink(host.querySelector('[data-reference]'), 'review/counterfactual-advisory-review.md', 'Read the retained counterfactual advisory on GitHub');
   }
   function metamorphic() {
-    const rows=analysis()?.metamorphic || [];
-    if (!rows.length) {$('metamorphic-results').innerHTML='<p class="empty">No executed metamorphic comparison is available. The seven proposed checks are design hypotheses, not observed outcomes.</p>';return;}
-    $('metamorphic-results').innerHTML='<div class="table-wrap"><table class="mini-table"><caption>BASELINE AND VARIANT PREDICTIONS; NO SEMANTIC GOLD INFERRED</caption><thead><tr><th>Check</th><th>Configuration</th><th>Observed / assigned pairs</th><th>Observed relations</th><th>Inspect</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${esc(r.check_id)}</td><td>${esc(r.model)}</td><td>${num(r.observed_pairs)} / ${num(r.assigned_pairs)}<small>${num(r.missing_pairs)} missing · ${num(r.unscored_pairs||0)} unscored</small></td><td>${r.checks.filter(c=>c.satisfied===true).length} satisfied; ${r.checks.filter(c=>c.satisfied===false).length} violated<small>Among assessed relation pairs</small></td><td><details><summary>Pair observations</summary><ul>${r.checks.map(c=>`<li>${esc(c.id)}: ${esc(human(c.relation))}; baseline ${esc(human(c.baseline))}; variant ${esc(human(c.variant))}; ${c.satisfied===true?'observed relation satisfied':c.satisfied===false?'observed relation violated':'not scored or unavailable'}</li>`).join('')}</ul></details></td></tr>`).join('')+'</tbody></table></div>';
+    const host = $('metamorphic-results');
+    const rows = analysis()?.metamorphic || [];
+    if (!rows.length) {
+      host.replaceChildren(element('p', 'No executed metamorphic comparison is available. The seven proposed checks are design hypotheses, not observed outcomes.', 'empty'));
+      return;
+    }
+    host.innerHTML = '<div class="table-wrap"><table class="mini-table"><caption>BASELINE AND VARIANT PREDICTIONS; NO SEMANTIC GOLD INFERRED</caption><thead><tr><th>Check</th><th>Configuration</th><th>Observed / assigned pairs</th><th>Observed relations</th><th>Inspect</th></tr></thead><tbody></tbody></table></div>';
+    const body = host.querySelector('tbody');
+    for (const row of rows) {
+      const entry = body.insertRow();
+      entry.insertCell().textContent = row.check_id;
+      entry.insertCell().textContent = row.model;
+      const measured = entry.insertCell();
+      measured.textContent = `${num(row.observed_pairs)} / ${num(row.assigned_pairs)}`;
+      measured.append(element('small', `${num(row.missing_pairs)} missing · ${num(row.unscored_pairs || 0)} unscored`));
+      const relations = entry.insertCell();
+      relations.textContent = `${row.checks.filter(check => check.satisfied === true).length} satisfied; ${row.checks.filter(check => check.satisfied === false).length} violated`;
+      relations.append(element('small', 'Among assessed relation pairs'));
+      const details = element('details');
+      const list = element('ul');
+      for (const check of row.checks) {
+        const outcome = check.satisfied === true ? 'observed relation satisfied' : check.satisfied === false ? 'observed relation violated' : 'not scored or unavailable';
+        list.append(element('li', `${check.id}: ${human(check.relation)}; baseline ${human(check.baseline)}; variant ${human(check.variant)}; ${outcome}`));
+      }
+      details.append(element('summary', 'Pair observations'), list);
+      entry.insertCell().append(details);
+    }
   }
   function legacy() {
-    const rows=attempts().filter(r=>r.track==='legacy');
-    if (!rows.length) {$('legacy-results').innerHTML='<p class="empty">No automated first-pass observations have been recorded. The human review packet is ready; no annotation is claimed.</p>';return;}
-    $('legacy-results').innerHTML=(rows.some(r=>r.judgments?.length)?'<p class="small">Retained responses use blind item IDs. The display-only crosswalk identifies ITEM-A as P002, ITEM-B as P013 and ITEM-C as P036 after inference. Original labels are not included in this crosswalk or the model requests.</p>':'')+'<div class="table-wrap"><table class="mini-table"><caption>AUTOMATED ADVISORY JUDGMENTS; HUMAN ADJUDICATION PENDING</caption><thead><tr><th>Configuration</th><th>Request state</th><th>Retained judgments</th><th>Evidence</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${configLabel(r)}</td><td>${stateTag(r)}</td><td>${r.judgments?.length?r.judgments.map(j=>`<p><strong>${esc(legacyDisplay(j.id))}</strong>: ${esc(human(j.predicted))}<small>${esc(j.rationale||'')}</small></p>`).join(''):'No usable judgments; no replacement label inferred'}</td><td>${link(r.raw_path,'Raw advisory response')}<br>${link(r.record_path,'Receipt')}</td></tr>`).join('')+'</tbody></table></div>';
+    const host = $('legacy-results');
+    const rows = attempts().filter(row => row.track === 'legacy');
+    if (!rows.length) {
+      host.replaceChildren(element('p', 'No automated first-pass observations have been recorded. The human review packet is ready; no annotation is claimed.', 'empty'));
+      return;
+    }
+    host.innerHTML = '<div class="table-wrap"><table class="mini-table"><caption>AUTOMATED ADVISORY JUDGMENTS; HUMAN ADJUDICATION PENDING</caption><thead><tr><th>Configuration</th><th>Request state</th><th>Retained judgments</th><th>Evidence</th></tr></thead><tbody></tbody></table></div>';
+    if (rows.some(row => row.judgments?.length)) {
+      host.prepend(element('p', 'Retained responses use blind item IDs. The display-only crosswalk identifies ITEM-A as P002, ITEM-B as P013 and ITEM-C as P036 after inference. Original labels are not included in this crosswalk or the model requests.', 'small'));
+    }
+    const body = host.querySelector('tbody');
+    for (const row of rows) {
+      const entry = body.insertRow();
+      const config = configFor(row);
+      entry.insertCell().append(element('strong', config?.name || row.model), element('small', `${row.model} · provider ${config?.provider || 'unrecorded'}`));
+      entry.insertCell().append(element('span', human(row.state), `tag ${stateKind(row)}`), element('small', stateNote(row)));
+      const judgments = entry.insertCell();
+      if (!row.judgments?.length) judgments.textContent = 'No usable judgments; no replacement label inferred';
+      for (const judgment of row.judgments || []) {
+        const result = element('p');
+        result.append(element('strong', legacyDisplay(judgment.id)), `: ${human(judgment.predicted)}`, element('small', judgment.rationale || ''));
+        judgments.append(result);
+      }
+      const evidence = entry.insertCell();
+      appendEvidenceLink(evidence, row.raw_path, 'Raw advisory response');
+      evidence.append(element('br'));
+      appendEvidenceLink(evidence, row.record_path, 'Receipt');
+    }
+  }
+  function renderReviewDetails() {
+    const timing = $('review-timing');
+    timing.innerHTML = '<p><strong>Before inference: policy-transition-P05.</strong> Retained in assigned and classified counts, excluded from provisional matching because the rubric was already sensitive.</p>';
+    if (data.postrun_semantic_observations) {
+      const note = element('p');
+      note.append(element('strong', 'After observing a response: bank-change-P07.'), ' Two defensible readings were documented. Its original supported label, denominator and disagreement count remain unchanged. No retroactive exclusion was added. ');
+      appendEvidenceLink(note, 'review/postrun-semantic-observations.md', 'Read the postrun advisory note');
+      timing.append(note);
+    }
+    const proofs = [['Published case-bank SHA-256', data.case_bank_sha256], ...Object.entries(analysis()?.inputs || {}).map(([key, value]) => [human(key), value])];
+    $('integrity').replaceChildren(...proofs.map(([label, value]) => {
+      const proof = element('p', null, 'small');
+      proof.append(element('strong', label), element('br'), element('code', value));
+      return proof;
+    }));
   }
   function download(kind) {
     const rows=visible(),meta={revision:data.revision,status:data.status,qualified:false,independent_human_reviews:0,case_bank_sha256:data.case_bank_sha256,source_reference:data.source_reference,filters:{...states},scope:'Internal engineering observations; provisional expectations; no ranks or independent semantic accuracy',budget:data.budget,configurations:data.configurations,legacy_identity_map:data.legacy_identity_map,postrun_semantic_observations:data.postrun_semantic_observations,counterfactual_advisory:data.counterfactual_advisory,reasoning_effort:data.protocol?.reasoning_effort,max_output_tokens:data.protocol?.max_output_tokens,repetitions:data.protocol?.repetitions,filter_case:states.case,filter_model:states.model,filter_track:states.track,filter_state:states.state};
@@ -108,16 +208,15 @@
       if(data.qualified!==false || data.independent_human_reviews!==0 || !Array.isArray(data.case_bank?.cases))throw new Error('Unsupported evidence boundary');
       data.task_packets ||= [];
       options($('case-filter'),[...data.case_bank.cases.map(c=>[c.id,c.title]),['legacy-contested','Legacy disputed propositions']]);
-      options($('model-filter'),[...new Set(attempts().map(r=>r.model))].sort().map(m=>[m,m]));
+      options($('model-filter'),[...new Set(attempts().map(r=>r.model))].sort((a,b)=>String(a).localeCompare(String(b),'en')).map(m=>[m,m]));
       const params=new URL(location.href).searchParams;for(const key of Object.keys(states)){const control=$(key+'-filter');if([...control.options].some(o=>o.value===params.get(key)))states[key]=params.get(key);control.value=states[key];control.addEventListener('change',()=>{states[key]=control.value;selected=null;renderSelection();});}
       $('reset').addEventListener('click',()=>{for(const key of Object.keys(states)){states[key]='all';$(key+'-filter').value='all';}selected=null;renderSelection();});
       $('export-json').disabled=!analysis();$('export-csv').disabled=!analysis();$('export-json').addEventListener('click',()=>download('json'));$('export-csv').addEventListener('click',()=>download('csv'));
-      $('review-timing').innerHTML = '<p><strong>Before inference: policy-transition-P05.</strong> Retained in assigned and classified counts, excluded from provisional matching because the rubric was already sensitive.</p>' + (data.postrun_semantic_observations?'<p><strong>After observing a response: bank-change-P07.</strong> Two defensible readings were documented. Its original supported label, denominator and disagreement count remain unchanged. No retroactive exclusion was added. '+link('review/postrun-semantic-observations.md','Read the postrun advisory note')+'</p>':'');
-      $('integrity').innerHTML = '<p class="small"><strong>Published case-bank SHA-256</strong><br><code>'+esc(data.case_bank_sha256)+'</code></p>' + Object.entries(analysis()?.inputs || {}).map(([key,value])=>'<p class="small"><strong>'+esc(human(key))+'</strong><br><code>'+esc(value)+'</code></p>').join('');
+      renderReviewDetails();
       $('limits').innerHTML=data.limitations.map(x=>'<li>'+esc(x)+'</li>').join('');
       $('raw-evidence-link').href=`https://github.com/sev7enITA/PALO-BlueprintBench/tree/${encodeURIComponent(data.source_reference)}/${data.campaign_path}`;
       summary();budget();chart();table();sources();counterfactualAdvisory();metamorphic();legacy();
     }catch(error){$('load-state').classList.add('warn');$('load-state').textContent='Test records could not be loaded. No counts or costs are inferred. Use the source repository links below.';}
   }
-  load();
+  void load();
 })();

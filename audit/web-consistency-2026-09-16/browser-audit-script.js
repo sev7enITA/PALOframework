@@ -1,7 +1,8 @@
-const { chromium } = require('playwright');
-const fs = require('node:fs');
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 const TARGET_URL = 'https://paloframework.org';
-const OUT = __dirname;
+const OUT = fileURLToPath(new URL('.', import.meta.url));
 const audit = JSON.parse(fs.readFileSync(`${OUT}/sitemap-audit.json`, 'utf8'));
 const mobilePaths = ['/', '/PALO_DocumentationLibrary.html', '/PALO_PlatformMap.html', '/PALO_AgenticCapabilityMatrix.html', '/governance-hub/', '/docs/palo-ai-full-cycle-assurance.html', '/designs/theory-to-practice-infographic/'];
 const jobs = audit.sitemap.map(e => ({ url: e.loc, device: 'desktop' })).concat(mobilePaths.map(p => ({ url: TARGET_URL+p, device: 'mobile' })));
@@ -44,4 +45,7 @@ const jobs = audit.sitemap.map(e => ({ url: e.loc, device: 'desktop' })).concat(
     }));
   } finally { await browser.close(); }
   console.log(JSON.stringify({tested:results.length,failedNavigation:results.filter(x=>x.error).length,jsErrors:results.filter(x=>x.errors.length).length,overflow:results.filter(x=>x.documentWidth>x.width+2).map(x=>({url:x.url,device:x.device})),brokenImagePages:results.filter(x=>x.brokenImages?.length).length},null,2));
-})();
+})().catch(error => {
+  console.error('Browser audit failed:', error.message);
+  process.exitCode = 1;
+});
