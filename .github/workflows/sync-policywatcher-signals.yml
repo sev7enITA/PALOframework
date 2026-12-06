@@ -36,8 +36,8 @@ jobs:
             policywatcher-signals-${{ runner.os }}-
       - name: Install deterministic toolchain
         run: |
-          npm ci
-          npm ci --prefix governance-hub
+          npm ci --ignore-scripts
+          npm ci --prefix governance-hub --ignore-scripts
       - name: Pull and validate the complete active PolicyWatcher snapshot
         run: npm run policywatcher-signals:sync
       - name: Mark expired source reviews without renewing verification dates

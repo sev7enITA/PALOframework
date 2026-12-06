@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 import { randomBytes, randomUUID } from "node:crypto";
 import { createInterface } from "node:readline/promises";
+import { consoleText, createGatewayClient } from "./demo-transport.mjs";
 import { demoCatalogArgumentSchema } from "../../packages/palo-mcp-server/demo-catalog.js";
 import { sha256 } from "../../packages/palo-mcp-server/core.js";
 
-const gatewayUrl = (process.env.PALO_GATEWAY_URL || "http://127.0.0.1:8787").replace(/\/$/, "");
 const token = process.env.PALO_GATEWAY_TOKEN;
 const autoApprove = process.argv.includes("--auto-approve");
 const simulateWrongEffect = process.argv.includes("--wrong-effect");
@@ -14,12 +14,7 @@ if (!token || Buffer.byteLength(token) < 24) throw new Error("Set the same 24+ b
 const colors = { blue: "\u001b[36m", green: "\u001b[32m", yellow: "\u001b[33m", red: "\u001b[31m", bold: "\u001b[1m", reset: "\u001b[0m" };
 const headline = (number, title) => console.log(`\n${colors.bold}${colors.blue}${number}. ${title}${colors.reset}`);
 
-async function gateway(pathname, { method = "GET", body } = {}) {
-  const response = await fetch(`${gatewayUrl}${pathname}`, { method, headers: { authorization: `Bearer ${token}`, ...(body ? { "content-type": "application/json" } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
-  const payload = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(`${method} ${pathname} returned HTTP ${response.status}: ${payload.message || payload.error || "unknown error"}`);
-  return payload;
-}
+const { gateway } = createGatewayClient(process.env.PALO_GATEWAY_URL, token);
 
 function claim(expectedVersion = 3, newPrice = 120) {
   const now = new Date(); const argumentsValue = { tenantId: "tenant-a", itemId: "item-1", newPrice, expectedVersion, simulateWrongEffect };
@@ -67,28 +62,28 @@ const actionClaim = claim();
 console.log(`Claim: ${actionClaim.claimId}`);
 console.log(`Expected effect: price changes from 100 to 120; tenant remains tenant-a.`);
 const first = await gateway("/v1/actions/execute", { method: "POST", body: { claim: actionClaim, executorId: "executor-catalog-demo", verifierId: "verifier-catalog-demo" } });
-console.log(`Decision path: ${colors.yellow}${first.status}${colors.reset}`);
-if (first.status !== "review_required" || !first.decision?.approvalId) throw new Error(`Expected review_required, received ${first.status}`);
+console.log(`Decision path: ${colors.yellow}${consoleText(first.status)}${colors.reset}`);
+if (first.status !== "review_required" || !first.decision?.approvalId) throw new Error(`Expected review_required, received ${consoleText(first.status)}`);
 
 headline(2, "Approve the exact immutable claim");
 await waitForApproval();
 await gateway("/v1/approvals/resolve", { method: "POST", body: { approvalId: first.decision.approvalId, status: "approved", resolvedBy: "demo-reviewer@example.invalid", rationale: "Synthetic tenant, target, arguments and Effect Contract reviewed" } });
-console.log(`${colors.green}Approval bound to ${first.decision.claimDigest}.${colors.reset}`);
+console.log(`${colors.green}Approval bound to ${consoleText(first.decision.claimDigest)}.${colors.reset}`);
 
 headline(3, "Consume one capability and execute through the trusted connector");
 const outcome = await gateway("/v1/actions/execute", { method: "POST", body: { claim: actionClaim, approvalId: first.decision.approvalId, executorId: "executor-catalog-demo", verifierId: "verifier-catalog-demo" } });
-console.log(`Execution: ${outcome.executionId || "not executed"}`);
-console.log(`Final PALO status: ${outcome.status}`);
-if (outcome.receipt) console.log(`Receipt: ${outcome.receipt.status}; signature ${outcome.receipt.signature.slice(0, 34)}...`);
+console.log(`Execution: ${consoleText(outcome.executionId || "not executed")}`);
+console.log(`Final PALO status: ${consoleText(outcome.status)}`);
+if (outcome.receipt) console.log(`Receipt: ${consoleText(outcome.receipt.status)}; signature ${consoleText(outcome.receipt.signature.slice(0, 34))}...`);
 
 headline(4, "Verify the effect against authoritative post-state");
 if (outcome.attestation) {
-  console.log(`Attestation: ${outcome.attestation.status}`);
-  for (const check of outcome.attestation.checks) console.log(`- ${check.category}/${check.predicateId}: ${check.status} - ${check.reason}`);
+  console.log(`Attestation: ${consoleText(outcome.attestation.status)}`);
+  for (const check of outcome.attestation.checks) console.log(`- ${consoleText(check.category)}/${consoleText(check.predicateId)}: ${consoleText(check.status)} - ${consoleText(check.reason)}`);
 }
-if (outcome.incident) console.log(`${colors.red}Incident ${outcome.incident.incidentId}: ${outcome.incident.reason}; resource hold=${outcome.incident.resourceHold}${colors.reset}`);
+if (outcome.incident) console.log(`${colors.red}Incident ${consoleText(outcome.incident.incidentId)}: ${consoleText(outcome.incident.reason)}; resource hold=${consoleText(outcome.incident.resourceHold)}${colors.reset}`);
 
 headline(5, "Verify the append-only evidence chain");
 const ledger = await gateway("/v1/evidence/verify-ledger");
-console.log(`${ledger.valid ? colors.green : colors.red}Ledger valid: ${ledger.valid}${colors.reset}; entries=${ledger.entries}; head=${ledger.headDigest}`);
-console.log(`\n${colors.bold}${outcome.status === "verified" ? colors.green : colors.yellow}Demo complete: authorize -> approve -> capability -> execute -> receipt -> verify -> ${outcome.attestation?.status || outcome.status}.${colors.reset}`);
+console.log(`${ledger.valid ? colors.green : colors.red}Ledger valid: ${consoleText(ledger.valid)}${colors.reset}; entries=${consoleText(ledger.entries)}; head=${consoleText(ledger.headDigest)}`);
+console.log(`\n${colors.bold}${outcome.status === "verified" ? colors.green : colors.yellow}Demo complete: authorize -> approve -> capability -> execute -> receipt -> verify -> ${consoleText(outcome.attestation?.status || outcome.status)}.${colors.reset}`);

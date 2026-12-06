@@ -33,7 +33,7 @@ jobs:
         run: npm ci --ignore-scripts
 
       - name: Install Governance Hub dependencies
-        run: npm ci --prefix governance-hub
+        run: npm ci --prefix governance-hub --ignore-scripts
 
       - name: Verify cross-platform publication build
         run: |
@@ -71,8 +71,9 @@ jobs:
 
       - name: Install toolchain
         run: |
-          npm ci
-          npm ci --prefix governance-hub
+          npm ci --ignore-scripts
+          npm rebuild better-sqlite3
+          npm ci --prefix governance-hub --ignore-scripts
 
       - name: Install Chromium
         run: npx playwright install --with-deps chromium

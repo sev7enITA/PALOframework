@@ -121,7 +121,7 @@ export function AskPaloView() {
     try { setSession({ state: "ready", data: await client.session(), error: null }); }
     catch (error) { setSession({ state: "unavailable", data: null, error: error instanceof CopilotClientError ? error : new CopilotClientError("NETWORK") }); }
   };
-  useEffect(() => { refreshSession(); }, []);
+  useEffect(() => { void refreshSession(); }, []);
 
   const invalidateSession = (error = null) => {
     setSession((current) => ({
@@ -185,7 +185,7 @@ export function AskPaloView() {
           <section className="ask-composer" aria-labelledby="ask-composer-title">
             <div className="ask-composer-heading"><div><span>Grounded guidance</span><h2 id="ask-composer-title">Ask the immutable release</h2></div><Sparkle weight="duotone" /></div>
             <label htmlFor="palo-question">Question</label>
-            <textarea ref={textareaRef} id="palo-question" value={question} maxLength={MAX_QUESTION_LENGTH + 500} onChange={(event) => setQuestion(event.target.value)} onKeyDown={(event) => { if ((event.metaKey || event.ctrlKey) && event.key === "Enter") { event.preventDefault(); submit(); } }} placeholder="Ask about PALO controls, evidence, boundaries or host qualification..." aria-describedby="question-guidance question-count" />
+            <textarea ref={textareaRef} id="palo-question" value={question} maxLength={MAX_QUESTION_LENGTH + 500} onChange={(event) => setQuestion(event.target.value)} onKeyDown={(event) => { if ((event.metaKey || event.ctrlKey) && event.key === "Enter") { event.preventDefault(); void submit(); } }} placeholder="Ask about PALO controls, evidence, boundaries or host qualification..." aria-describedby="question-guidance question-count" />
             <div className="ask-question-meta"><div id="question-guidance" className="ask-privacy-note"><p><LockKey />Do not paste credentials, tokens, personal identifiers or confidential data.</p><p><ShieldCheck />Minimize company-sensitive details. The external model provider configured for this deployment may process your question.</p></div><output id="question-count" className={oversized ? "negative-text" : ""}>{question.length.toLocaleString()} / {MAX_QUESTION_LENGTH.toLocaleString()}</output></div>
             <div className="ask-composer-actions">
               <label>Language<select value={language} onChange={(event) => setLanguage(event.target.value)}><option value="auto">Auto</option><option value="it">Italiano</option><option value="en">English</option></select></label>

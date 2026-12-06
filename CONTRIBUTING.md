@@ -171,6 +171,12 @@ All contributions must maintain WCAG 2.1 AA compliance:
 4. **Push** to the branch (`git push origin feature/AmazingFeature`)
 5. **Open** a Pull Request
 
+### Automated testing
+
+Add automated tests for major new functionality. For a bug fix, add a regression test when the affected behavior can be exercised safely and deterministically. If an existing test already exercises the behavior, link it in the pull request. If a regression test is impractical, document the reason and the verification performed.
+
+Run the relevant component checks and report the commands and results in the pull request. For changes to the site, run `npm run validate`, `npm run build` and `npm run validate:dist`. For runtime and integration changes, use the [project quick start](README.md#quick-start) and the component's pull request workflow.
+
 ### PR Checklist
 
 - [ ] My code follows the style guidelines

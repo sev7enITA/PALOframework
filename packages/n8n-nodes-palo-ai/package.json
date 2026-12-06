@@ -32,7 +32,7 @@
 		"dev": "node ../n8n-nodes-palo-ai-tooling/run-bin.mjs n8n-node dev",
 		"lint": "node ../n8n-nodes-palo-ai-tooling/run-bin.mjs n8n-node lint",
 		"lint:fix": "node ../n8n-nodes-palo-ai-tooling/run-bin.mjs n8n-node lint --fix",
-		"test": "node test/paloUtils.test.cjs && node test/package.test.cjs",
+		"test": "node --test test/paloUtils.test.cjs test/package.test.cjs",
 		"verify": "npm run lint && npm run build && npm run test",
 		"security:audit": "npm audit --package-lock-only --audit-level=low && npm audit --prefix ../n8n-nodes-palo-ai-tooling --package-lock-only --audit-level=low",
 		"package:check": "npm pack --dry-run",
@@ -58,12 +58,15 @@
 	"devDependencies": {
 		"@types/node": "24.13.3",
 		"eslint": "9.32.0",
-		"n8n-workflow": "2.36.3",
 		"prettier": "3.6.2",
-		"typescript": "5.9.2",
-		"zod": "3.25.76"
+		"typescript": "5.9.2"
 	},
 	"peerDependencies": {
 		"n8n-workflow": "*"
+	},
+	"peerDependenciesMeta": {
+		"n8n-workflow": {
+			"optional": true
+		}
 	}
 }

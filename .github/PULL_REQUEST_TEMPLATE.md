@@ -17,6 +17,8 @@ Fixes # (issue number)
 
 Please describe the tests that you ran to verify your changes.
 
+For major functionality, link the new automated tests. For a bug fix, link the regression test or record why one is impractical and how you verified the fix.
+
 - [] Tested in Chrome
 - [] Tested in Firefox
 - [] Tested in Safari

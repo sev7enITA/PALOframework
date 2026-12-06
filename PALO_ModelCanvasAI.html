@@ -470,6 +470,9 @@
         }
 
         .modal-close {
+            border: 0;
+            background: transparent;
+            padding: 0;
             float: right;
             font-size: 24px;
             cursor: pointer;
@@ -792,6 +795,10 @@
         }
 
         .wizard-step {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            font: inherit;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -963,8 +970,8 @@
 
         <div class="controls">
             <div>
-                <label class="sidebar-label">PALO Phase</label>
-                <div class="phase-selector" id="phaseSelector">
+                <span class="sidebar-label" id="palo-phase-label">PALO Phase</span>
+                <div role="group" aria-labelledby="palo-phase-label" class="phase-selector" id="phaseSelector">
                     <button class="btn btn-secondary active" data-phase="1">1. Ideation</button>
                     <button class="btn btn-secondary" data-phase="2">2. Assessment</button>
                     <button class="btn btn-secondary" data-phase="3">3. Development</button>
@@ -975,7 +982,7 @@
             <div class="export-options">
                 <button class="btn btn-secondary" onclick="downloadTemplate()"><span data-palo-icon=clipboard class=palo-icon-inline></span>Download Template</button>
                 <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()"><span data-palo-icon=folder class=palo-icon-inline></span>Import JSON</button>
-                <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importData(event)">
+                <input type="file" id="importFile" accept=".json" aria-label="Saved canvas file" style="display: none;" onchange="importData(event)">
                 <button class="btn btn-primary" onclick="exportData()"><span data-palo-icon=save class=palo-icon-inline></span>Export JSON</button>
                 <button class="btn btn-primary" onclick="generateReport()"><span data-palo-icon=file class=palo-icon-inline></span>Generate Report</button>
                 <a href="PALO_ComparisonTool.html" class="btn btn-primary"
@@ -986,30 +993,30 @@
         <!-- WIZARD MODE -->
         <div id="wizardContainer" class="wizard-container">
             <div class="wizard-progress">
-                <div class="wizard-step active" onclick="goToWizardStep(1)">
-                    <div class="step-number">1</div>
-                    <div class="step-label"><span data-palo-icon=target class=palo-icon-inline></span>Project Info</div>
-                </div>
-                <div class="wizard-step" onclick="goToWizardStep(2)">
-                    <div class="step-number">2</div>
-                    <div class="step-label">Data & Model</div>
-                </div>
-                <div class="wizard-step" onclick="goToWizardStep(3)">
-                    <div class="step-number">3</div>
-                    <div class="step-label"><span data-palo-icon=users class=palo-icon-inline></span>Users & Governance</div>
-                </div>
-                <div class="wizard-step" onclick="goToWizardStep(4)">
-                    <div class="step-number">4</div>
-                    <div class="step-label">KPIs</div>
-                </div>
-                <div class="wizard-step" onclick="goToWizardStep(5)">
-                    <div class="step-number">5</div>
-                    <div class="step-label"><span data-palo-icon=wrench class=palo-icon-inline></span>Configuration</div>
-                </div>
-                <div class="wizard-step" onclick="goToWizardStep(6)">
-                    <div class="step-number">6</div>
-                    <div class="step-label">Review</div>
-                </div>
+                <button type="button" class="wizard-step active" onclick="goToWizardStep(1)" aria-current="step">
+                    <span class="step-number" aria-hidden="true">1</span>
+                    <span class="step-label"><span data-palo-icon=target class=palo-icon-inline></span>Project Info</span>
+                </button>
+                <button type="button" class="wizard-step" onclick="goToWizardStep(2)">
+                    <span class="step-number" aria-hidden="true">2</span>
+                    <span class="step-label">Data & Model</span>
+                </button>
+                <button type="button" class="wizard-step" onclick="goToWizardStep(3)">
+                    <span class="step-number" aria-hidden="true">3</span>
+                    <span class="step-label"><span data-palo-icon=users class=palo-icon-inline></span>Users & Governance</span>
+                </button>
+                <button type="button" class="wizard-step" onclick="goToWizardStep(4)">
+                    <span class="step-number" aria-hidden="true">4</span>
+                    <span class="step-label">KPIs</span>
+                </button>
+                <button type="button" class="wizard-step" onclick="goToWizardStep(5)">
+                    <span class="step-number" aria-hidden="true">5</span>
+                    <span class="step-label"><span data-palo-icon=wrench class=palo-icon-inline></span>Configuration</span>
+                </button>
+                <button type="button" class="wizard-step" onclick="goToWizardStep(6)">
+                    <span class="step-number" aria-hidden="true">6</span>
+                    <span class="step-label">Review</span>
+                </button>
             </div>
 
             <div class="wizard-content">
@@ -1170,8 +1177,8 @@
                     </div>
 
                     <div class="wizard-field">
-                        <label>PALO Ethical Principles (check all that apply)</label>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;">
+                        <span id="wizard-principles-label"><strong>PALO Ethical Principles (check all that apply)</strong></span>
+                        <div role="group" aria-labelledby="wizard-principles-label" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;">
                             <label style="font-weight: normal; display: flex; align-items: center; gap: 8px;">
                                 <input type="checkbox" id="wiz_principle1" data-wizard-principle="principle1">Fairness
                                 & Non-Discrimination
@@ -1258,8 +1265,8 @@
                         Strategy</h2>
                     <div class="canvas-grid">
                         <div class="canvas-section">
-                            <h3><span data-palo-icon=target class=palo-icon-inline></span>Project Name</h3>
-                            <textarea id="projectName" placeholder="Enter project name, department, and date..."
+                            <h3 id="projectName-label"><span data-palo-icon=target class=palo-icon-inline></span>Project Name</h3>
+                            <textarea id="projectName" aria-labelledby="projectName-label" placeholder="Enter project name, department, and date..."
                                 data-field="projectName"></textarea>
                             <div class="palo-tips">
                                 <strong>PALO Tip:</strong>
@@ -1269,8 +1276,8 @@
                         </div>
 
                         <div class="canvas-section">
-                            <h3>Strategic Alignment</h3>
-                            <textarea id="strategicAlignment"
+                            <h3 id="strategicAlignment-label">Strategic Alignment</h3>
+                            <textarea id="strategicAlignment" aria-labelledby="strategicAlignment-label"
                                 placeholder="How does this AI support organizational objectives?"
                                 data-field="strategicAlignment"></textarea>
                             <div class="palo-tips">
@@ -1281,8 +1288,8 @@
                         </div>
 
                         <div class="canvas-section">
-                            <h3>Problem Statement</h3>
-                            <textarea id="problemStatement" placeholder="What operational pain point does this solve?"
+                            <h3 id="problemStatement-label">Problem Statement</h3>
+                            <textarea id="problemStatement" aria-labelledby="problemStatement-label" placeholder="What operational pain point does this solve?"
                                 data-field="problemStatement"></textarea>
                             <div class="palo-tips">
                                 <strong>PALO Tip:</strong>
@@ -1293,8 +1300,8 @@
                         </div>
 
                         <div class="canvas-section">
-                            <h3>Selected Workflow</h3>
-                            <textarea id="selectedWorkflow"
+                            <h3 id="selectedWorkflow-label">Selected Workflow</h3>
+                            <textarea id="selectedWorkflow" aria-labelledby="selectedWorkflow-label"
                                 placeholder="Which process is being automated? Where is human-in-the-loop?"
                                 data-field="selectedWorkflow"></textarea>
                             <div class="palo-tips">
@@ -1310,8 +1317,8 @@
                         Core Inputs & Data</h2>
                     <div class="canvas-grid">
                         <div class="canvas-section">
-                            <h3>Data Governance & Privacy</h3>
-                            <textarea id="dataGovernance" placeholder="- PII/Sensitive data? GDPR compliance?
+                            <h3 id="dataGovernance-label">Data Governance & Privacy</h3>
+                            <textarea id="dataGovernance" aria-labelledby="dataGovernance-label" placeholder="- PII/Sensitive data? GDPR compliance?
 - Is data representative? Bias testing?
 - Data minimization applied?" data-field="dataGovernance"></textarea>
                             <div class="palo-tips">
@@ -1323,8 +1330,8 @@
                         </div>
 
                         <div class="canvas-section">
-                            <h3>Model Transparency & Robustness</h3>
-                            <textarea id="modelTransparency" placeholder="- Black Box or Explainable (XAI)?
+                            <h3 id="modelTransparency-label">Model Transparency & Robustness</h3>
+                            <textarea id="modelTransparency" aria-labelledby="modelTransparency-label" placeholder="- Black Box or Explainable (XAI)?
 - Architecture documented?
 - Guardrails against adversarial attacks?" data-field="modelTransparency"></textarea>
                             <div class="palo-tips">
@@ -1336,8 +1343,8 @@
                         </div>
 
                         <div class="canvas-section">
-                            <h3>Value Proposition</h3>
-                            <textarea id="valueProposition" placeholder="- Expected ROI and efficiency gains?
+                            <h3 id="valueProposition-label">Value Proposition</h3>
+                            <textarea id="valueProposition" aria-labelledby="valueProposition-label" placeholder="- Expected ROI and efficiency gains?
 - Positive societal impact?
 - How does this build trust?" data-field="valueProposition"></textarea>
                             <div class="palo-tips">
@@ -1349,8 +1356,8 @@
                         </div>
 
                         <div class="canvas-section">
-                            <h3>Security & Environment</h3>
-                            <textarea id="securityEnvironment" placeholder="- Secure by design?
+                            <h3 id="securityEnvironment-label">Security & Environment</h3>
+                            <textarea id="securityEnvironment" aria-labelledby="securityEnvironment-label" placeholder="- Secure by design?
 - Energy consumption estimate?
 - Carbon footprint (training/inference)?" data-field="securityEnvironment"></textarea>
                             <div class="palo-tips">
@@ -1367,8 +1374,8 @@
                         Users & Stakeholders</h2>
                     <div class="canvas-grid">
                         <div class="canvas-section">
-                            <h3>End Users & Vulnerable Groups</h3>
-                            <textarea id="endUsers" placeholder="- Who interacts with the AI?
+                            <h3 id="endUsers-label">End Users & Vulnerable Groups</h3>
+                            <textarea id="endUsers" aria-labelledby="endUsers-label" placeholder="- Who interacts with the AI?
 - Are minors or marginalized groups impacted?
 - Does AI empower or diminish autonomy?" data-field="endUsers"></textarea>
                             <div class="palo-tips">
@@ -1380,8 +1387,8 @@
                         </div>
 
                         <div class="canvas-section">
-                            <h3>Team & Governance Roles</h3>
-                            <textarea id="governanceRoles" placeholder="- Use Case Owner (Business Lead)?
+                            <h3 id="governanceRoles-label">Team & Governance Roles</h3>
+                            <textarea id="governanceRoles" aria-labelledby="governanceRoles-label" placeholder="- Use Case Owner (Business Lead)?
 - AI Governance Board (approval authority)?
 - AI Ethicist (bias audit)?
 - Data Protection Officer?" data-field="governanceRoles"></textarea>
@@ -1393,8 +1400,8 @@
                         </div>
 
                         <div class="canvas-section">
-                            <h3>Ethical Screening Red Flags</h3>
-                            <textarea id="redFlags" placeholder="- Could cause physical/psychological harm?
+                            <h3 id="redFlags-label">Ethical Screening Red Flags</h3>
+                            <textarea id="redFlags" aria-labelledby="redFlags-label" placeholder="- Could cause physical/psychological harm?
 - Could discriminate or exclude groups?
 - High Risk under EU AI Act?
 - Requires Phase 2 Assessment?" data-field="redFlags"></textarea>
@@ -1407,8 +1414,8 @@
                         </div>
 
                         <div class="canvas-section">
-                            <h3>Compliance & Dependencies</h3>
-                            <textarea id="compliance" placeholder="- EU AI Act compliance?
+                            <h3 id="compliance-label">Compliance & Dependencies</h3>
+                            <textarea id="compliance" aria-labelledby="compliance-label" placeholder="- EU AI Act compliance?
 - GDPR, ISO 42001 alignment?
 - Data availability & legal rights?
 - Third-party vendor risks?" data-field="compliance"></textarea>
@@ -1561,8 +1568,8 @@
                 Stakeholders & Feedback</h2>
             <div class="canvas-grid">
                 <div class="canvas-section">
-                    <h3>Stakeholders & Feedback Loops</h3>
-                    <textarea id="stakeholders" placeholder="- Feedback mechanisms for error reporting?
+                    <h3 id="stakeholders-label">Stakeholders & Feedback Loops</h3>
+                    <textarea id="stakeholders" aria-labelledby="stakeholders-label" placeholder="- Feedback mechanisms for error reporting?
 - Community consultation?
 - Regular user feedback collection?" data-field="stakeholders"></textarea>
                     <div class="palo-tips">
@@ -1573,8 +1580,8 @@
                 </div>
 
                 <div class="canvas-section">
-                    <h3>Cost & Sustainability</h3>
-                    <textarea id="costSustainability" placeholder="- Total Cost of Ownership (TCO)?
+                    <h3 id="costSustainability-label">Cost & Sustainability</h3>
+                    <textarea id="costSustainability" aria-labelledby="costSustainability-label" placeholder="- Total Cost of Ownership (TCO)?
 - Compliance and audit costs?
 - Decommissioning plan and data disposal?" data-field="costSustainability"></textarea>
                     <div class="palo-tips">
@@ -1791,13 +1798,13 @@
             </div>
 
             <div class="sidebar-section">
-                <label class="sidebar-label">PALO Ethical Principles</label>
+                <span class="sidebar-label" id="expert-principles-label">PALO Ethical Principles</span>
                 <div
                     style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: var(--space-8); line-height: 1.4;">
                      Check each principle your AI system <strong>addresses</strong>. Each principle impacts specific
                     dimension scores (shown in parentheses).
                 </div>
-                <div class="governance-checklist">
+                <div class="governance-checklist" role="group" aria-labelledby="expert-principles-label">
                     <div class="checklist-item" title="Check if your AI treats all user groups fairly without bias">
                         <input type="checkbox" id="principle1" data-principle="fairness" data-field="principle1">
                         <label for="principle1">Fairness & Non-Discrimination</label>
@@ -1884,7 +1891,7 @@
     <!-- PALO Guidance Modal -->
     <div id="paloModal" class="modal">
         <div class="modal-content">
-            <span class="modal-close" onclick="closePALOModal()">&times;</span>
+            <button type="button" class="modal-close" aria-label="Close PALO guidance" onclick="closePALOModal()">&times;</button>
             <h2 style="margin-bottom: var(--space-16);"><span data-palo-icon=book class=palo-icon-inline></span>PALO Framework Guide</h2>
             <div class="tab-buttons">
                 <button class="tab-btn active" onclick="switchTab(event, 'phases')">5 Phases</button>
@@ -2021,7 +2028,7 @@
     <!-- Compliance Matrix Modal -->
     <div id="complianceModal" class="modal">
         <div class="modal-content">
-            <span class="modal-close" onclick="closeComplianceModal()">&times;</span>
+            <button type="button" class="modal-close" aria-label="Close compliance guidance" onclick="closeComplianceModal()">&times;</button>
             <h2 style="margin-bottom: var(--space-16);"><span data-palo-icon=bank class=palo-icon-inline></span>Standards Compliance Matrix</h2>
             <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
                 <thead>
@@ -2129,7 +2136,7 @@
             btn.addEventListener('click', function () {
                 document.querySelectorAll('.phase-selector button').forEach(b => b.classList.remove('active'));
                 this.classList.add('active');
-                currentPhase = parseInt(this.dataset.phase);
+                currentPhase = Number.parseInt(this.dataset.phase);
                 updatePhaseContext();
             });
         });
@@ -2162,7 +2169,7 @@
             // Collect all KPI values
             const kpiData = {};
             document.querySelectorAll('[data-kpi]').forEach(el => {
-                kpiData[el.id] = el.value ? parseFloat(el.value) : null;
+                kpiData[el.id] = el.value ? Number.parseFloat(el.value) : null;
             });
 
             // Collect ethical principles
@@ -2209,19 +2216,19 @@
         function getCurrentScores() {
             return {
                 dimensions: {
-                    dataGovernance: parseInt(document.getElementById('dataGovernanceScore')?.textContent) || 0,
-                    transparency: parseInt(document.getElementById('transparencyScore')?.textContent) || 0,
-                    humanAgency: parseInt(document.getElementById('humanAgencyScore')?.textContent) || 0,
-                    fairness: parseInt(document.getElementById('fairnessScore')?.textContent) || 0,
-                    environment: parseInt(document.getElementById('environmentScore')?.textContent) || 0
+                    dataGovernance: Number.parseInt(document.getElementById('dataGovernanceScore')?.textContent) || 0,
+                    transparency: Number.parseInt(document.getElementById('transparencyScore')?.textContent) || 0,
+                    humanAgency: Number.parseInt(document.getElementById('humanAgencyScore')?.textContent) || 0,
+                    fairness: Number.parseInt(document.getElementById('fairnessScore')?.textContent) || 0,
+                    environment: Number.parseInt(document.getElementById('environmentScore')?.textContent) || 0
                 },
                 frameworks: {
-                    iso42001: parseInt(document.getElementById('iso42001Score')?.textContent) || 0,
-                    iso42005: parseInt(document.getElementById('iso42005Score')?.textContent) || 0,
-                    oecd: parseInt(document.getElementById('oecdScore')?.textContent) || 0,
-                    euAIAct: parseInt(document.getElementById('euAIActScore')?.textContent) || 0
+                    iso42001: Number.parseInt(document.getElementById('iso42001Score')?.textContent) || 0,
+                    iso42005: Number.parseInt(document.getElementById('iso42005Score')?.textContent) || 0,
+                    oecd: Number.parseInt(document.getElementById('oecdScore')?.textContent) || 0,
+                    euAIAct: Number.parseInt(document.getElementById('euAIActScore')?.textContent) || 0
                 },
-                overall: parseInt(document.getElementById('overallScoreValue')?.textContent) || 0
+                overall: Number.parseInt(document.getElementById('overallScoreValue')?.textContent) || 0
             };
         }
 
@@ -2466,7 +2473,7 @@
                     if (imported.metadata?.phase) {
                         currentPhase = imported.metadata.phase;
                         document.querySelectorAll('.phase-selector button').forEach(btn => {
-                            btn.classList.toggle('active', parseInt(btn.dataset.phase) === currentPhase);
+                            btn.classList.toggle('active', Number.parseInt(btn.dataset.phase) === currentPhase);
                         });
                         updatePhaseContext();
                     }
@@ -2799,7 +2806,7 @@
                 const el = document.getElementById(kpi.id);
                 if (el && el.value !== '') {
                     kpisFilled++;
-                    const val = parseFloat(el.value);
+                    const val = Number.parseFloat(el.value);
                     let score = 0;
                     if (kpi.isZeroGood) {
                         score = val === 0 ? 100 : Math.max(0, 100 - (val * 20));
@@ -2974,7 +2981,7 @@
                     return;
                 }
 
-                const value = parseFloat(input.value);
+                const value = Number.parseFloat(input.value);
                 const config = kpiTargets[kpiId];
                 let status = 'off-target';
                 let icon = '';
@@ -3055,7 +3062,7 @@
                     const el = document.getElementById(kpi.id);
                     if (el && el.value !== '') {
                         kpisWithValues++;
-                        const val = parseFloat(el.value);
+                        const val = Number.parseFloat(el.value);
                         if (kpi.isZeroGood) {
                             kpiScore += val === 0 ? 100 : Math.max(0, 100 - (val * 25));
                         } else if (kpi.inverted) {
@@ -3156,7 +3163,7 @@
 
             // Update sections
             document.querySelectorAll('.wizard-section').forEach(section => {
-                section.classList.toggle('active', parseInt(section.dataset.step) === step);
+                section.classList.toggle('active', Number.parseInt(section.dataset.step) === step);
             });
 
             // Update navigation buttons
@@ -3193,7 +3200,9 @@
             document.querySelectorAll('.wizard-step').forEach((step, index) => {
                 const stepNum = index + 1;
                 step.classList.remove('active', 'completed');
+                step.removeAttribute('aria-current');
                 if (stepNum === currentWizardStep) {
+                    step.setAttribute('aria-current', 'step');
                     step.classList.add('active');
                 } else if (stepNum < currentWizardStep) {
                     step.classList.add('completed');

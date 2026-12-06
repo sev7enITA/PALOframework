@@ -167,7 +167,7 @@
   function begin() {
     showView("form");
     showStep(1, false);
-    document.getElementById("form-title").focus ? document.getElementById("form-title").focus() : null;
+    document.getElementById("form-title")?.focus();
   }
 
   function selected(name) {
@@ -191,7 +191,7 @@
     if (currentStep === 3 && !selectedSignals().length) { valid = false; message = "Select at least one visible signal. You can choose 'I do not know yet'."; }
     if (currentStep === 4 && !selected("buildMode")) { valid = false; message = "Choose how you are building the agentic workflow."; }
     if (!valid) {
-      error.textContent = message; error.hidden = false; error.focus ? error.focus() : null;
+      error.textContent = message; error.hidden = false; error.focus();
       var first = fieldsets[currentStep - 1].querySelector("input:not(:checked)"); if (first) first.focus();
     }
     return valid;

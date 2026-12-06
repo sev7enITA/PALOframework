@@ -157,7 +157,10 @@
       .then(function (response) { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .then(function (documentValue) { var checked = api.validate(documentValue); if (!checked.valid) throw new Error(checked.errors.map(function (item) { return item.path + " " + item.message; }).join("; ")); return documentValue; })
       .catch(function () { return fallbackGoldCase(); })
-      .then(function (documentValue) { populateGoldCase(documentValue, shouldScroll); return documentValue; });
+      .then(function (documentValue) { populateGoldCase(documentValue, shouldScroll); return documentValue; })
+      .catch(function () {
+        sampleStatus.textContent = "The synthetic case could not be loaded. You can still enter a case manually.";
+      });
   }
 
   function esc(valueToEscape) {
@@ -412,7 +415,7 @@
   form.addEventListener("submit", function (event) { event.preventDefault(); saveAssessment(); });
   form.addEventListener("reset", function () { results.classList.remove("is-visible"); owaspSummary.hidden = true; bundle = null; resetReceipt(); window.setTimeout(syncOwaspSignals, 0); });
   form.elements.genAiLlm.addEventListener("change", syncOwaspSignals);
-  loadGoldCaseButton.addEventListener("click", function () { loadGoldCase(true); });
+  loadGoldCaseButton.addEventListener("click", function () { void loadGoldCase(true); });
   document.getElementById("resume-local-case").addEventListener("click", function () { restore(api.load(), true); });
   importInput.addEventListener("change", function () {
     var file = importInput.files[0];
@@ -525,6 +528,6 @@
   var handoff = api.consumeHandoff("assessment-path");
   var params = new URLSearchParams(window.location.search);
   syncOwaspSignals();
-  if (params.get("sample") === "agentic-invoice") loadGoldCase(false);
+  if (params.get("sample") === "agentic-invoice") void loadGoldCase(false);
   else restore(handoff ? handoff.caseFile : api.load(), false);
 }());

@@ -202,9 +202,10 @@ jobs:
       - name: Publish exact digest in the job summary
         env:
           DIGEST: ${{ needs.build_scan.outputs.digest }}
+          APPROVAL_REFERENCE: ${{ inputs.approval_reference }}
         run: |
           echo "### PALO Knowledge Reader admitted image" >> "$GITHUB_STEP_SUMMARY"
           echo '```text' >> "$GITHUB_STEP_SUMMARY"
           echo "$IMAGE@$DIGEST" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          echo "Approval: ${{ inputs.approval_reference }}" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Approval: %s\n' "$APPROVAL_REFERENCE" >> "$GITHUB_STEP_SUMMARY"

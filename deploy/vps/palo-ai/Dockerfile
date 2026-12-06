@@ -6,7 +6,9 @@ ENV NODE_ENV=production \
 WORKDIR /opt/palo
 
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev --ignore-scripts=false && npm cache clean --force
+RUN npm ci --omit=dev --ignore-scripts \
+    && npm rebuild better-sqlite3 \
+    && npm cache clean --force
 
 COPY --chown=node:node packages/palo-mcp-server ./packages/palo-mcp-server
 COPY --chown=node:node packages/palo-governance-control-plane ./packages/palo-governance-control-plane

@@ -158,11 +158,11 @@
   const mobile = window.matchMedia('(max-width: 900px)');
   const adaptFilters = () => { $('filter-panel').open = !mobile.matches; };
   adaptFilters(); mobile.addEventListener('change',adaptFilters);
-  load();
+  void load();
 })();
 
 // Independent internal cohort. Historical adapter observations remain separate.
-(async () => {
+void (async () => {
   const box = document.getElementById('internal-cards');
   if (!box) return;
   const summary = document.getElementById('internal-summary');
@@ -189,7 +189,7 @@
     };
     catalogueSearch.addEventListener('input',renderCatalogue);catalogueCohort.addEventListener('change',renderCatalogue);renderCatalogue();
     for (const c of data.case_metadata) caseFilter.add(new Option(c.name, c.id));
-    const dimensions = [...new Set(data.case_metadata.flatMap(c => Object.keys(c.dimensions)))].sort();
+    const dimensions = [...new Set(data.case_metadata.flatMap(c => Object.keys(c.dimensions)))].sort((a,b)=>a.localeCompare(b,"en"));
     for (const d of dimensions) dimensionFilter.add(new Option(d.replaceAll('_',' '), d));
     const render = () => {
       const cases = data.case_metadata.filter(c => caseFilter.value === 'all' || c.id === caseFilter.value);
@@ -218,7 +218,7 @@
   }
 })();
 
-(async function adversarialOverview(){
+void (async function adversarialOverview(){
   const status=document.getElementById('adversarial-overview-status');
   if(!status)return;
   try{

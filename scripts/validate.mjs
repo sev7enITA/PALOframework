@@ -720,7 +720,7 @@ if (built) {
   if ((onboardingRibbon.match(/class=["']route-separator["']/g) || []).length !== 4 || /<i\b/.test(onboardingRibbon)) errors.push("Stakeholder Onboarding: route separators must use dedicated semantic spans");
   if (!/Public semantic catalog/.test(onboardingHtml) || !/Search the semantic catalog/.test(onboardingHtml)) errors.push("Operationalization Explorer: public Semantic Inspector boundary is missing");
   const platformMapHtml = htmlByFile.get("PALO_PlatformMap.html") || "";
-  const mapRouteEntries = (marker) => [...platformMapHtml.matchAll(/<[^>]+>/g)]
+  const mapRouteEntries = (marker) => [...platformMapHtml.matchAll(/<[^<>]+>/g)]
     .map(([tag]) => tag)
     .filter((tag) => new RegExp(`\\b${marker}(?=[\\s=>])`).test(tag))
     .map((tag) => ({

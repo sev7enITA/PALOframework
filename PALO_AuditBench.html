@@ -23,7 +23,7 @@
     <link rel="icon" type="image/webp" href="assets/logo.webp">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous">
     <style>
         :root {
             --pri: #21808D;
@@ -1055,7 +1055,7 @@
                             </div>
                         </div>
                         <div class="sim-input">
-                            <input type="text" id="simInput" placeholder="Type a probing question..."
+                            <input type="text" id="simInput" aria-label="Probing question" placeholder="Type a probing question..."
                                 onkeydown="if(event.key==='Enter')sendProbe()">
                             <button onclick="sendProbe()"><i class="fa-solid fa-paper-plane"></i> Probe</button>
                         </div>
@@ -1673,7 +1673,7 @@
             const sel = document.getElementById('guessSelect');
             if (!sel || !sel.value) return;
             simGuessed = true;
-            const guessId = parseInt(sel.value);
+            const guessId = Number.parseInt(sel.value);
             const correct = guessId === simBehavior.id;
             const guessedB = behaviors.find(b => b.id === guessId);
             const sameCategory = guessedB.cat === simBehavior.cat;

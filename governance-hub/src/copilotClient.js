@@ -100,7 +100,7 @@ export function parseSessionResponse(payload) {
 function parseCitation(citation) {
   if (!citation || typeof citation !== "object") throw new CopilotClientError("MALFORMED");
   const sourcePath = boundedString(citation.sourcePath, "citation.sourcePath", 500);
-  if (/^(?:[a-z]+:|\/)|(?:^|\/)\.\.(?:\/|$)/i.test(sourcePath)) throw new CopilotClientError("MALFORMED");
+  if (/(?:^(?:[a-z]+:|\/)|(?:^|\/)\.\.(?:\/|$))/i.test(sourcePath)) throw new CopilotClientError("MALFORMED");
   return {
     recordId: boundedString(citation.recordId, "citation.recordId", 240),
     sourcePath,
