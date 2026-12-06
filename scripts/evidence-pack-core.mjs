@@ -38,7 +38,13 @@ export async function createValidators(root = PROJECT_ROOT) {
 
 export async function loadAndValidateCase(file, { root = PROJECT_ROOT, validators } = {}) {
   const absolute = path.isAbsolute(file) ? file : path.join(root, file);
-  const value = JSON.parse(await readFile(absolute, "utf8"));
+  const contents = await readFile(absolute, "utf8");
+  let value;
+  try {
+    value = JSON.parse(contents);
+  } catch {
+    throw new SyntaxError("Evidence case must contain valid JSON");
+  }
   const activeValidators = validators || await createValidators(root);
   const valid = activeValidators.validateCase(value);
   return {

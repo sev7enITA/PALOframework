@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { execFile } from "node:child_process";
@@ -28,6 +28,32 @@ test("a local receipt is digest-bound and schema-valid", async () => {
   assert.equal(first.receiptId, second.receiptId);
   assert.equal(validators.validateReceipt(first), true, validators.ajv.errorsText(validators.validateReceipt.errors));
   assert.match(first.privacyBoundary, /Sharing is voluntary/);
+});
+
+test("local evidence and signal validators report malformed JSON without echoing file contents", async () => {
+  const temporary = await mkdtemp(path.join(tmpdir(), "palo-validation-"));
+  const sample = "Example memo content";
+  try {
+    const invalid = path.join(temporary, "invalid.json");
+    await writeFile(invalid, sample);
+    for (const [command, label] of [
+      ["evidence-validate.mjs", "Evidence case"],
+      ["validate-policywatcher-signal.mjs", "PolicyWatcher signal"]
+    ]) {
+      await assert.rejects(execFileAsync(process.execPath, [
+        path.join(PROJECT_ROOT, "scripts", command),
+        invalid
+      ]), (error) => {
+        assert.equal(error.code, 1);
+        assert.equal(error.stdout, "");
+        assert.ok(error.stderr.includes(`${label} must contain valid JSON`));
+        assert.ok(!error.stderr.includes(sample));
+        return true;
+      });
+    }
+  } finally {
+    await rm(temporary, { recursive: true, force: true });
+  }
 });
 
 test("case contribution command generates a valid case and PR body", async () => {

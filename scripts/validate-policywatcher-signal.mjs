@@ -17,7 +17,13 @@ if (!metadata.isFile()) throw new TypeError("PolicyWatcher signal input must be 
 if (metadata.size > 1024 * 1024) throw new RangeError("PolicyWatcher signal input exceeds 1 MiB");
 
 const schema = JSON.parse(await readFile(path.join(projectRoot, "schemas/policywatcher-signal.schema.json"), "utf8"));
-const signal = JSON.parse(await readFile(inputFile, "utf8"));
+const contents = await readFile(inputFile, "utf8");
+let signal;
+try {
+  signal = JSON.parse(contents);
+} catch {
+  throw new SyntaxError("PolicyWatcher signal must contain valid JSON");
+}
 const ajv = new Ajv2020({ allErrors: true, strict: true });
 addFormats(ajv);
 const validate = ajv.compile(schema);
