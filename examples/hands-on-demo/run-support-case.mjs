@@ -137,19 +137,20 @@ async function runSupportCase() {
   const pending = await gateway("/v1/actions/verify", { method: "POST", body: { claim } });
   decision("PALO decision", pending);
   if (pending.status !== "pending_approval") throw new Error("The supervised action did not create an approval request");
-  const { approvalId } = pending;
+  const { approvalId, claimDigest } = pending;
   // The Gateway creates IDs with the approval prefix and a UUIDv4.
   if (typeof approvalId !== "string" || approvalId.length !== 45
       || !/^approval-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(approvalId)) {
     throw new Error("The Gateway returned an invalid approval ID");
   }
-  console.log(`Immutable claim digest: ${consoleText(pending.claimDigest)}`);
+  if (pending.claimId !== claim.claimId || typeof claimDigest !== "string" || !/^sha256:[0-9a-f]{64}$/.test(claimDigest)) {
+    throw new Error("The Gateway returned an invalid binding for the pending approval");
+  }
 
   headline(4, "Bind a human decision to the exact immutable claim");
-  const approvalBefore = await gateway(`/v1/approvals/${approvalId}`);
-  console.log(`Approval state: ${consoleText(approvalBefore.status)}`);
-  console.log(`Bound claim: ${consoleText(approvalBefore.claimId)}`);
-  console.log(`Bound digest: ${consoleText(approvalBefore.claimDigest)}`);
+  console.log("Approval state: pending");
+  console.log(`Bound claim: ${consoleText(claim.claimId)}`);
+  console.log(`Bound digest: ${consoleText(claimDigest)}`);
   await waitForReviewer();
   const approval = await gateway("/v1/approvals/resolve", {
     method: "POST",
@@ -160,6 +161,10 @@ async function runSupportCase() {
       rationale: "Synthetic support document; exact tool, scope and arguments reviewed"
     }
   });
+  if (approval.status !== "approved" || approval.approvalId !== approvalId
+      || approval.claimId !== claim.claimId || approval.claimDigest !== claimDigest) {
+    throw new Error("The Gateway did not confirm approval for the reviewed claim");
+  }
   console.log(`${colors.green}Approval state: ${consoleText(approval.status)}${colors.reset}`);
   console.log(`Reviewer: ${consoleText(approval.resolvedBy)}`);
 
