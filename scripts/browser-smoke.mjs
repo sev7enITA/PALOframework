@@ -141,12 +141,21 @@ try {
       failures.push(`${file}: Content Security Policy must accept only same-origin stylesheets`);
     }
     await page.waitForFunction(query => Array.from(document.querySelectorAll(query)).some(bar =>
-      Number(bar.dataset.chartWidth) > 0 && Math.abs(parseFloat(bar.style.width) - Number(bar.dataset.chartWidth)) < 0.001
+      Number(bar.dataset.chartWidth) > 0 && Math.abs(Number.parseFloat(bar.style.width) - Number(bar.dataset.chartWidth)) < 0.001
     ), selector);
+    if (file === "PALO_BlueprintBench_NextCycle.html") {
+      const evidence = JSON.parse(await readFile(path.join(distRoot, "downloads/blueprintbench/next-cycle-results.json"), "utf8"));
+      if (await page.locator("#metamorphic-results tbody tr").count() !== evidence.analysis.metamorphic.length ||
+          await page.locator("#legacy-results tbody tr").count() !== evidence.analysis.attempts.filter(row => row.track === "legacy").length ||
+          await page.locator("#integrity code").first().textContent() !== evidence.case_bank_sha256 ||
+          await page.locator("#review-timing strong").count() !== 2) {
+        failures.push("BlueprintBench Next Cycle: evidence tables or review details no longer match the published data");
+      }
+    }
   }
   await page.locator("#explore-tab-repetitions").click();
   await page.waitForFunction(() => Array.from(document.querySelectorAll("[data-chart-height]")).some(bar =>
-    Number(bar.dataset.chartHeight) > 0 && Math.abs(parseFloat(bar.style.height) - Number(bar.dataset.chartHeight)) < 0.001
+    Number(bar.dataset.chartHeight) > 0 && Math.abs(Number.parseFloat(bar.style.height) - Number(bar.dataset.chartHeight)) < 0.001
   ));
   await page.waitForFunction(() => Array.from(document.querySelectorAll("button[data-model-color]")).some(key =>
     key.style.getPropertyValue("--model-color") === key.dataset.modelColor
