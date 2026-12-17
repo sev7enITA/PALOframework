@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17: Agent memory governance in staging
+
+- Add an [animated Tri-Graph walkthrough](research/agent-memory/index.html) and an Italian edition covering the five memory roles and the 30/90-day synthetic PolicyWatcher and OnToGraPh handoff.
+- The staging runner checks policy scope and dates, day-31 reads across checkpoint, cache, index and backup restoration, and a failed background write followed by a guarded retry. The candidate remains pending human review.
+
 ## 2026-11-12: BlueprintBench local validation agent
 
 - Add a model-assisted local review agent with retained evidence and internal calibration diagnostics. External qualification remains open.

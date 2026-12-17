@@ -85,6 +85,11 @@ export const PUBLIC_FILES = [
   "downloads/blueprintbench/release-manifest.json",
 
   ...TRI_GRAPH_PUBLIC_FILES,
+  "research/agent-memory/index.html",
+  "research/agent-memory/it/index.html",
+  "research/agent-memory/agent-memory.css",
+  "research/agent-memory/agent-memory.js",
+  "research/agent-memory/evidence.json",
   "PALO_DataCatalog.html",
   "docs/palo-finops-local-learning-research.md",
   "assets/PALO_FinOps_Local_Learning_v1.0.1.zip",

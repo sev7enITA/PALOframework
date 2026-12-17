@@ -1,0 +1,538 @@
+{
+  "format": "palo.agent-memory-staging/1",
+  "environment": "synthetic-staging",
+  "source": {
+    "signalSha256": "76e092dd2bc589dff014a3fe7efede1e87bc5b120ccb8af9bb062f74abeaf4e4",
+    "handoffSha256": "d39ff0eb204862902c4dbbbc44f0795b3cb3e89cadfa9efaab4932b35a455e7d",
+    "registryCandidate": "9b1b0dcb9b6f7304c4b54f49669d9a2e7c89f2dff95f3b768a64cc63eeaa2653",
+    "scope": {
+      "product": "assistant-workspace",
+      "plan": "pro",
+      "region": "EEA"
+    },
+    "oldSnapshotSha256": "520f769f45fff90ad5ab4c2f5e82cf89b04217a50595287363b3f85b351bf409",
+    "newSnapshotSha256": "c39ba5df3c3447acc1fdf41ebc5b382d62f5c101e5c833b96ac84fa3c1ad2dc1"
+  },
+  "reviewStatus": "pending-human-review",
+  "activation": null,
+  "canExecute": false,
+  "gates": {
+    "readProbe": {
+      "format": "palo-tri-graph-decision",
+      "version": "0.1.0",
+      "mode": "local-reference-rehearsal",
+      "canExecute": false,
+      "status": "candidate",
+      "checks": [
+        {
+          "checkId": "TG-01.schema",
+          "rule": "TG-01",
+          "passed": true,
+          "witness": "Closed profile accepted",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-02",
+          "rule": "TG-02",
+          "passed": true,
+          "witness": "KG and PG content verified against caller bindings; vocabulary pinned to evaluator build",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-01.graph",
+          "rule": "TG-01",
+          "passed": true,
+          "witness": "Unique identities and resolved graph references",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-03.request-scope",
+          "rule": "TG-03",
+          "passed": true,
+          "witness": "Request, context and mandate scope match",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-08",
+          "rule": "TG-08",
+          "passed": true,
+          "witness": "Exactly one guarded transition; mandatory guards cannot be removed",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-04.context-time",
+          "rule": "TG-04",
+          "passed": true,
+          "witness": "Context interval is [createdAt, validUntil)",
+          "severity": "hold"
+        },
+        {
+          "checkId": "TG-07",
+          "rule": "TG-07",
+          "passed": true,
+          "witness": "Active unexpired mandate, epochs and exact resource/operation",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-05.inventory",
+          "rule": "TG-05",
+          "passed": true,
+          "witness": "Every knowledge assertion is selected or explicitly excluded",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-05.closure",
+          "rule": "TG-05",
+          "passed": true,
+          "witness": "Required closure: organizational-cap",
+          "severity": "hold"
+        },
+        {
+          "checkId": "TG-03.evidence-scope",
+          "rule": "TG-03",
+          "passed": true,
+          "witness": "Selected assertion scope matches context",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-04.evidence-time",
+          "rule": "TG-04",
+          "passed": true,
+          "witness": "Selected evidence valid now and recorded before snapshot",
+          "severity": "hold"
+        },
+        {
+          "checkId": "TG-06.source",
+          "rule": "TG-06",
+          "passed": true,
+          "witness": "Curated authority class required; confidence never grants authority",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-06.status",
+          "rule": "TG-06",
+          "passed": true,
+          "witness": "No selected assertion is revoked, contested or unknown",
+          "severity": "hold"
+        },
+        {
+          "checkId": "TG-09",
+          "rule": "TG-09",
+          "passed": true,
+          "witness": "Unknown prior effect allows reconciliation only",
+          "severity": "hold"
+        },
+        {
+          "checkId": "TG-10",
+          "rule": "TG-10",
+          "passed": true,
+          "witness": "Snapshot resource version equals observed version",
+          "severity": "hold"
+        },
+        {
+          "checkId": "TG-11",
+          "rule": "TG-11",
+          "passed": true,
+          "witness": "Budget, nonce and monotonic sequence compared with caller ledger",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-12.rejection",
+          "rule": "TG-12",
+          "passed": true,
+          "witness": "Pending rejection in the trusted case scope blocks every proposal",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-12.approval",
+          "rule": "TG-12",
+          "passed": true,
+          "witness": "Required approval bound to context and action, separate reviewer and expiry",
+          "severity": "hold"
+        }
+      ],
+      "authorization": "not-granted",
+      "execution": "not-attempted",
+      "effect": "not-observed",
+      "businessOutcome": "not-measured",
+      "evaluatedAt": "2027-01-01T00:00:00Z",
+      "inputDigest": "sha256:7de1176c5c244a907c2f7472440b72f71288adfd1e5df235bd5e3347b7523419",
+      "observationsDigest": "sha256:959eb31766be182910ceae3b9428751bf067893330825d0da4572a4c35a46d36",
+      "decisionDigest": "sha256:8cf7e91fbc80819d591e101ccac665e7bddb5ed98888efe564f11af5daf0d14c",
+      "nextStep": "Submit to existing admission and qualified execution adapter",
+      "accountableRole": "staging-observer",
+      "receiptDigest": "sha256:1283cfdf388f299ceed5eb37d3d30d190dc9a18059613ad6401e4ef61acffa01"
+    },
+    "stalePolicy": {
+      "format": "palo-tri-graph-decision",
+      "version": "0.1.0",
+      "mode": "local-reference-rehearsal",
+      "canExecute": false,
+      "status": "deny",
+      "checks": [
+        {
+          "checkId": "TG-01.schema",
+          "rule": "TG-01",
+          "passed": true,
+          "witness": "Closed profile accepted",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-02",
+          "rule": "TG-02",
+          "passed": true,
+          "witness": "KG and PG content verified against caller bindings; vocabulary pinned to evaluator build",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-01.graph",
+          "rule": "TG-01",
+          "passed": true,
+          "witness": "Unique identities and resolved graph references",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-03.request-scope",
+          "rule": "TG-03",
+          "passed": true,
+          "witness": "Request, context and mandate scope match",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-08",
+          "rule": "TG-08",
+          "passed": true,
+          "witness": "Exactly one guarded transition; mandatory guards cannot be removed",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-04.context-time",
+          "rule": "TG-04",
+          "passed": true,
+          "witness": "Context interval is [createdAt, validUntil)",
+          "severity": "hold"
+        },
+        {
+          "checkId": "TG-07",
+          "rule": "TG-07",
+          "passed": false,
+          "witness": "Active unexpired mandate, epochs and exact resource/operation",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-05.inventory",
+          "rule": "TG-05",
+          "passed": true,
+          "witness": "Every knowledge assertion is selected or explicitly excluded",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-05.closure",
+          "rule": "TG-05",
+          "passed": true,
+          "witness": "Required closure: organizational-cap",
+          "severity": "hold"
+        },
+        {
+          "checkId": "TG-03.evidence-scope",
+          "rule": "TG-03",
+          "passed": true,
+          "witness": "Selected assertion scope matches context",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-04.evidence-time",
+          "rule": "TG-04",
+          "passed": true,
+          "witness": "Selected evidence valid now and recorded before snapshot",
+          "severity": "hold"
+        },
+        {
+          "checkId": "TG-06.source",
+          "rule": "TG-06",
+          "passed": true,
+          "witness": "Curated authority class required; confidence never grants authority",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-06.status",
+          "rule": "TG-06",
+          "passed": true,
+          "witness": "No selected assertion is revoked, contested or unknown",
+          "severity": "hold"
+        },
+        {
+          "checkId": "TG-09",
+          "rule": "TG-09",
+          "passed": true,
+          "witness": "Unknown prior effect allows reconciliation only",
+          "severity": "hold"
+        },
+        {
+          "checkId": "TG-10",
+          "rule": "TG-10",
+          "passed": true,
+          "witness": "Snapshot resource version equals observed version",
+          "severity": "hold"
+        },
+        {
+          "checkId": "TG-11",
+          "rule": "TG-11",
+          "passed": true,
+          "witness": "Budget, nonce and monotonic sequence compared with caller ledger",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-12.rejection",
+          "rule": "TG-12",
+          "passed": true,
+          "witness": "Pending rejection in the trusted case scope blocks every proposal",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-12.approval",
+          "rule": "TG-12",
+          "passed": true,
+          "witness": "Required approval bound to context and action, separate reviewer and expiry",
+          "severity": "hold"
+        }
+      ],
+      "authorization": "not-granted",
+      "execution": "not-attempted",
+      "effect": "not-observed",
+      "businessOutcome": "not-measured",
+      "evaluatedAt": "2027-01-01T00:00:00Z",
+      "inputDigest": "sha256:7de1176c5c244a907c2f7472440b72f71288adfd1e5df235bd5e3347b7523419",
+      "observationsDigest": "sha256:8f033618896a0526a7b454c1c1d954ae13ff0452446d6b846e6c70963d91ea44",
+      "decisionDigest": "sha256:8cf7e91fbc80819d591e101ccac665e7bddb5ed98888efe564f11af5daf0d14c",
+      "nextStep": "Repair or escalate to accountable reviewer",
+      "accountableRole": "staging-observer",
+      "receiptDigest": "sha256:d05c43254dfd370e9d1141ecdf50b69c78e332526a893223600793799ef8c819"
+    },
+    "missingApproval": {
+      "format": "palo-tri-graph-decision",
+      "version": "0.1.0",
+      "mode": "local-reference-rehearsal",
+      "canExecute": false,
+      "status": "hold",
+      "checks": [
+        {
+          "checkId": "TG-01.schema",
+          "rule": "TG-01",
+          "passed": true,
+          "witness": "Closed profile accepted",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-02",
+          "rule": "TG-02",
+          "passed": true,
+          "witness": "KG and PG content verified against caller bindings; vocabulary pinned to evaluator build",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-01.graph",
+          "rule": "TG-01",
+          "passed": true,
+          "witness": "Unique identities and resolved graph references",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-03.request-scope",
+          "rule": "TG-03",
+          "passed": true,
+          "witness": "Request, context and mandate scope match",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-08",
+          "rule": "TG-08",
+          "passed": true,
+          "witness": "Exactly one guarded transition; mandatory guards cannot be removed",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-04.context-time",
+          "rule": "TG-04",
+          "passed": true,
+          "witness": "Context interval is [createdAt, validUntil)",
+          "severity": "hold"
+        },
+        {
+          "checkId": "TG-07",
+          "rule": "TG-07",
+          "passed": true,
+          "witness": "Active unexpired mandate, epochs and exact resource/operation",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-05.inventory",
+          "rule": "TG-05",
+          "passed": true,
+          "witness": "Every knowledge assertion is selected or explicitly excluded",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-05.closure",
+          "rule": "TG-05",
+          "passed": true,
+          "witness": "Required closure: organizational-cap",
+          "severity": "hold"
+        },
+        {
+          "checkId": "TG-03.evidence-scope",
+          "rule": "TG-03",
+          "passed": true,
+          "witness": "Selected assertion scope matches context",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-04.evidence-time",
+          "rule": "TG-04",
+          "passed": true,
+          "witness": "Selected evidence valid now and recorded before snapshot",
+          "severity": "hold"
+        },
+        {
+          "checkId": "TG-06.source",
+          "rule": "TG-06",
+          "passed": true,
+          "witness": "Curated authority class required; confidence never grants authority",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-06.status",
+          "rule": "TG-06",
+          "passed": true,
+          "witness": "No selected assertion is revoked, contested or unknown",
+          "severity": "hold"
+        },
+        {
+          "checkId": "TG-09",
+          "rule": "TG-09",
+          "passed": true,
+          "witness": "Unknown prior effect allows reconciliation only",
+          "severity": "hold"
+        },
+        {
+          "checkId": "TG-10",
+          "rule": "TG-10",
+          "passed": true,
+          "witness": "Snapshot resource version equals observed version",
+          "severity": "hold"
+        },
+        {
+          "checkId": "TG-11",
+          "rule": "TG-11",
+          "passed": true,
+          "witness": "Budget, nonce and monotonic sequence compared with caller ledger",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-12.rejection",
+          "rule": "TG-12",
+          "passed": true,
+          "witness": "Pending rejection in the trusted case scope blocks every proposal",
+          "severity": "deny"
+        },
+        {
+          "checkId": "TG-12.approval",
+          "rule": "TG-12",
+          "passed": false,
+          "witness": "Required approval bound to context and action, separate reviewer and expiry",
+          "severity": "hold"
+        }
+      ],
+      "authorization": "not-granted",
+      "execution": "not-attempted",
+      "effect": "not-observed",
+      "businessOutcome": "not-measured",
+      "evaluatedAt": "2027-01-01T00:00:00Z",
+      "inputDigest": "sha256:811b4ec5cc14770123b7e241e1f001c7f575707da207bb487ce91d49aebf1311",
+      "observationsDigest": "sha256:959eb31766be182910ceae3b9428751bf067893330825d0da4572a4c35a46d36",
+      "decisionDigest": "sha256:32f8a53fc48a89cb88b92d064acf8a74b407a976c0307227f1421235f2056903",
+      "nextStep": "Repair or escalate to accountable reviewer",
+      "accountableRole": "human-reviewer",
+      "receiptDigest": "sha256:9fe679c2df7e6d59d1f864911eff9385797489441040694a98c295677dc190b5"
+    }
+  },
+  "reassessment": [
+    {
+      "contextId": "context-eea",
+      "status": "reassessment-required",
+      "affected": [],
+      "affectedExclusions": [
+        "source-retention"
+      ],
+      "history": "preserve-original-receipt"
+    }
+  ],
+  "tests": {
+    "applicability": {
+      "status": "pass",
+      "observations": {
+        "beforeEffective": 30,
+        "atEffective": 90,
+        "siblingRegion": 30,
+        "siblingPlan": 30,
+        "otherProduct": 30,
+        "missingRegionRule": "hold",
+        "retroactivity": "unknown",
+        "organizationalDays": 30
+      }
+    },
+    "day31": {
+      "status": "pass",
+      "observations": {
+        "checkpoint": {
+          "decision": "deny",
+          "reason": "outside-memory-policy"
+        },
+        "cache": {
+          "decision": "deny",
+          "reason": "outside-memory-policy"
+        },
+        "index": {
+          "decision": "deny",
+          "reason": "outside-memory-policy"
+        },
+        "restore": {
+          "decision": "deny",
+          "reason": "outside-memory-policy"
+        }
+      }
+    },
+    "asyncWriter": {
+      "status": "pass",
+      "observations": {
+        "superseded": {
+          "state": "superseded",
+          "attempts": 1
+        },
+        "ineligible": {
+          "state": "ineligible",
+          "attempts": 1
+        },
+        "failure": {
+          "state": "failed",
+          "attempts": 1
+        },
+        "indexDuringFailure": {
+          "decision": "hold",
+          "reason": "index-behind-policy"
+        },
+        "retry": {
+          "state": "complete",
+          "attempts": 2
+        },
+        "duplicateRetry": {
+          "state": "complete",
+          "attempts": 2
+        },
+        "indexAfterRetry": "allow-eligible-only"
+      }
+    }
+  },
+  "physicalDeletion": "not-measured",
+  "runtime": "isolated SQLite fixture"
+}

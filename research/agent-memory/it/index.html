@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Quando un agente ricorda una regola superata | PALO Framework</title>
+  <meta name="description" content="Un pilota sintetico in staging su memoria degli agenti, variazioni di policy e Tri-Graph di PALO.">
+  <link rel="canonical" href="https://paloframework.org/research/agent-memory/it/">
+  <link rel="alternate" hreflang="en" href="https://paloframework.org/research/agent-memory/">
+  <link rel="alternate" hreflang="it" href="https://paloframework.org/research/agent-memory/it/">
+  <link rel="icon" href="../../../assets/logo.webp">
+  <link rel="stylesheet" href="../agent-memory.css">
+  <script defer src="../agent-memory.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../../index.html"><img src="../../../assets/logo.webp" alt="" width="42" height="42">PALO Framework</a>
+      <nav aria-label="Navigazione del pilota"><a href="#memory">Tipi di memoria</a><a href="#tests">Tre test</a><a href="../" hreflang="en" lang="en">English</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="pilot-title">
+      <div>
+        <p class="eyebrow">Governance della memoria degli agenti / Staging sintetico</p>
+        <h1 id="pilot-title">Quando un agente ricorda una regola superata</h1>
+        <p class="lead">Un fornitore estende da 30 a 90 giorni la conservazione dichiarata delle conversazioni. L'organizzazione mantiene il limite di 30 giorni. Segui le evidenze e osserva che cosa può restare in un checkpoint al giorno 31, nella cache o in un indice in ritardo.</p>
+      </div>
+      <aside class="retention">
+        <div><p class="stat-label">Conservazione dichiarata dal fornitore</p><strong class="provider">30 a 90</strong></div>
+        <div><p class="stat-label">Regola dell'organizzazione</p><strong class="local">30 giorni</strong></div>
+        <p class="note">Un solo prodotto, piano e territorio. Gli altri ambiti conservano le proprie regole.</p>
+      </aside>
+    </section>
+    <figure class="replay" data-replay aria-labelledby="replay-title">
+      <header class="replay-head">
+        <div><p class="eyebrow">PALO Tri-Graph</p><h2 id="replay-title">Dal cambio di policy alla decisione</h2></div>
+        <div class="replay-controls" hidden>
+          <button type="button" class="play" aria-pressed="false" data-play-label="Avvia il replay" data-pause-label="Metti in pausa" data-replay-label="Riproduci di nuovo">Avvia il replay</button>
+          <button type="button" data-previous>Indietro</button><button type="button" data-next>Avanti</button>
+          <p class="counter" role="status" aria-atomic="true"><span class="counter-number">1 / 4</span><span class="visually-hidden">. PolicyWatcher</span></p>
+        </div>
+      </header>
+      <ol class="flow" aria-label="Percorso delle evidenze">
+          <li id="observed-diff"><div class="flow-static"><svg class="flow-symbol" viewBox="0 0 32 24" aria-hidden="true"><path d="M3 3h10v17H3zM19 3h10v17H19zM6 8h4m-4 4h4m12-4h4m-4 4h4"/></svg><span class="step-label">PolicyWatcher</span><strong class="flow-title">Passaggio modificato</strong><span class="flow-copy">Confronta le due acquisizioni e collega il segnale di conservazione al testo modificato. L'ambito è fornito dal caso sintetico.</span></div></li>
+          <li id="knowledge-graph"><div class="flow-static"><svg class="flow-symbol" viewBox="0 0 32 24" aria-hidden="true"><path d="M6 17 16 6l10 11M6 17h20"/><circle cx="6" cy="17" r="3" fill="var(--sheet)"/><circle cx="16" cy="6" r="3" fill="var(--sheet)"/><circle cx="26" cy="17" r="3" fill="var(--sheet)"/></svg><span class="step-label">Knowledge Graph</span><strong class="flow-title">Asserzione versionata</strong><span class="flow-copy">OnToGraPh collega la clausola, la versione della fonte, la decorrenza e i sistemi che ne dipendono.</span></div></li>
+          <li id="context-graph"><div class="flow-static"><svg class="flow-symbol" viewBox="0 0 32 24" aria-hidden="true"><path d="M4 10V4h7m10 0h7v6m0 4v6h-7m-10 0H4v-6"/><path d="M12 9h8v6h-8z"/></svg><span class="step-label">Context Graph</span><strong class="flow-title">Evidenze applicabili</strong><span class="flow-copy">Lega il tenant e lo scopo alle evidenze valide e al limite di 30 giorni dell'organizzazione.</span></div></li>
+          <li id="procedural-graph"><div class="flow-static"><svg class="flow-symbol" viewBox="0 0 32 24" aria-hidden="true"><path d="M3 5h10v14H3zM8 5v14m9-7h11m-5-5 5 5-5 5"/></svg><span class="step-label">Procedural Graph</span><strong class="flow-title">Revisione e verifica</strong><span class="flow-copy">PALO richiede una revisione con responsabilità assegnata e osservazioni sul runtime prima di procedere.</span></div></li>
+      </ol>
+      <div class="tracer" aria-hidden="true" hidden><span class="signal"></span></div>
+      <figcaption class="replay-caption">L'osservazione nel diff, l'asserzione nel grafo, l'approvazione, l'attivazione e l'effetto osservato hanno ciascuno le proprie evidenze.</figcaption>
+    </figure>
+    <section class="section" id="memory" aria-labelledby="memory-title">
+      <h2 id="memory-title">Cinque viste della memoria</h2>
+      <p class="section-intro">CoALA distingue quattro funzioni. LangGraph aggiunge la persistenza a livello di thread, che può salvare stato di più funzioni. Un checkpoint può contenere insieme un'azione passata e un fatto recuperato. <a href="https://arxiv.org/abs/2309.02427">CoALA</a> / <a href="https://docs.langchain.com/oss/python/concepts/memory">LangGraph</a></p>
+      <dl class="memory-list">
+        <div class="memory-row"><dt>Di lavoro</dt><dd>Dati a disposizione nella chiamata corrente</dd><dd class="memory-control">Filtrare per scopo e ricontrollare le versioni prima di aggiungere contenuti al prompt. <a class="memory-graph" href="#context-graph">Context Graph</a></dd></div>
+        <div class="memory-row thread"><dt>Del thread<span class="axis-label">Ambito di persistenza</span></dt><dd>Stato salvato per riprendere la sessione</dd><dd class="memory-control">Ricontrollare l'ambito e le regole correnti al ripristino di un checkpoint. <a class="memory-graph" href="#context-graph">Context Graph</a></dd></div>
+        <div class="memory-row"><dt>Semantica</dt><dd>Fatti e relazioni riutilizzabili</dd><dd class="memory-control">Versionare l'asserzione e registrare i casi che l'hanno usata. <a class="memory-graph" href="#knowledge-graph">Knowledge Graph</a></dd></div>
+        <div class="memory-row"><dt>Episodica</dt><dd>Azioni, decisioni e osservazioni passate</dd><dd class="memory-control">Registrare distintamente una richiesta, la ricevuta e l'effetto osservato. <a class="memory-graph" href="#knowledge-graph">Knowledge Graph</a></dd></div>
+        <div class="memory-row"><dt>Procedurale</dt><dd>Istruzioni e regole che guidano il comportamento</dd><dd class="memory-control">Legare ogni modifica a una versione approvata, a un responsabile e a una transizione autorizzata. <a class="memory-graph" href="#procedural-graph">Procedural Graph</a></dd></div>
+      </dl>
+    </section>
+    <section class="section" id="tests" aria-labelledby="tests-title">
+      <h2 id="tests-title">Tre verifiche sullo scenario 30/90 giorni</h2>
+      <ol class="probes">
+        <li><h3>Ambito e decorrenza</h3><p>Prova il tenant previsto dopo la decorrenza e prima della decorrenza, poi un ambito escluso. Solo il caso applicabile deve acquisire l'asserzione esterna aggiornata. La regola interna resta a 30 giorni.</p></li>
+        <li><h3>Ripresa al giorno 31</h3><p>Prova a rileggere il contenuto scaduto dal checkpoint, dalla cache calda e dall'indice obsoleto. Con la regola interna di 30 giorni, ogni percorso deve bloccarne il riuso.</p></li>
+        <li><h3>Aggiornamento in background fallito</h3><p>Interrompi la scrittura dell'indice dopo la modifica. Il ritardo deve risultare visibile, la lettura obsoleta va bloccata e il nuovo tentativo deve rispettare la versione corrente senza duplicare l'aggiornamento.</p></li>
+      </ol>
+      <aside class="evidence-note">
+        <p>Le prove usano dati sintetici in staging e riguardano il comportamento dell'applicazione nei percorsi esaminati. La cancellazione fisica e il comportamento di un fornitore reale richiedono riscontri separati.</p>
+        <p><a href="../evidence.json">Apri le evidenze del pilota (JSON)</a></p>
+      </aside>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">PALO Framework <nav aria-label="Risorse correlate"><a href="../../../PALO_TriGraphGovernance.html">PALO Tri-Graph</a><a href="https://openontograph.org/journey/agent-memory/">Caso OnToGraPh</a><a href="https://policywatcher.online/">PolicyWatcher</a></nav></div>
+  </footer>
+</body>
+</html>
