@@ -29,6 +29,41 @@
 .review-list small { color: var(--muted); font-size: .76rem }
 .review-shortcuts { display: flex; flex-wrap: wrap; gap: 0 .75rem }
 .review-section li a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere }
+.review-resource-list {
+  display: grid;
+  gap: .55rem;
+  margin: .65rem 0;
+  padding: 0;
+  list-style: none;
+}
+.review-section .review-resource-card {
+  display: grid;
+  grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  gap: .7rem;
+  padding: .5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f7fbff;
+  text-decoration: none;
+}
+.review-resource-list a:hover strong { text-decoration: underline }
+.review-resource-list a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+.review-resource-list img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+  background: #e8f4fa;
+}
+.review-resource-list strong { display: block; line-height: 1.2 }
+.review-resource-list strong + span {
+  display: block;
+  margin-top: .2rem;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.35;
+}
 @media (max-width: 760px) {
   .review-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem }
   .review-inventory { grid-template-columns: 1fr }
