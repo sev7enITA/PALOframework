@@ -5,6 +5,7 @@
 - Added a worked supplier-policy change in the RAG report, with the evidence needed to retest and reopen the decision.
 - Added a four-step method diagram in BlueprintBench, with independent validation marked as pending.
 - Added four resource cards and an invoice-agent indicator example to the Data Catalog.
+- Added three cover illustrations, graphical workflow steps and four previews rendered from the public dataset files.
 
 ## Research and observatories (18 December 2026)
 

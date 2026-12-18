@@ -142,7 +142,7 @@
 }
     </script>
 <link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
-<link rel="stylesheet" href="/assets/visual-system/evidence-paths.css?v=1">
+<link rel="stylesheet" href="/assets/visual-system/evidence-paths.css?v=2">
 </head>
 <body data-palo-visual="research">
   <a class="report-skip" href="#report">Skip to the report</a>
@@ -154,12 +154,17 @@
   </header>
   <main class="report-shell report-content" id="report">
     <article>
-      <header>
-        <h1 class="report-title pvr-title">Governing a RAG system with PALO, OnToGraPh and PolicyWatcher</h1>
+      <header class="ev-visual-hero ev-visual-hero--rag">
+        <h1 class="report-title pvr-title">Governing a RAG system</h1>
+        <figure class="ev-hero-art"><img src="/assets/visual-system/evidence-art/source-change.webp" width="1120" height="747" alt="Two policy versions pass through a check before the reviewer records a decision." fetchpriority="high" decoding="async"></figure>
+        <div class="ev-hero-copy">
+          <p class="ev-hero-lead">Follow a changed policy from the source to the decision with PALO, OnToGraPh and PolicyWatcher.</p>
+          <a class="ev-hero-action" href="#source-change-case">See the worked case <span aria-hidden="true">↓</span></a>
         <div class="report-deck"><p>A comparative analysis of the 12 entries in Sivasankar Natarajan’s <em>RAG System Design &amp; Techniques</em>, 3 December 2026.</p></div>
         <div class="report-downloads">
           <a href="downloads/rag-governance-report-en.md" download>Download the report in Markdown</a>
           <a href="downloads/palo-rag-governance-infographic-original.zip" download>Download the original infographic (ZIP)</a>
+        </div>
         </div>
       </header>
       <section class="ev-case" id="source-change-case" aria-labelledby="source-change-title">
@@ -167,9 +172,9 @@
         <h2 id="source-change-title">A source changes. Which decision needs review?</h2>
         <p>A project assistant answers questions about uploading documents to a supplier. The supplier publishes a new policy limiting uploads to anonymised samples. The assistant still retrieves a passage from the earlier version that allowed internal project documents.</p>
         <ol class="ev-flow ev-flow--case" aria-label="From a source change to a review decision">
-          <li><strong>Find the change</strong><span>PolicyWatcher surfaces the two public versions. The source owner verifies the changed clause and effective date.</span></li>
-          <li><strong>Check where it applies</strong><span>Use OnToGraPh to relate the clause to the service, region and document type. Retest any retrieval path that still returns the earlier version.</span></li>
-          <li><strong>Reopen the decision</strong><span>The PALO case owner reopens Measure and Prove &amp; Review. Keep the affected upload path on hold until the reviewer records a decision.</span></li>
+          <li><span class="ev-step-mark ev-step-mark--source" aria-hidden="true"></span><strong>Find the change</strong><span>PolicyWatcher surfaces the two public versions. The source owner verifies the changed clause and effective date.</span></li>
+          <li><span class="ev-step-mark ev-step-mark--check" aria-hidden="true"></span><strong>Check where it applies</strong><span>Use OnToGraPh to relate the clause to the service, region and document type. Retest any retrieval path that still returns the earlier version.</span></li>
+          <li><span class="ev-step-mark ev-step-mark--review" aria-hidden="true"></span><strong>Reopen the decision</strong><span>The PALO case owner reopens Measure and Prove &amp; Review. Keep the affected upload path on hold until the reviewer records a decision.</span></li>
         </ol>
         <details class="ev-disclosure">
           <summary>What to keep in the review record</summary>

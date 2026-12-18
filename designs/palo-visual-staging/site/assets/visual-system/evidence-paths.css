@@ -228,3 +228,191 @@
 @media (max-width: 750px) {
     .ev-catalog-grid { grid-template-columns: 1fr; }
 }
+
+.ev-visual-hero {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    grid-template-areas: "title art" "copy art";
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(1.25rem, 3.8vw, 3rem);
+    align-items: start;
+    margin-block: clamp(1.3rem, 3vw, 2.7rem);
+}
+
+.ev-visual-hero h1 {
+    grid-area: title;
+    margin: 0 0 .65rem;
+    line-height: 1.08;
+}
+
+.ev-visual-hero .ev-hero-copy {
+    grid-area: copy;
+    min-width: 0;
+}
+
+.ev-visual-hero .ev-hero-art {
+    grid-area: art;
+    align-self: center;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid #6c8c9c;
+    border-radius: 12px;
+    background: #10283e;
+}
+
+.ev-visual-hero .ev-hero-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.ev-visual-hero .ev-hero-lead {
+    margin-top: 0;
+    font-size: clamp(1.05rem, 2vw, 1.28rem);
+    line-height: 1.5;
+}
+
+.ev-visual-hero .ev-hero-action {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 44px;
+    margin: .25rem 0 .6rem;
+    padding: .5rem .85rem;
+    border: 1px solid #82c4b8;
+    border-radius: 6px;
+    background: #d3f0e9;
+    color: #123942;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.ev-visual-hero .ev-hero-action:hover { background: #aee4d9; }
+.ev-visual-hero .ev-hero-action:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.ev-visual-hero--method.bench-hero { padding-block: 0; }
+
+.report-content .ev-visual-hero--rag .report-deck { font-size: .88rem; }
+.report-content .ev-visual-hero--rag .report-downloads { margin-block: .5rem 0; }
+.palo-catalog .ev-visual-hero--catalog h1 { margin-top: 0; }
+
+.ev-step-mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: .48rem;
+    border-radius: 10px;
+    color: var(--ev-mark-ink, #116868);
+    background: var(--ev-mark-tint, #def2ed);
+}
+
+.ev-step-mark::before,
+.ev-step-mark::after {
+    box-sizing: border-box;
+    content: "";
+}
+
+.ev-step-mark--source::before {
+    width: 19px;
+    height: 24px;
+    border: 2px solid currentColor;
+    border-radius: 2px;
+    background: repeating-linear-gradient(to bottom, transparent 0 3px, currentColor 3px 4px);
+    background-size: 9px 13px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.ev-step-mark--run {
+    --ev-mark-ink: #315774;
+    --ev-mark-tint: #e0edf9;
+}
+
+.ev-step-mark--run::before {
+    width: 24px;
+    height: 17px;
+    border: 2px solid currentColor;
+    border-radius: 3px;
+}
+
+.ev-step-mark--run::after {
+    position: absolute;
+    top: 21px;
+    left: 18px;
+    width: 10px;
+    height: 2px;
+    background: currentColor;
+    box-shadow: -2px 6px, 2px -6px;
+}
+
+.ev-step-mark--check {
+    --ev-mark-ink: #375f8a;
+    --ev-mark-tint: #e1eefb;
+}
+
+.ev-step-mark--check::before {
+    width: 17px;
+    height: 17px;
+    margin: -4px 4px 0 0;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+}
+
+.ev-step-mark--check::after {
+    position: absolute;
+    top: 29px;
+    left: 27px;
+    width: 10px;
+    height: 2px;
+    transform: rotate(45deg);
+    background: currentColor;
+}
+
+.ev-step-mark--review {
+    --ev-mark-ink: #805711;
+    --ev-mark-tint: #f9edca;
+}
+
+.ev-step-mark--review::before {
+    width: 23px;
+    height: 23px;
+    border: 2px solid currentColor;
+    border-radius: 5px;
+}
+
+.ev-step-mark--review::after {
+    position: absolute;
+    top: 19px;
+    left: 18px;
+    width: 10px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 0 0 2px 2px;
+    transform: rotate(-48deg);
+}
+
+.palo-catalog .ev-resource-preview {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: .75rem 0;
+    border-radius: 6px;
+    background: #eaf3f6;
+}
+
+@media (max-width: 740px) {
+    .ev-visual-hero {
+        grid-template-columns: 1fr;
+        grid-template-areas: "title" "art" "copy";
+        grid-template-rows: auto;
+        gap: .6rem;
+        margin-block: 1.1rem 1.4rem;
+    }
+    .ev-visual-hero h1 { margin-bottom: 0; }
+    .ev-visual-hero .ev-hero-art { border-radius: 9px; }
+    .ev-visual-hero .ev-hero-lead { margin-bottom: .45rem; }
+    .ev-visual-hero--method.bench-hero { padding-block: .35rem; }
+}
