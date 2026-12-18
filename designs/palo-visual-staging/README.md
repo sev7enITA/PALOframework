@@ -18,6 +18,10 @@ The server listens on localhost. Files present in the snapshot take precedence. 
 
 The [Resource finder](https://paloframework.org/explore/) went live on 18 December 2026. The snapshot includes the public English and Italian paths, homepage links, and changelog as served on Hostinger.
 
+## PALO Atlas batch
+
+Open the [PALO Atlas](http://127.0.0.1:8775/PALO_PlatformMap.html#atlas-journey) to choose one of the six lifecycle phases. The phase, stakeholder, delivery state and evidence filters drive the same route cards and table. [The assessment entry point](http://127.0.0.1:8775/PALO_PlatformMap.html?phase=assess#navigation-map) opens the matching phase directly.
+
 ## Verification
 
 The staging baseline covered 156 public pages. Browser checks recorded 468 page and viewport combinations at 320, 390 and 1440 px. The staging review also exercised interactive tools, the four featured content categories, and navigation from the homepage to Tri-Graph. The English and Italian review indexes were verified at the same widths. Academy checks covered the previews and player links.

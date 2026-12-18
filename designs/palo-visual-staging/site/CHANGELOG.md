@@ -1,5 +1,10 @@
 # Changelog
 
+## PALO Atlas in staging
+
+- Added a six-phase lifecycle map that links governance tasks to tools and records. Phase selection filters the 19 existing routes and their reference table.
+- Added links to the Atlas from the homepage lifecycle path, Resource finder, Guide, Documentation Library and Assessment Path.
+
 ## Visual navigation update (18 December 2026)
 
 - Added a [resource finder](https://paloframework.org/explore/) for guides, worked cases, documentation and assessments. The finder opens in English and offers an Italian version. Seven resources have previews from their own pages.
