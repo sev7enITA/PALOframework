@@ -18,7 +18,9 @@ The server listens on localhost. Files present in the snapshot take precedence. 
 
 The [Resource finder](https://paloframework.org/explore/) went live on 18 December 2026. The snapshot includes the public English and Italian paths, homepage links, and changelog as served on Hostinger.
 
-## PALO Atlas batch
+## PALO Atlas and observatories
+
+The Atlas and the observatories update went live on 18 December 2026. See the [PALO Atlas](https://paloframework.org/PALO_PlatformMap.html#atlas-journey), [Observatories](https://paloframework.org/PALO_Observatories.html#observatory-register) and [production changelog](https://paloframework.org/CHANGELOG.html#palo-atlas-update-18-december-2026). The release was verified on the public site at 320, 390, 768 and 1440 px.
 
 Open the [PALO Atlas](http://127.0.0.1:8775/PALO_PlatformMap.html#atlas-journey) to choose one of the six lifecycle phases. The phase, stakeholder, delivery state and evidence filters drive the same route cards and table. [The assessment entry point](http://127.0.0.1:8775/PALO_PlatformMap.html?phase=assess#navigation-map) opens the matching phase directly.
 

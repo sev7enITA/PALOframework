@@ -1,12 +1,12 @@
 # Changelog
 
-## Research and observatories in staging
+## Research and observatories (18 December 2026)
 
 - Brought the four research lenses to the top of Observatories and kept evidence details in each card.
 - Added shortcuts to Observatories, Regulatory Watch and Tech Trends from the English and Italian Resource finder.
 - Added a reading route to the dated baseline, evidence and official sources in Regulatory Watch, and to firm selection, shared themes and the coverage matrix in Tech Trends.
 
-## PALO Atlas in staging
+## PALO Atlas (18 December 2026)
 
 - Added a six-phase lifecycle map that links governance tasks to tools and records. Phase selection filters the 19 existing routes and their reference table.
 - Added links to the Atlas from the homepage lifecycle path, Resource finder, Guide, Documentation Library and Assessment Path.
