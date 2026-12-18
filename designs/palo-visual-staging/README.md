@@ -10,9 +10,13 @@ From the repository root, run:
 python3 designs/palo-visual-staging/serve.py
 ```
 
-Open [the English review index](http://127.0.0.1:8775/review.html). Choose **Italiano** to open the Italian index, or open [the homepage](http://127.0.0.1:8775/) to follow the five illustrated journeys. The index distinguishes Guides, Applied cases, Documentation, and Assessments with separate images and entry points. The [staging changelog](http://127.0.0.1:8775/CHANGELOG.html#visual-staging-note) records the changes.
+Open [the English review index](http://127.0.0.1:8775/review.html). Choose **Italiano** to open the Italian index, or open [the homepage](http://127.0.0.1:8775/) to follow the five illustrated journeys. The index distinguishes Guides, Applied cases, Documentation, and Assessments with separate images and entry points. The [staging changelog](http://127.0.0.1:8775/CHANGELOG.html#visual-navigation-update-18-december-2026) records the changes.
 
 The server listens on localhost. Files present in the snapshot take precedence. Other public paths are fetched from `paloframework.org`, so media and downloads outside the snapshot may require internet access. This directory is outside the production build manifest.
+
+## Production navigation
+
+The [Resource finder](https://paloframework.org/explore/) went live on 18 December 2026. The snapshot includes the public English and Italian paths, homepage links, and changelog as served on Hostinger.
 
 ## Verification
 
