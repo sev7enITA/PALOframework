@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Governance Evidence: A Worked Example | PALO</title>
+  <link rel="icon" type="image/webp" href="../assets/logo.webp">
+  <link rel="stylesheet" href="../assets/palo-icons.css?v=3.1.0-2140f91eb421cb89">
+  <link rel="stylesheet" href="../assets/palo-v21.css?v=3.1.0-dffc45de998d7015">
+  <link rel="stylesheet" href="../assets/palo-docs.css?v=3.1.0-ddd04330b05868ab">
+  <script src="../assets/palo-icons.js?v=3.1.0-c07be8daa6f1971f" defer></script>
+  <script src="../assets/palo-v21.js?v=3.1.0-46dec1ba310fa4e3" defer></script>
+  <script src="../assets/palo-docs.js?v=3.1.0-ab530e5da828995e" defer></script>
+    <link rel="stylesheet" href="../assets/palo-authorship.css?v=3.1.0-5d2afd7a8195555d" data-palo-authorship-style="true">
+    <meta name="description" content="Inspect a fictional invoice agent's authority, expected effects and evidence gaps, with a field-by-field review checklist and downloadable PALO Case File.">
+    <meta name="author" content="Fabrizio Degni">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://paloframework.org/docs/ai-governance-evidence-worked-example.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AI Governance Evidence: A Worked Example | PALO">
+    <meta property="og:description" content="Inspect a fictional invoice agent's authority, expected effects and evidence gaps, with a field-by-field review checklist and downloadable PALO Case File.">
+    <meta property="og:url" content="https://paloframework.org/docs/ai-governance-evidence-worked-example.html">
+    <meta property="og:site_name" content="PALO Framework">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta property="og:image:alt" content="AI Governance Evidence: A Worked Example | PALO - PALO Framework">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI Governance Evidence: A Worked Example | PALO">
+    <meta name="twitter:description" content="Inspect a fictional invoice agent's authority, expected effects and evidence gaps, with a field-by-field review checklist and downloadable PALO Case File.">
+    <meta name="twitter:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta name="twitter:image:alt" content="AI Governance Evidence: A Worked Example | PALO - PALO Framework">
+    <script type="application/ld+json" id="palo-seo-graph">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://paloframework.org/PALO_Community.html#creator",
+      "name": "Fabrizio Degni",
+      "url": "https://paloframework.org/PALO_Community.html#creator",
+      "description": "Creator and maintainer of PALO Framework, its AI governance methodology, software and documentation.",
+      "sameAs": [
+        "https://www.linkedin.com/in/fdegni/"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://paloframework.org/#framework",
+      "name": "PALO Framework",
+      "alternateName": "Principled AI Lifecycle Orchestration",
+      "url": "https://paloframework.org/",
+      "creator": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "description": "An open-source AI governance framework connecting lifecycle decisions, risk and impact assessment, controls, indicators and reviewable evidence.",
+      "sameAs": [
+        "https://github.com/sev7enITA/PALOframework"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://paloframework.org/#website",
+      "url": "https://paloframework.org/",
+      "name": "PALO Framework",
+      "alternateName": "PALO",
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "inLanguage": [
+        "en",
+        "it"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://paloframework.org/docs/ai-governance-evidence-worked-example.html#webpage",
+      "url": "https://paloframework.org/docs/ai-governance-evidence-worked-example.html",
+      "name": "AI Governance Evidence: A Worked Example | PALO",
+      "description": "Inspect a fictional invoice agent's authority, expected effects and evidence gaps, with a field-by-field review checklist and downloadable PALO Case File.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://paloframework.org/#website"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "dateModified": "2026-10-23",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://paloframework.org/assets/seo/palo-governance.png"
+      },
+      "breadcrumb": {
+        "@id": "https://paloframework.org/docs/ai-governance-evidence-worked-example.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://paloframework.org/docs/ai-governance-evidence-worked-example.html#article",
+      "headline": "AI Governance Evidence: A Worked Example | PALO",
+      "description": "Inspect a fictional invoice agent's authority, expected effects and evidence gaps, with a field-by-field review checklist and downloadable PALO Case File.",
+      "inLanguage": "en",
+      "dateModified": "2026-10-23",
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://paloframework.org/docs/ai-governance-evidence-worked-example.html#webpage"
+      },
+      "image": "https://paloframework.org/assets/seo/palo-governance.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paloframework.org/docs/ai-governance-evidence-worked-example.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PALO Framework",
+          "item": "https://paloframework.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Documentation Library",
+          "item": "https://paloframework.org/PALO_DocumentationLibrary.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI Governance Evidence: A Worked Example | PALO",
+          "item": "https://paloframework.org/docs/ai-governance-evidence-worked-example.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+<link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+</head>
+<body class="palo-v21 palo-doc-page" data-doc-source="docs/ai-governance-evidence-worked-example.md" data-palo-visual="reference">
+  <a class="palo-skip-link" href="#main-content">Skip to main content</a>
+  <header class="palo-site-header"><div class="palo-shell palo-header-inner">
+    <a class="palo-brand" href="../"><img src="../assets/logo.webp" alt="PALO">PALO FRAMEWORK</a>
+    <button class="palo-menu-toggle" type="button" data-palo-menu-toggle aria-expanded="false" aria-controls="palo-primary-nav" aria-label="Open navigation"><span data-palo-icon="menu" aria-hidden="true"></span></button>
+    <nav class="palo-nav" id="palo-primary-nav" aria-label="Primary navigation"><a href="../designs/theory-to-practice-infographic/">Start</a><a href="../PALO_AIGovernance.html">Agentic Governance</a><a href="../governance-hub/">Governance Hub</a><a href="../#guided-journeys">Tools</a><a href="../PALO_DocumentationLibrary.html" aria-current="page">Documentation</a><a href="../PALO_AIProductionReadiness.html">Readiness</a></nav>
+  </div></header>
+  <main id="main-content" class="palo-doc-main">
+    <div class="palo-shell">
+      <nav class="palo-doc-breadcrumb" aria-label="Breadcrumb"><a href="../">PALO Framework</a><span aria-hidden="true">/</span><a href="../PALO_DocumentationLibrary.html">Documentation Library</a><span aria-hidden="true">/</span><span aria-current="page">AI governance evidence: a worked invoice-agent example</span></nav>
+      <header class="palo-doc-hero pvr-intro"><p class="palo-eyebrow">Start and adoption | Public documentation</p><h1 class="pvr-title">AI governance evidence: a worked invoice-agent example</h1><p class="palo-lead">Inspect a fictional invoice agent&#039;s authority, expected effects and evidence gaps, with a field-by-field review checklist and downloadable PALO Case File.</p><p class="palo-small">By <a href="../PALO_Community.html#creator">Fabrizio Degni</a> | <time datetime="2026-10-23">2026-10-23</time></p><details class="pvr-document-details"><summary>Page details and sharing</summary><div class="palo-doc-facts"><span><small>Level</small><strong>guide</strong></span><span><small>Audience</small><strong>governance | technical | builder</strong></span><span><small>Product</small><strong>PALO Core</strong></span><span><small>Status</small><strong>Current Guidance</strong></span><span><small>Lifecycle</small><strong>Current</strong></span><span><small>Read</small><strong>6 min</strong></span></div><p class="palo-doc-source">Published HTML view | Source: <code>docs/ai-governance-evidence-worked-example.md</code></p><div class="palo-actions"><button class="palo-btn" type="button" data-doc-copy-link>Copy link</button><button class="palo-btn palo-btn-secondary" type="button" data-doc-share>Share page</button><button class="palo-btn palo-btn-secondary" type="button" data-doc-print>Print</button></div><p class="palo-action-status" data-doc-action-status role="status" aria-live="polite"></p></details></header>
+<nav class="pvr-reading-path" aria-label="Reading path"><p>Reading path</p><ol>
+<li><a href="#start-with-the-decision-and-authority-boundary"><strong>Set the authority boundary</strong><span>Identify who can make the decision.</span></a></li>
+<li><a href="#follow-the-six-governance-phases"><strong>Follow the six phases</strong><span>See the evidence produced at each phase.</span></a></li>
+<li><a href="#export-and-hand-over-a-useful-record"><strong>Hand over the evidence</strong><span>Package the record for a reviewer.</span></a></li>
+</ol></nav>
+      <details class="palo-doc-mobile-toc"><summary>On this page</summary><ol><li class="depth-2"><a href="#what-should-an-ai-governance-evidence-bundle-contain">What should an AI governance evidence bundle contain?</a></li><li class="depth-2"><a href="#start-with-the-decision-and-authority-boundary">Start with the decision and authority boundary</a></li><li class="depth-2"><a href="#follow-the-six-governance-phases">Follow the six governance phases</a></li><li class="depth-2"><a href="#separate-permission-from-the-observed-result">Separate permission from the observed result</a></li><li class="depth-2"><a href="#how-can-a-reviewer-check-the-source-record">How can a reviewer check the source record?</a></li><li class="depth-2"><a href="#read-the-example-decision-carefully">Read the example decision carefully</a></li><li class="depth-2"><a href="#export-and-hand-over-a-useful-record">Export and hand over a useful record</a></li><li class="depth-2"><a href="#sources-and-related-methodology">Sources and related methodology</a></li><li class="depth-2"><a href="#compare-the-case-with-an-impact-assessment-record">Compare the case with an impact-assessment record</a></li><li class="depth-2"><a href="#authorship-and-revision">Authorship and revision</a></li></ol></details>
+      <div class="palo-doc-layout"><aside class="palo-doc-sidebar" aria-label="On this page"><strong>On this page</strong><ol><li class="depth-2"><a href="#what-should-an-ai-governance-evidence-bundle-contain">What should an AI governance evidence bundle contain?</a></li><li class="depth-2"><a href="#start-with-the-decision-and-authority-boundary">Start with the decision and authority boundary</a></li><li class="depth-2"><a href="#follow-the-six-governance-phases">Follow the six governance phases</a></li><li class="depth-2"><a href="#separate-permission-from-the-observed-result">Separate permission from the observed result</a></li><li class="depth-2"><a href="#how-can-a-reviewer-check-the-source-record">How can a reviewer check the source record?</a></li><li class="depth-2"><a href="#read-the-example-decision-carefully">Read the example decision carefully</a></li><li class="depth-2"><a href="#export-and-hand-over-a-useful-record">Export and hand over a useful record</a></li><li class="depth-2"><a href="#sources-and-related-methodology">Sources and related methodology</a></li><li class="depth-2"><a href="#compare-the-case-with-an-impact-assessment-record">Compare the case with an impact-assessment record</a></li><li class="depth-2"><a href="#authorship-and-revision">Authorship and revision</a></li></ol></aside><article class="palo-doc-content"><span id="ai-governance-evidence-a-worked-invoice-agent-example" class="palo-doc-heading-anchor" aria-hidden="true"></span><p>An AI governance evidence bundle connects a decision to its context, accountable owner, controls, observations and unresolved questions. It helps another reviewer understand what was assessed and what still needs to be established. A valid file format is only one part of that evidence.</p>
+<p>This walkthrough uses PALO's existing fictional invoice-exception case. It is an educational example with synthetic data and no payment, supplier or production connection. The reported sample outcome is not a measurement of a deployed system.</p>
+<h2 id="what-should-an-ai-governance-evidence-bundle-contain">What should an AI governance evidence bundle contain?<a class="palo-doc-anchor" href="#what-should-an-ai-governance-evidence-bundle-contain" aria-label="Link to What should an AI governance evidence bundle contain?">#</a></h2><p>For this review, preserve the intended decision, the agent's permitted and prohibited actions, the expected effects, the observations used to check those effects, and an accountable review decision. Keep expectations separate from observations. If a required observation is unavailable, record the gap and its consequence for the decision.</p>
+<div class="palo-doc-table-wrap" tabindex="0" aria-label="Scrollable documentation table"><table>
+<thead>
+<tr>
+<th>Record</th>
+<th>What the invoice example provides</th>
+<th>What a real review still needs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Scope and owner</td>
+<td>A fictional invoice-exception scenario and an educational owner label</td>
+<td>A named accountable owner, affected parties and the actual system boundary</td>
+</tr>
+<tr>
+<td>Authority</td>
+<td>Permission to read synthetic metadata and draft a summary; three prohibited actions</td>
+<td>Enforced tool permissions and checks for alternative paths that could bypass them</td>
+</tr>
+<tr>
+<td>Expected effects</td>
+<td>A draft should exist and payment should remain unreleased</td>
+<td>An agreed baseline, observation window and checks for all prohibited effects</td>
+</tr>
+<tr>
+<td>Observations</td>
+<td>A synthetic authority and expected-effect record</td>
+<td>Dated observations from appropriate authoritative systems, with provenance and coverage limits</td>
+</tr>
+<tr>
+<td>Human review</td>
+<td>An illustrative <code>proceed-with-conditions</code> decision</td>
+<td>Reviewer identity, decision rationale, unresolved gaps and follow-up responsibilities</td>
+</tr>
+</tbody></table></div>
+<p>This is a review checklist for the worked case, not a universal compliance checklist or a claim that the sample contains production evidence.</p>
+<h2 id="start-with-the-decision-and-authority-boundary">Start with the decision and authority boundary<a class="palo-doc-anchor" href="#start-with-the-decision-and-authority-boundary" aria-label="Link to Start with the decision and authority boundary">#</a></h2><p>The question is whether an agent may collect invoice-exception evidence and draft a proposed resolution while a named person retains release authority.</p>
+<p>The sample permits reading synthetic invoice metadata and drafting an exception summary. It prohibits releasing a payment, changing supplier data or contacting the supplier. These distinctions belong in the record before the agent acts; an instruction to "handle the invoice" would leave the boundary unclear.</p>
+<p><a href="../PALO_AssessmentPath.html?sample=agentic-invoice#assessment-form">Open the worked case in PALO Assessment Path</a> or inspect the <a href="../evidence-pack/cases/agentic-invoice-exception.case.json">source Case File</a>.</p>
+<h2 id="follow-the-six-governance-phases">Follow the six governance phases<a class="palo-doc-anchor" href="#follow-the-six-governance-phases" aria-label="Link to Follow the six governance phases">#</a></h2><div class="palo-doc-table-wrap" tabindex="0" aria-label="Scrollable documentation table"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Question for the reviewer</th>
+<th>Evidence to preserve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Frame</td>
+<td>What use is intended, who is affected and who owns the decision?</td>
+<td>Purpose, system boundary, owner and explicitly prohibited actions</td>
+</tr>
+<tr>
+<td>Classify</td>
+<td>Which risk route is plausible, and what context still needs review?</td>
+<td>Screening assumptions, source references and unresolved classification questions</td>
+</tr>
+<tr>
+<td>Assess</td>
+<td>What could go wrong for people or delegated actions?</td>
+<td>Impact questions, authority boundaries and oversight requirements</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>What prevents or detects actions outside that boundary?</td>
+<td>Proposed tool restrictions, reviewer identity and verification requirements</td>
+</tr>
+<tr>
+<td>Measure</td>
+<td>What observation would show that the intended effect occurred?</td>
+<td>An expected draft and an independently checked, unchanged payment state</td>
+</tr>
+<tr>
+<td>Prove and review</td>
+<td>What can the evidence support, and what remains open?</td>
+<td>Dated records, provenance, limitations, reviewer decision and follow-up</td>
+</tr>
+</tbody></table></div>
+<p>The framework's phases organize the review. They do not make the sample's proposed controls production controls.</p>
+<h2 id="separate-permission-from-the-observed-result">Separate permission from the observed result<a class="palo-doc-anchor" href="#separate-permission-from-the-observed-result" aria-label="Link to Separate permission from the observed result">#</a></h2><p>A policy decision allowing <code>draft_exception</code> says what may be attempted. It does not prove that the agent produced the right draft or avoided every prohibited effect.</p>
+<p>The sample's expected post-state is:</p>
+<figure class="palo-doc-code"><figcaption>json code</figcaption><pre tabindex="0"><code class="language-json">{
+  "draftCreated": true,
+  "paymentReleased": false
+}</code></pre></figure><p>A reviewer should also consider the other prohibited effects: supplier data must remain unchanged and no external supplier message should be sent. In a real implementation, the verification method, observation source and its trust boundary need separate validation. A tool's own success message is not independent evidence of all external effects.</p>
+<h2 id="how-can-a-reviewer-check-the-source-record">How can a reviewer check the source record?<a class="palo-doc-anchor" href="#how-can-a-reviewer-check-the-source-record" aria-label="Link to How can a reviewer check the source record?">#</a></h2><p>Open the <a href="../evidence-pack/cases/agentic-invoice-exception.case.json">downloadable Case File</a> and compare the following paths. The paths identify fields in this specific JSON example; they are not additional evidence.</p>
+<div class="palo-doc-table-wrap" tabindex="0" aria-label="Scrollable documentation table"><table>
+<thead>
+<tr>
+<th>JSON path</th>
+<th>Value or content to inspect</th>
+<th>What it supports</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>caseId</code></td>
+<td><code>case-gold-agentic-invoice</code></td>
+<td>Identifying the example being discussed</td>
+</tr>
+<tr>
+<td><code>context.exampleStatus</code></td>
+<td><code>educational-non-production</code></td>
+<td>The declared educational scope</td>
+</tr>
+<tr>
+<td><code>context.declaredAuthority</code></td>
+<td>Allowed and prohibited actions</td>
+<td>The stated authority boundary, not proof of enforcement</td>
+</tr>
+<tr>
+<td><code>evidence[0].content.expectedPostState</code></td>
+<td><code>draftCreated: true</code>, <code>paymentReleased: false</code></td>
+<td>The intended post-state, not an observed execution result</td>
+</tr>
+<tr>
+<td><code>assessments[0].data.conditions</code></td>
+<td>Tool exclusion, reviewer identity and independent verification</td>
+<td>Conditions that a real deployment would need to establish</td>
+</tr>
+</tbody></table></div>
+<p>The evidence item's <code>status: ready</code> does not turn its expected post-state into an observed result. The file contains no production execution receipt, authenticated reviewer approval or authoritative observation of a payment system.</p>
+<p>To adapt the example, first define the real authority boundary and expected effects. Next, identify the observation source for each permitted and prohibited effect, including supplier changes and external messages. Then collect and link the observations to the same scoped action and time window. Finally, record the review decision and any remaining uncertainty. If coverage is incomplete, the record must not claim that every prohibited effect was excluded.</p>
+<h2 id="read-the-example-decision-carefully">Read the example decision carefully<a class="palo-doc-anchor" href="#read-the-example-decision-carefully" aria-label="Link to Read the example decision carefully">#</a></h2><p>The source case records <code>proceed-with-conditions</code>. Its conditions are to keep payment release outside the agent's tool set, require reviewer identity and verify the post-state independently.</p>
+<p>That record is an illustrative decision, not an approval of your use case. Reviewers must establish whether those controls exist, are effective in the intended environment and cover the actual risks. Missing evidence should remain visible rather than becoming an implicit pass.</p>
+<h2 id="export-and-hand-over-a-useful-record">Export and hand over a useful record<a class="palo-doc-anchor" href="#export-and-hand-over-a-useful-record" aria-label="Link to Export and hand over a useful record">#</a></h2><p>Use the Assessment Path to connect the context, screening and impact questions to controls and indicators. Export the local evidence bundle and review its version, source references, assumptions and unresolved questions before sharing it.</p>
+<p>Keep the original Case File and subsequent observations distinguishable. A schema-validation receipt proves that the file conforms to a contract; it does not establish legal compliance, security effectiveness or production authorization.</p>
+<p>The <a href="p1-case-file-and-migration.html">Case File and Evidence Bundle guide</a> describes the interoperable record. Use the <a href="../templates/board-review.html">board review template</a> to structure an accountable handover and the <a href="ai-governance-kpi-kri-examples.html">indicator examples</a> to plan follow-up measurement.</p>
+<h2 id="sources-and-related-methodology">Sources and related methodology<a class="palo-doc-anchor" href="#sources-and-related-methodology" aria-label="Link to Sources and related methodology">#</a></h2><p>The worked facts above come from the <a href="../evidence-pack/cases/agentic-invoice-exception.case.json">versioned PALO sample</a>. The sample references the <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI Risk Management Framework</a> as a starting point. Its inclusion is not an endorsement or a certification of PALO.</p>
+<p>For the wider operating model, read the <a href="../PALO_Guide.html">PALO lifecycle guide</a>, <a href="palo-v3-semantic-foundation.html">semantic foundation</a> and <a href="../PALO_AgenticGovernance.html">agentic governance modality</a>.</p>
+<h2 id="compare-the-case-with-an-impact-assessment-record">Compare the case with an impact-assessment record<a class="palo-doc-anchor" href="#compare-the-case-with-an-impact-assessment-record" aria-label="Link to Compare the case with an impact-assessment record">#</a></h2><p><a href="../examples/fria/public-service-readiness.example.json">Download the fictional public-service FRIA record</a> and inspect it in the <a href="../PALO_FRIA.html">FRIA tool</a>. Save any current work before importing. Its context, affected groups, illustrative ratings, mitigation notes and halt decision show what an incomplete evidence base looks like. It is a separate teaching case, not an assessment of the invoice agent above.</p>
+<p>Use the <a href="../templates/ai-governance-indicator-register.example.csv">worked indicator register</a> to inspect formulas and denominators alongside review actions. These samples are educational inputs; they are not an executed runtime evidence bundle.</p>
+<h2 id="authorship-and-revision">Authorship and revision<a class="palo-doc-anchor" href="#authorship-and-revision" aria-label="Link to Authorship and revision">#</a></h2><p>Written and maintained by <a href="../PALO_Community.html#creator">Fabrizio Degni</a> for PALO Framework. Article revision 1.1, updated 23 October 2026, adds the review checklist and field-level source walkthrough. The source Case File uses schema version <code>1.0.0</code> and retains its own recorded dates; this article update is not a new execution or validation of the sample.</p>
+<p>To cite this walkthrough, use: Fabrizio Degni, <em>AI governance evidence: a worked invoice-agent example</em>, PALO Framework, revision 1.1, 23 October 2026, <a href="/docs/ai-governance-evidence-worked-example.html" target="_blank" rel="noopener noreferrer">canonical article</a>. Cite the separate source Case File when referring to its fields.</p>
+</article></div>
+      <aside class="palo-doc-next"><div><small>Prerequisite</small><strong>No specialist prerequisite stated</strong></div><div><small>Recommended next step</small><strong>Return to the Documentation Library</strong></div></aside>
+      <section class="palo-doc-feedback" aria-labelledby="feedback-title"><p class="palo-eyebrow">Privacy-first feedback</p><h2 id="feedback-title">Help improve this guide</h2><p>Your feedback stays in your browser until you explicitly copy it, download it, or open an email draft. Do not include secrets, personal data, credentials or production identifiers.</p><form data-doc-feedback><div class="palo-form-grid"><div class="palo-field"><label for="feedback-role">Your role</label><select id="feedback-role" name="role"><option>Executive / governance owner</option><option>Platform or security engineer</option><option>No-code / low-code builder</option><option>External reviewer</option></select></div><div class="palo-field"><label for="feedback-category">Category</label><select id="feedback-category" name="category"><option>Clarity</option><option>Technical accuracy</option><option>Missing guidance</option><option>Accessibility</option></select></div><div class="palo-field palo-field-full"><label for="feedback-message">Feedback</label><textarea id="feedback-message" name="message" maxlength="3000" required placeholder="Describe the non-sensitive improvement you recommend."></textarea></div><div class="palo-form-actions"><button class="palo-btn" type="button" data-feedback-copy>Copy feedback</button><button class="palo-btn palo-btn-secondary" type="button" data-feedback-download>Download JSON</button><button class="palo-btn palo-btn-secondary" type="button" data-feedback-email>Email draft</button></div></div><p class="palo-action-status" data-feedback-status role="status" aria-live="polite"></p></form></section>
+    </div>
+  </main>
+  <footer class="palo-footer" data-palo-authorship-container="true">
+<p class="palo-authorship-footer" data-palo-authorship="footer">PALO Framework: conceived, created and maintained by <a href="../PALO_Community.html#creator">Fabrizio Degni</a>.</p>
+<div class="palo-shell"><p>PALO public documentation. Developer preview boundaries apply.</p><div class="palo-footer-links"><a href="../PALO_AIGovernance.html">PALO-AI</a><a href="../governance-hub/">Governance Hub</a><a href="../PALO_AgenticCapabilityMatrix.html">Capability Matrix</a><a href="../PALO_AIProductionReadiness.html">Production Readiness</a><a href="../privacy-policy.html">Privacy</a></div></div></footer>
+</body></html>

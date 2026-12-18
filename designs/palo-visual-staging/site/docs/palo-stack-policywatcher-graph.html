@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PALO stack and PolicyWatcher impact graph | PALO Documentation</title>
+  <link rel="icon" type="image/webp" href="../assets/logo.webp">
+  <link rel="stylesheet" href="../assets/palo-icons.css?v=3.1.0-2140f91eb421cb89">
+  <link rel="stylesheet" href="../assets/palo-v21.css?v=3.1.0-dffc45de998d7015">
+  <link rel="stylesheet" href="../assets/palo-docs.css?v=3.1.0-ddd04330b05868ab">
+  <script src="../assets/palo-icons.js?v=3.1.0-c07be8daa6f1971f" defer></script>
+  <script src="../assets/palo-v21.js?v=3.1.0-46dec1ba310fa4e3" defer></script>
+  <script src="../assets/palo-docs.js?v=3.1.0-ab530e5da828995e" defer></script>
+    <link rel="stylesheet" href="../assets/palo-authorship.css?v=3.1.0-5d2afd7a8195555d" data-palo-authorship-style="true">
+    <meta name="description" content="Trace a PolicyWatcher signal through PALO's typed dependency graph to affected systems, controls and decisions in an illustrative local example.">
+    <meta name="author" content="Fabrizio Degni">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://paloframework.org/docs/palo-stack-policywatcher-graph.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="PALO stack and PolicyWatcher impact graph | PALO Documentation">
+    <meta property="og:description" content="Trace a PolicyWatcher signal through PALO's typed dependency graph to affected systems, controls and decisions in an illustrative local example.">
+    <meta property="og:url" content="https://paloframework.org/docs/palo-stack-policywatcher-graph.html">
+    <meta property="og:site_name" content="PALO Framework">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta property="og:image:alt" content="PALO stack and PolicyWatcher impact graph | PALO Documentation - PALO Framework">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PALO stack and PolicyWatcher impact graph | PALO Documentation">
+    <meta name="twitter:description" content="Trace a PolicyWatcher signal through PALO's typed dependency graph to affected systems, controls and decisions in an illustrative local example.">
+    <meta name="twitter:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta name="twitter:image:alt" content="PALO stack and PolicyWatcher impact graph | PALO Documentation - PALO Framework">
+    <script type="application/ld+json" id="palo-seo-graph">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://paloframework.org/PALO_Community.html#creator",
+      "name": "Fabrizio Degni",
+      "url": "https://paloframework.org/PALO_Community.html#creator",
+      "description": "Creator and maintainer of PALO Framework, its AI governance methodology, software and documentation.",
+      "sameAs": [
+        "https://www.linkedin.com/in/fdegni/"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://paloframework.org/#framework",
+      "name": "PALO Framework",
+      "alternateName": "Principled AI Lifecycle Orchestration",
+      "url": "https://paloframework.org/",
+      "creator": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "description": "An open-source AI governance framework connecting lifecycle decisions, risk and impact assessment, controls, indicators and reviewable evidence.",
+      "sameAs": [
+        "https://github.com/sev7enITA/PALOframework"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://paloframework.org/#website",
+      "url": "https://paloframework.org/",
+      "name": "PALO Framework",
+      "alternateName": "PALO",
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "inLanguage": [
+        "en",
+        "it"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://paloframework.org/docs/palo-stack-policywatcher-graph.html#webpage",
+      "url": "https://paloframework.org/docs/palo-stack-policywatcher-graph.html",
+      "name": "PALO stack and PolicyWatcher impact graph | PALO Documentation",
+      "description": "Trace a PolicyWatcher signal through PALO's typed dependency graph to affected systems, controls and decisions in an illustrative local example.",
+      "inLanguage": "en-us",
+      "isPartOf": {
+        "@id": "https://paloframework.org/#website"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "dateModified": "2026-09-23",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://paloframework.org/assets/seo/palo-governance.png"
+      },
+      "breadcrumb": {
+        "@id": "https://paloframework.org/docs/palo-stack-policywatcher-graph.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://paloframework.org/docs/palo-stack-policywatcher-graph.html#article",
+      "headline": "PALO stack and PolicyWatcher impact graph",
+      "description": "Trace a PolicyWatcher signal through PALO's typed dependency graph to affected systems, controls and decisions in an illustrative local example.",
+      "inLanguage": "en-us",
+      "dateModified": "2026-09-23",
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://paloframework.org/docs/palo-stack-policywatcher-graph.html#webpage"
+      },
+      "image": "https://paloframework.org/assets/seo/palo-governance.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paloframework.org/docs/palo-stack-policywatcher-graph.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PALO Framework",
+          "item": "https://paloframework.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Documentation Library",
+          "item": "https://paloframework.org/PALO_DocumentationLibrary.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "PALO stack and PolicyWatcher impact graph",
+          "item": "https://paloframework.org/docs/palo-stack-policywatcher-graph.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+<link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+</head>
+<body class="palo-v21 palo-doc-page" data-doc-source="docs/palo-stack-policywatcher-graph.md" data-palo-visual="reference">
+  <a class="palo-skip-link" href="#main-content">Skip to main content</a>
+  <header class="palo-site-header"><div class="palo-shell palo-header-inner">
+    <a class="palo-brand" href="../"><img src="../assets/logo.webp" alt="PALO">PALO FRAMEWORK</a>
+    <button class="palo-menu-toggle" type="button" data-palo-menu-toggle aria-expanded="false" aria-controls="palo-primary-nav" aria-label="Open navigation"><span data-palo-icon="menu" aria-hidden="true"></span></button>
+    <nav class="palo-nav" id="palo-primary-nav" aria-label="Primary navigation"><a href="../designs/theory-to-practice-infographic/">Start</a><a href="../PALO_AIGovernance.html">Agentic Governance</a><a href="../governance-hub/">Governance Hub</a><a href="../#guided-journeys">Tools</a><a href="../PALO_DocumentationLibrary.html" aria-current="page">Documentation</a><a href="../PALO_AIProductionReadiness.html">Readiness</a></nav>
+  </div></header>
+  <main id="main-content" class="palo-doc-main">
+    <div class="palo-shell">
+      <nav class="palo-doc-breadcrumb" aria-label="Breadcrumb"><a href="../">PALO Framework</a><span aria-hidden="true">/</span><a href="../PALO_DocumentationLibrary.html">Documentation Library</a><span aria-hidden="true">/</span><span aria-current="page">PALO stack and PolicyWatcher impact graph</span></nav>
+      <header class="palo-doc-hero pvr-intro"><p class="palo-eyebrow">Start and adoption | Public documentation</p><h1 class="pvr-title">PALO stack and PolicyWatcher impact graph</h1><p class="palo-lead">Trace a PolicyWatcher signal through PALO&#039;s typed dependency graph to affected systems, controls and decisions in an illustrative local example.</p><p class="palo-small">By <a href="../PALO_Community.html#creator">Fabrizio Degni</a> | <time datetime="2026-09-23">2026-09-23</time></p><details class="pvr-document-details"><summary>Page details and sharing</summary><div class="palo-doc-facts"><span><small>Level</small><strong>reference</strong></span><span><small>Audience</small><strong>governance | technical | builder</strong></span><span><small>Product</small><strong>PALO Core</strong></span><span><small>Status</small><strong>Current Guidance</strong></span><span><small>Lifecycle</small><strong>Current</strong></span><span><small>Read</small><strong>6 min</strong></span></div><p class="palo-doc-source">Published HTML view | Source: <code>docs/palo-stack-policywatcher-graph.md</code></p><div class="palo-actions"><button class="palo-btn" type="button" data-doc-copy-link>Copy link</button><button class="palo-btn palo-btn-secondary" type="button" data-doc-share>Share page</button><button class="palo-btn palo-btn-secondary" type="button" data-doc-print>Print</button></div><p class="palo-action-status" data-doc-action-status role="status" aria-live="polite"></p></details></header>
+      <details class="palo-doc-mobile-toc"><summary>On this page</summary><ol><li class="depth-2"><a href="#explore-the-implementation">Explore the implementation</a></li><li class="depth-2"><a href="#updated-architecture">Updated architecture</a></li><li class="depth-2"><a href="#contracts-and-ownership">Contracts and ownership</a></li><li class="depth-2"><a href="#identity-time-and-cardinality">Identity, time and cardinality</a></li><li class="depth-2"><a href="#impact-query">Impact query</a></li><li class="depth-2"><a href="#generate-and-verify">Generate and verify</a></li></ol></details>
+      <div class="palo-doc-layout"><aside class="palo-doc-sidebar" aria-label="On this page"><strong>On this page</strong><ol><li class="depth-2"><a href="#explore-the-implementation">Explore the implementation</a></li><li class="depth-2"><a href="#updated-architecture">Updated architecture</a></li><li class="depth-2"><a href="#contracts-and-ownership">Contracts and ownership</a></li><li class="depth-2"><a href="#identity-time-and-cardinality">Identity, time and cardinality</a></li><li class="depth-2"><a href="#impact-query">Impact query</a></li><li class="depth-2"><a href="#generate-and-verify">Generate and verify</a></li></ol></aside><article class="palo-doc-content"><span id="palo-stack-and-policywatcher-impact-graph" class="palo-doc-heading-anchor" aria-hidden="true"></span><p>Status: additive architecture and query preview 0.1.0, 5 September 2026. This extension connects technical dependencies to scoped governance reviews. It builds on the released PALO 3.1 semantic foundation without rewriting that release or changing the production boundary of PALO-AI.</p>
+<p>An operational consumer is now implemented separately as <a href="palo-policy-impact-runtime.html">Policy impact runtime 0.2.0</a>. It adds persistent inventory revisions, validated polling of native PolicyWatcher signals and evidence packets, authenticated mapping and applicability reviews, and append-only gate decisions. The Explorer below remains a fictional snapshot preview; the operational workspace uses its own private database and authentication.</p>
+<h2 id="explore-the-implementation">Explore the implementation<a class="palo-doc-anchor" href="#explore-the-implementation" aria-label="Link to Explore the implementation">#</a></h2><p>Open <a href="../designs/theory-to-practice-infographic/?mode=stack">Stack &amp; policy impact</a>. The existing Explorer now has three views: Workflow, Navigation, and Stack &amp; impact. The new view includes a graph, accessible layer and relationship tables, and a read-only impact query over two fictional snapshots.</p>
+<p>Choose <strong>Change detected</strong> to see two affected AI systems and their existing controls, gates and evidence. The independent analytics system is excluded because it uses a different service. Choose <strong>After illustrative owner review</strong> to see an additional applicability assessment and a hold decision for the support case. The earlier decision remains available. Case scope limits both the affected systems and their governance records.</p>
+<p>The examples do not report actual provider changes. They use <code>example.com</code>, fictional systems and a fictional owner. No browser input, case record or query is submitted to PolicyWatcher. This implementation queries supplied snapshots; it does not implement live synchronization, authenticated review, gate mutation or runtime enforcement.</p>
+<h2 id="updated-architecture">Updated architecture<a class="palo-doc-anchor" href="#updated-architecture" aria-label="Link to Updated architecture">#</a></h2><div class="palo-doc-table-wrap" tabindex="0" aria-label="Scrollable documentation table"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>L0 Infrastructure &amp; deployment</td>
+<td>Serving, distribution and release configuration</td>
+</tr>
+<tr>
+<td>L1 Evaluation &amp; observability</td>
+<td>Quality, traces, robustness and adversarial evaluation across the stack</td>
+</tr>
+<tr>
+<td>L2 Models &amp; inference</td>
+<td>Versioned models, endpoints and configuration</td>
+</tr>
+<tr>
+<td>L3 Orchestration &amp; tools</td>
+<td>Agent workflows, tools, MCP and integrations</td>
+</tr>
+<tr>
+<td>L4 Knowledge &amp; storage</td>
+<td>Documents, databases, vector indexes and knowledge graphs</td>
+</tr>
+<tr>
+<td>L5 Representation &amp; retrieval</td>
+<td>Embeddings, hybrid retrieval, reranking and graph retrieval</td>
+</tr>
+<tr>
+<td>L6 Acquisition &amp; provenance</td>
+<td>Source acquisition, parsing, quality and versioning</td>
+</tr>
+<tr>
+<td>L7 Context &amp; memory</td>
+<td>Conversational, episodic and operational memory with retention rules</td>
+</tr>
+<tr>
+<td>L8 Runtime security &amp; controls</td>
+<td>Identity, permissions, guardrails, privacy and action boundaries</td>
+</tr>
+<tr>
+<td>Applications &amp; human interaction</td>
+<td>Users, operators, accountable reviewers and affected people</td>
+</tr>
+<tr>
+<td>PALO</td>
+<td>Governance and assurance across all technical layers</td>
+</tr>
+<tr>
+<td>PALO-AI</td>
+<td>Reference implementation of selected authority and data assurance controls; developer preview</td>
+</tr>
+<tr>
+<td>PolicyWatcher</td>
+<td>External public-policy observations that enter accountable applicability review</td>
+</tr>
+</tbody></table></div>
+<p>The numbering preserves the reference illustration for comparison. It is a capability map, not a mandatory execution sequence. Evaluation and governance operate across layers. A component can provide several capabilities, and a capability can belong to several layers. Conversational memory and governance evidence have different retention, integrity and authority requirements.</p>
+<h2 id="contracts-and-ownership">Contracts and ownership<a class="palo-doc-anchor" href="#contracts-and-ownership" aria-label="Link to Contracts and ownership">#</a></h2><div class="palo-doc-table-wrap" tabindex="0" aria-label="Scrollable documentation table"><table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="../data/stack-governance-model.json">Stack model</a></td>
+<td>Versioned layer view, source register, 25 entity types and 31 relationship types</td>
+</tr>
+<tr>
+<td><a href="../schemas/palo-dependency-graph.schema.json">Dependency graph schema</a></td>
+<td>Scoped node, edge, provenance, review-state and temporal envelope</td>
+</tr>
+<tr>
+<td><a href="../formal/palo-stack-governance.ttl">RDF extension</a></td>
+<td>Additive vocabulary importing PALO's existing ontology</td>
+</tr>
+<tr>
+<td><a href="../data/palo-stack-context.jsonld">JSON-LD context</a></td>
+<td>Portable identifiers for entity and relationship terms</td>
+</tr>
+<tr>
+<td><a href="../formal/palo-stack-governance.shacl.ttl">SHACL profile</a></td>
+<td>Portable constraints for new policy, signal, requirement and applicability entities</td>
+</tr>
+<tr>
+<td><a href="diagrams/palo-stack-governance.mmd">ER diagram source</a></td>
+<td>Entity relationships; required minima and temporal constraints are specified below</td>
+</tr>
+<tr>
+<td><a href="../data/stack-extension-manifest.json">Extension manifest</a></td>
+<td>Digest binding for this draft extension and its exact PALO foundation</td>
+</tr>
+</tbody></table></div>
+<p>The graph reuses <code>GovernanceCase</code>, <code>ControlImplementation</code>, <code>EvidenceArtifact</code>, <code>EvidenceClaim</code>, <code>EvidenceEvaluation</code>, <code>GateInstance</code> and <code>GateDecisionRecord</code>. Graph nodes are projections of records, not replacement contracts. The example decision nodes embed records valid against <code>palo-gate-decision-record.schema.json</code>; their inputs and digest chain are available in <a href="../examples/policy-impact/gate-decisions.json">gate-decisions.json</a>.</p>
+<p><code>PublicPolicy</code>, <code>RequirementVersion</code> and executable policy rules remain distinct. A requirement declares whether it is a law, standard, internal rule or contractual term. A provider's public statement cannot create a legal-applicability decision by itself.</p>
+<h2 id="identity-time-and-cardinality">Identity, time and cardinality<a class="palo-doc-anchor" href="#identity-time-and-cardinality" aria-label="Link to Identity, time and cardinality">#</a></h2><p>Node and relationship IDs are unique within one tenant snapshot. Edges resolve to typed endpoints and declare their mapping basis, source references, review state and evidence references. <code>accepted</code> means an accepted mapping assertion within the supplied snapshot; it does not authenticate a reviewer or confer execution authority.</p>
+<p><code>validFrom</code> and optional <code>validTo</code> define a half-open validity interval. <code>recordedAt</code> states when the assertion became known. Queries take <code>asOf</code> and <code>knownAt</code> separately, so future knowledge is excluded from historical queries. <code>knownAt</code> cannot exceed the available snapshot time. A new correction is represented by a new snapshot/record rather than overwriting an immutable decision.</p>
+<p>Required relationships:</p>
+<ul>
+<li>A compared change has exactly one <code>FROM_VERSION</code> and one distinct <code>TO_VERSION</code> belonging to the same public policy. A baseline has one target version and no prior version.</li>
+<li>Each applicability assessment has one signal, one system version and one case, together with purpose, jurisdictions and rationale. A concluded assessment also requires a reviewer.</li>
+<li>A control implementation belongs to one case, implements one control definition and applies to at least one system governed by that case.</li>
+<li>A gate belongs to one case and reviews one or more system versions in that case.</li>
+<li>A decision has one gate and one actor. Sequence numbers and <code>SUPERSEDES</code> preserve decision history. A conditional decision requires recorded conditions.</li>
+<li>An evidence claim uses one artifact and supports one target. Evaluations remain separate entities. Neither a claim nor its similarity to another document constitutes verified evidence.</li>
+</ul>
+<p>The JSON validator enforces endpoint types, temporal metadata, cardinality, case boundaries, reviewer requirements and decision history. The supplied RDF and SHACL are portable profiles; this extension's check parses them and runs its operational invariants over JSON. It does not claim full SHACL-engine validation or a live RDF database. The JSON-LD context describes vocabulary terms; the graph-envelope JSON is not automatically an RDF serialization.</p>
+<h2 id="impact-query">Impact query<a class="palo-doc-anchor" href="#impact-query" aria-label="Link to Impact query">#</a></h2><figure class="palo-doc-code"><figcaption>sh code</figcaption><pre tabindex="0"><code class="language-sh">npm run impact:query
+npm run impact:query -- --case case-support
+npm run impact:query -- --graph examples/policy-impact/reviewed-dependency-graph.json --signal signal-demo-retention --at 2026-09-05T09:30:00Z --tenant tenant-fictional-demo</code></pre></figure><p>For an actual snapshot, supply the graph path, exact signal ID, time and tenant explicitly. Preserve the complete existing <code>palo-policywatcher-signal</code> object in the <code>ChangeSignal</code> node. Add exact policy-version identifiers and source-to-service mapping records; provider names, topical similarity and confidence scores are insufficient bindings.</p>
+<p>The query starts at accepted, current <code>AFFECTS_SERVICE</code> mappings, then follows reverse technical dependencies: <code>DEPENDS_ON</code>, <code>USES_SERVICE</code>, <code>USES_MODEL</code>, <code>CALLS_TOOL</code> and <code>READS</code>. It returns one witness path per reachable system, the relevant cases, control implementations, gates, existing decisions, applicability assessments and evidence to revisit. Provisional mappings are excluded and reported as incomplete coverage.</p>
+<p>The read-only profile accepts at most 10,000 nodes and 50,000 edges, with a 128-relationship traversal depth. Reaching the depth limit produces a warning. The tenant parameter checks snapshot consistency; a service exposing this function must bind it to authenticated tenant identity and enforce storage access separately.</p>
+<p>Results remain <code>review-required</code>. <code>unmapped</code>, <code>source-versions-unavailable</code>, <code>signal-unavailable-at-query-time</code>, <code>baseline-established</code> and <code>no-mapped-system-in-scope</code> describe distinct information states. None means compliant, approved, unaffected or safe to deploy. There is no automatic control rewrite, gate reopening, capability revocation or legal finding.</p>
+<h2 id="generate-and-verify">Generate and verify<a class="palo-doc-anchor" href="#generate-and-verify" aria-label="Link to Generate and verify">#</a></h2><figure class="palo-doc-code"><figcaption>sh code</figcaption><pre tabindex="0"><code class="language-sh">npm run stack:generate
+npm run stack:check
+npm run stack:test
+npm run validate
+npm run build</code></pre></figure><p>The generator derives the Explorer asset, RDF vocabulary, context, SHACL profile, ER diagram and extension manifest from the model. Generated files are checked for exactness. The example suite covers indirect dependencies, unrelated services, case scope, valid time and knowledge time, expired and proposed mappings, baselines, cycles, malformed graphs and preserved decision history.</p>
+<p>The separate operational runtime implements authenticated inventory import and a review workflow that writes canonical decisions. Organization-specific inventory sources, identity-provider configuration and deployment admission remain explicit integration work. PALO-AI production readiness remains governed by its existing production profile.</p>
+</article></div>
+      <aside class="palo-doc-next"><div><small>Prerequisite</small><strong>No specialist prerequisite stated</strong></div><div><small>Recommended next step</small><strong>Return to the Documentation Library</strong></div></aside>
+      <section class="palo-doc-feedback" aria-labelledby="feedback-title"><p class="palo-eyebrow">Privacy-first feedback</p><h2 id="feedback-title">Help improve this guide</h2><p>Your feedback stays in your browser until you explicitly copy it, download it, or open an email draft. Do not include secrets, personal data, credentials or production identifiers.</p><form data-doc-feedback><div class="palo-form-grid"><div class="palo-field"><label for="feedback-role">Your role</label><select id="feedback-role" name="role"><option>Executive / governance owner</option><option>Platform or security engineer</option><option>No-code / low-code builder</option><option>External reviewer</option></select></div><div class="palo-field"><label for="feedback-category">Category</label><select id="feedback-category" name="category"><option>Clarity</option><option>Technical accuracy</option><option>Missing guidance</option><option>Accessibility</option></select></div><div class="palo-field palo-field-full"><label for="feedback-message">Feedback</label><textarea id="feedback-message" name="message" maxlength="3000" required placeholder="Describe the non-sensitive improvement you recommend."></textarea></div><div class="palo-form-actions"><button class="palo-btn" type="button" data-feedback-copy>Copy feedback</button><button class="palo-btn palo-btn-secondary" type="button" data-feedback-download>Download JSON</button><button class="palo-btn palo-btn-secondary" type="button" data-feedback-email>Email draft</button></div></div><p class="palo-action-status" data-feedback-status role="status" aria-live="polite"></p></form></section>
+    </div>
+  </main>
+  <footer class="palo-footer" data-palo-authorship-container="true">
+<p class="palo-authorship-footer" data-palo-authorship="footer">PALO Framework: conceived, created and maintained by <a href="../PALO_Community.html#creator">Fabrizio Degni</a>.</p>
+<div class="palo-shell"><p>PALO public documentation. Developer preview boundaries apply.</p><div class="palo-footer-links"><a href="../PALO_AIGovernance.html">PALO-AI</a><a href="../governance-hub/">Governance Hub</a><a href="../PALO_AgenticCapabilityMatrix.html">Capability Matrix</a><a href="../PALO_AIProductionReadiness.html">Production Readiness</a><a href="../privacy-policy.html">Privacy</a></div></div></footer>
+</body></html>

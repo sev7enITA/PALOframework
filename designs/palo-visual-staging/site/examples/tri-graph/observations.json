@@ -1,0 +1,45 @@
+{
+  "caseId": "case-demo",
+  "currentState": "assessed",
+  "pendingEffect": "none",
+  "resource": "case-record",
+  "now": "2026-10-29T09:30:00Z",
+  "bindings": {
+    "knowledge": "sha256:c06cc1ff92fa590d075e9c7bb307d3634ee27d252bc70099c63e85713f624300",
+    "procedure": "sha256:52b1c60a3d711a25b6ceb4c71d5507786b1a601cf3ca276c605d863d8f35a4a2",
+    "vocabulary": "sha256:4950eb80a334eb12567671070fd13dd7dc5e687f7800fb0307ca35a756c3d62d"
+  },
+  "policyEpoch": 2,
+  "resourceVersion": "v7",
+  "budgetRemaining": 5,
+  "authority": {
+    "tenantId": "tenant-demo",
+    "caseId": "case-demo",
+    "subject": "agent-demo",
+    "purpose": "support-case",
+    "principal": "requester-demo",
+    "status": "active",
+    "expiresAt": "2026-10-29T10:00:00Z",
+    "epoch": 3,
+    "scopes": [
+      {
+        "operation": "update",
+        "resource": "case-record"
+      },
+      {
+        "operation": "reconcile",
+        "resource": "case-record"
+      }
+    ]
+  },
+  "ledger": {
+    "usedNonces": [],
+    "lastSequence": 11
+  },
+  "approval": {
+    "status": "approved",
+    "decisionDigest": "sha256:52a6d0e2a0a45d6a145d3413b99b4de7f706824d667f71fa9996b0c7e713a618",
+    "reviewer": "reviewer-demo",
+    "expiresAt": "2026-10-29T10:00:00Z"
+  }
+}

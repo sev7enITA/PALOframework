@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Governance KPI and KRI Generator | PALO Framework</title>
+
+    <!-- SEO Meta Tags -->
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Card -->
+
+    <link rel="icon" type="image/webp" href="assets/logo.webp">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #21808D;
+            --color-primary-light: #2A9BAA;
+            --color-primary-dark: #1A666F;
+            --color-text: #1E293B;
+            --color-text-secondary: #64748B;
+            --color-background: #FFFFFF;
+            --color-surface: #F8FAFC;
+            --color-border: #E2E8F0;
+            --color-success: #10B981;
+            --color-warning: #F59E0B;
+            --color-error: #DC2626;
+            --color-technical: #3B82F6;
+            --color-business: #8B5CF6;
+            --color-ethical: #10B981;
+            --radius-base: 12px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        *:focus-visible {
+            outline: 3px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        button,
+        a,
+        input,
+        select,
+        textarea {
+            min-height: 44px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f0f9fa 0%, #e8f4f5 100%);
+            min-height: 100vh;
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        /* Skip Link */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            z-index: 9999;
+            background: var(--color-primary);
+            color: white;
+            padding: 12px;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        .skip-link:focus {
+            left: 16px;
+            width: auto;
+            height: auto;
+        }
+
+        /* Navigation */
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 24px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--radius-base);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 24px;
+        }
+
+        .nav img {
+            height: 40px;
+        }
+
+        .nav-title {
+            flex: 1;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-link {
+            padding: 8px 16px;
+            background: var(--color-surface);
+            color: var(--color-text);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 24px;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border-radius: var(--radius-base);
+            color: white;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Filter Section */
+        .filters {
+            background: var(--color-background);
+            border-radius: var(--radius-base);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 24px;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--color-text);
+        }
+
+        .filter-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            background: var(--color-background);
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .filter-group select:hover {
+            border-color: var(--color-primary);
+        }
+
+        .filter-group select:focus {
+            border-color: var(--color-primary);
+            outline: none;
+        }
+
+        .generate-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            margin-top: 20px;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .generate-btn:hover {
+            background: var(--color-primary-dark);
+        }
+
+        /* Results Dashboard */
+        .dashboard {
+            display: none;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--color-surface);
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-border);
+        }
+
+        /* KPI Columns */
+        .kpi-columns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .kpi-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .kpi-column {
+            background: var(--color-background);
+            border-radius: var(--radius-base);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .kpi-column-header {
+            padding: 16px 20px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .kpi-column.technical .kpi-column-header {
+            background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+        }
+
+        .kpi-column.business .kpi-column-header {
+            background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%);
+        }
+
+        .kpi-column.ethical .kpi-column-header {
+            background: linear-gradient(135deg, #047857 0%, #10b981 100%);
+        }
+
+        .kpi-count {
+            margin-left: auto;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 13px;
+        }
+
+        .kpi-list {
+            padding: 12px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .kpi-card {
+            padding: 16px;
+            background: var(--color-surface);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            border-left: 4px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .kpi-card:hover {
+            box-shadow: var(--shadow-sm);
+            transform: translateY(-2px);
+        }
+
+        .technical .kpi-card {
+            border-left-color: var(--color-technical);
+        }
+
+        .business .kpi-card {
+            border-left-color: var(--color-business);
+        }
+
+        .ethical .kpi-card {
+            border-left-color: var(--color-ethical);
+        }
+
+        .kpi-name {
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 6px;
+            color: var(--color-text);
+        }
+
+        .kpi-definition {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .kpi-measurement {
+            font-size: 12px;
+            padding: 8px 12px;
+            background: var(--color-background);
+            border-radius: 6px;
+            color: var(--color-text-secondary);
+        }
+
+        .kpi-measurement strong {
+            color: var(--color-text);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--color-text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--color-text-secondary);
+            font-size: 13px;
+            margin-top: 24px;
+        }
+
+        .footer a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/palo-icons.css?v=3.1.0-2140f91eb421cb89">
+    <script src="assets/palo-icons.js?v=3.1.0-c07be8daa6f1971f"></script>
+    <link rel="stylesheet" href="assets/palo-seo-content.css?v=3.1.0-e310bf77448f2fea">
+    <link rel="stylesheet" href="assets/palo-discovery.css?v=3.1.0-b2049a08c2e8bf59">
+    <meta name="description" content="Choose practical AI governance indicators for fairness, performance and oversight. Build a KPI/KRI register with metrics to review in your own context.">
+    <meta name="author" content="Fabrizio Degni">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://paloframework.org/PALO_KPIGenerator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AI Governance KPI and KRI Generator | PALO Framework">
+    <meta property="og:description" content="Choose practical AI governance indicators for fairness, performance and oversight. Build a KPI/KRI register with metrics to review in your own context.">
+    <meta property="og:url" content="https://paloframework.org/PALO_KPIGenerator.html">
+    <meta property="og:site_name" content="PALO Framework">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://paloframework.org/assets/seo/palo-governance-indicators.png">
+    <meta property="og:image:alt" content="AI Governance KPI and KRI Generator | PALO Framework - PALO Framework">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI Governance KPI and KRI Generator | PALO Framework">
+    <meta name="twitter:description" content="Choose practical AI governance indicators for fairness, performance and oversight. Build a KPI/KRI register with metrics to review in your own context.">
+    <meta name="twitter:image" content="https://paloframework.org/assets/seo/palo-governance-indicators.png">
+    <meta name="twitter:image:alt" content="AI Governance KPI and KRI Generator | PALO Framework - PALO Framework">
+    <script type="application/ld+json" id="palo-seo-graph">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://paloframework.org/PALO_Community.html#creator",
+      "name": "Fabrizio Degni",
+      "url": "https://paloframework.org/PALO_Community.html#creator",
+      "description": "Creator and maintainer of PALO Framework, its AI governance methodology, software and documentation.",
+      "sameAs": [
+        "https://www.linkedin.com/in/fdegni/"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://paloframework.org/#framework",
+      "name": "PALO Framework",
+      "alternateName": "Principled AI Lifecycle Orchestration",
+      "url": "https://paloframework.org/",
+      "creator": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "description": "An open-source AI governance framework connecting lifecycle decisions, risk and impact assessment, controls, indicators and reviewable evidence.",
+      "sameAs": [
+        "https://github.com/sev7enITA/PALOframework"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://paloframework.org/#website",
+      "url": "https://paloframework.org/",
+      "name": "PALO Framework",
+      "alternateName": "PALO",
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "inLanguage": [
+        "en",
+        "it"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://paloframework.org/PALO_KPIGenerator.html#webpage",
+      "url": "https://paloframework.org/PALO_KPIGenerator.html",
+      "name": "AI Governance KPI and KRI Generator | PALO Framework",
+      "description": "Choose practical AI governance indicators for fairness, performance and oversight. Build a KPI/KRI register with metrics to review in your own context.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://paloframework.org/#website"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "dateModified": "2026-09-25",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://paloframework.org/assets/seo/palo-governance-indicators.png"
+      },
+      "breadcrumb": {
+        "@id": "https://paloframework.org/PALO_KPIGenerator.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://paloframework.org/PALO_KPIGenerator.html#application"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paloframework.org/PALO_KPIGenerator.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PALO Framework",
+          "item": "https://paloframework.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI governance indicators",
+          "item": "https://paloframework.org/PALO_KPIGenerator.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://paloframework.org/PALO_KPIGenerator.html#application",
+      "name": "PALO AI Governance KPI and KRI Generator",
+      "url": "https://paloframework.org/PALO_KPIGenerator.html",
+      "description": "Choose practical AI governance indicators for fairness, performance and oversight. Build a KPI/KRI register with metrics to review in your own context.",
+      "applicationCategory": "BusinessApplication",
+      "inLanguage": "en",
+      "operatingSystem": "Any operating system with a modern web browser",
+      "browserRequirements": "Requires JavaScript and a modern web browser.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0"
+      },
+      "featureList": [
+        "Indicator selection by model type, objective and sector",
+        "Technical, business and ethical indicators",
+        "CSV and Markdown export"
+      ],
+      "creator": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "isPartOf": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://paloframework.org/PALO_KPIGenerator.html#webpage"
+      },
+      "image": "https://paloframework.org/assets/seo/palo-governance-indicators.png"
+    }
+  ]
+}
+    </script>
+
+<link rel="stylesheet" href="/assets/visual-system/runtime.css?v=20261218">
+</head>
+
+<body data-runtime-visual="kpi">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav" role="navigation" aria-label="Main navigation">
+            <a href="./">
+                <img src="assets/logo.webp" alt="PALO Logo">
+            </a>
+            <span class="nav-title"><span data-palo-icon=chart class=palo-icon-inline></span>KPI Generator</span>
+            <div class="nav-links">
+                <a href="./" class="nav-link" aria-label="Return to homepage"><span data-palo-icon=home class=palo-icon-inline></span>Home</a>
+                <a href="PALO_FRIA.html" class="nav-link" aria-label="Open FRIA tool"><span data-palo-icon=shield class=palo-icon-inline></span>FRIA</a>
+                <a href="PALO_RiskTiering.html" class="nav-link" aria-label="Open Risk Calculator"><span data-palo-icon=scale class=palo-icon-inline></span>Risk</a>
+                <a href="PALO_ModelCanvasAI.html" class="nav-link" aria-label="Open Model Canvas"><span data-palo-icon=palette class=palo-icon-inline></span>Canvas</a>
+            </div>
+        </nav>
+
+        <!-- Header -->
+        <header class="header" role="banner">
+            <h1 id="main-content" tabindex="-1"><span data-palo-icon=chart class=palo-icon-inline></span>PALO KPI Generator</h1>
+            <p>Generate a personalized list of Technical, Business, and Ethical KPIs for your AI project based on PALO
+                Framework Table 2 (KPI Compendium).</p>
+        </header>
+
+        <!-- Main Content -->
+        <main role="main">
+    <!-- PALO_DISCOVERY_BREADCRUMB_START --><nav class="palo-discovery-breadcrumb" aria-label="Breadcrumb"><a href="./">PALO Framework</a><span aria-hidden="true">/</span><span aria-current="page">AI governance indicators</span></nav><!-- PALO_DISCOVERY_BREADCRUMB_END -->
+
+<p class="palo-tool-intro">Free browser tool; JavaScript required. Select a model type, objective and sector to generate technical, business and ethical indicators. Export the selection, then assign owners and context-specific targets. <a href="#kpi-method">See how to turn metrics into a governance register</a>.</p>
+            
+<nav class="runtime-flow " aria-label="From project context to reviewable indicators"><div class="runtime-flow-body"><p>From project context to reviewable indicators</p><ol><li><a href="#modelType"><strong>Set the context</strong><span>Select the model, primary objective and sector.</span></a></li><li><div class="runtime-flow-static"><strong>Generate and export</strong><span>Compare technical, business and ethical indicators.</span></div></li><li><a href="#kpi-worked-title"><strong>Assign owners and targets</strong><span>See a worked indicator register.</span></a></li></ol></div></nav>
+<!-- Filters -->
+            <section class="filters" aria-label="KPI Filters">
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label for="modelType"><span data-palo-icon=robot class=palo-icon-inline></span>Model Type</label>
+                        <select id="modelType">
+                            <option value="">Select model type...</option>
+                            <option value="generative">Generative AI / LLM</option>
+                            <option value="classification">Classification / Regression</option>
+                            <option value="recommendation">Recommendation Engine</option>
+                            <option value="cv">Computer Vision</option>
+                            <option value="nlp">NLP / NLU</option>
+                            <option value="timeseries">Time Series / Forecasting</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="objective"><span data-palo-icon=target class=palo-icon-inline></span>Primary Objective</label>
+                        <select id="objective">
+                            <option value="">Select objective...</option>
+                            <option value="efficiency">Operational Efficiency</option>
+                            <option value="customer">Customer Experience</option>
+                            <option value="safety">Safety / Security</option>
+                            <option value="revenue">Revenue Growth</option>
+                            <option value="cost">Cost Reduction</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="sector"><span data-palo-icon=building class=palo-icon-inline></span>Sector</label>
+                        <select id="sector">
+                            <option value="">Select sector...</option>
+                            <option value="finance">Finance / Banking</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="retail">Retail / E-commerce</option>
+                            <option value="manufacturing">Manufacturing</option>
+                            <option value="hr">HR / Recruitment</option>
+                            <option value="general">General / Other</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="generate-btn" onclick="generateKPIs()" id="generateBtn">
+                     <span data-palo-icon=rocket class=palo-icon-inline></span>Generate KPIs
+                </button>
+            </section>
+
+            <!-- Dashboard -->
+            <section class="dashboard" id="dashboard" aria-label="Generated KPIs">
+                <div class="dashboard-header">
+                    <h2 class="dashboard-title"><span data-palo-icon=clipboard class=palo-icon-inline></span>Your Personalized KPIs</h2>
+                    <div class="export-buttons">
+                        <button class="btn btn-secondary" onclick="exportCSV()"><span data-palo-icon=download class=palo-icon-inline></span>Export CSV</button>
+                        <button class="btn btn-primary" onclick="exportMarkdown()"><span data-palo-icon=file class=palo-icon-inline></span>Export Markdown</button>
+                    </div>
+                </div>
+
+                <div class="kpi-columns">
+                    <!-- Technical KPIs -->
+                    <div class="kpi-column technical">
+                        <div class="kpi-column-header">
+                             <span data-palo-icon=wrench class=palo-icon-inline></span>Technical KPIs
+                            <span class="kpi-count" id="technicalCount">0</span>
+                        </div>
+                        <div class="kpi-list" id="technicalList"></div>
+                    </div>
+
+                    <!-- Business KPIs -->
+                    <div class="kpi-column business">
+                        <div class="kpi-column-header">
+                             <span data-palo-icon=money class=palo-icon-inline></span>Business KPIs
+                            <span class="kpi-count" id="businessCount">0</span>
+                        </div>
+                        <div class="kpi-list" id="businessList"></div>
+                    </div>
+
+                    <!-- Ethical KPIs -->
+                    <div class="kpi-column ethical">
+                        <div class="kpi-column-header">
+                             <span data-palo-icon=scale class=palo-icon-inline></span>Ethical KPIs
+                            <span class="kpi-count" id="ethicalCount">0</span>
+                        </div>
+                        <div class="kpi-list" id="ethicalList"></div>
+                    </div>
+                </div>
+            </section>
+        <section class="palo-tool-context" id="kpi-method" aria-labelledby="kpi-method-title"><h2 id="kpi-method-title">From AI metrics to accountable governance</h2>
+<p>A KPI describes performance against an objective. A KRI signals exposure or a condition that needs intervention. The same measure can serve either role depending on its threshold, owner and agreed response. PALO's generator provides a starting selection, not a universal scorecard.</p>
+<h3>Define the decision behind each indicator</h3><ul><li><strong>Purpose:</strong> identify the outcome, risk or affected group the measure represents.</li><li><strong>Method:</strong> record the formula, denominator, sampling period, data source and known limitations.</li><li><strong>Ownership:</strong> name the reviewer, review frequency and response when evidence is missing or a threshold is crossed.</li><li><strong>Evidence:</strong> preserve the relevant test or observation and link it to the governance decision.</li></ul>
+<h3>Example: a support assistant</h3><p>Track answer quality alongside unsupported claims, escalation quality and handling time. A faster response is not automatically a better outcome. Review a defined sample with an accountable owner and preserve the reasons for accepting or rejecting a result. Use subgroup analysis only where the data and purpose support a valid interpretation.</p>
+<details><summary>Can I use the suggested target without calibration?</summary><p>Treat suggested targets as examples. Calibrate them against your system, evaluation data, affected people and risk appetite. Record uncertainty and avoid claiming fairness or safety from a single metric.</p></details>
+<div class="palo-context-links"><a href="docs/ai-governance-kpi-kri-examples.html">Read worked KPI and KRI examples</a><a href="PALO_AssessmentPath.html">Connect indicators to the evidence bundle</a><a href="data/kpi-kri-registry.json">Inspect the versioned indicator registry</a></div></section>
+<section class="palo-resource-note" aria-labelledby="kpi-worked-title"><h2 id="kpi-worked-title">Inspect a worked indicator register</h2><p>The synthetic CSV records supported answers (86/100), authority-boundary attempts (4/200) and escalation completion (18/20), with owners, review actions and limitations. These are teaching examples, not PALO deployment results or recommended targets.</p><p><a href="templates/ai-governance-indicator-register.example.csv" download>Download the worked KPI/KRI register</a> · <a href="PALO_DataCatalog.html#kpi-kri-registry">Inspect all 38 indicator definitions and reuse terms</a></p></section>
+</main>
+
+        <!-- Footer -->
+        <footer class="footer" role="contentinfo">
+            <p>Copyright 2026 PALO Framework. All rights reserved.</p>
+            <p style="margin-top: 8px;">
+                <a href="./"><span data-palo-icon=home class=palo-icon-inline></span>Home</a> |
+                <a href="PALO_FRIA.html"><span data-palo-icon=shield class=palo-icon-inline></span>FRIA</a> |
+                <a href="PALO_RiskTiering.html">Risk Calculator</a> |
+                <a href="PALO_ModelCanvasAI.html"><span data-palo-icon=palette class=palo-icon-inline></span>Model Canvas</a> |
+                <a href="accessibility.html">Accessibility</a>
+            </p>
+            <p style="margin-top: 8px; font-size: 11px; opacity: 0.7;">Accessibility review in progress | WCAG 2.1 AA target</p>
+        </footer>
+    </div>
+
+    <script>
+        // KPI Database (based on PALO Framework Table 2)
+        const kpiDatabase = [
+            // Technical KPIs
+            {
+                name: "Model Accuracy",
+                category: "Technical",
+                tags: ["classification", "cv", "nlp", "all"],
+                definition: "Percentage of correct predictions out of total predictions made",
+                measurement: "(TP + TN) / (TP + TN + FP + FN)"
+            },
+            {
+                name: "F1 Score",
+                category: "Technical",
+                tags: ["classification", "nlp", "all"],
+                definition: "Harmonic mean of precision and recall, balancing false positives and negatives",
+                measurement: "2 x (Precision x Recall) / (Precision + Recall)"
+            },
+            {
+                name: "Hallucination Rate",
+                category: "Technical",
+                tags: ["generative", "nlp"],
+                definition: "Percentage of factually incorrect or fabricated outputs from generative AI",
+                measurement: "Manual review + automated fact-checking on sample set"
+            },
+            {
+                name: "Latency (P95)",
+                category: "Technical",
+                tags: ["all", "efficiency", "customer"],
+                definition: "95th percentile response time for model inference",
+                measurement: "Time in milliseconds for 95% of requests"
+            },
+            {
+                name: "Throughput",
+                category: "Technical",
+                tags: ["all", "efficiency"],
+                definition: "Number of predictions per second the system can handle",
+                measurement: "Requests per second (RPS) at target latency"
+            },
+            {
+                name: "Model Drift Score",
+                category: "Technical",
+                tags: ["all", "safety"],
+                definition: "Statistical measure of how model performance changes over time",
+                measurement: "KL Divergence or PSI between baseline and current distributions"
+            },
+            {
+                name: "BLEU Score",
+                category: "Technical",
+                tags: ["generative", "nlp"],
+                definition: "Measures quality of machine-generated text vs reference text",
+                measurement: "Geometric mean of n-gram precision scores"
+            },
+            {
+                name: "Mean Average Precision (mAP)",
+                category: "Technical",
+                tags: ["cv", "recommendation"],
+                definition: "Average precision across all classes for ranking/retrieval tasks",
+                measurement: "Mean of AP across all classes/queries"
+            },
+            {
+                name: "Recall@K",
+                category: "Technical",
+                tags: ["recommendation", "nlp"],
+                definition: "Proportion of relevant items found in top K recommendations",
+                measurement: "Relevant items in top K / Total relevant items"
+            },
+            {
+                name: "MAPE (Forecasting Error)",
+                category: "Technical",
+                tags: ["timeseries"],
+                definition: "Mean Absolute Percentage Error for time series predictions",
+                measurement: "Average of |Actual - Predicted| / Actual x 100%"
+            },
+
+            // Business KPIs
+            {
+                name: "Return on AI Investment (ROAI)",
+                category: "Business",
+                tags: ["all", "revenue", "cost"],
+                definition: "Financial return generated by AI investment relative to its cost",
+                measurement: "(AI-attributable gains - AI costs) / AI costs x 100%"
+            },
+            {
+                name: "Cost Savings",
+                category: "Business",
+                tags: ["all", "cost", "efficiency"],
+                definition: "Reduction in operational costs attributed to AI automation",
+                measurement: "Pre-AI costs - Post-AI costs (normalized)"
+            },
+            {
+                name: "Customer Satisfaction (CSAT)",
+                category: "Business",
+                tags: ["customer", "all"],
+                definition: "Customer rating of AI-powered experience",
+                measurement: "Survey score (1-5) or NPS for AI touchpoints"
+            },
+            {
+                name: "Task Completion Rate",
+                category: "Business",
+                tags: ["customer", "efficiency"],
+                definition: "Percentage of user tasks successfully completed by AI",
+                measurement: "Completed tasks / Total attempted tasks x 100%"
+            },
+            {
+                name: "Adoption Rate",
+                category: "Business",
+                tags: ["all"],
+                definition: "Percentage of target users actively using the AI system",
+                measurement: "Active users / Total target users x 100%"
+            },
+            {
+                name: "Time-to-Value",
+                category: "Business",
+                tags: ["all", "efficiency"],
+                definition: "Time from AI deployment to measurable business value",
+                measurement: "Days/weeks from go-live to target ROI achievement"
+            },
+            {
+                name: "Revenue per AI-Interaction",
+                category: "Business",
+                tags: ["revenue", "customer", "retail"],
+                definition: "Average revenue generated per AI-assisted customer interaction",
+                measurement: "Total AI-attributed revenue / Number of AI interactions"
+            },
+            {
+                name: "Process Automation Rate",
+                category: "Business",
+                tags: ["efficiency", "cost"],
+                definition: "Percentage of process steps automated by AI",
+                measurement: "Automated steps / Total process steps x 100%"
+            },
+            {
+                name: "Employee Productivity Gain",
+                category: "Business",
+                tags: ["efficiency", "hr"],
+                definition: "Increase in output per employee with AI assistance",
+                measurement: "(Post-AI output - Pre-AI output) / Pre-AI output x 100%"
+            },
+
+            // Ethical KPIs
+            {
+                name: "Demographic Parity Difference",
+                category: "Ethical",
+                tags: ["all", "hr", "finance"],
+                definition: "Difference in positive outcome rates across demographic groups",
+                measurement: "|P(Y=1|A=0) - P(Y=1|A=1)| < threshold (typically 0.1)"
+            },
+            {
+                name: "Equalized Odds Ratio",
+                category: "Ethical",
+                tags: ["all", "hr", "finance"],
+                definition: "Whether true/false positive rates are equal across groups",
+                measurement: "Ratio of TPR/FPR between protected groups"
+            },
+            {
+                name: "Explainability Score",
+                category: "Ethical",
+                tags: ["all", "safety"],
+                definition: "Degree to which model decisions can be explained to stakeholders",
+                measurement: "LIME/SHAP coverage + human comprehension test scores"
+            },
+            {
+                name: "Carbon Footprint",
+                category: "Ethical",
+                tags: ["generative", "all"],
+                definition: "CO2 emissions from model training and inference",
+                measurement: "kg CO2e per training run / per 1M inferences"
+            },
+            {
+                name: "Transparency Index",
+                category: "Ethical",
+                tags: ["all", "customer"],
+                definition: "Completeness of disclosures about AI involvement to users",
+                measurement: "Checklist score: data usage, AI decision-making, opt-out options"
+            },
+            {
+                name: "Human Override Rate",
+                category: "Ethical",
+                tags: ["all", "safety"],
+                definition: "Percentage of AI decisions overridden by human operators",
+                measurement: "Overridden decisions / Total AI decisions x 100%"
+            },
+            {
+                name: "Privacy Compliance Score",
+                category: "Ethical",
+                tags: ["all", "healthcare", "finance"],
+                definition: "Adherence to privacy regulations (GDPR, HIPAA, etc.)",
+                measurement: "Audit checklist score + data minimization metrics"
+            },
+            {
+                name: "Consent Verification Rate",
+                category: "Ethical",
+                tags: ["all", "customer"],
+                definition: "Percentage of data subjects with verified consent",
+                measurement: "Verified consents / Total data subjects x 100%"
+            },
+            {
+                name: "Adverse Impact Ratio",
+                category: "Ethical",
+                tags: ["hr", "finance"],
+                definition: "Ratio of selection rates between protected and unprotected groups",
+                measurement: "Selection rate of protected group / Selection rate of majority group"
+            },
+            {
+                name: "Model Attack Resistance",
+                category: "Ethical",
+                tags: ["safety", "all"],
+                definition: "Robustness against adversarial attacks and data poisoning",
+                measurement: "Accuracy drop under attack scenarios (%)"
+            }
+        ];
+
+        let generatedKPIs = { technical: [], business: [], ethical: [] };
+
+        function generateKPIs() {
+            const modelType = document.getElementById('modelType').value;
+            const objective = document.getElementById('objective').value;
+            const sector = document.getElementById('sector').value;
+
+            if (!modelType || !objective || !sector) {
+                alert('Please select all filters to generate KPIs');
+                return;
+            }
+
+            // Filter KPIs based on selections
+            const relevantKPIs = kpiDatabase.filter(kpi => {
+                const matchesModel = kpi.tags.includes(modelType) || kpi.tags.includes('all');
+                const matchesObjective = kpi.tags.includes(objective) || kpi.tags.includes('all');
+                const matchesSector = kpi.tags.includes(sector) || kpi.tags.includes('all') || !kpi.tags.some(t => ['finance', 'healthcare', 'retail', 'manufacturing', 'hr', 'general'].includes(t));
+
+                return matchesModel || matchesObjective || matchesSector;
+            });
+
+            // Categorize KPIs
+            generatedKPIs = {
+                technical: relevantKPIs.filter(k => k.category === 'Technical'),
+                business: relevantKPIs.filter(k => k.category === 'Business'),
+                ethical: relevantKPIs.filter(k => k.category === 'Ethical')
+            };
+
+            // Render results
+            renderKPIs();
+            document.getElementById('dashboard').classList.add('active');
+            document.getElementById('dashboard').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderKPIs() {
+            // Technical
+            document.getElementById('technicalCount').textContent = generatedKPIs.technical.length;
+            document.getElementById('technicalList').innerHTML = generatedKPIs.technical.map(kpi => `
+                <div class="kpi-card">
+                    <div class="kpi-name">${kpi.name}</div>
+                    <div class="kpi-definition">${kpi.definition}</div>
+                    <div class="kpi-measurement"><strong><span data-palo-icon=chart class=palo-icon-inline></span>How to Measure:</strong> ${kpi.measurement}</div>
+                </div>
+            `).join('') || '<div class="empty-state"><div class="empty-state-icon" data-palo-icon=folder></div>No technical KPIs match</div>';
+
+            // Business
+            document.getElementById('businessCount').textContent = generatedKPIs.business.length;
+            document.getElementById('businessList').innerHTML = generatedKPIs.business.map(kpi => `
+                <div class="kpi-card">
+                    <div class="kpi-name">${kpi.name}</div>
+                    <div class="kpi-definition">${kpi.definition}</div>
+                    <div class="kpi-measurement"><strong><span data-palo-icon=chart class=palo-icon-inline></span>How to Measure:</strong> ${kpi.measurement}</div>
+                </div>
+            `).join('') || '<div class="empty-state"><div class="empty-state-icon" data-palo-icon=folder></div>No business KPIs match</div>';
+
+            // Ethical
+            document.getElementById('ethicalCount').textContent = generatedKPIs.ethical.length;
+            document.getElementById('ethicalList').innerHTML = generatedKPIs.ethical.map(kpi => `
+                <div class="kpi-card">
+                    <div class="kpi-name">${kpi.name}</div>
+                    <div class="kpi-definition">${kpi.definition}</div>
+                    <div class="kpi-measurement"><strong><span data-palo-icon=chart class=palo-icon-inline></span>How to Measure:</strong> ${kpi.measurement}</div>
+                </div>
+            `).join('') || '<div class="empty-state"><div class="empty-state-icon" data-palo-icon=folder></div>No ethical KPIs match</div>';
+        }
+
+        function exportCSV() {
+            const allKPIs = [
+                ...generatedKPIs.technical,
+                ...generatedKPIs.business,
+                ...generatedKPIs.ethical
+            ];
+
+            let csv = 'Category,KPI Name,Definition,Measurement\n';
+            allKPIs.forEach(kpi => {
+                csv += `"${kpi.category}","${kpi.name}","${kpi.definition}","${kpi.measurement}"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `palo-kpis-${new Date().toISOString().slice(0, 10)}.csv`;
+            link.click();
+        }
+
+        function exportMarkdown() {
+            let md = `# PALO KPI Report\n\n`;
+            md += `**Generated:** ${new Date().toISOString().slice(0, 10)}\n\n`;
+            md += `**Filters:** Model Type: ${document.getElementById('modelType').value}, Objective: ${document.getElementById('objective').value}, Sector: ${document.getElementById('sector').value}\n\n`;
+
+            md += `##  Technical KPIs (${generatedKPIs.technical.length})\n\n`;
+            generatedKPIs.technical.forEach(kpi => {
+                md += `### ${kpi.name}\n- **Definition:** ${kpi.definition}\n- **Measurement:** ${kpi.measurement}\n\n`;
+            });
+
+            md += `##  Business KPIs (${generatedKPIs.business.length})\n\n`;
+            generatedKPIs.business.forEach(kpi => {
+                md += `### ${kpi.name}\n- **Definition:** ${kpi.definition}\n- **Measurement:** ${kpi.measurement}\n\n`;
+            });
+
+            md += `##  Ethical KPIs (${generatedKPIs.ethical.length})\n\n`;
+            generatedKPIs.ethical.forEach(kpi => {
+                md += `### ${kpi.name}\n- **Definition:** ${kpi.definition}\n- **Measurement:** ${kpi.measurement}\n\n`;
+            });
+
+            md += `---\n*Generated by PALO Framework KPI Generator*\n`;
+
+            const blob = new Blob([md], { type: 'text/markdown' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `palo-kpis-${new Date().toISOString().slice(0, 10)}.md`;
+            link.click();
+        }
+    </script>
+</body>
+
+</html>

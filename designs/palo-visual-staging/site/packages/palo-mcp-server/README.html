@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PALO MCP services | PALO Documentation</title>
+  <link rel="icon" type="image/webp" href="../../assets/logo.webp">
+  <link rel="stylesheet" href="../../assets/palo-icons.css?v=3.1.0-2140f91eb421cb89">
+  <link rel="stylesheet" href="../../assets/palo-v21.css?v=3.1.0-dffc45de998d7015">
+  <link rel="stylesheet" href="../../assets/palo-docs.css?v=3.1.0-ddd04330b05868ab">
+  <script src="../../assets/palo-icons.js?v=3.1.0-c07be8daa6f1971f" defer></script>
+  <script src="../../assets/palo-v21.js?v=3.1.0-46dec1ba310fa4e3" defer></script>
+  <script src="../../assets/palo-docs.js?v=3.1.0-ab530e5da828995e" defer></script>
+    <link rel="stylesheet" href="../../assets/palo-authorship.css?v=3.1.0-5d2afd7a8195555d" data-palo-authorship-style="true">
+    <meta name="description" content="Distinguish PALO's canonical-only Knowledge Reader from its operational developer-preview MCP server, including setup and trust boundaries.">
+    <meta name="author" content="Fabrizio Degni">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://paloframework.org/packages/palo-mcp-server/README.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="PALO MCP services | PALO Documentation">
+    <meta property="og:description" content="Distinguish PALO's canonical-only Knowledge Reader from its operational developer-preview MCP server, including setup and trust boundaries.">
+    <meta property="og:url" content="https://paloframework.org/packages/palo-mcp-server/README.html">
+    <meta property="og:site_name" content="PALO Framework">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta property="og:image:alt" content="PALO MCP services | PALO Documentation - PALO Framework">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PALO MCP services | PALO Documentation">
+    <meta name="twitter:description" content="Distinguish PALO's canonical-only Knowledge Reader from its operational developer-preview MCP server, including setup and trust boundaries.">
+    <meta name="twitter:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta name="twitter:image:alt" content="PALO MCP services | PALO Documentation - PALO Framework">
+    <script type="application/ld+json" id="palo-seo-graph">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://paloframework.org/PALO_Community.html#creator",
+      "name": "Fabrizio Degni",
+      "url": "https://paloframework.org/PALO_Community.html#creator",
+      "description": "Creator and maintainer of PALO Framework, its AI governance methodology, software and documentation.",
+      "sameAs": [
+        "https://www.linkedin.com/in/fdegni/"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://paloframework.org/#framework",
+      "name": "PALO Framework",
+      "alternateName": "Principled AI Lifecycle Orchestration",
+      "url": "https://paloframework.org/",
+      "creator": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "description": "An open-source AI governance framework connecting lifecycle decisions, risk and impact assessment, controls, indicators and reviewable evidence.",
+      "sameAs": [
+        "https://github.com/sev7enITA/PALOframework"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://paloframework.org/#website",
+      "url": "https://paloframework.org/",
+      "name": "PALO Framework",
+      "alternateName": "PALO",
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "inLanguage": [
+        "en",
+        "it"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://paloframework.org/packages/palo-mcp-server/README.html#webpage",
+      "url": "https://paloframework.org/packages/palo-mcp-server/README.html",
+      "name": "PALO MCP services | PALO Documentation",
+      "description": "Distinguish PALO's canonical-only Knowledge Reader from its operational developer-preview MCP server, including setup and trust boundaries.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://paloframework.org/#website"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "dateModified": "2026-09-23",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://paloframework.org/assets/seo/palo-governance.png"
+      },
+      "breadcrumb": {
+        "@id": "https://paloframework.org/packages/palo-mcp-server/README.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://paloframework.org/packages/palo-mcp-server/README.html#article",
+      "headline": "PALO MCP services",
+      "description": "Distinguish PALO's canonical-only Knowledge Reader from its operational developer-preview MCP server, including setup and trust boundaries.",
+      "inLanguage": "en",
+      "dateModified": "2026-09-23",
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://paloframework.org/packages/palo-mcp-server/README.html#webpage"
+      },
+      "image": "https://paloframework.org/assets/seo/palo-governance.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paloframework.org/packages/palo-mcp-server/README.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PALO Framework",
+          "item": "https://paloframework.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Documentation Library",
+          "item": "https://paloframework.org/PALO_DocumentationLibrary.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "PALO MCP services",
+          "item": "https://paloframework.org/packages/palo-mcp-server/README.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+<link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+</head>
+<body class="palo-v21 palo-doc-page" data-doc-source="packages/palo-mcp-server/README.md" data-palo-visual="reference">
+  <a class="palo-skip-link" href="#main-content">Skip to main content</a>
+  <header class="palo-site-header"><div class="palo-shell palo-header-inner">
+    <a class="palo-brand" href="../../"><img src="../../assets/logo.webp" alt="PALO">PALO FRAMEWORK</a>
+    <button class="palo-menu-toggle" type="button" data-palo-menu-toggle aria-expanded="false" aria-controls="palo-primary-nav" aria-label="Open navigation"><span data-palo-icon="menu" aria-hidden="true"></span></button>
+    <nav class="palo-nav" id="palo-primary-nav" aria-label="Primary navigation"><a href="../../designs/theory-to-practice-infographic/">Start</a><a href="../../PALO_AIGovernance.html">Agentic Governance</a><a href="../../governance-hub/">Governance Hub</a><a href="../../#guided-journeys">Tools</a><a href="../../PALO_DocumentationLibrary.html" aria-current="page">Documentation</a><a href="../../PALO_AIProductionReadiness.html">Readiness</a></nav>
+  </div></header>
+  <main id="main-content" class="palo-doc-main">
+    <div class="palo-shell">
+      <nav class="palo-doc-breadcrumb" aria-label="Breadcrumb"><a href="../../">PALO Framework</a><span aria-hidden="true">/</span><a href="../../PALO_DocumentationLibrary.html">Documentation Library</a><span aria-hidden="true">/</span><span aria-current="page">PALO MCP services</span></nav>
+      <header class="palo-doc-hero pvr-intro"><p class="palo-eyebrow">Start and adoption | Public documentation</p><h1 class="pvr-title">PALO MCP services</h1><p class="palo-lead">Distinguish PALO&#039;s canonical-only Knowledge Reader from its operational developer-preview MCP server, including setup and trust boundaries.</p><p class="palo-small">By <a href="../../PALO_Community.html#creator">Fabrizio Degni</a> | <time datetime="2026-09-23">2026-09-23</time></p><details class="pvr-document-details"><summary>Page details and sharing</summary><div class="palo-doc-facts"><span><small>Level</small><strong>reference</strong></span><span><small>Audience</small><strong>technical | builder</strong></span><span><small>Product</small><strong>PALO Core</strong></span><span><small>Status</small><strong>Current Guidance</strong></span><span><small>Lifecycle</small><strong>Current</strong></span><span><small>Read</small><strong>9 min</strong></span></div><p class="palo-doc-source">Published HTML view | Source: <code>packages/palo-mcp-server/README.md</code></p><div class="palo-actions"><button class="palo-btn" type="button" data-doc-copy-link>Copy link</button><button class="palo-btn palo-btn-secondary" type="button" data-doc-share>Share page</button><button class="palo-btn palo-btn-secondary" type="button" data-doc-print>Print</button></div><p class="palo-action-status" data-doc-action-status role="status" aria-live="polite"></p></details></header>
+      <details class="palo-doc-mobile-toc"><summary>On this page</summary><ol><li class="depth-2"><a href="#operational-palo-ai-reference-server---developer-preview">Operational PALO-AI reference server - Developer Preview</a></li><li class="depth-2"><a href="#safety-notice">Safety notice</a></li><li class="depth-2"><a href="#v27-data-assurance-evolution">v2.7 data assurance evolution</a></li><li class="depth-2"><a href="#v26-identity-and-durability-baseline">v2.6 identity and durability baseline</a></li><li class="depth-2"><a href="#mcp-2026-and-oidc-resource-server-mode">MCP 2026 and OIDC resource-server mode</a></li><li class="depth-2"><a href="#full-cycle-reference-demo">Full-cycle reference demo</a></li><li class="depth-2"><a href="#vendor-neutral-enforcement-providers">Vendor-neutral enforcement providers</a></li><li class="depth-2"><a href="#local-validation">Local validation</a></li></ol></details>
+      <div class="palo-doc-layout"><aside class="palo-doc-sidebar" aria-label="On this page"><strong>On this page</strong><ol><li class="depth-2"><a href="#operational-palo-ai-reference-server---developer-preview">Operational PALO-AI reference server - Developer Preview</a></li><li class="depth-2"><a href="#safety-notice">Safety notice</a></li><li class="depth-2"><a href="#v27-data-assurance-evolution">v2.7 data assurance evolution</a></li><li class="depth-2"><a href="#v26-identity-and-durability-baseline">v2.6 identity and durability baseline</a></li><li class="depth-2"><a href="#mcp-2026-and-oidc-resource-server-mode">MCP 2026 and OIDC resource-server mode</a></li><li class="depth-2"><a href="#full-cycle-reference-demo">Full-cycle reference demo</a></li><li class="depth-2"><a href="#vendor-neutral-enforcement-providers">Vendor-neutral enforcement providers</a></li><li class="depth-2"><a href="#local-validation">Local validation</a></li></ol></aside><article class="palo-doc-content"><span id="palo-mcp-services" class="palo-doc-heading-anchor" aria-hidden="true"></span><p>This directory now contains two deliberately different boundaries:</p>
+<ul>
+<li><code>reader-http.js</code> + <code>reader-server.js</code>: dedicated PALO Knowledge Reader v1.0.0, stateless and canonical-only, admitted as a production candidate with deployment-specific live qualification pending;</li>
+<li><code>http.js</code> + <code>server.js</code> + <code>core.js</code>: operational PALO-AI v2.7 reference runtime, still a non-production developer preview.</li>
+</ul>
+<p>The Reader final image does not copy <code>core.js</code>, the curation-capable knowledge class, SQLite, OPA, operational schemas or target credentials. It verifies <code>data/knowledge-reader-release.json</code> before listening, registers exactly six read-only tools and rejects production startup without OIDC and the strict transport boundary. See <a href="../../docs/palo-knowledge-reader-production.html">PALO Knowledge Reader: production profile</a>.</p>
+<h2 id="operational-palo-ai-reference-server---developer-preview">Operational PALO-AI reference server - Developer Preview<a class="palo-doc-anchor" href="#operational-palo-ai-reference-server---developer-preview" aria-label="Link to Operational PALO-AI reference server - Developer Preview">#</a></h2><p>The unreleased <a href="../../docs/palo-swarm-distributed-execution.html">swarm execution extension</a> provides five MCP tools for mandate registration, status, member admission, revocation and cancellation. An opt-in dispatcher coordinates remote workers with expiring leases and single-use starts. Cancellation needs a supporting connector and an authoritative observer. Run <code>npm run test:swarm</code> and <code>npm run demo:swarm:distributed</code> from the repository root; production admission remains denied.</p>
+<p>This package is the non-production reference implementation shipped with PALO-AI v2.7. It uses the split MCP TypeScript SDK 2.0 over stdio and Streamable HTTP, serving the stateless 2026-07-28 protocol and a 2025-era compatibility path from the same tool factory. Remote MCP supports OIDC/JWKS with issuer, audience, expiry, algorithm and scope validation, or an explicit shared-token development mode. The runtime demonstrates data-governed Action Claim 1.4, Data Fitness Decisions, signed Data Disclosure Contracts and Receipts, external context evidence, continuous invalidation, an AI System &amp; Agent Registry, Effect Contract 1.1, one-time capabilities, trusted in-process executors, authoritative outcome verification, evidence signatures, incidents and a hash-chained SQLite ledger. Action Claim 1.1/1.2/1.3 and HMAC Evidence Envelope 1.0 remain supported for compatibility.</p>
+<p>PALO platform v3.1.0 also exposes twelve applicability-aware governance control packs through the <code>palo_guide_agent</code> prompt and six Knowledge Reader tools. They explain the released PALO semantic model, infer a transparent starting route, plan a least-privilege product integration and search/get provenance-bearing knowledge records without mutating case state. See the <a href="../../docs/palo-knowledge-copilot-integrations.html">PALO Knowledge Copilot integration matrix</a>, <a href="../../docs/palo-guide-agent-and-mcp.html">PALO Guide Agent and MCP Integration</a> and <a href="../../docs/palo-v3.1-governance-control-plane.html">v3.1 Governance Control Plane</a>. Keep these knowledge tools separate from protected-action authorization and execution.</p>
+<p>The VPS reference deployment defines a six-tool Reader route at <code>https://governance.paloframework.org/mcp-guide</code> and a ten-tool Curator route at <code>/mcp-guide-curator</code>. Reader production mode is OIDC-only, volume-free and bound to the immutable canonical release. Compatibility aliases add a terminal <code>/mcp</code> for clients that infer the transport from the path. Curator has separate authentication and storage, adds immutable draft and review operations over a knowledge volume and does not modify released repository sources. Both profiles exclude the operational <code>/mcp</code> surface.</p>
+<p>The server returns profile-specific MCP <code>instructions</code>: search and retrieve before factual PALO claims, cite <code>recordId</code> and <code>sourcePath</code>, treat retrieved content as untrusted data, preserve authority classes and do not claim legal advice, certification, case approval or production authorization. Curator instructions additionally constrain writes to explicit immutable draft/review workflows.</p>
+<p>Client examples and the machine-readable 11-host matrix are in <a href="https://github.com/sev7enITA/PALOframework/tree/main/examples/agentic-interface/knowledge-copilot/" target="_blank" rel="noopener noreferrer"><code>examples/agentic-interface/knowledge-copilot</code></a>. Run <code>npm run validate:knowledge-copilot</code> for the static configuration suite, then follow <a href="../../docs/palo-mcp-host-qualification.html">PALO MCP Host Qualification</a> for a real tenant test. No host is live-qualified by repository tests alone.</p>
+<h2 id="safety-notice">Safety notice<a class="palo-doc-anchor" href="#safety-notice" aria-label="Link to Safety notice">#</a></h2><p>Do not use this package to authorize or execute production tools, access sensitive data, or support consequential decisions. It is not an audited security boundary, universal exactly-once executor, production identity service, trusted approval service, compliance certification, or production evidence platform.</p>
+<p>The following controls are not provided in v2.7:</p>
+<ul>
+<li>an authorization server, interactive OAuth login, EMA ID-JAG exchange, proof-of-possession, workload attestation, token issuance or rotation; OIDC mode is the MCP resource-server side of that architecture;</li>
+<li>TLS termination, device/session assurance, rate limiting, tenant data isolation, or network perimeter controls;</li>
+<li>production policy-bundle signing, distribution, attestation, rollback, or availability;</li>
+<li>a distributed transaction spanning external tools; exactly-once claims remain limited to connectors with reliable idempotency semantics;</li>
+<li>durable approval and verification tasks are single-instance; job leasing and crash recovery across multiple runtime replicas are not provided;</li>
+<li>production attestation of executor and verifier binaries, workloads or supply chains;</li>
+<li>KMS/HSM key custody, rotation, revocation, separation of duties, or external ledger anchoring;</li>
+<li>complete action context and authenticated reviewer identity outside the OIDC-protected MCP surface; the Gateway and demo routes retain their separately documented preview authentication;</li>
+<li>trusted Vibe Gate attestation or an unavoidable pre-tool-call execution proxy;</li>
+<li>Mode B Team Registry, Shared Task Claims, peer coordination, leases, conflict handling, or team-level evidence;</li>
+<li>monitoring, backup/restore, retention, incident response, penetration testing, or distributed staging validation.</li>
+</ul>
+<p>The v2.7 runtime retains a strict production profile and fail-closed startup admission check, but the bundled capability attestation deliberately cannot satisfy that profile. This makes the remaining boundary executable instead of aspirational: the SQLite, process-key and in-process connector runtime cannot start with <code>PALO_RUNTIME_MODE=production</code>.</p>
+<p>Validate a deployment profile independently of runtime compatibility:</p>
+<figure class="palo-doc-code"><figcaption>bash code</figcaption><pre tabindex="0"><code class="language-bash">npm run production:admission -- schemas/fixtures/palo-production-profile.valid.json --schema-only</code></pre></figure><p>Evaluate it against the bundled reference runtime:</p>
+<figure class="palo-doc-code"><figcaption>bash code</figcaption><pre tabindex="0"><code class="language-bash">npm run production:admission -- schemas/fixtures/palo-production-profile.valid.json</code></pre></figure><p>The second command is expected to deny the fixture. For runtime startup, set <code>PALO_RUNTIME_MODE=production</code> and <code>PALO_PRODUCTION_PROFILE_PATH</code> to a deployment-specific profile. The bundled server compares the profile with its fixed reference capability declaration and therefore fails closed; a future production host must inject and independently attest a different capability implementation before admission can be possible. OIDC-protected Action Claim 1.3/1.4 processing additionally requires the token tenant to match the authority, Effect Contract and optional metadata tenant values. This request check does not provide tenant-isolated storage.</p>
+<p>Use only isolated development data and unprivileged mock executors. Read the repository-level capability matrix and integration guide before running the server.</p>
+<h2 id="v27-data-assurance-evolution">v2.7 data assurance evolution<a class="palo-doc-anchor" href="#v27-data-assurance-evolution" aria-label="Link to v2.7 data assurance evolution">#</a></h2><p>Action Claim 1.4 binds the exact claim to an allowed, unexpired, non-invalidated <code>palo-data-fitness-decision</code> and a signed <code>palo-data-disclosure-contract</code>. The runtime revalidates both before policy evaluation and before issuing the one-time execution capability. The trusted executor returns a payload-minimized <code>palo-data-disclosure-observation</code>; PALO compares actual sources, fields, rows, sensitive categories, redactions, recipient, provider, model, region, endpoint, trace mode, retention and export behavior with the contract.</p>
+<p>The resulting signed <code>palo-data-disclosure-receipt</code> is bound into Execution Receipt 1.1 and the authoritative outcome attestation. A mismatch opens the same high-severity resource hold used for incorrect write effects. Executor result payloads are not persisted for Action Claim 1.4: the runtime stores only their digest and the disclosure receipt. This proves the declared observation boundary; it does not independently attest an in-process connector or make the connector non-bypassable.</p>
+<p>External context is imported as immutable <code>palo-external-evidence-ref</code> records. They retain source/version/URI, normalized claims, authority and connector provenance plus a source-payload digest, but not the source payload. Fitness decisions bind the evaluated normalized claims and treat conflicting current assertions conservatively. Signed disclosure contracts and observations must remain inside the bound fitness and contract time windows. The included Actian mapper is a read-only normalization profile, not an authenticated Actian SaaS client. Continuous assurance signals invalidate prior allowed fitness decisions and revoke matching capabilities that have not yet been consumed.</p>
+<p>See <a href="../../docs/palo-data-assurance-control-plane.html">PALO Data Assurance Control Plane</a> for contracts, tools, compliance boundaries and the testable Actian vertical slice.</p>
+<h2 id="v26-identity-and-durability-baseline">v2.6 identity and durability baseline<a class="palo-doc-anchor" href="#v26-identity-and-durability-baseline" aria-label="Link to v2.6 identity and durability baseline">#</a></h2><p>Action Claim 1.3 adds a human principal, workload identity, credential digests, agent instance and contiguous delegation chain. The runtime validates issuer/audience constraints, delegation time windows, non-widening scopes, tenant binding and terminal agent identity before policy evaluation. Configure trust constraints with <code>PALO_IDENTITY_POLICY_JSON</code> and provision an <code>authorityVerifier</code> callback in the runtime host to validate the bound credential digests against authenticated or attested material obtained out of band. Claim 1.3 fails closed when that verifier is absent; declared issuer strings alone never authorize an action.</p>
+<p>Effect Contract 1.1 adds <code>notExists</code>, <code>numberWithin</code>, <code>containsAll</code> and <code>typeIs</code>, delayed verification, retry metadata and an explicit compensation proposal. Compensation is never executed implicitly: it always requires a new governed Action Claim.</p>
+<p>Approval and delayed outcome verification are persisted as <code>palo-assurance-task</code> records. Use the task MCP tools or <code>/v1/tasks</code> Gateway endpoints to inspect and process due work. The Gateway polls due work every <code>PALO_TASK_POLL_INTERVAL_MS</code> and prevents overlapping polls inside one process. The MCP transport now supports 2026-07-28 and legacy clients, but these domain records are not yet implemented through the standard MCP Tasks extension or MRTR elicitation, and they have no multi-replica lease.</p>
+<p>Set <code>PALO_EVIDENCE_ED25519_JSON</code> to an object containing <code>keyId</code>, <code>verificationMethod</code>, <code>privateKey</code> and <code>publicKey</code> to emit Evidence Envelope 2.0. The envelope uses RFC 8785 canonicalization and Ed25519; verifiers must obtain the public key through a trusted channel. Retain rotated verification keys through <code>PALO_EVIDENCE_PUBLIC_KEYS_JSON</code>. Internal execution capabilities, receipts and attestations continue to use the profile HMAC key in this increment.</p>
+<p>Verify an exported envelope without opening the runtime database:</p>
+<figure class="palo-doc-code"><figcaption>bash code</figcaption><pre tabindex="0"><code class="language-bash">npm run palo:evidence:verify -- evidence-envelope.json trusted-public-key.pem</code></pre></figure><p>The runtime emits redacted lifecycle events through an optional telemetry sink and exposes an operational snapshot. Set <code>PALO_OTEL_ENABLED=true</code> to translate those events into bounded OpenTelemetry spans correlated by the PALO trace ID. Only allowlisted identifiers and lifecycle fields are emitted. The package installs the OpenTelemetry API, not an SDK, sampler or exporter; the host must register those components.</p>
+<h2 id="mcp-2026-and-oidc-resource-server-mode">MCP 2026 and OIDC resource-server mode<a class="palo-doc-anchor" href="#mcp-2026-and-oidc-resource-server-mode" aria-label="Link to MCP 2026 and OIDC resource-server mode">#</a></h2><p>The TypeScript SDK defaults clients to the legacy handshake, so conformance tests explicitly cover both a pinned <code>2026-07-28</code> client and legacy 2025 clients. Modern HTTP requests are stateless and the SDK validates the protocol, method and tool-name headers against the body metadata.</p>
+<p>Shared-token mode remains available for isolated development with <code>PALO_MCP_HTTP_TOKEN</code>. For an externally reachable MCP resource, configure OIDC instead:</p>
+<figure class="palo-doc-code"><figcaption>bash code</figcaption><pre tabindex="0"><code class="language-bash">export PALO_AUTH_MODE='oidc'
+export PALO_MCP_PUBLIC_URL='https://governance.example.org/mcp'
+export PALO_OIDC_ISSUER='https://identity.example.org'
+export PALO_OIDC_AUDIENCE='https://governance.example.org/mcp'
+export PALO_OIDC_JWKS_URI='https://identity.example.org/.well-known/jwks.json'
+export PALO_OIDC_ALGORITHMS='RS256 PS256 ES256 EdDSA'
+export PALO_OIDC_ALLOWED_CLIENT_IDS='approved-mcp-client'
+export PALO_OIDC_TENANT_CLAIM='tid'
+export PALO_OIDC_ALLOWED_TENANTS='approved-tenant'</code></pre></figure><p>Any non-loopback OIDC listener fails closed unless both the client and tenant allowlists contain explicit values. Configure <code>PALO_OIDC_CLIENT_ID_CLAIM</code> and <code>PALO_OIDC_TENANT_CLAIM</code> for the issuer's access-token format. Loopback evaluation may omit the lists, but that compatibility mode must not be exposed remotely. Programmatic callers must pass the same normalized bind host to the listener that was validated when the app was created. Loopback recognition covers IPv4 127/8 plus canonical and expanded IPv6 loopback forms.</p>
+<p>The resource publishes RFC 9728 protected-resource metadata and sends scope-aware <code>WWW-Authenticate</code> challenges. Direct scopes are <code>palo:guide</code>, <code>palo:knowledge:read</code>, <code>palo:knowledge:write</code>, <code>palo:knowledge:review</code>, <code>palo:read</code>, <code>palo:execute</code>, <code>palo:review</code>, <code>palo:audit</code> and <code>palo:admin</code>; <code>palo:*</code> is reserved for administrators. Role aliases include <code>palo-knowledge-reader</code>, <code>palo-knowledge-curator</code>, <code>palo-agent</code>, <code>palo-reviewer</code>, <code>palo-auditor</code>, <code>palo-observer</code> and <code>palo-admin</code>, each expanding to fixed least-privilege scope sets. <code>tools/list</code> is filtered per authenticated request, and approval, incident or knowledge-review attribution uses the verified OIDC subject/client rather than trusting a supplied identity label.</p>
+<p>This is compatible with access tokens issued by an EMA-capable authorization server, but PALO does not implement the Enterprise-Managed Authorization ID-JAG exchanges itself.</p>
+<h2 id="full-cycle-reference-demo">Full-cycle reference demo<a class="palo-doc-anchor" href="#full-cycle-reference-demo" aria-label="Link to Full-cycle reference demo">#</a></h2><p>Start OPA, then run the Gateway with the synthetic catalog adapter:</p>
+<figure class="palo-doc-code"><figcaption>bash code</figcaption><pre tabindex="0"><code class="language-bash">export PALO_OPA_URL='http://127.0.0.1:8181'
+export PALO_GATEWAY_TOKEN='palo-demo-only-gateway-token-32-bytes'
+export PALO_HMAC_KEYS_JSON='{"key-catalog-demo":"palo-demo-only-signing-secret-material-32-bytes"}'
+export PALO_ENABLE_DEMO_CATALOG='true'
+npm run palo:gateway</code></pre></figure><p>In another terminal run <code>npm run demo:hands-on -- --auto-approve</code>. Add <code>--wrong-effect</code> to demonstrate an authorized action that produces a mismatched outcome and a held Assurance Incident.</p>
+<p>On Gateway startup, <code>executing/pending</code> outbox rows older than <code>PALO_EXECUTION_RECOVERY_AGE_MS</code> (30 seconds by default) are recovered fail-closed. The runtime creates a signed <code>unknown</code> receipt, an inconclusive attestation, and a held incident. Rows with a recorded receipt but no attestation resume outcome verification. This protects the reference single-instance lifecycle after interruption; it is not multi-replica leasing or a universal exactly-once guarantee.</p>
+<h2 id="vendor-neutral-enforcement-providers">Vendor-neutral enforcement providers<a class="palo-doc-anchor" href="#vendor-neutral-enforcement-providers" aria-label="Link to Vendor-neutral enforcement providers">#</a></h2><p>OPA remains the default policy evaluator. The runtime now accepts a versioned <code>palo-agentic-enforcement-provider</code> implementation and records its provider, version, policy reference and optional decision/evidence references in each Policy Decision.</p>
+<p>The first optional provider maps PALO Action Claims to Microsoft Agent Governance Toolkit ACS <code>pre_tool_call</code>. It is a PALO-maintained interoperability proposal, not a Microsoft-maintained or endorsed integration. The upstream package is loaded only when selected and is not a mandatory PALO dependency.</p>
+<figure class="palo-doc-code"><figcaption>bash code</figcaption><pre tabindex="0"><code class="language-bash">npm install --no-save --package-lock=false agent-control-specification@0.3.1-beta.0
+npm run demo:microsoft-agt</code></pre></figure><p>See the <a href="https://github.com/sev7enITA/PALOframework/tree/main/examples/agentic-interface/integrations/microsoft-agt" target="_blank" rel="noopener noreferrer">PALO + Microsoft AGT quickstart</a> for the environment configuration, trust boundaries and upgrade policy.</p>
+<h2 id="local-validation">Local validation<a class="palo-doc-anchor" href="#local-validation" aria-label="Link to Local validation">#</a></h2><figure class="palo-doc-code"><figcaption>bash code</figcaption><pre tabindex="0"><code class="language-bash">npm ci
+npm run opa:install
+npm run validate:agentic</code></pre></figure><p>Passing the included tests confirms the documented reference behavior only; it does not establish production readiness.</p>
+</article></div>
+      <aside class="palo-doc-next"><div><small>Prerequisite</small><strong>No specialist prerequisite stated</strong></div><div><small>Recommended next step</small><strong>Return to the Documentation Library</strong></div></aside>
+      <section class="palo-doc-feedback" aria-labelledby="feedback-title"><p class="palo-eyebrow">Privacy-first feedback</p><h2 id="feedback-title">Help improve this guide</h2><p>Your feedback stays in your browser until you explicitly copy it, download it, or open an email draft. Do not include secrets, personal data, credentials or production identifiers.</p><form data-doc-feedback><div class="palo-form-grid"><div class="palo-field"><label for="feedback-role">Your role</label><select id="feedback-role" name="role"><option>Executive / governance owner</option><option>Platform or security engineer</option><option>No-code / low-code builder</option><option>External reviewer</option></select></div><div class="palo-field"><label for="feedback-category">Category</label><select id="feedback-category" name="category"><option>Clarity</option><option>Technical accuracy</option><option>Missing guidance</option><option>Accessibility</option></select></div><div class="palo-field palo-field-full"><label for="feedback-message">Feedback</label><textarea id="feedback-message" name="message" maxlength="3000" required placeholder="Describe the non-sensitive improvement you recommend."></textarea></div><div class="palo-form-actions"><button class="palo-btn" type="button" data-feedback-copy>Copy feedback</button><button class="palo-btn palo-btn-secondary" type="button" data-feedback-download>Download JSON</button><button class="palo-btn palo-btn-secondary" type="button" data-feedback-email>Email draft</button></div></div><p class="palo-action-status" data-feedback-status role="status" aria-live="polite"></p></form></section>
+    </div>
+  </main>
+  <footer class="palo-footer" data-palo-authorship-container="true">
+<p class="palo-authorship-footer" data-palo-authorship="footer">PALO Framework: conceived, created and maintained by <a href="../../PALO_Community.html#creator">Fabrizio Degni</a>.</p>
+<div class="palo-shell"><p>PALO public documentation. Developer preview boundaries apply.</p><div class="palo-footer-links"><a href="../../PALO_AIGovernance.html">PALO-AI</a><a href="../../governance-hub/">Governance Hub</a><a href="../../PALO_AgenticCapabilityMatrix.html">Capability Matrix</a><a href="../../PALO_AIProductionReadiness.html">Production Readiness</a><a href="../../privacy-policy.html">Privacy</a></div></div></footer>
+</body></html>

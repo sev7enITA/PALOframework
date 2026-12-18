@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Governance Assessment and Evidence Pack | PALO</title>
+    <link rel="icon" type="image/webp" href="assets/logo.webp">
+    <link rel="stylesheet" href="assets/palo-icons.css?v=3.1.0-2140f91eb421cb89">
+    <link rel="stylesheet" href="assets/palo-v21.css?v=3.1.0-dffc45de998d7015">
+    <script src="assets/palo-icons.js?v=3.1.0-c07be8daa6f1971f"></script>
+    <script src="assets/palo-v21.js?v=3.1.0-46dec1ba310fa4e3"></script>
+    <script src="assets/palo-case-file.js?v=3.1.0-8843ecb7b89e81c9"></script>
+    <script src="assets/palo-policywatcher-signal.js?v=3.1.0-a982a75b7278d9b3"></script>
+    <link rel="stylesheet" href="assets/palo-discovery.css?v=3.1.0-b2049a08c2e8bf59">
+    <meta name="description" content="Follow a guided PALO assessment from risk screening and fundamental-rights impacts to controls, indicators and a locally exported evidence bundle.">
+    <meta name="author" content="Fabrizio Degni">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://paloframework.org/PALO_AssessmentPath.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AI Governance Assessment and Evidence Pack | PALO">
+    <meta property="og:description" content="Follow a guided PALO assessment from risk screening and fundamental-rights impacts to controls, indicators and a locally exported evidence bundle.">
+    <meta property="og:url" content="https://paloframework.org/PALO_AssessmentPath.html">
+    <meta property="og:site_name" content="PALO Framework">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta property="og:image:alt" content="AI Governance Assessment and Evidence Pack | PALO - PALO Framework">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI Governance Assessment and Evidence Pack | PALO">
+    <meta name="twitter:description" content="Follow a guided PALO assessment from risk screening and fundamental-rights impacts to controls, indicators and a locally exported evidence bundle.">
+    <meta name="twitter:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta name="twitter:image:alt" content="AI Governance Assessment and Evidence Pack | PALO - PALO Framework">
+    <script type="application/ld+json" id="palo-seo-graph">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://paloframework.org/PALO_Community.html#creator",
+      "name": "Fabrizio Degni",
+      "url": "https://paloframework.org/PALO_Community.html#creator",
+      "description": "Creator and maintainer of PALO Framework, its AI governance methodology, software and documentation.",
+      "sameAs": [
+        "https://www.linkedin.com/in/fdegni/"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://paloframework.org/#framework",
+      "name": "PALO Framework",
+      "alternateName": "Principled AI Lifecycle Orchestration",
+      "url": "https://paloframework.org/",
+      "creator": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "description": "An open-source AI governance framework connecting lifecycle decisions, risk and impact assessment, controls, indicators and reviewable evidence.",
+      "sameAs": [
+        "https://github.com/sev7enITA/PALOframework"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://paloframework.org/#website",
+      "url": "https://paloframework.org/",
+      "name": "PALO Framework",
+      "alternateName": "PALO",
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "inLanguage": [
+        "en",
+        "it"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://paloframework.org/PALO_AssessmentPath.html#webpage",
+      "url": "https://paloframework.org/PALO_AssessmentPath.html",
+      "name": "AI Governance Assessment and Evidence Pack | PALO",
+      "description": "Follow a guided PALO assessment from risk screening and fundamental-rights impacts to controls, indicators and a locally exported evidence bundle.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://paloframework.org/#website"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "dateModified": "2026-10-21",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://paloframework.org/assets/seo/palo-governance.png"
+      },
+      "breadcrumb": {
+        "@id": "https://paloframework.org/PALO_AssessmentPath.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://paloframework.org/PALO_AssessmentPath.html#application"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paloframework.org/PALO_AssessmentPath.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PALO Framework",
+          "item": "https://paloframework.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI governance assessment",
+          "item": "https://paloframework.org/PALO_AssessmentPath.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://paloframework.org/PALO_AssessmentPath.html#application",
+      "name": "PALO AI Governance Assessment Path",
+      "url": "https://paloframework.org/PALO_AssessmentPath.html",
+      "description": "Follow a guided PALO assessment from risk screening and fundamental-rights impacts to controls, indicators and a locally exported evidence bundle.",
+      "applicationCategory": "BusinessApplication",
+      "inLanguage": "en",
+      "operatingSystem": "Any operating system with a modern web browser",
+      "browserRequirements": "Requires JavaScript and a modern web browser.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0"
+      },
+      "featureList": [
+        "Guided AI use-case assessment",
+        "Risk, impact, control and indicator routing",
+        "Local evidence dossier export"
+      ],
+      "creator": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "isPartOf": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://paloframework.org/PALO_AssessmentPath.html#webpage"
+      },
+      "image": "https://paloframework.org/assets/seo/palo-governance.png"
+    }
+  ]
+}
+    </script>
+<link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+</head>
+<body class="palo-v21" data-palo-visual="tool">
+    <a class="palo-skip-link" href="#main-content">Skip to main content</a>
+    <header class="palo-site-header">
+        <div class="palo-shell palo-header-inner">
+            <a class="palo-brand" href="./"><img src="assets/logo.webp" alt="PALO">PALO FRAMEWORK</a>
+            <button class="palo-menu-toggle" type="button" data-palo-menu-toggle aria-expanded="false" aria-controls="palo-primary-nav" aria-label="Open navigation">
+                <span data-palo-icon="menu" aria-hidden="true"></span>
+            </button>
+            <nav class="palo-nav" id="palo-primary-nav" aria-label="Primary navigation">
+                <a href="./">Home</a>
+                <a href="PALO_Guide.html">Ask PALO</a>
+                <a href="PALO_AssessmentPath.html" aria-current="page">Evidence Pack</a>
+                <a href="governance-hub/">Governance Hub</a>
+                <a href="PALO_DocumentationLibrary.html">Documentation</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="palo-main">
+    <!-- PALO_DISCOVERY_BREADCRUMB_START --><nav class="palo-discovery-breadcrumb" aria-label="Breadcrumb"><a href="./">PALO Framework</a><span aria-hidden="true">/</span><span aria-current="page">AI governance assessment</span></nav><!-- PALO_DISCOVERY_BREADCRUMB_END -->
+
+        <section class="palo-hero">
+            <div class="palo-shell">
+                <p class="palo-eyebrow">PALO Evidence Pack | v3 starter experience</p>
+                <h1 class="pvr-title">From one AI use case to reviewable evidence.</h1>
+                <p>In less than ten minutes, turn one AI use case into a traceable evidence dossier that another person can review. This is a routing and evidence aid, not certification or a substitute for legal, technical, or independent assurance.</p>
+                <p class="palo-evidence-problem"><strong>Allowed is not verified.</strong></p>
+                <div class="palo-actions">
+                    <button class="palo-btn" type="button" id="load-gold-case"><span data-palo-icon="clipboard" aria-hidden="true"></span>Run the preloaded case</button>
+                    <a class="palo-evidence-quiet-link" href="#assessment-form">Use my own case</a>
+                </div>
+                <p class="palo-evidence-trust"><span data-palo-icon="shield" aria-hidden="true"></span>Free browser tool. JavaScript required. No account. No answer is sent. Export is voluntary.</p>
+            </div>
+        </section>
+
+        <section class="palo-section">
+            <div class="palo-shell">
+                <p class="palo-status"><span data-palo-icon="check" aria-hidden="true"></span>Local-first assessment</p>
+                <h2>Five linked governance gates</h2>
+                <p class="palo-lead">The path is a routing and evidence aid. It does not certify compliance or replace a legal, technical, or fundamental-rights review.</p>
+                <div class="palo-flow" aria-label="PALO Evidence Pack stages">
+                    <article class="palo-step"><span class="palo-step-number">01</span><h3>Risk Tiering</h3><p>Describe the system and its intended use.</p></article>
+                    <article class="palo-step"><span class="palo-step-number">02</span><h3>Contextual FRIA</h3><p>Route fundamental-rights questions when the context calls for them.</p></article>
+                    <article class="palo-step"><span class="palo-step-number">03</span><h3>Controls</h3><p>Identify oversight, transparency, data, and incident controls.</p></article>
+                    <article class="palo-step"><span class="palo-step-number">04</span><h3>KPI and KRI</h3><p>Turn the governance intent into measurable follow-up.</p></article>
+                    <article class="palo-step"><span class="palo-step-number">05</span><h3>Evidence bundle</h3><p>Export the route, readiness, sources, and disclaimer.</p></article>
+                </div>
+                <p class="palo-small">Built on the PALO Assessment Path.</p>
+                <p class="palo-small"><a href="PALO_AIMaturity.html">Continue with the Two-Lens AI Maturity Assessment</a> to compare deployment capability with current governance evidence. Keep the four governance pillars and evidence gaps visible, then attach a draft snapshot to this Case File.</p>
+            </div>
+        </section>
+
+        <section class="palo-section" id="assessment-form">
+<nav class="pvr-guide " aria-label="Choose your starting point"><p class="pvr-guide__title">Choose your starting point</p><ul class="pvr-guide__grid"><li><a href="?sample=agentic-invoice#assessment-form">Open the invoice example<small>Work with synthetic data</small></a></li><li><a href="#palo-assessment-form">Use your own case<small>Open the existing assessment fields</small></a></li></ul></nav>
+
+            <div class="palo-shell">
+                <p class="palo-eyebrow">Case workspace | Step 1 to 4</p>
+                <h2>Classify the case and build the route</h2>
+                <p class="palo-lead">The form runs in your browser. No answer is sent to a server and no account is needed.</p>
+                <div class="palo-note" id="case-workspace-status" role="status" aria-live="polite"><strong>No case loaded.</strong> Start below or import a PALO case/evidence JSON file.</div>
+                <div class="palo-actions">
+                    <label class="palo-btn palo-btn-secondary" for="assessment-import"><span data-palo-icon="upload" aria-hidden="true"></span>Import JSON</label>
+                    <input id="assessment-import" type="file" accept="application/json,.json" hidden>
+                    <button class="palo-btn palo-btn-muted" type="button" id="resume-local-case">Resume local case</button>
+                </div>
+                <div class="palo-sample-status" id="evidence-sample-status" role="status" aria-live="polite">The synthetic agentic invoice case is ready to load.</div>
+                <form class="palo-form" id="palo-assessment-form">
+                    <div class="palo-form-grid">
+                        <div class="palo-field">
+                            <label for="system-name">System or project name</label>
+                            <input id="system-name" name="systemName" type="text" required placeholder="For example: Hiring assistant">
+                        </div>
+                        <div class="palo-field">
+                            <label for="organization">Organization</label>
+                            <input id="organization" name="organization" type="text" placeholder="Team, company, or public body">
+                        </div>
+                        <div class="palo-field">
+                            <label for="deployer-role">Deployer context</label>
+                            <select id="deployer-role" name="deployerRole">
+                                <option value="private-deployer">Private deployer</option>
+                                <option value="public-authority">Public authority</option>
+                                <option value="public-service-provider">Provider of a public service</option>
+                                <option value="credit-insurance">Credit or insurance deployer</option>
+                                <option value="provider">Provider or developer</option>
+                                <option value="other">Other or still unknown</option>
+                            </select>
+                        </div>
+                        <div class="palo-field">
+                            <label for="sector">Sector</label>
+                            <input id="sector" name="sector" type="text" placeholder="For example: HR, finance, health, public services">
+                        </div>
+                        <div class="palo-field palo-field-full">
+                            <label for="use-case">Intended use and affected people</label>
+                            <textarea id="use-case" name="useCase" placeholder="What does the system do, who uses it, and who may be affected?"></textarea>
+                        </div>
+                        <div class="palo-field">
+                            <label for="risk-tier">Initial risk tier</label>
+                            <select id="risk-tier" name="riskTier">
+                                <option value="unknown">Not classified yet</option>
+                                <option value="minimal">Minimal or no risk</option>
+                                <option value="limited">Limited risk</option>
+                                <option value="high">Potentially high-risk</option>
+                                <option value="unacceptable">Potentially prohibited</option>
+                            </select>
+                        </div>
+                        <div class="palo-field">
+                            <label for="article-27">Article 27 FRIA scope</label>
+                            <select id="article-27" name="article27Scope">
+                                <option value="unknown">Unknown or to be checked</option>
+                                <option value="yes">Likely in scope</option>
+                                <option value="no">Not currently in scope</option>
+                            </select>
+                        </div>
+                        <fieldset class="palo-fieldset palo-field-full">
+                            <legend>Additional routing signals</legend>
+                            <div class="palo-checks">
+                                <label class="palo-check" for="gen-ai-llm"><input id="gen-ai-llm" name="genAiLlm" type="checkbox" aria-controls="owasp-architecture-signals owasp-testing-signals"> The system includes an LLM or multimodal generative model</label>
+                                <label class="palo-check" for="agentic"><input id="agentic" name="agentic" type="checkbox"> This system can take delegated actions or use tools</label>
+                                <label class="palo-check" for="ai-assisted"><input id="ai-assisted" name="aiAssisted" type="checkbox"> The system is being built with AI-assisted development</label>
+                            </div>
+                            <p class="palo-dependent-status" id="owasp-architecture-status">OWASP architecture questions are not applicable until an LLM or generative model is selected.</p>
+                            <div class="palo-dependent-signals" id="owasp-architecture-signals" hidden>
+                                <p class="palo-small"><strong>LLM architecture detail.</strong> These signals prioritize review work; they do not exclude any of the ten risks.</p>
+                                <div class="palo-checks">
+                                    <label class="palo-check" for="retrieval-memory"><input id="retrieval-memory" name="retrievalMemory" type="checkbox"> It uses RAG, vector search, persistent memory, automated feedback, or retraining</label>
+                                    <label class="palo-check" for="output-to-downstream"><input id="output-to-downstream" name="outputToDownstream" type="checkbox"> Generated output reaches code, HTML, SQL, shell, email, APIs, external systems, or another execution sink</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <fieldset class="palo-fieldset palo-field-full">
+                            <legend>Evidence readiness</legend>
+                            <div class="palo-checks">
+                                <label class="palo-check" for="data-governance"><input id="data-governance" name="dataGovernance" type="checkbox"> Data governance and provenance</label>
+                                <label class="palo-check" for="human-oversight"><input id="human-oversight" name="humanOversight" type="checkbox"> Human oversight and escalation</label>
+                                <label class="palo-check" for="monitoring"><input id="monitoring" name="monitoring" type="checkbox"> Monitoring and change control</label>
+                                <label class="palo-check" for="incident-response"><input id="incident-response" name="incidentResponse" type="checkbox"> Incident response and remediation</label>
+                                <label class="palo-check" for="transparency"><input id="transparency" name="transparency" type="checkbox"> Transparency and user information</label>
+                            </div>
+                            <p class="palo-dependent-status" id="owasp-testing-status">OWASP-specific testing evidence is not applicable until an LLM or generative model is selected.</p>
+                            <div class="palo-dependent-signals" id="owasp-testing-signals" hidden>
+                                <p class="palo-small"><strong>OWASP-specific readiness.</strong> Leave a question open until the test is defined or started and its evidence location is known.</p>
+                                <div class="palo-checks">
+                                    <label class="palo-check" for="adversarial-testing"><input id="adversarial-testing" name="adversarialTesting" type="checkbox"> Adaptive red-team or abuse-case testing is defined or started</label>
+                                    <label class="palo-check" for="architecture-security-testing"><input id="architecture-security-testing" name="architectureSecurityTesting" type="checkbox"> Retrieval, output-sink, and authority-boundary security tests are defined or started</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <div class="palo-form-actions">
+                            <button class="palo-btn" type="submit"><span data-palo-icon="rocket" aria-hidden="true"></span>Build my route</button>
+                            <button class="palo-btn palo-btn-muted" type="reset" id="reset-assessment">Clear form</button>
+                        </div>
+                    </div>
+                </form>
+
+                <section class="palo-results" id="assessment-results">
+                    <h2 id="assessment-results-title" tabindex="-1">Your PALO route</h2>
+                    <p id="results-intro" class="palo-lead" role="status" aria-live="polite" aria-atomic="true"></p>
+                    <div class="palo-results-grid">
+                        <div>
+                            <h3>Recommended next steps</h3>
+                            <ul class="palo-route" id="route-list"></ul>
+                            <div class="palo-actions">
+                                <button class="palo-btn" type="button" id="download-json"><span data-palo-icon="download" aria-hidden="true"></span>Download JSON</button>
+                                <button class="palo-btn palo-btn-secondary" type="button" id="download-markdown"><span data-palo-icon="file" aria-hidden="true"></span>Download Markdown</button>
+                                <button class="palo-btn palo-btn-secondary" type="button" id="download-board-pack"><span data-palo-icon="file" aria-hidden="true"></span>Board pack</button>
+                                <button class="palo-btn palo-btn-muted" type="button" id="handoff-simulator">Open in PALO-AM</button>
+                            </div>
+                        </div>
+                        <div>
+                            <section class="palo-owasp-profile-summary" id="owasp-profile-summary" aria-labelledby="owasp-profile-summary-title" hidden>
+                                <p class="palo-card-kicker">Documentation reference | Draft evidence | Human review required</p>
+                                <h3 id="owasp-profile-summary-title">OWASP GenAI 2026 review profile</h3>
+                                <dl class="palo-profile-facts">
+                                    <div><dt>Source</dt><dd id="owasp-profile-source"></dd></div>
+                                    <div><dt>Scope</dt><dd id="owasp-profile-scope"></dd></div>
+                                    <div><dt>Evidence status</dt><dd>Draft</dd></div>
+                                </dl>
+                                <div class="palo-profile-section">
+                                    <h4>Architecture-prioritized risks</h4>
+                                    <ul class="palo-risk-ids" id="owasp-priority-risks"></ul>
+                                    <p class="palo-small">All ten risks remain in scope. Priorities are triage, not automatic exclusion.</p>
+                                </div>
+                                <div class="palo-profile-section">
+                                    <h4>Targeted extensions</h4>
+                                    <p id="owasp-targeted-extensions"></p>
+                                </div>
+                                <div class="palo-profile-section">
+                                    <h4>Testing evidence</h4>
+                                    <ul class="palo-readiness-list" id="owasp-testing-readiness"></ul>
+                                </div>
+                                <p class="palo-profile-boundary" id="owasp-authority-boundary"></p>
+                                <a href="PALO_OWASPGenAI2026.html">Review the source-backed crosswalk</a>
+                            </section>
+                            <details class="palo-bundle-disclosure" id="bundle-json-disclosure">
+                                <summary>Inspect full Evidence Bundle JSON</summary>
+                                <pre class="palo-output" id="bundle-preview" tabindex="0" aria-label="Full Evidence Bundle JSON"></pre>
+                            </details>
+                        </div>
+                    </div>
+                    <section class="palo-validation-receipt" aria-labelledby="validation-receipt-title">
+                        <p class="palo-card-kicker">Voluntary local export</p>
+                        <h3 id="validation-receipt-title">Local validation receipt</h3>
+                        <p>Check this evidence case against the published schema and create a SHA-256 digest. The receipt records a local validation result; it is not certification or independent assurance.</p>
+                        <div class="palo-actions">
+                            <button class="palo-btn" type="button" id="validate-evidence-case">Validate and create receipt</button>
+                            <button class="palo-btn palo-btn-secondary" type="button" id="download-validation-receipt" disabled>Download receipt</button>
+                            <button class="palo-btn palo-btn-secondary" type="button" id="copy-validation-receipt" disabled>Copy receipt</button>
+                        </div>
+                        <p class="palo-receipt-status" id="validation-receipt-status" role="status" aria-live="polite">No validation receipt created yet.</p>
+                    </section>
+                </section>
+
+                <details class="palo-signal-details">
+                    <summary>
+                        <span>Optional after-deployment monitoring signal</span>
+                        <small>Import a PolicyWatcher observation only when the core case route is ready.</small>
+                    </summary>
+                    <section class="palo-signal-import" aria-labelledby="policywatcher-import-title">
+                        <div>
+                            <p class="palo-card-kicker">External monitoring companion | local receiver</p>
+                            <h3 id="policywatcher-import-title">PolicyWatcher monitoring signal</h3>
+                            <p>Import a structured observation locally. PALO preserves the complete signal and flags Measure and Prove for accountable review; confidence does not determine legal significance or control effectiveness.</p>
+                            <p><strong>Optional companion.</strong> After deployment, PolicyWatcher can follow public privacy-policy and terms-of-service changes that may affect the operating context. Keep the original source and human review in the PALO evidence record.</p>
+                        </div>
+                        <div class="palo-actions">
+                            <label class="palo-btn" for="policywatcher-signal-import"><span data-palo-icon="upload" aria-hidden="true"></span>Import signal JSON</label>
+                            <input id="policywatcher-signal-import" type="file" accept="application/json,.json" hidden>
+                            <a class="palo-btn palo-btn-secondary" href="schemas/policywatcher-signal.schema.json">Signal schema</a>
+                        </div>
+                        <div class="palo-signal-links" aria-label="PolicyWatcher resources">
+                            <a href="https://www.policywatcher.online/" target="_blank" rel="noopener noreferrer">PolicyWatcher</a>
+                            <a href="https://www.policywatcher.online/observatory" target="_blank" rel="noopener noreferrer">Observatory</a>
+                            <a href="https://www.policywatcher.online/methodology/confidence" target="_blank" rel="noopener noreferrer">Confidence methodology</a>
+                            <a href="https://www.policywatcher.online/trust" target="_blank" rel="noopener noreferrer">Trust &amp; Quality</a>
+                        </div>
+                        <div class="palo-signal-review" id="policywatcher-import-status" role="status" aria-live="polite"><strong>No signal imported.</strong> PolicyWatcher remains separate from PALO and no case data is sent to the portal.</div>
+                    </section>
+                </details>
+
+                <div class="palo-note"><strong>Use the route as a starting point.</strong> The export includes PALO version, route logic, evidence readiness, official source links, and a plain-language disclaimer so the next reviewer can see what was assessed and what remains open.</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="palo-footer">
+        <div class="palo-shell">
+            <p>Copyright <span data-current-year>2026</span> PALO Framework. Governance support for real-world AI decisions.</p>
+            <div class="palo-footer-links">
+                <a href="PALO_RiskTiering.html">Risk Tiering</a>
+                <a href="PALO_FRIA.html">FRIA</a>
+                <a href="PALO_KPIGenerator.html">KPI Generator</a>
+                <a href="PALO_DocumentationLibrary.html">Documentation Library</a>
+                <a href="privacy-policy.html">Privacy</a>
+                <a href="security-policy.html">Security</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="text/plain" id="legacy-assessment-path-script">
+        (function () {
+            var form = document.getElementById('palo-assessment-form');
+            var results = document.getElementById('assessment-results');
+            var routeList = document.getElementById('route-list');
+            var preview = document.getElementById('bundle-preview');
+            var intro = document.getElementById('results-intro');
+            var bundle = null;
+            var sourceLinks = [
+                'https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai',
+                'https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-high-risk-systems',
+                'https://digital-strategy.ec.europa.eu/en/faqs/signing-code-practice-transparency-ai-generated-content',
+                'https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng'
+            ];
+            var routeLinks = {
+                'Risk Tiering': 'PALO_RiskTiering.html',
+                'Contextual FRIA': 'PALO_FRIA.html',
+                'Agentic governance': 'PALO_AgenticGovernance.html',
+                'AI Dev Governance': 'PALO_VibeCoding.html',
+                'Controls and KPI/KRI': 'PALO_KPIGenerator.html',
+                'Documentation Library': 'PALO_DocumentationLibrary.html'
+            };
+            var esc = function (value) {
+                return String(value == null ? '' : value).replace(/[&<>"']/g, function (char) {
+                    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char];
+                });
+            };
+            var value = function (name) {
+                var field = form.elements[name];
+                return field && field.type === 'checkbox' ? field.checked : (field ? field.value : '');
+            };
+            var routeReason = function (name) {
+                var reasons = {
+                    'Risk Tiering': 'Confirm the initial classification against the system purpose, affected people, and prohibited-practice questions.',
+                    'Contextual FRIA': 'Check Article 27 scope and document fundamental-rights impacts for the deployment context.',
+                    'Agentic governance': 'Map delegated authority, tools, action space, autonomy, controls, and agentic evidence.',
+                    'AI Dev Governance': 'Review functional intent, controlled environments, review gates, and evidence for AI-assisted development.',
+                    'Controls and KPI/KRI': 'Choose measurable controls and indicators for ongoing governance and review.',
+                    'Documentation Library': 'Read the source-backed guidance and keep the primary framework documents with the assessment record.'
+                };
+                return reasons[name];
+            };
+            var markdown = function (data) {
+                var a = data.assessment;
+                var lines = [
+                    '# PALO Evidence Bundle',
+                    '',
+                    '- Format: ' + data.formatVersion,
+                    '- PALO release: ' + data.paloRelease,
+                    '- Generated: ' + data.generatedAt,
+                    '',
+                    '## Assessment',
+                    '',
+                    '- System: ' + (a.systemName || 'Not provided'),
+                    '- Organization: ' + (a.organization || 'Not provided'),
+                    '- Deployer context: ' + a.deployerRole,
+                    '- Sector: ' + (a.sector || 'Not provided'),
+                    '- Intended use: ' + (a.useCase || 'Not provided').replace(/\r?\n/g, ' '),
+                    '- Initial risk tier: ' + a.riskTier,
+                    '- Article 27 scope: ' + a.article27Scope,
+                    '- Delegated actions or tools: ' + (a.agentic ? 'Yes' : 'No'),
+                    '- AI-assisted development: ' + (a.aiAssisted ? 'Yes' : 'No'),
+                    '',
+                    '## Recommended route',
+                    ''
+                ];
+                data.route.forEach(function (item) { lines.push('- **' + item.name + '**: ' + item.reason); });
+                lines.push('', '## Evidence readiness', '');
+                Object.keys(data.evidenceReadiness).forEach(function (key) {
+                    lines.push('- ' + key + ': ' + (data.evidenceReadiness[key] ? 'Ready or started' : 'Open'));
+                });
+                lines.push('', '## Sources', '');
+                data.sources.forEach(function (source) { lines.push('- ' + source); });
+                lines.push('', '## Disclaimer', '', data.disclaimer, '');
+                return lines.join('\n');
+            };
+
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                var role = value('deployerRole');
+                var article27 = value('article27Scope');
+                var roleNeedsFria = ['public-authority', 'public-service-provider', 'credit-insurance'].indexOf(role) !== -1;
+                var route = [{ name: 'Risk Tiering', reason: routeReason('Risk Tiering') }];
+                if (article27 !== 'no' || roleNeedsFria) route.push({ name: 'Contextual FRIA', reason: routeReason('Contextual FRIA') });
+                if (value('agentic')) route.push({ name: 'Agentic governance', reason: routeReason('Agentic governance') });
+                if (value('aiAssisted')) route.push({ name: 'AI Dev Governance', reason: routeReason('AI Dev Governance') });
+                route.push({ name: 'Controls and KPI/KRI', reason: routeReason('Controls and KPI/KRI') });
+                route.push({ name: 'Documentation Library', reason: routeReason('Documentation Library') });
+                var evidence = {
+                    'Data governance and provenance': value('dataGovernance'),
+                    'Human oversight and escalation': value('humanOversight'),
+                    'Monitoring and change control': value('monitoring'),
+                    'Incident response and remediation': value('incidentResponse'),
+                    'Transparency and user information': value('transparency')
+                };
+                bundle = {
+                    formatVersion: 'PALO Evidence Bundle 0.1',
+                    paloRelease: '2.2.0',
+                    generatedAt: new Date().toISOString(),
+                    assessment: {
+                        systemName: value('systemName'),
+                        organization: value('organization'),
+                        deployerRole: role,
+                        sector: value('sector'),
+                        useCase: value('useCase'),
+                        riskTier: value('riskTier'),
+                        article27Scope: article27,
+                        agentic: value('agentic'),
+                        aiAssisted: value('aiAssisted')
+                    },
+                    route: route,
+                    evidenceReadiness: evidence,
+                    sources: sourceLinks,
+                    disclaimer: 'PALO is an educational governance-support and pre-screening toolkit. This bundle is not a certification, legal opinion, or determination of compliance. Verify current law, guidance, standards, and sector obligations before relying on the assessment.'
+                };
+                routeList.innerHTML = route.map(function (item) {
+                    var href = routeLinks[item.name];
+                    return '<li><span data-palo-icon="check" aria-hidden="true"></span><div><strong>' + (href ? '<a href="' + href + '">' + esc(item.name) + '</a>' : esc(item.name)) + '</strong><br><span class="palo-small">' + esc(item.reason) + '</span></div></li>';
+                }).join('');
+                intro.textContent = 'The route for "' + value('systemName') + '" has ' + route.length + ' linked steps. Review each result with the people responsible for the system.';
+                preview.textContent = JSON.stringify(bundle, null, 2);
+                results.classList.add('is-visible');
+                results.focus();
+                if (window.paloRenderIcons) window.paloRenderIcons(results);
+            });
+
+            document.getElementById('download-json').addEventListener('click', function () {
+                if (!bundle) return;
+                window.paloDownload('palo-evidence-bundle.json', JSON.stringify(bundle, null, 2), 'application/json;charset=utf-8');
+            });
+            document.getElementById('download-markdown').addEventListener('click', function () {
+                if (!bundle) return;
+                window.paloDownload('palo-evidence-bundle.md', markdown(bundle), 'text/markdown;charset=utf-8');
+            });
+            document.getElementById('reset-assessment').addEventListener('click', function () {
+                results.classList.remove('is-visible');
+                bundle = null;
+            });
+        }());
+    </script>
+    <script src="assets/palo-assessment-path.js?v=3.1.0-ee5e8b4cef7ad8fd"></script>
+</body>
+</html>
