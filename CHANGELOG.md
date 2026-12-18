@@ -1,5 +1,11 @@
 # Changelog
 
+## Illustrated homepage and infographics archive (18 December 2026)
+
+- Added an illustrated homepage introduction and five paths for reviewing a use case, finding a lifecycle step, following a worked case, finding role guidance and locating lessons or evidence.
+- Added the [PALO infographics archive](https://paloframework.org/infographics/) with dates, canonical material, and links to original social posts where verified.
+- Built the day-31 entry around the synthetic 30/90-day retention case and its Academy lesson. Its evidence remains scoped to staging.
+
 ## 2026-11-12: BlueprintBench local validation agent
 
 - Add a model-assisted local review agent with retained evidence and internal calibration diagnostics. External qualification remains open.

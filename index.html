@@ -1,1504 +1,190 @@
-<!DOCTYPE html>
-<html class="scroll-smooth" lang="en">
-
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PALO Framework | Open-Source AI Governance Toolkit</title>
-
-    <!-- Canonical search and social metadata are generated from data/seo-pages.json. -->
-    <meta name="twitter:url" content="https://paloframework.org/">
-
-    <!-- Referrer policy is valid in markup; response security headers live in _headers. -->
-    <meta name="referrer" content="strict-origin-when-cross-origin">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/webp" href="assets/logo.webp">
-    <link rel="apple-touch-icon" href="assets/logo.webp">
-
-    <!-- RSS Feed -->
-    <link rel="alternate" type="application/rss+xml" title="PALO Framework News"
-        href="https://paloframework.org/feed.xml">
-
-    <!-- Tailwind CSS -->
-    <link rel="stylesheet" href="https://paloframework.org/assets/palo-home-utilities.css?v=3.1.0-04c9ea22904f5821">
-
-    <!-- Local Inter fonts with non-blocking font swap. -->
-    <link rel="stylesheet" href="https://paloframework.org/assets/palo-home-fonts.css?v=3.1.0-09d40ffab5cdecc6">
-
-    <!-- Icons use the local PALO SVG sprite. -->
-
-
-
-    <style>
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 10px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 5px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-
-        /* Glassmorphism for Nav */
-        .glass-nav {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
-        }
-
-        /* EN 301549 / WCAG 2.1 Focus Visible Styles */
-        *:focus-visible {
-            outline: 3px solid #0d9488;
-            outline-offset: 2px;
-        }
-
-        /* Ensure minimum touch target size of 44x44px */
-        button,
-        a,
-        input,
-        select,
-        textarea {
-            min-height: 44px;
-        }
-
-        /* Reduced motion for vestibular disorders */
-        @media (prefers-reduced-motion: reduce) {
-
-            *,
-            *::before,
-            *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-    #governance-practice .palo-card a{color:#14616d;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-
-        .palo-project-badges {
-            margin-top: 24px;
-            padding-top: 18px;
-            border-top: 1px solid var(--palo-line);
-        }
-
-        .palo-project-badges h2 {
-            color: var(--palo-ink);
-            font-size: 1rem;
-            font-weight: 800;
-        }
-
-        .palo-project-badges h3 {
-            margin-top: 12px;
-            font-size: 0.875rem;
-            font-weight: 700;
-        }
-
-        .palo-project-badges p {
-            margin-top: 4px;
-            font-size: 0.875rem;
-        }
-
-        .palo-project-badges ul {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0 12px;
-        }
-
-        .palo-project-badges a {
-            display: inline-flex;
-            align-items: center;
-        }
-
-        .palo-project-badges img {
-            width: auto;
-            height: 20px;
-        }
-
-        .palo-project-badge-label {
-            padding: 2px 8px;
-            border: 1px solid var(--palo-line);
-            border-radius: 4px;
-            background: #fff;
-            color: var(--palo-ink);
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-decoration: underline;
-            text-underline-offset: 2px;
-        }
-
-        .palo-store-link img {
-            display: block;
-            width: auto;
-        }
-
-        .palo-store-app-store { height: 40px; }
-        .palo-store-google-play { height: 60px; }
-</style>
-    <link rel="stylesheet" href="assets/palo-icons.css?v=3.1.0-2140f91eb421cb89">
-    <link rel="stylesheet" href="assets/palo-v21.css?v=3.1.0-dffc45de998d7015">
-    <script src="assets/palo-icons.js?v=3.1.0-c07be8daa6f1971f"></script>
-    <script src="assets/palo-v21.js?v=3.1.0-46dec1ba310fa4e3"></script>
-    <link rel="stylesheet" href="assets/palo-authorship.css?v=3.1.0-5d2afd7a8195555d" data-palo-authorship-style="true">
-    <link rel="stylesheet" href="https://paloframework.org/assets/palo-discovery.css?v=3.1.0-b2049a08c2e8bf59">
-    <script src="https://paloframework.org/assets/palo-video-facade.js?v=3.1.0-70c060a93017a6b5" defer></script>
-    <meta name="description" content="Assess AI risks, document fundamental-rights impacts and build reviewable evidence with PALO's open-source governance toolkit by Fabrizio Degni.">
-    <meta name="author" content="Fabrizio Degni">
-    <meta name="robots" content="index,follow,max-image-preview:large">
-    <link rel="canonical" href="https://paloframework.org/">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="PALO Framework | Open-Source AI Governance Toolkit">
-    <meta property="og:description" content="Assess AI risks, document fundamental-rights impacts and build reviewable evidence with PALO's open-source governance toolkit by Fabrizio Degni.">
-    <meta property="og:url" content="https://paloframework.org/">
-    <meta property="og:site_name" content="PALO Framework">
-    <meta property="og:locale" content="en_US">
-    <meta property="og:image" content="https://paloframework.org/assets/seo/palo-governance.png">
-    <meta property="og:image:alt" content="PALO Framework | Open-Source AI Governance Toolkit - PALO Framework">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:type" content="image/png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="PALO Framework | Open-Source AI Governance Toolkit">
-    <meta name="twitter:description" content="Assess AI risks, document fundamental-rights impacts and build reviewable evidence with PALO's open-source governance toolkit by Fabrizio Degni.">
-    <meta name="twitter:image" content="https://paloframework.org/assets/seo/palo-governance.png">
-    <meta name="twitter:image:alt" content="PALO Framework | Open-Source AI Governance Toolkit - PALO Framework">
-    <script type="application/ld+json" id="palo-seo-graph">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://paloframework.org/PALO_Community.html#creator","name":"Fabrizio Degni","url":"https://paloframework.org/PALO_Community.html#creator","description":"Creator and maintainer of PALO Framework, its AI governance methodology, software and documentation.","sameAs":["https://www.linkedin.com/in/fdegni/"]},{"@type":"CreativeWork","@id":"https://paloframework.org/#framework","name":"PALO Framework","alternateName":"Principled AI Lifecycle Orchestration","url":"https://paloframework.org/","creator":{"@id":"https://paloframework.org/PALO_Community.html#creator"},"description":"An open-source AI governance framework connecting lifecycle decisions, risk and impact assessment, controls, indicators and reviewable evidence.","sameAs":["https://github.com/sev7enITA/PALOframework"]},{"@type":"WebSite","@id":"https://paloframework.org/#website","url":"https://paloframework.org/","name":"PALO Framework","alternateName":"PALO","publisher":{"@id":"https://paloframework.org/PALO_Community.html#creator"},"about":{"@id":"https://paloframework.org/#framework"},"inLanguage":["en","it"],"image":{"@id":"https://paloframework.org/#palo-logo"}},{"@type":"WebPage","@id":"https://paloframework.org/#webpage","url":"https://paloframework.org/","name":"PALO Framework | Open-Source AI Governance Toolkit","description":"Assess AI risks, document fundamental-rights impacts and build reviewable evidence with PALO's open-source governance toolkit by Fabrizio Degni.","inLanguage":"en","isPartOf":{"@id":"https://paloframework.org/#website"},"about":{"@id":"https://paloframework.org/#framework"},"author":{"@id":"https://paloframework.org/PALO_Community.html#creator"},"dateModified":"2026-11-11","primaryImageOfPage":{"@type":"ImageObject","url":"https://paloframework.org/assets/seo/palo-governance.png"},"hasPart":[{"@type":"CollectionPage","name":"PALO BlueprintBench internal results","url":"https://paloframework.org/PALO_BlueprintBench_Leaderboard.html","creativeWorkStatus":"Internal tests with assistant-draft labels; independent validation pending"}]},{"@type":"ImageObject","@id":"https://paloframework.org/#palo-logo","name":"PALO Framework logo","contentUrl":"https://paloframework.org/assets/logo.webp","encodingFormat":"image/webp"}]}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PALO Framework | Open-Source AI Governance Toolkit</title>
+<meta name="twitter:url" content="https://paloframework.org/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Assess AI risks, document fundamental-rights impacts and build reviewable evidence with PALO's open-source governance toolkit by Fabrizio Degni.">
+<meta name="author" content="Fabrizio Degni">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://paloframework.org/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PALO Framework | Open-Source AI Governance Toolkit">
+<meta property="og:description" content="Assess AI risks, document fundamental-rights impacts and build reviewable evidence with PALO's open-source governance toolkit by Fabrizio Degni.">
+<meta property="og:url" content="https://paloframework.org/">
+<meta property="og:site_name" content="PALO Framework">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+<meta property="og:image:alt" content="PALO Framework | Open-Source AI Governance Toolkit - PALO Framework">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PALO Framework | Open-Source AI Governance Toolkit">
+<meta name="twitter:description" content="Assess AI risks, document fundamental-rights impacts and build reviewable evidence with PALO's open-source governance toolkit by Fabrizio Degni.">
+<meta name="twitter:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+<meta name="twitter:image:alt" content="PALO Framework | Open-Source AI Governance Toolkit - PALO Framework">
+<script type="application/ld+json" id="palo-seo-graph">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://paloframework.org/PALO_Community.html#creator","name":"Fabrizio Degni","url":"https://paloframework.org/PALO_Community.html#creator","description":"Creator and maintainer of PALO Framework, its AI governance methodology, software and documentation.","sameAs":["https://www.linkedin.com/in/fdegni/"]},{"@type":"CreativeWork","@id":"https://paloframework.org/#framework","name":"PALO Framework","alternateName":"Principled AI Lifecycle Orchestration","url":"https://paloframework.org/","creator":{"@id":"https://paloframework.org/PALO_Community.html#creator"},"description":"An open-source AI governance framework connecting lifecycle decisions, risk and impact assessment, controls, indicators and reviewable evidence.","sameAs":["https://github.com/sev7enITA/PALOframework"]},{"@type":"WebSite","@id":"https://paloframework.org/#website","url":"https://paloframework.org/","name":"PALO Framework","alternateName":"PALO","publisher":{"@id":"https://paloframework.org/PALO_Community.html#creator"},"about":{"@id":"https://paloframework.org/#framework"},"inLanguage":["en","it"],"image":{"@id":"https://paloframework.org/#palo-logo"}},{"@type":"WebPage","@id":"https://paloframework.org/#webpage","url":"https://paloframework.org/","name":"PALO Framework | Open-Source AI Governance Toolkit","description":"Assess AI risks, document fundamental-rights impacts and build reviewable evidence with PALO's open-source governance toolkit by Fabrizio Degni.","inLanguage":"en","isPartOf":{"@id":"https://paloframework.org/#website"},"about":{"@id":"https://paloframework.org/#framework"},"author":{"@id":"https://paloframework.org/PALO_Community.html#creator"},"dateModified":"2026-12-18","primaryImageOfPage":{"@type":"ImageObject","url":"https://paloframework.org/assets/seo/palo-governance.png"},"hasPart":[{"@type":"WebPage","url":"https://paloframework.org/academy/"},{"@type":"WebPage","url":"https://paloframework.org/PALO_TriGraphGovernance.html"},{"@type":"WebPage","url":"https://paloframework.org/infographics/"}]},{"@type":"ImageObject","@id":"https://paloframework.org/#palo-logo","name":"PALO Framework logo","contentUrl":"https://paloframework.org/assets/logo.webp","encodingFormat":"image/webp"}]}</script>
+<link rel="icon" type="image/webp" href="assets/logo.webp">
+<link rel="apple-touch-icon" href="assets/logo.webp">
+<link rel="alternate" type="application/rss+xml" title="PALO Framework News" href="https://paloframework.org/feed.xml">
+<link rel="stylesheet" href="assets/home-journeys/home.css?v=20261218">
 </head>
-
-<body class="palo-home text-slate-800 bg-white font-sans antialiased">
-
-    <!-- Skip Link for Accessibility -->
-    <a href="#main-content"
-        class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-palo-teal focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:outline-none">
-        Skip to main content
-    </a>
-
-    <!-- PALO command bar -->
-    <header class="palo-command-bar" id="navbar">
-        <div class="palo-command-inner">
-            <a class="palo-command-brand" href="index.html" aria-label="PALO Framework home">
-                <img src="assets/logo.webp" alt="PALO">
-                <span><strong>PALO</strong><small>Framework</small></span>
-            </a>
-            <div class="palo-command-context">
-                <span class="palo-command-kicker">Open AI governance toolkit</span>
-                <span class="palo-command-release">v3.1.0</span>
-            </div>
-            <button class="palo-command-toggle" type="button" data-palo-menu-toggle aria-expanded="false" aria-controls="palo-home-nav" aria-label="Open main navigation">
-                <span data-palo-icon="menu" aria-hidden="true"></span>
-            </button>
-            <nav class="palo-command-nav" id="palo-home-nav" aria-label="Main navigation">
-                <a class="palo-command-link is-active" href="PALO_AssessmentPath.html?sample=agentic-invoice#assessment-form"><span data-palo-icon="target" aria-hidden="true"></span>Evidence Pack</a>
-                <a class="palo-command-action" href="PALO_Guide.html"><span data-palo-icon="target" aria-hidden="true"></span>Ask PALO</a>
-                <a class="palo-command-link" href="governance-hub/"><span data-palo-icon="layers" aria-hidden="true"></span>Governance Hub</a>
-                <a class="palo-command-link" href="PALO_Observatories.html"><span data-palo-icon="eye" aria-hidden="true"></span>Observatories</a>
-                <a class="palo-command-link" href="PALO_DocumentationLibrary.html"><span data-palo-icon="book" aria-hidden="true"></span>Documentation</a>
-            </nav>
+<body>
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="masthead">
+  <div class="shell">
+    <a class="brand" href="#top"><img src="assets/logo.webp" alt="">PALO Framework</a>
+    <nav class="utility" aria-label="Resources">
+      <a href="https://paloframework.org/academy/">Academy</a>
+      <a href="https://paloframework.org/PALO_TriGraphGovernance.html">Tri-Graph</a>
+      <a href="https://paloframework.org/PALO_DocumentationLibrary.html">Documentation</a>
+      <a href="infographics/">Infographics</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content" tabindex="-1">
+  <section class="intro" id="top" aria-labelledby="headline">
+    <div class="shell intro-grid">
+      <div>
+        <p class="eyebrow">Open-source AI governance framework</p>
+        <h1 id="headline">Make AI decisions you can explain.</h1>
+        <p class="lead">Assess AI risks, decide what agents can do and keep the evidence behind each decision.</p>
+        <div class="hero-actions">
+          <a class="cta" href="#start-here">Explore the five paths <span aria-hidden="true">↓</span></a>
+          <a href="#worked-case">See the day-31 case</a>
         </div>
-    </header>
-    <!-- Workspace hero -->
-    <main id="main-content" role="main">
-        <section class="palo-home-hero">
-            <div class="palo-shell palo-home-hero-grid">
-                <div class="palo-home-hero-copy">
-                    <p class="palo-eyebrow">Open-source AI governance | PALO Framework</p>
-                    <h1>AI governance,<br>from principles to evidence.</h1>
-                    <p class="palo-small"><a href="PALO_BlueprintBench.html">11 November: PALO BlueprintBench research launch and independent participation</a></p>
-                    <p class="palo-small"><a href="https://paloframework.org/PALO_DocumentWorkbench.html">8 November: join the PALO Document Workbench controlled Mac pilot</a></p>
-
-                    <p class="palo-small"><a href="https://paloframework.org/PALO_CopilotPilot.html">28 October: completed Copilot case and customer-tenant evaluation candidate</a></p>
-<p class="palo-small"><a href="https://paloframework.org/PALO_ChatGPTPlugin.html">30 October: PALO Governance API pilot, results and release steps</a></p>
-                    <p class="palo-small"><a href="docs/palo-status-2026-09-17.html">17 September update: ANS, agent swarms and the evidence boundary</a></p>
-                    <p class="palo-home-hero-lead">Assess AI risks, document fundamental-rights impacts and connect controls to evidence. Start with one use case and build a reviewable dossier using PALO's local-first governance tools.</p>
-                    <p class="palo-authorship-byline" data-palo-authorship="hero">PALO Framework is an open-source project conceived, created and maintained by <a href="PALO_Community.html#creator">Fabrizio Degni</a>.</p>
-                    <div class="palo-actions">
-                        <a class="palo-btn" href="PALO_AssessmentPath.html?sample=agentic-invoice#assessment-form"><span data-palo-icon="clipboard" aria-hidden="true"></span>Run the 10-minute evidence case</a>
-                        <a class="palo-btn palo-btn-secondary" href="PALO_Guide.html"><span data-palo-icon="target" aria-hidden="true"></span>Find my route</a>
-                    </div>
-                    <p class="palo-home-trust"><span data-palo-icon="shield" aria-hidden="true"></span>No account. No mandatory telemetry. Voluntary export only.</p>
-                </div>
-                <aside class="palo-home-workspace palo-cognitive-preview" aria-label="Evidence Pack dossier preview">
-                    <div class="palo-home-workspace-head">
-                        <div>
-                            <span class="palo-card-kicker">Gold case preview</span>
-                            <h2>What leaves your browser</h2>
-                        </div>
-                        <span class="palo-home-version">v3.1.0</span>
-                    </div>
-                    <div class="palo-cognitive-question"><span>01</span><div><strong>Context and affected people</strong><small>The intended use, owner, operating boundary and people who may be affected.</small></div></div>
-                    <div class="palo-cognitive-question"><span>02</span><div><strong>Route and open evidence</strong><small>Governance gates, source links, readiness signals and unresolved review questions.</small></div></div>
-                    <div class="palo-cognitive-output"><small>Local artifact</small><strong>A reviewable evidence bundle with explicit boundaries and next actions</strong></div>
-                    <div class="palo-home-workspace-foot"><span data-palo-icon="shield" aria-hidden="true"></span><span>Local processing</span><span>Not certification</span></div>
-                </aside>
-            </div>
+        <p class="intro-credit">Created and maintained by <a href="https://paloframework.org/PALO_Community.html#creator">Fabrizio Degni</a>.</p>
+      </div>
+      <img class="hero-art" src="assets/home-journeys/hero.webp" alt="" width="1260" height="840" fetchpriority="high">
+    </div>
+  </section>
+  <section class="shell journey" id="start-here" aria-labelledby="paths-title" tabindex="-1">
+    <h2 id="paths-title">Choose your path</h2>
+    <div class="navigator">
+      <nav class="routes" aria-label="Ways to explore PALO">
+        <ul>
+          <li><a class="route-card" href="#guided-review" aria-labelledby="review-label" aria-describedby="review-outcome">
+            <img class="route-image" src="assets/home-journeys/review.webp" width="640" height="426" alt="">
+            <span class="route-label"><strong id="review-label">Review a use case</strong><small id="review-outcome">Get a review plan.</small></span>
+          </a></li>
+          <li><a class="route-card" href="#lifecycle" aria-labelledby="lifecycle-label" aria-describedby="lifecycle-outcome">
+            <img class="route-image" src="assets/home-journeys/lifecycle.webp" width="640" height="426" alt="">
+            <span class="route-label"><strong id="lifecycle-label">Find a lifecycle step</strong><small id="lifecycle-outcome">Go straight to the right tool.</small></span>
+          </a></li>
+          <li><a class="route-card" href="#worked-case" aria-labelledby="case-label" aria-describedby="case-outcome">
+            <img class="route-image" src="assets/home-journeys/case.webp" width="640" height="426" alt="">
+            <span class="route-label"><strong id="case-label">Follow a worked case</strong><small id="case-outcome">Work through the 30/90-day decision.</small></span>
+          </a></li>
+          <li><a class="route-card" href="#roles" aria-labelledby="roles-label" aria-describedby="roles-outcome">
+            <img class="route-image" src="assets/home-journeys/roles.webp" width="640" height="426" alt="">
+            <span class="route-label"><strong id="roles-label">Find guidance for my role</strong><small id="roles-outcome">Business, risk or engineering.</small></span>
+          </a></li>
+          <li><a class="route-card" href="#evidence-library" aria-labelledby="library-label" aria-describedby="library-outcome">
+            <img class="route-image" src="assets/home-journeys/library.webp" width="640" height="426" alt="">
+            <span class="route-label"><strong id="library-label">Find a lesson or evidence</strong><small id="library-outcome">Open the Academy or a reference.</small></span>
+          </a></li>
+        </ul>
+      </nav>
+      <div class="content">
+        <section class="panel" id="guided-review" aria-labelledby="guided-review-title">
+          <h3 class="panel-title" id="guided-review-title" tabindex="-1">Start with one AI use case.</h3>
+          <p>Describe what the system is meant to do, who is accountable and which actions it will take. The PALO Guide helps identify the review checks and artifacts that fit the case.</p>
+          <p class="result"><strong>What you leave with</strong> · A route for the review, with the checks and documentation to prepare.</p>
+          <div class="actions">
+            <a class="cta" href="https://paloframework.org/PALO_Guide.html#guide-workbench">Start the guided review</a>
+            <a href="https://paloframework.org/PALO_AssessmentPath.html?sample=agentic-invoice#assessment-form">Open the invoice example</a>
+          </div>
         </section>
-
-        <section class="palo-section" id="blueprintbench" aria-labelledby="blueprintbench-title">
-            <div class="palo-shell">
-                <p class="palo-eyebrow">PALO BlueprintBench / Open research release</p>
-                <h2 id="blueprintbench-title">PALO BlueprintBench</h2><img src="assets/blueprintbench/brand/blueprintbench-logo.jpg" alt="BlueprintBench research identity" width="300" height="100" loading="lazy" style="max-width:100%;height:auto">
-                <p class="palo-lead">Inspect internal procurement interpretation tests, source evidence and recorded model outputs.</p>
-                <p>Explore 18 model IDs across internal procurement tests and separate historical adapter diagnostics. Inspect raw outputs and reproducible checks. The first planned study focuses on procurement: obligations, permissions, exceptions and the human work needed to correct a blueprint.</p>
-                <div class="palo-actions"><a class="palo-btn" href="PALO_BlueprintBench_Leaderboard.html">Explore internal test results</a><a class="palo-btn palo-btn-secondary" href="PALO_BlueprintBench_Method.html#participation">Contribute to the benchmark</a><a class="palo-btn palo-btn-secondary" href="https://github.com/sev7enITA/PALO-BlueprintBench">Research repository</a></div>
-                <p class="palo-small">Internal release v0.3.0-internal.1 contains evaluator 0.3.0 with the non-claim exclusion repair. Model ranks are suspended; filters, descriptive charts and exports remain available. Independent validation and PALO Blueprint Index scoring remain open.</p>
-            </div>
-        <p class="palo-small">Revision 2026-11-11.3: 18 model IDs, 324 assigned requests across two tasks, 299 complete responses. Six configurations match all 324 assigned verification labels. One synthetic authoring family; labels remain assistant drafts. <a href="PALO_BlueprintBench_Diagnostics.html">Separate reviewer diagnostics</a>.</p>
-</section>
-
-        <!-- PALO Document Workbench controlled pilot -->
-        <section class="palo-section" id="document-workbench-pilot" aria-labelledby="document-workbench-pilot-title">
-            <div class="palo-shell">
-                <p class="palo-eyebrow">Document Workbench 0.2.0 / Controlled Mac pilot</p>
-                <h2 id="document-workbench-pilot-title">Join the Human Agency.</h2>
-                <p class="palo-lead">Turn PDF and Excel processes into a blueprint you review before coding. Local AI, source-linked candidates, an ER graph and an explicit review before export.</p>
-                <p>Build with AI. Keep humans in command. The signed, Apple-notarised preview is for Apple Silicon Macs. The first full model download and explicit cancellation/retry passed on the test Mac; clean-machine and minimum-hardware qualification remain open.</p>
-                <div class="palo-actions">
-                    <a class="palo-btn" href="https://paloframework.org/PALO_DocumentWorkbench.html">Explore the app and join the pilot</a>
-                    <a class="palo-btn palo-btn-secondary" href="https://paloframework.org/PALO_DocumentWorkbench.html#screens">See real app screenshots</a>
-                </div>
-                <p class="palo-small">Start with synthetic documents and follow your organisation's policy. PALO does not intercept uploads to coding tools or certify the exported business logic.</p>
-            </div>
+        <section class="panel" id="lifecycle" aria-labelledby="lifecycle-title">
+          <h3 class="panel-title" id="lifecycle-title" tabindex="-1">Find where to pick up the work.</h3>
+          <p>Open the phase that matches your current question. Each step links to a tool that helps produce a reviewable artifact.</p>
+          <ul class="phase-list">
+            <li><a href="https://paloframework.org/PALO_ModelCanvasAI.html"><strong>Frame</strong><span>Use-case canvas</span></a></li>
+            <li><a href="https://paloframework.org/PALO_RiskTiering.html"><strong>Classify</strong><span>Risk rationale</span></a></li>
+            <li><a href="https://paloframework.org/PALO_FRIA.html"><strong>Assess</strong><span>Impact assessment</span></a></li>
+            <li><a href="https://paloframework.org/governance-hub/"><strong>Control</strong><span>Agent authority and oversight</span></a></li>
+            <li><a href="https://paloframework.org/PALO_KPIGenerator.html"><strong>Measure</strong><span>Indicator register</span></a></li>
+            <li><a href="https://paloframework.org/PALO_AssessmentPath.html"><strong>Prove &amp; review</strong><span>Evidence pack</span></a></li>
+          </ul>
+          <div class="actions"><a href="#guided-review">Help me find the right step</a></div>
         </section>
-
-        <section class="palo-section palo-governance-routes" id="palo-governance-routes" aria-labelledby="palo-governance-routes-title">
-            <div class="palo-shell">
-                <p class="palo-eyebrow">One framework. Three connected governance routes.</p>
-                <div class="palo-governance-routes-intro">
-                    <div>
-                        <h2 id="palo-governance-routes-title">Choose the governance problem, not the product name.</h2>
-                        <p class="palo-lead">PALO covers the complete AI lifecycle. PALO-AM and PALO-AI deepen the agentic route when delegated authority or runtime enforcement becomes the problem to solve.</p>
-                    </div>
-                    <p class="palo-governance-lineage-statement"><strong>PALO provides the governance system.</strong> PALO-AM defines agentic authority. PALO-AI makes selected controls executable and verifiable.</p>
-                </div>
-                <ol class="palo-umbrella-lineage" aria-label="PALO framework lineage">
-                    <li><small>Umbrella system</small><strong>PALO Framework</strong></li>
-                    <li><small>Specialist methodology</small><strong>PALO-AM</strong></li>
-                    <li><small>Technical enforcement</small><strong>PALO-AI</strong></li>
-                </ol>
-                <div class="palo-governance-route-map">
-                    <article class="palo-governance-entry is-framework">
-                        <div class="palo-governance-entry-head"><span>01 / PALO Framework</span><h3>Govern the AI lifecycle</h3><p class="palo-governance-audience">Executive, Governance, Risk, Product owner, Auditor</p></div>
-                        <p>Frame the use case, classify risk, assess impacts, select controls, define measurements and connect evidence to review.</p>
-                        <p class="palo-governance-outcome"><small>Outcome</small><strong>Proportionate route, Case File or evidence bundle, reviewable decision trail</strong></p>
-                        <div class="palo-actions"><a class="palo-btn palo-btn-secondary" href="PALO_Guide.html">Ask PALO for a route</a><a class="palo-btn palo-btn-secondary" href="designs/theory-to-practice-infographic/#onboarding">Detailed onboarding</a><a class="palo-btn palo-btn-secondary" href="#guided-journeys">Explore guided tools</a></div>
-                    </article>
-                    <article class="palo-governance-entry is-methodology">
-                        <div class="palo-governance-entry-head"><span>02 / PALO-AM</span><h3>Govern agentic systems</h3><p class="palo-governance-audience">Governance, Product, Risk, Assurance, Engineering</p></div>
-                        <p>Define agent identity, delegated authority, autonomy level, oversight, reversibility and the assurance evidence required.</p>
-                        <p class="palo-governance-position"><strong>PALO-AM is the agentic governance modality inside PALO.</strong></p>
-                        <div class="palo-actions"><a class="palo-btn palo-btn-secondary" href="PALO_AgenticGovernance.html">Explore PALO-AM</a><a class="palo-btn palo-btn-secondary" href="PALO_AgenticGovernance.html#simulator">Run the simulator</a></div>
-                    </article>
-                    <article class="palo-governance-entry is-enforcement">
-                        <div class="palo-governance-entry-head"><span>03 / PALO-AI</span><h3>Enforce agent actions</h3><p class="palo-governance-audience">Developer, Platform engineer, Security, No-code builder</p></div>
-                        <p>Apply policy gates, exact claims, approval, one-time capability, protected execution, trusted receipt and outcome verification.</p>
-                        <p class="palo-governance-position"><strong>PALO-AI is the technical control-plane component of PALO and remains a Developer Preview.</strong></p>
-                        <div class="palo-actions"><a class="palo-btn palo-btn-secondary" href="PALO_AIGovernance.html">Explore PALO-AI</a><a class="palo-btn palo-btn-secondary" href="governance-hub/">Open Governance Hub</a><a class="palo-btn palo-btn-secondary" href="PALO_AIQuickstarts.html">Choose a quickstart</a></div>
-                    </article>
-                </div>
-            </div>
+        <section class="panel" id="worked-case" aria-labelledby="worked-case-title">
+          <h3 class="panel-title" id="worked-case-title" tabindex="-1">What happens on day 31?</h3>
+          <p>A supplier publishes a 90-day retention period. The organisation applies a 30-day rule. In this synthetic staging case, the Tri-Graph connects the source, the applicable rule and the control at read time.</p>
+          <details open>
+            <summary>Understand the decision</summary>
+            <p>The team checks whether the supplier update covers this case and which rule governs access. In the synthetic test, the 30-day rule still applied and the case remained pending human review.</p>
+          </details>
+          <details>
+            <summary>Review the evidence</summary>
+            <p>Trace the versioned source and its effective date. Determine whether the record at day 31 fits the permitted scope and what evidence the reviewer needs to make that decision.</p>
+          </details>
+          <details>
+            <summary>Inspect the technical checks</summary>
+            <p>Inspect the scope and effective-date check, day-31 retrieval and recovery after a failed background write. The lesson includes the technical kit for the synthetic replay.</p>
+          </details>
+          <div class="actions">
+            <a class="cta" href="https://paloframework.org/academy/agent-memory/">Open the lesson and replay kit</a>
+            <a href="https://paloframework.org/PALO_TriGraphGovernance.html">Inspect the Tri-Graph</a>
+          </div>
         </section>
-
-        <section class="palo-section palo-agentic-feature" aria-labelledby="palo-ai-release-title">
-            <div class="palo-shell">
-                <p class="palo-eyebrow">PALO technical extension. Current v2.7 data-assurance developer preview.</p>
-                <div class="palo-agentic-feature-grid">
-                    <div class="palo-agentic-feature-copy">
-                        <h2 id="palo-ai-release-title">PALO-AI: from authorized action to verified outcome</h2>
-                        <p><a href="docs/palo-ai-ans-integration.html">New: ANS identity integration and verified offline demo</a></p>
-                        <p class="palo-lead">Inside the broader PALO Framework, PALO-AI binds agent authority and oversight to current purpose-fit data, a signed disclosure contract, a one-time execution capability and evidence of the information flow and effect actually produced.</p>
-                        <div class="palo-full-cycle" aria-label="PALO-AI full-cycle assurance"><span>Propose</span><span class="palo-cycle-separator" aria-hidden="true">to</span><span>Authorize</span><span class="palo-cycle-separator" aria-hidden="true">to</span><span>Approve</span><span class="palo-cycle-separator" aria-hidden="true">to</span><span>Execute</span><span class="palo-cycle-separator" aria-hidden="true">to</span><span>Receipt</span><span class="palo-cycle-separator" aria-hidden="true">to</span><span>Verify</span><span class="palo-cycle-separator" aria-hidden="true">to</span><span>Incident / review</span></div>
-                    </div>
-                    <article class="palo-card palo-hub-eight-step">
-                        <p class="palo-card-kicker">Governance Hub: eight-step builder</p>
-                        <ol><li>Define purpose</li><li>Register the agent</li><li>Bound authority</li><li>Choose oversight</li><li>Define outcome</li><li>Connect integration</li><li>Test boundary</li><li>Publish profile</li></ol>
-                        <p><strong>Developer Preview:</strong> realistic illustrative/local data; not an authenticated production console or authorization boundary.</p>
-                        <div class="palo-actions"><a class="palo-btn" href="PALO_AIWhy.html">Why PALO-AI?</a><a class="palo-btn palo-btn-secondary" href="governance-hub/?role=technical&amp;view=setup">Open the guided builder</a><a class="palo-btn palo-btn-secondary" href="PALO_AIQuickstarts.html">Choose a quickstart</a></div>
-                    </article>
-                </div>
-            </div>
+        <section class="panel" id="roles" aria-labelledby="roles-title">
+          <h3 class="panel-title" id="roles-title" tabindex="-1">Find the next step for your role.</h3>
+          <p>Choose the responsibility you have for this decision.</p>
+          <ul class="sections">
+            <li><h4>Business or product owner</h4><p>Frame the purpose, identify the owner and decide what needs review. <a href="https://paloframework.org/PALO_Guide.html#guide-workbench">Open the PALO Guide</a>.</p></li>
+            <li><h4>Risk, compliance or assurance</h4><p>Trace the decision rationale and check which evidence supports it. <a href="https://paloframework.org/PALO_AssessmentPath.html">Open the Assessment Path</a>.</p></li>
+            <li><h4>Engineering or platform</h4><p>Define what an agent may do and test where approval or enforcement applies. <a href="https://paloframework.org/PALO_AIQuickstarts.html">Find a technical quickstart</a>.</p></li>
+          </ul>
+          <div class="actions"><a href="#worked-case">Compare these responsibilities in one case</a></div>
         </section>
-
-        <section class="palo-section palo-agentic-feature" id="finops-local-learning" aria-labelledby="finops-learning-title"><div class="palo-shell palo-agentic-feature-grid"><div><p class="palo-eyebrow">PALO FinOps 1.3 | Experimental local workspace</p><h2 id="finops-learning-title">When does learning locally justify its full cost?</h2><p class="palo-lead">Compare external-only, static hybrid and distilled hybrid workflows on the same task cohort. Review training investment, accepted outcomes, latency and conditional future costs together.</p><div class="palo-actions"><a class="palo-btn" href="PALO_FinOps.html#local-learning">Explore Local learning</a><a class="palo-btn palo-btn-secondary" href="docs/palo-finops-local-learning-research.html">Research and reproducibility</a><a class="palo-btn palo-btn-secondary" href="docs/palo-finops.html">Find your role</a></div></div><aside class="palo-card"><p class="palo-card-kicker">What you can verify</p><p>Seven synthetic scenarios, explicit cost coverage, quality and latency gates, and replayable reports. A conditional cost advantage is a result to investigate, not permission to deploy or spend.</p><p><strong>Available now:</strong> offline comparison and evidence export. Model training, adaptive sidecar enforcement and measured production savings remain outside this release.</p></aside></div></section>
-<section class="palo-section palo-guided-journeys" id="guided-journeys" aria-labelledby="guided-journeys-title">
-            <div class="palo-shell">
-                <p class="palo-eyebrow">Guided journeys already available</p>
-                <h2 id="guided-journeys-title">Start from an outcome. Leave with an artifact.</h2>
-                <p class="palo-lead">These are working guided flows, not a flat catalogue. The cognitive start recommends which one matters now.</p>
-                <div class="palo-journey-ledger">
-                    <article><span>Assess maturity</span><h3>Two-Lens AI Maturity</h3><p>Compare deployment capability with four pillars of evidence-backed governance.</p><strong>Artifact: Scoped maturity profile and review priorities</strong><a href="PALO_AIMaturity.html">Open the maturity assessment</a></article>
-                    <article><span>Account for AI cost</span><h3>AI FinOps</h3><p>Reconcile AI spending and compare local-learning investment against quality, latency and conditional future costs.</p><strong>Artifact: Finance review and reproducible experiment comparison</strong><a href="PALO_FinOps.html">Open AI FinOps</a><a href="finops/star/">Open the STAR diagnostic</a></article>
-                    <article><span>Orient</span><h3>PALO Guide</h3><p>Find a transparent route for your role, objective, system and impact.</p><strong>Artifact: Accountable steps and integration class</strong><a href="PALO_Guide.html">Ask PALO</a></article>
-                    <article class="is-agentic"><span>Govern agent actions</span><h3>Governance Hub builder</h3><p>Bind purpose, identity, authority, oversight and verified effects in eight steps.</p><strong>Artifact: Governance profile and enforcement summary</strong><a href="governance-hub/?role=technical&view=setup">Open the builder</a></article>
-                    <article><span>Connect evidence</span><h3>Assessment Path</h3><p>Route classification, impact, controls and evidence.</p><strong>Artifact: Versioned evidence bundle</strong><a href="PALO_AssessmentPath.html">Open Assessment Path</a></article>
-                    <article class="is-agentic"><span>Bound delegation</span><h3>PALO-AM Simulator</h3><p>Test action space, autonomy and reversibility.</p><strong>Artifact: Agentic authority tier</strong><a href="PALO_AgenticGovernance.html#simulator">Open PALO-AM</a></article>
-                    <article><span>Frame</span><h3>AI Model Canvas</h3><p>Make purpose, ownership and assumptions explicit.</p><strong>Artifact: AI use-case canvas</strong><a href="PALO_ModelCanvasAI.html">Build the canvas</a></article>
-                    <article><span>Classify</span><h3>Risk Tiering</h3><p>Establish an initial EU AI Act risk route.</p><strong>Artifact: Classification rationale</strong><a href="PALO_RiskTiering.html">Calculate the tier</a></article>
-                    <article><span>Assess</span><h3>FRIA Assessment</h3><p>Structure fundamental-rights impact questions.</p><strong>Artifact: FRIA assessment record</strong><a href="PALO_FRIA.html">Start the FRIA</a></article>
-                    <article><span>Measure</span><h3>KPI/KRI Generator</h3><p>Turn governance intent into observable indicators.</p><strong>Artifact: KPI/KRI register</strong><a href="PALO_KPIGenerator.html">Generate indicators</a></article>
-                    <article class="is-agentic"><span>Control coding agents</span><h3>Vibe Coding gate</h3><p>Preview a governance check before every coding-agent tool call.</p><strong>Artifact: Pre-tool decision evidence</strong><a href="PALO_VibeCoding.html">Open the gate preview</a></article>
-                </div>
-            </div>
+        <section class="panel" id="evidence-library" aria-labelledby="evidence-library-title">
+          <h3 class="panel-title" id="evidence-library-title" tabindex="-1">Go straight to the reference you need.</h3>
+          <ul class="reading-list">
+            <li><a href="infographics/">Infographics archive</a><p>Browse PALO visual explainers by topic and publication date.</p></li>
+            <li><a href="https://paloframework.org/academy/">Academy</a><p>Lessons, worked examples and practical exercises.</p></li>
+            <li><a href="https://paloframework.org/PALO_DocumentationLibrary.html">Documentation library</a><p>Methods, technical references and integration guides.</p></li>
+            <li><a href="https://paloframework.org/PALO_Observatories.html">Research and observatories</a><p>Studies and evidence about emerging governance questions.</p></li>
+            <li><a href="https://paloframework.org/PALO_VerificationNote.html">Release verification</a><p>Versioned publication and verification information.</p></li>
+          </ul>
         </section>
-
-                <section class="palo-section" id="governance-practice" aria-labelledby="governance-practice-title"><div class="palo-shell"><p class="palo-eyebrow">Understand, apply, review</p><h2 id="governance-practice-title">Put AI governance into practice</h2><div class="palo-grid"><article class="palo-card"><h3>Build a reviewable evidence record</h3><p>Follow a fictional invoice agent through its authority boundary, expected effects and human review conditions.</p><a href="https://paloframework.org/docs/ai-governance-evidence-worked-example.html">Read the worked governance case</a></article><article class="palo-card"><h3>Choose indicators that support decisions</h3><p>Define a useful KPI or KRI with a denominator, evidence source, accountable owner and review action.</p><a href="https://paloframework.org/docs/ai-governance-kpi-kri-examples.html">Explore KPI and KRI examples</a></article><article class="palo-card"><h3>Trace the research behind PALO</h3><p>Read the publications, doctoral-thesis context and source record maintained by Fabrizio Degni.</p><a href="PALO_Recognition.html">Research and preferred citation</a></article></div></div></section>
-
-<details class="palo-home-background" data-palo-progressive-background>
-            <summary>
-                <span>Explore framework background and specialist modules</span>
-                <small>History, principles, complementary lifecycle context and the full module catalogue</small>
-            </summary>
-            <div class="palo-home-background-content">
-
-        <!-- Theory to Practice: PALO value proposition -->
-        <section id="theory-to-practice" class="palo-practice-section">
-            <div class="palo-shell">
-                <div class="palo-practice-intro">
-                    <div>
-                        <p class="palo-eyebrow">The PALO value proposition</p>
-                        <h2>From theory to practice</h2>
-                        <p class="palo-lead">PALO operationalizes responsible AI governance by turning principles into decisions, controls, measurements, and evidence that a team can use.</p>
-                    </div>
-                    <a class="palo-btn" href="designs/theory-to-practice-infographic/#onboarding"><span data-palo-icon="rocket" aria-hidden="true"></span>Find your operating path</a>
-                </div>
-
-                <div class="palo-practice-rail" aria-label="PALO operating loop">
-                    <span><strong>01</strong> Frame</span><i></i><span><strong>02</strong> Classify</span><i></i><span><strong>03</strong> Assess</span><i></i><span><strong>04</strong> Control</span><i></i><span><strong>05</strong> Measure</span><i></i><span><strong>06</strong> Prove and review</span>
-                </div>
-
-                <div class="palo-practice-grid">
-                    <div class="palo-practice-steps">
-                        <div class="palo-practice-step">
-                            <span class="palo-practice-number">01</span>
-                            <div>
-                                <h3>Frame the use case</h3>
-                                <p>Make the purpose, stakeholders, affected people, lifecycle owner, and intended outcome explicit before implementation begins.</p>
-                                <div class="palo-module-links">
-                                    <a href="PALO_ModelCanvasAI.html">AI Model Canvas</a>
-                                    <a href="PALO_HumanAgencyRiskMap.html">Human Agency Risk Map</a>
-                                    <a href="PALO_TechTrends2026.html">Tech Trends Observatory</a>
-                                    <a href="PALO_AIIncidentObservatory.html">AI Incident Observatory</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="palo-practice-step">
-                            <span class="palo-practice-number">02</span>
-                            <div>
-                                <h3>Classify the case</h3>
-                                <p>Translate the context into an initial risk route, check relevant obligations, and record why the classification is justified.</p>
-                                <div class="palo-module-links">
-                                    <a href="PALO_RiskTiering.html">Risk Tiering Calculator</a>
-                                    <a href="PALO_ComparisonTool.html">Framework Comparison</a>
-                                    <a href="PALO_RegulatoryWatch.html">Regulatory Watch 2026</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="palo-practice-step">
-                            <span class="palo-practice-number">03</span>
-                            <div>
-                                <h3>Assess impacts and delegated action</h3>
-                                <p>Identify fundamental-rights impacts and, where systems can act or use tools, define authority, autonomy, action space, and human oversight.</p>
-                                <div class="palo-module-links">
-                                    <a href="PALO_FRIA.html">FRIA Assessment</a>
-                                    <a href="PALO_AgenticGovernance.html">PALO-AM</a>
-                                    <a href="PALO_AssessmentPath.html">Assessment Path</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="palo-practice-step">
-                            <span class="palo-practice-number">04</span>
-                            <div>
-                                <h3>Design and operate controls</h3>
-                                <p>Connect the risk to engineering, process, and review controls. Use specialist modules when the risk concerns AI-assisted development, hidden behavior, or data integrity.</p>
-                                <div class="palo-module-links">
-                                    <a href="PALO_VibeCoding.html">Vibe Coding Governance</a>
-                                    <a href="PALO_AuditBench.html">AuditBench Explorer</a>
-                                    <a href="PALO_PoisoningStudy.html">Poisoning Boomerang</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="palo-practice-step">
-                            <span class="palo-practice-number">05</span>
-                            <div>
-                                <h3>Measure, evidence, and review</h3>
-                                <p>Turn the governance intent into KPI/KRI, collect the route and sources, export the evidence bundle, and keep the work usable in the next review.</p>
-                                <div class="palo-module-links">
-                                    <a href="PALO_KPIGenerator.html">KPI and KRI Generator</a>
-                                    <a href="PALO_AssessmentPath.html">Evidence Bundle</a>
-                                    <a href="PALO_DocumentationLibrary.html">Documentation Library</a>
-                                    <a href="PALO_CompanionApp.html">P.A.L.O. Toolbox</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <aside class="palo-practice-output">
-                        <p class="palo-card-kicker">What changes in practice</p>
-                        <h3>Every conversation leaves a usable record.</h3>
-                        <ul>
-                            <li><span data-palo-icon="target" aria-hidden="true"></span><span><strong>Decision record</strong><small>Purpose, owner, affected people, scope, and initial route.</small></span></li>
-                            <li><span data-palo-icon="shield" aria-hidden="true"></span><span><strong>Impact and control record</strong><small>FRIA context, agentic authority, mitigations, and review gates.</small></span></li>
-                            <li><span data-palo-icon="chart" aria-hidden="true"></span><span><strong>KPI/KRI register</strong><small>Indicators that make accountability and drift visible over time.</small></span></li>
-                            <li><span data-palo-icon="download" aria-hidden="true"></span><span><strong>Evidence bundle</strong><small>Version, sources, route, readiness, outputs, and disclaimer in JSON or Markdown.</small></span></li>
-                        </ul>
-                        <div class="palo-practice-proof"><span data-palo-icon="check" aria-hidden="true"></span><span>PALO is not another principles document. It is a connected operating path for making, reviewing, and improving AI decisions.</span></div>
-                    </aside>
-                </div>
-            </div>
-        </section>
-
-        <!-- PALO v2.2 Guided Entry -->
-        <section class="palo-section" id="eu-agentic-proposal">
-            <div class="palo-shell">
-                <p class="palo-eyebrow">European policy contribution / September 2026</p>
-                <h2>Governing delegated AI action in Europe</h2>
-                <p class="palo-lead">Explore PALO's complementary proposal for the AI Act and enacted Digital Omnibus: accountable mandates, bounded agent actions, verified effects and a proportionate institutional pathway.</p>
-                <div class="palo-actions"><a class="palo-btn" href="https://paloframework.org/PALO_EUAgenticGovernance.html">Read the EU proposal and use the review toolkit</a></div>
-                <p>Independent discussion proposal. PALO-AI remains a developer preview; no EU endorsement is implied.</p>
-            </div>
-        </section>
-
-        <section id="start-here" class="palo-section">
-            <div class="palo-shell">
-                <p class="palo-eyebrow">PALO v3.1.0</p>
-                <h2>Start here</h2>
-                <p class="palo-lead">Three clear entries for the first governance conversation. Choose a starting point, then keep the decision connected to evidence.</p>
-                <div class="palo-grid">
-                    <article class="palo-card">
-                        <p class="palo-card-kicker">01 Classify</p>
-                        <h3>Classify the case</h3>
-                        <p>Translate purpose, actor, context, and affected people into an initial risk route.</p>
-                        <div class="palo-actions"><a class="palo-btn" href="PALO_RiskTiering.html"><span data-palo-icon="scale" aria-hidden="true"></span>Open Risk Tiering</a></div>
-                    </article>
-                    <article class="palo-card">
-                        <p class="palo-card-kicker">02 Assess</p>
-                        <h3>Assess impacts</h3>
-                        <p>Use the guided path to check Article 27 context and fundamental-rights questions.</p>
-                        <div class="palo-actions"><a class="palo-btn" href="PALO_AssessmentPath.html"><span data-palo-icon="shield" aria-hidden="true"></span>Start Assessment Path</a></div>
-                    </article>
-                    <article class="palo-card">
-                        <p class="palo-card-kicker">03 Evidence</p>
-                        <h3>Build the evidence</h3>
-                        <p>Route the work to controls and KPI/KRI, then export a versioned local evidence bundle.</p>
-                        <div class="palo-actions"><a class="palo-btn" href="PALO_AssessmentPath.html"><span data-palo-icon="download" aria-hidden="true"></span>Build the bundle</a></div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="palo-section">
-            <div class="palo-shell">
-                <div class="palo-grid palo-grid-2">
-                    <article class="palo-card">
-                        <p class="palo-card-kicker">Regulatory Watch 2026</p>
-                        <h2>Dates with sources</h2>
-                        <p>Article 4 literacy, Article 50 transparency, GPAI enforcement and the high-risk timeline, with official sources reviewed on 22 September 2026.</p>
-                        <div class="palo-actions"><a class="palo-btn" href="PALO_RegulatoryWatch.html"><span data-palo-icon="scale" aria-hidden="true"></span>Open Regulatory Watch</a></div>
-                    </article>
-                    <article class="palo-card">
-                        <p class="palo-card-kicker">PALO Assessment Path</p>
-                        <h2>From case to record</h2>
-                        <p>Risk Tiering, contextual FRIA, controls, KPI/KRI, and a local JSON or Markdown bundle with version, sources, and disclaimer.</p>
-                        <div class="palo-actions"><a class="palo-btn" href="PALO_AssessmentPath.html"><span data-palo-icon="clipboard" aria-hidden="true"></span>Open the guided path</a></div>
-                    </article>
-                    <article class="palo-card">
-                        <p class="palo-card-kicker">Documentation Library</p>
-                        <h2>Readable online</h2>
-                        <p>Browse the lifecycle, interactive modules, primary PDFs, worksheets, source links, and contribution notes in one indexable hub.</p>
-                        <div class="palo-actions"><a class="palo-btn" href="PALO_DocumentationLibrary.html"><span data-palo-icon="book" aria-hidden="true"></span>Open Documentation Library</a></div>
-                    </article>
-                    <article class="palo-card">
-                        <p class="palo-card-kicker">Platform Map</p>
-                        <h2>Navigate by decision</h2>
-                        <p>See implemented, foundation, and research states; follow stakeholder intent to a module and the artifact it should produce.</p>
-                        <div class="palo-actions"><a class="palo-btn" href="PALO_PlatformMap.html"><span data-palo-icon="target" aria-hidden="true"></span>Open Platform Map</a></div>
-                    </article>
-                    <article class="palo-card">
-                        <p class="palo-card-kicker">Release verification</p>
-                        <h2>PALO 3.1 and PALO-AI 2.7 baseline</h2>
-                        <p>Review the source revision, CI run, validation totals, negative-test coverage, tagged artifact checksum and current maturity limits.</p>
-                        <div class="palo-actions"><a class="palo-btn" href="PALO_VerificationNote.html"><span data-palo-icon="clipboard" aria-hidden="true"></span>Open release record</a></div>
-                    </article>
-                    <article class="palo-card" id="community-beyond-invitation">
-<p class="palo-card-kicker">Community &amp; Beyond PALO</p>
-<h2>Help shape what comes next.</h2>
-<p>Meet Fabrizio Degni, Alessandro Simonetta and Maria Cristina Paoletti. Bring your research, engineering or review expertise: universities, independent researchers, auditors and development supporters are welcome.</p>
-<div class="palo-actions"><a class="palo-btn" href="PALO_Community.html">Meet the team</a><a class="palo-btn palo-btn-secondary" href="PALO_Community.html#contribute">Find your contribution</a></div>
-</article>
-                    <article class="palo-card">
-                        <p class="palo-card-kicker">Proof and Community</p>
-                        <h2>See the public record</h2>
-                        <p>Review public references, the Human Economic Forum context, app store links, source notes, and the media kit. PolicyWatcher adds an external policy-monitoring companion.</p>
-                        <div class="palo-actions"><a class="palo-btn" href="PALO_Recognition.html"><span data-palo-icon="trophy" aria-hidden="true"></span>Open Recognition</a><a class="palo-btn palo-btn-secondary" href="PALO_Community.html">Community &amp; Beyond</a><a class="palo-btn palo-btn-secondary" href="https://www.policywatcher.online/" target="_blank" rel="noopener noreferrer">PolicyWatcher</a></div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- The Problem (ROI Myopia) -->
-        <section id="about" class="py-24 bg-slate-50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                    <div class="relative">
-                        <div
-                            class="absolute inset-0 bg-gradient-to-r from-teal-500 to-blue-600 rounded-2xl transform rotate-3 opacity-20">
-                        </div>
-                        <div class="relative bg-white p-8 rounded-2xl shadow-xl border border-slate-100">
-                            <div class="flex items-center mb-6">
-                                <div
-                                    class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center text-red-500 text-2xl mr-4">
-                                    <span data-palo-icon="eye" aria-hidden="true"></span>
-                                </div>
-                                <h2 class="text-2xl font-bold text-slate-800">The Problem: "ROI Myopia"</h2>
-                            </div>
-                            <p class="text-slate-600 mb-6">
-                                Traditional frameworks focus narrowly on immediate financial returns, ignoring the
-                                "hidden
-                                iceberg" of risks: algorithmic bias, reputational damage, and regulatory penalties.
-                            </p>
-                            <ul class="space-y-3">
-                                <li class="flex items-start">
-                                    <span data-palo-icon="x" aria-hidden="true" class="text-red-500 mt-1 mr-3"></span>
-                                    <span class="text-slate-700">Ignoring long-term ethical debt</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <span data-palo-icon="x" aria-hidden="true" class="text-red-500 mt-1 mr-3"></span>
-                                    <span class="text-slate-700">Lack of standardized governance</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <span data-palo-icon="x" aria-hidden="true" class="text-red-500 mt-1 mr-3"></span>
-                                    <span class="text-slate-700">Reactive instead of proactive compliance</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div>
-                        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
-                            Why PALO? <br>
-                            <span class="text-palo-teal">Principled. Actionable. Live.</span>
-                        </h2>
-                        <p class="text-lg text-slate-600 mb-8">
-                            PALO isn't just a checklist. It's a comprehensive <strong>Lifecycle Orchestration</strong>
-                            paradigm. We convert abstract ethical principles into concrete KPIs, decision gates, and
-                            operational realities.
-                        </p>
-                        <div class="palo-proof-pair" aria-label="PALO framework coverage">
-                            <div class="palo-proof-metric">
-                                <strong>360 deg</strong>
-                                <span>Evaluation</span>
-                                <p>Ethical, technical, business, and legal.</p>
-                            </div>
-                            <a class="palo-proof-metric palo-proof-link" href="#lifecycle" aria-label="Explore the complementary five-activity system lifecycle view">
-                                <strong>5</strong>
-                                <span>System activities <i data-palo-icon="arrow-right" aria-hidden="true"></i></span>
-                                <p>Ideation through responsible retirement.</p>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- NEW SECTION: PALO IN ACTION (Video & Animation) -->
-        <section id="demo" class="py-24 bg-slate-900 text-white relative">
-            <div
-                class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10">
-            </div>
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="text-center mb-12">
-                    <span class="text-palo-teal font-bold tracking-wider uppercase text-sm">See It In Action</span>
-                    <h2 class="text-3xl md:text-4xl font-bold mt-2">The Framework Explained</h2>
-                    <p class="palo-video-note">The YouTube player loads when you select Play. <a href="PALO_Guide.html">Read the framework guide</a>.</p>
-                    <p class="mt-4 text-slate-600 max-w-2xl mx-auto">Discover how PALO integrates ancient wisdom with
-                        modern
-                        AI governance.</p>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                    <!-- Video Container -->
-                    <div
-                        class="rounded-2xl overflow-hidden shadow-2xl border border-slate-700 transform hover:scale-[1.01] transition-transform duration-300">
-                        <div class="palo-video-facade" data-palo-video="7Zvq78Pc8zU">
-                            <a href="https://www.youtube.com/watch?v=7Zvq78Pc8zU" data-palo-video-play aria-label="Play The PALO Framework Feature Trailer on YouTube">
-                                <img src="assets/seo/palo-governance.png" alt="" width="1200" height="630" loading="lazy" decoding="async">
-                                <span class="palo-video-play"><span aria-hidden="true">&#9654;</span> Play the PALO trailer</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Animated Process Flow -->
-                    <div class="space-y-8">
-                        <div class="flex items-start space-x-4 animate-fade-in-up" style="animation-delay: 0.1s;">
-                            <div
-                                class="flex-shrink-0 w-10 h-10 bg-palo-teal rounded-full flex items-center justify-center font-bold">
-                                1</div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white">Ideation & Screening</h3>
-                                <p class="text-slate-600 mt-1">Before coding, we screen for ethical red flags. Is
-                                    the
-                                    project aligned with human values?</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start space-x-4 animate-fade-in-up" style="animation-delay: 0.2s;">
-                            <div
-                                class="flex-shrink-0 w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center font-bold border border-slate-600">
-                                2</div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white"><span data-palo-icon=scale class=palo-icon-inline></span>Ethical KPIs</h3>
-                                <p class="text-slate-600 mt-1">We translate "fairness" into measurable metrics like
-                                    Demographic Parity Difference.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start space-x-4 animate-fade-in-up" style="animation-delay: 0.3s;">
-                            <div
-                                class="flex-shrink-0 w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center font-bold border border-slate-600">
-                                3</div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white">Responsible Deployment</h3>
-                                <p class="text-slate-600 mt-1">Continuous monitoring ensures the AI remains aligned
-                                    with
-                                    its
-                                    original ethical intent.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Core Principles Grid -->
-        <section id="principles" class="py-24 bg-white relative overflow-hidden">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="text-center mb-16">
-                    <span class="text-teal-700 font-bold tracking-wider uppercase text-sm">Core Tenets</span>
-                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mt-2">Built on Universal Values</h2>
-                    <p class="mt-4 text-slate-600 max-w-2xl mx-auto">PALO synthesizes global standards into actionable
-                        business logic.</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <!-- Card 1 -->
-                    <div
-                        class="group p-8 rounded-2xl bg-white border border-slate-100 shadow-lg hover:shadow-xl hover:border-teal-200 transition-all duration-300">
-                        <div
-                            class="w-14 h-14 bg-teal-50 rounded-xl flex items-center justify-center text-palo-teal text-2xl mb-6 group-hover:bg-palo-teal group-hover:text-white transition-colors">
-                            <span data-palo-icon="scale" aria-hidden="true"></span>
-                        </div>
-                        <h3 class="text-xl font-bold text-slate-800 mb-3">Fairness & Non-Discrimination</h3>
-                        <p class="text-slate-600 leading-relaxed">
-                            Proactive bias detection and mitigation strategies embedded from the very first data
-                            collection
-                            phase.
-                        </p>
-                    </div>
-
-                    <!-- Card 2 -->
-                    <div
-                        class="group p-8 rounded-2xl bg-white border border-slate-100 shadow-lg hover:shadow-xl hover:border-teal-200 transition-all duration-300">
-                        <div
-                            class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                            <span data-palo-icon="users" aria-hidden="true"></span>
-                        </div>
-                        <h3 class="text-xl font-bold text-slate-800 mb-3">Human Agency & Oversight</h3>
-                        <p class="text-slate-600 leading-relaxed">
-                            Ensuring AI empowers humans. Implementing "Human-in-the-loop" protocols for critical
-                            decisions.
-                        </p>
-                    </div>
-
-                    <!-- Card 3 -->
-                    <div
-                        class="group p-8 rounded-2xl bg-white border border-slate-100 shadow-lg hover:shadow-xl hover:border-teal-200 transition-all duration-300">
-                        <div
-                            class="w-14 h-14 bg-amber-50 rounded-xl flex items-center justify-center text-amber-500 text-2xl mb-6 group-hover:bg-amber-600 group-hover:text-white transition-colors">
-                            <span data-palo-icon="plant" aria-hidden="true"></span>
-                        </div>
-                        <h3 class="text-xl font-bold text-slate-800 mb-3">Societal & Environmental Well-being</h3>
-                        <p class="text-slate-600 leading-relaxed">
-                            Moving beyond "do no harm" to actively measuring carbon footprints and societal impact.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Complementary five-activity system lifecycle view -->
-        <section id="lifecycle" class="palo-lifecycle-section" aria-labelledby="lifecycle-title">
-            <div class="palo-shell">
-                <header class="palo-lifecycle-header">
-                    <div>
-                        <p class="palo-eyebrow">Complementary system-lifecycle view</p>
-                        <h2 id="lifecycle-title">Five system lifecycle activities</h2>
-                    </div>
-                    <p>This implementation roadmap from ideation to retirement complements, and does not replace, the canonical six-phase PALO governance loop: Frame, Classify, Assess, Control, Measure, Prove &amp; Review.</p>
-                </header>
-
-                <ol class="palo-lifecycle-list" aria-label="Five complementary system lifecycle activities">
-                    <li class="palo-lifecycle-step is-current">
-                        <span class="palo-lifecycle-marker" aria-hidden="true">1</span>
-                        <article class="palo-lifecycle-card">
-                            <p class="palo-lifecycle-label">Frame the purpose</p>
-                            <h3>Ideation &amp; Screening</h3>
-                            <p>Ethical red flags check &amp; strategic alignment.</p>
-                        </article>
-                    </li>
-                    <li class="palo-lifecycle-step">
-                        <span class="palo-lifecycle-marker" aria-hidden="true">2</span>
-                        <article class="palo-lifecycle-card">
-                            <p class="palo-lifecycle-label">Set the route</p>
-                            <h3>Assessment &amp; Planning</h3>
-                            <p>ISO 42005 Impact Assessment &amp; Risk Tiering.</p>
-                        </article>
-                    </li>
-                    <li class="palo-lifecycle-step">
-                        <span class="palo-lifecycle-marker" aria-hidden="true">3</span>
-                        <article class="palo-lifecycle-card">
-                            <p class="palo-lifecycle-label">Build the controls</p>
-                            <h3>Dev &amp; Validation</h3>
-                            <p>Ethical-by-design &amp; bias mitigation.</p>
-                        </article>
-                    </li>
-                    <li class="palo-lifecycle-step">
-                        <span class="palo-lifecycle-marker" aria-hidden="true">4</span>
-                        <article class="palo-lifecycle-card">
-                            <p class="palo-lifecycle-label">Monitor the system</p>
-                            <h3>Deployment</h3>
-                            <p>Continuous monitoring &amp; feedback loops.</p>
-                        </article>
-                    </li>
-                    <li class="palo-lifecycle-step">
-                        <span class="palo-lifecycle-marker" aria-hidden="true">5</span>
-                        <article class="palo-lifecycle-card">
-                            <p class="palo-lifecycle-label">Close responsibly</p>
-                            <h3>Decommissioning</h3>
-                            <p>Responsible end-of-life &amp; data disposal.</p>
-                        </article>
-                    </li>
-                </ol>
-
-                <div class="palo-lifecycle-action">
-                    <p>Not sure where governance should enter this system lifecycle?</p>
-                    <a class="palo-btn palo-btn-secondary" href="PALO_Guide.html"><span data-palo-icon="target" aria-hidden="true"></span>Find your PALO route</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- MODEL CANVAS AI SECTION -->
-        <section id="model-canvas"
-            class="py-24 bg-gradient-to-br from-palo-teal to-teal-800 text-white relative overflow-hidden">
-            <!-- Decoration -->
-            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10">
-            </div>
-
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="text-center mb-12">
-                    <div
-                        class="inline-block bg-white/20 backdrop-blur-sm px-4 py-1 rounded-full text-sm font-semibold mb-6">
-                         <span data-palo-icon=spark class=palo-icon-inline></span>New Tool Available
-                    </div>
-                    <h2 class="text-4xl md:text-5xl font-extrabold mb-4">PALO Model Canvas AI</h2>
-                    <p class="text-xl text-teal-100 max-w-3xl mx-auto">
-                        A comprehensive evaluation framework for responsible AI use cases. Assess risks, ensure
-                        compliance,
-                        and make informed decisions aligned with global standards.
-                    </p>
-                </div>
-
-                <!-- Features Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-                    <div
-                        class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all">
-                        <div class="text-3xl mb-4" data-palo-icon=target></div>
-                        <h3 class="text-lg font-bold mb-2">Strategic Alignment</h3>
-                        <p class="text-teal-100 text-sm">Evaluate AI projects against organizational objectives and
-                            societal
-                            well-being.</p>
-                    </div>
-                    <div
-                        class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all">
-                        <div class="text-3xl mb-4" data-palo-icon=scale></div>
-                        <h3 class="text-lg font-bold mb-2">Risk Assessment</h3>
-                        <p class="text-teal-100 text-sm">Dynamic benchmarking based on EU AI Act risk tiers and PALO
-                            framework metrics.</p>
-                    </div>
-                    <div
-                        class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all">
-                        <div class="text-3xl mb-4" data-palo-icon=scale></div>
-                        <h3 class="text-lg font-bold mb-2">Integrated KPIs</h3>
-                        <p class="text-teal-100 text-sm">Track technical, business, and ethical KPIs with real-time
-                            compliance scoring.</p>
-                    </div>
-                    <div
-                        class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all">
-                        <div class="text-3xl mb-4" data-palo-icon=bank></div>
-                        <h3 class="text-lg font-bold mb-2">Standards Mapping</h3>
-                        <p class="text-teal-100 text-sm">Aligned with ISO 42001, ISO 42005, OECD AI Principles, and NIST
-                            AI
-                            RMF.</p>
-                    </div>
-                </div>
-
-                <!-- CTA -->
-                <div class="text-center">
-                    <a href="PALO_ModelCanvasAI.html"
-                        class="inline-flex items-center bg-white text-teal-800 font-bold text-lg px-8 py-4 rounded-full hover:bg-teal-50 hover:scale-105 transition-all shadow-2xl">
-                        <span data-palo-icon="rocket" aria-hidden="true" class="mr-3"></span>
-                        Launch Model Canvas
-                    </a>
-                    <p class="mt-4 text-teal-200 text-sm">Free to use - No registration required - Export your analysis
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- NEW SECTION: FRIA TOOL -->
-        <section id="fria"
-            class="py-24 bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 text-white relative overflow-hidden">
-            <!-- Background Pattern -->
-            <div class="absolute inset-0 opacity-10">
-                <div class="absolute top-0 left-0 w-96 h-96 bg-amber-600 rounded-full filter blur-3xl"></div>
-                <div class="absolute bottom-0 right-0 w-80 h-80 bg-red-500 rounded-full filter blur-3xl"></div>
-            </div>
-
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="text-center mb-12">
-                    <div
-                        class="inline-block bg-slate-700 px-4 py-1 rounded-full text-sm font-semibold mb-6 text-yellow-300">
-                         <span data-palo-icon=shield class=palo-icon-inline></span>EU AI Act Readiness
-                    </div>
-                    <h2 class="text-4xl md:text-5xl font-extrabold mb-4">Fundamental Rights Impact Assessment</h2>
-                    <p class="text-xl text-gray-100 max-w-3xl mx-auto">
-                        A governance-support assessment for identifying fundamental-rights impacts before deployment.
-                        It supports Article 27 readiness for deployers within its scope.
-                    </p>
-                </div>
-
-                <!-- What is FRIA -->
-                <div class="bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 mb-12">
-                    <div class="grid md:grid-cols-2 gap-8">
-                        <div>
-                            <h3 class="text-2xl font-bold mb-4 text-yellow-300"><span data-palo-icon=shield class=palo-icon-inline></span>What is FRIA?</h3>
-                            <p class="text-slate-300 mb-4">
-                                A <strong>Fundamental Rights Impact Assessment (FRIA)</strong> is a systematic
-                                evaluation that supports Article 27 readiness for certain deployers of high-risk AI
-                                systems.
-                            </p>
-                            <p class="text-slate-300">
-                                It identifies, analyzes, and documents how an AI system may affect the fundamental
-                                rights
-                                enshrined in the EU Charter, including dignity, privacy, non-discrimination, and fair
-                                trial.
-                            </p>
-                        </div>
-                        <div>
-                            <h3 class="text-2xl font-bold mb-4 text-amber-500">When is a FRIA required?</h3>
-                            <ul class="space-y-3 text-slate-300">
-                                <li class="flex items-start gap-3">
-                                    <span class="text-amber-500" data-palo-icon=scale></span>
-                                    <span><strong>Legal Scope:</strong> Article 27 applies to specific in-scope
-                                        deployers, not every high-risk deployment</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="text-amber-500" data-palo-icon=bank></span>
-                                    <span><strong>Public Services:</strong> Relevant for public authorities and private
-                                        entities providing public services</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="text-amber-500" data-palo-icon=shield></span>
-                                    <span><strong>Accountability:</strong> Documents due diligence and risk mitigation
-                                        efforts</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Features Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-                    <div
-                        class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all">
-                        <div class="text-3xl mb-4" data-palo-icon=shield></div>
-                        <h3 class="text-lg font-bold mb-2">51 EU Charter Rights</h3>
-                        <p class="text-slate-300 text-sm">Complete coverage of all fundamental rights from the EU
-                            Charter of
-                            Fundamental Rights.</p>
-                    </div>
-                    <div
-                        class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all">
-                        <div class="text-3xl mb-4" data-palo-icon=users></div>
-                        <h3 class="text-lg font-bold mb-2">Scenario-Based Analysis</h3>
-                        <p class="text-slate-300 text-sm">Identify up to 5 impact scenarios with affected groups and
-                            root
-                            cause analysis.</p>
-                    </div>
-                    <div
-                        class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all">
-                        <div class="text-3xl mb-4" data-palo-icon=scale></div>
-                        <h3 class="text-lg font-bold mb-2">Risk Prioritization</h3>
-                        <p class="text-slate-300 text-sm">Automatic severity x likelihood calculation with visual risk
-                            matrix.</p>
-                    </div>
-                    <div
-                        class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all">
-                        <div class="text-3xl mb-4" data-palo-icon=file></div>
-                        <h3 class="text-lg font-bold mb-2">Import & Export</h3>
-                        <p class="text-slate-300 text-sm">Save your assessment, resume later, or download a
-                            comprehensive
-                            report.</p>
-                    </div>
-                </div>
-
-                <!-- CTA -->
-                <div class="text-center">
-                    <a href="PALO_FRIA.html"
-                        class="inline-flex items-center bg-amber-500 text-slate-900 font-bold text-lg px-8 py-4 rounded-full hover:bg-amber-400 hover:scale-105 transition-all shadow-2xl">
-                        <span data-palo-icon="shield" aria-hidden="true" class="mr-3"></span> Start FRIA Assessment
-                    </a>
-                    <p class="mt-4 text-slate-600 text-sm">Free online tool - Client-side processing - Your data stays
-                        local
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <section id="companion-app" class="palo-module-band palo-module-toolbox" aria-labelledby="toolbox-title">
-            <div class="palo-shell palo-module-layout">
-                <header class="palo-module-summary">
-                    <p class="palo-module-meta"><span data-palo-icon="mobile" aria-hidden="true"></span>Mobile toolbox <strong>Available</strong></p>
-                    <h2 id="toolbox-title">P.A.L.O. Framework Toolbox</h2>
-                    <p>Carry a private, offline pre-screening workspace for responsible AI decisions across Android, iPhone, and iPad.</p>
-                    <div class="palo-module-actions">
-                        <a class="palo-btn" href="PALO_CompanionApp.html"><span data-palo-icon="arrow-right" aria-hidden="true"></span>Open Toolbox details</a>
-                        <a class="palo-store-link" href="https://apps.apple.com/it/app/p-a-l-o-framework-toolbox/id6761771299" target="_blank" rel="noopener noreferrer"><img class="palo-store-app-store" src="https://toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" width="120" height="40" loading="lazy" referrerpolicy="no-referrer"></a>
-                        <a class="palo-store-link" href="https://play.google.com/store/apps/details?id=com.fabriziodegni.paloframework" target="_blank" rel="noopener noreferrer"><img class="palo-store-google-play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="155" height="60" loading="lazy" referrerpolicy="no-referrer"></a>
-                    </div>
-                    <p class="palo-module-trust">Offline by design. Preliminary self-assessment only; no compliance certification or legal advice.</p>
-                    <p class="palo-module-trust">Apple and the Apple logo are trademarks of Apple Inc. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
-                </header>
-                <ul class="palo-module-capabilities" aria-label="Toolbox capabilities">
-                    <li><span data-palo-icon="scale" aria-hidden="true"></span><strong>Risk and impact screening</strong><small>Risk Tiering and FRIA preparation.</small></li>
-                    <li><span data-palo-icon="clipboard" aria-hidden="true"></span><strong>Audit-ready checklists</strong><small>Local progress across major governance references.</small></li>
-                    <li><span data-palo-icon="file" aria-hidden="true"></span><strong>Evidence and reports</strong><small>Evidence Vault, PDF dossiers, and Markdown export.</small></li>
-                    <li><span data-palo-icon="search" aria-hidden="true"></span><strong>Specialist tools</strong><small>AuditBench, KPI Generator, and Model Canvas access.</small></li>
-                </ul>
-            </div>
-        </section>
-
-        <section id="auditbench" class="palo-module-band palo-module-audit" aria-labelledby="auditbench-title">
-            <div class="palo-shell palo-module-layout">
-                <header class="palo-module-summary">
-                    <p class="palo-module-meta"><span data-palo-icon="search" aria-hidden="true"></span>Alignment research <strong>Interactive</strong></p>
-                    <h2 id="auditbench-title">AuditBench Explorer</h2>
-                    <p>Investigate hidden model behaviors, practice alignment auditing, and turn findings into PALO-aligned mitigation evidence.</p>
-                    <div class="palo-module-actions">
-                        <a class="palo-btn" href="PALO_AuditBench.html"><span data-palo-icon="arrow-right" aria-hidden="true"></span>Open AuditBench Explorer</a>
-                    </div>
-                    <p class="palo-module-trust">Based on the AuditBench alignment auditing benchmark by Sheshadri et al. (2026).</p>
-                </header>
-                <ul class="palo-module-capabilities" aria-label="AuditBench Explorer capabilities">
-                    <li><span data-palo-icon="search" aria-hidden="true"></span><strong>14 hidden behaviors</strong><small>Inspect concealment, sycophancy, and policy bias.</small></li>
-                    <li><span data-palo-icon="target" aria-hidden="true"></span><strong>Investigator simulator</strong><small>Practice prefilling, persona sampling, and probes.</small></li>
-                    <li><span data-palo-icon="clipboard" aria-hidden="true"></span><strong>Readiness assessment</strong><small>Use a 14-point checklist and radar view.</small></li>
-                    <li><span data-palo-icon="file" aria-hidden="true"></span><strong>Exportable findings</strong><small>Record mitigations for each behavior category.</small></li>
-                </ul>
-            </div>
-        </section>
-
-        <section id="ai-incident-observatory" class="palo-module-band" aria-labelledby="ai-incident-observatory-title">
-            <div class="palo-shell palo-module-layout">
-                <header class="palo-module-summary">
-                    <p class="palo-module-meta"><span data-palo-icon="siren" aria-hidden="true"></span>Forensic systems analysis <strong>Case 001</strong></p>
-                    <h2 id="ai-incident-observatory-title">PALO AI Incident Observatory</h2>
-                    <p>Compare the reported July 2026 OpenAI / Hugging Face agentic incident with the authority gates of a production-hardened PALO deployment.</p>
-                    <div class="palo-module-actions">
-                        <a class="palo-btn" href="PALO_AIIncidentObservatory.html"><span data-palo-icon="arrow-right" aria-hidden="true"></span>Open Case 001</a>
-                        <a class="palo-btn palo-btn-secondary" href="PALO_Observatories.html#latest-updates">Read September updates</a>
-                    </div>
-                    <p class="palo-module-trust">Report facts and conditional PALO counterfactuals remain explicitly separated and source-auditable.</p>
-                </header>
-                <ul class="palo-module-capabilities" aria-label="AI Incident Observatory Case 001 capabilities">
-                    <li><span data-palo-icon="file" aria-hidden="true"></span><strong>Source-bounded record</strong><small>Every incident claim carries a report page reference.</small></li>
-                    <li><span data-palo-icon="clipboard" aria-hidden="true"></span><strong>Two-layer incident rail</strong><small>Observed behavior paired with exact authority gates.</small></li>
-                    <li><span data-palo-icon="shield" aria-hidden="true"></span><strong>Independent cut points</strong><small>Admission, capability, receipt, verification, and hold.</small></li>
-                    <li><span data-palo-icon="download" aria-hidden="true"></span><strong>Technical infographic lab</strong><small>Landscape and vertical SVG/PNG compositions.</small></li>
-                </ul>
-            </div>
-        </section>
-
-        <section id="poisoning-study" class="palo-module-band palo-module-poisoning" aria-labelledby="poisoning-title">
-            <div class="palo-shell palo-module-layout">
-                <header class="palo-module-summary">
-                    <p class="palo-module-meta"><span data-palo-icon="poison" aria-hidden="true"></span>Governance study <strong>March 2026</strong></p>
-                    <h2 id="poisoning-title">The Poisoning Boomerang</h2>
-                    <p>Examine when crawler defenses become model-governance risks, with practical detection routes and lifecycle controls.</p>
-                    <div class="palo-module-actions">
-                        <a class="palo-btn" href="PALO_PoisoningStudy.html"><span data-palo-icon="arrow-right" aria-hidden="true"></span>Open Poisoning Study</a>
-                    </div>
-                    <p class="palo-module-trust">Research and governance analysis by Fabrizio Degni, covering EU AI Act Articles 10 and 15.</p>
-                </header>
-                <ul class="palo-module-capabilities" aria-label="Poisoning Study capabilities">
-                    <li><span data-palo-icon="wrench" aria-hidden="true"></span><strong>6 poisoning tools</strong><small>Compare tarpits, perturbations, and labyrinths.</small></li>
-                    <li><span data-palo-icon="search" aria-hidden="true"></span><strong>5 detection strategies</strong><small>Move from policy analysis to spectral checks.</small></li>
-                    <li><span data-palo-icon="scale" aria-hidden="true"></span><strong>Regulatory analysis</strong><small>Understand data integrity and resilience tensions.</small></li>
-                    <li><span data-palo-icon="palette" aria-hidden="true"></span><strong>Lifecycle controls</strong><small>Map poisoning risks across the five system lifecycle activities.</small></li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- NEW SECTION: CONTACT FORM -->
-                <!-- NEW SECTION: CONTACT (UPDATED) -->
-                <section id="contact" class="py-24 bg-white border-t border-slate-100">
-                    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div class="text-center mb-12">
-                            <h2 class="text-3xl font-bold text-slate-900">Get in Touch</h2>
-                            <p class="mt-4 text-slate-600">Interested in adopting the PALO Framework? Connect with us
-                                directly.</p>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                            <!-- Email Card -->
-                            <a href="mailto:info@paloframework.org"
-                                class="group flex flex-col items-center p-10 bg-slate-50 rounded-2xl border border-slate-200 hover:border-palo-teal hover:shadow-lg transition-all duration-300">
-                                <div
-                                    class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-3xl text-palo-teal shadow-sm mb-6 group-hover:scale-110 transition-transform">
-                                    <span data-palo-icon="mail" aria-hidden="true"></span>
-                                </div>
-                                <h3 class="text-xl font-bold text-slate-800 mb-2">Email Us</h3>
-                                <p class="text-slate-500 mb-4 text-sm">For general inquiries and implementation support.
-                                </p>
-                                <span
-                                    class="text-teal-700 font-bold group-hover:underline">info@paloframework.org</span>
-                            </a>
-
-                            <!-- LinkedIn Card -->
-                            <a href="https://www.linkedin.com/in/fdegni/" target="_blank" rel="noopener noreferrer"
-                                class="group flex flex-col items-center p-10 bg-slate-50 rounded-2xl border border-slate-200 hover:border-[#0077b5] hover:shadow-lg transition-all duration-300">
-                                <div
-                                    class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-3xl text-[#0077b5] shadow-sm mb-6 group-hover:scale-110 transition-transform">
-                                    <span data-palo-icon="user" aria-hidden="true"></span>
-                                </div>
-                                <h3 class="text-xl font-bold text-slate-800 mb-2">Connect on LinkedIn</h3>
-                                <p class="text-slate-500 mb-4 text-sm">Follow Fabrizio Degni for updates and insights.
-                                </p>
-                                <span class="text-[#0077b5] font-bold group-hover:underline">View Profile <span data-palo-icon="arrow-right" aria-hidden="true" class="ml-1 text-xs"></span></span>
-                            </a>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Changelog Section -->
-                <section id="changelog" class="py-16 bg-slate-100">
-                    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div class="text-center mb-12">
-                            <h2 class="text-3xl font-extrabold text-slate-800 mb-4"><span data-palo-icon=clipboard class=palo-icon-inline></span>Changelog</h2>
-                            <p class="text-slate-600">Recent updates and new features. Platform releases and independently versioned components remain distinct.</p>
-                            <div class="palo-actions justify-center mt-5">
-                                <a class="palo-btn palo-btn-secondary" href="CHANGELOG.html">Full changelog</a>
-                                <a class="palo-btn palo-btn-secondary" href="release-manifest.json">Version inventory</a>
-                                <a class="palo-btn palo-btn-secondary" href="PALO_VerificationNote.html">Release verification</a>
-                                <a class="palo-btn palo-btn-secondary" href="feed.xml">Release RSS</a>
-                            </div>
-                        </div>
-
-                        <div class="space-y-6">
-<div class="bg-white rounded-xl p-6 shadow-sm border-2 border-teal-200" id="update-copilot-pilot-20261027">
-<p class="palo-eyebrow">28 October 2026 | Customer-tenant evaluation candidate</p>
-<h3 class="text-lg font-bold text-slate-800">One approved action. One verified effect.</h3>
-<p class="text-slate-600">The bounded Copilot/Azure case now includes authenticated review, execution, separate target readback and a replay with no second write. Download the customer-tenant source candidate, installation guide, SBOM and test inventory.</p>
-<p class="palo-small">Synthetic evaluation release 0.1.0-rc.1; production qualification remains open. Two identities, one operator. No Marketplace certification or measured ROI.</p>
-<div class="palo-actions"><a class="palo-btn" href="https://paloframework.org/PALO_CopilotPilot.html">Inspect the completed case</a><a class="palo-btn palo-btn-secondary" href="https://paloframework.org/docs/palo-customer-tenant-installation.html">Installation guide and downloads</a></div></div>
-
-<div class="bg-white rounded-xl p-6 shadow-sm border-2 border-teal-200" id="update-chatgpt-plugin-20261027">
-<p class="palo-eyebrow">27 October 2026 | Plugin development</p>
-<h3 class="text-lg font-bold text-slate-800">PALO Governance for ChatGPT: six skills and a connected draft</h3>
-<p class="text-slate-600">Six documentation workflows, local reference snapshots, a read-only MCP Reader configuration, GLM and Gemini critiques, and recorded local test outcomes. All six portal skill checks passed. OAuth and connected testing remain incomplete; the candidate is not submitted or published.</p>
-<div class="palo-actions mt-5"><a class="palo-btn palo-btn-primary" href="https://paloframework.org/PALO_ChatGPTPlugin.html">Development record and screenshots</a><a class="palo-btn palo-btn-secondary" href="https://paloframework.org/media/chatgpt-plugin/PALO-English-Press-and-Media-Kit.zip">English press and media kit</a></div>
-</div>
-
-                            <div class="bg-white rounded-xl p-6 shadow-sm border-2 border-teal-200"><p class="palo-eyebrow">22 October 2026 | Independently versioned module</p><h3>PALO FinOps 1.3: Local learning economics</h3><p>Evaluate three frozen configurations with complete cost coverage, paired outcome checks and conditional crossover analysis. Seven synthetic scenarios are reproducible offline; no real-workload savings are claimed.</p><div class="palo-actions"><a class="palo-btn" href="PALO_FinOps.html#local-learning">Open the workspace</a><a class="palo-btn palo-btn-secondary" href="docs/palo-finops-local-learning-research.html">Read the research update</a></div></div>
-<!-- August 2026 Entry -->
-                            <div class="bg-white rounded-xl p-6 shadow-sm border-2 border-teal-200">
-                                <div class="flex items-center gap-3 mb-4">
-                                    <span class="bg-teal-700 text-white text-xs font-bold px-3 py-1 rounded-full">RELEASE</span>
-                                    <span class="text-lg font-bold text-slate-800">August 2026</span>
-                                </div>
-                                <ul class="space-y-3 text-slate-600">
-                                    <li class="flex items-start gap-3" id="release-palo-ai-v2-7-0">
-                                        <span class="text-teal-700" data-palo-icon=robot></span>
-                                        <span><strong>PALO-AI v2.7 - Data Assurance Control Plane:</strong> Added Action Claim 1.4, payload-minimized context evidence, purpose-bound Data Fitness, signed Disclosure Contracts and Receipts, tenant-bound MCP operations, continuous invalidation and fail-closed disclosure incidents. It remains a non-production developer preview.</span>
-                                    </li>
-                                    <li class="flex items-start gap-3" id="release-v3-1-0">
-                                        <span class="text-teal-700" data-palo-icon=shield></span>
-                                        <span><strong>v3.1.0 - Governance Control Plane:</strong> Added twelve applicability-aware control packs, 31 controls, 38 indicators, ten evidence-contract families and a fail-closed PALO-AI production-admission boundary.</span>
-                                    </li>
-                                    <li class="flex items-start gap-3" id="release-v3-0-1">
-                                        <span class="text-teal-700" data-palo-icon=clipboard></span>
-                                        <span><strong>v3.0.1 - Evidence Pack Activation:</strong> Made Evidence Pack the primary route with a preloaded local case, three gold cases, a voluntary SHA-256 validation receipt, Community Casebook tooling and a 30-day new-module freeze.</span>
-                                    </li>
-                                    <li class="flex items-start gap-3" id="release-v3-0-0">
-                                        <span class="text-teal-700" data-palo-icon=layers></span>
-                                        <span><strong>v3.0.0 - Semantic Foundation:</strong> Added stable semantic identity, lifecycle and append-only gate decisions, atomic evidence contracts, RDF/SHACL invariants, versioned mappings, a generated Semantic Inspector and digest-bound release inventory.</span>
-                                    </li>
-                                    <li class="flex items-start gap-3" id="release-v2-5-0">
-                                        <span class="text-teal-700" data-palo-icon=target></span>
-                                        <span><strong>v2.5.0 - Full-Cycle Agentic Assurance:</strong> Added Effect Contracts, one-time capabilities, trusted Execution Receipts, authoritative Outcome Attestations, Assurance Incidents and the n8n Governed Action preview. An allowed action is no longer presented as a verified result.</span>
-                                    </li>
-                                    <li class="flex items-start gap-3" id="release-v2-4-1">
-                                        <span class="text-teal-700" data-palo-icon=robot></span>
-                                        <span><strong>v2.4.1 - PALO-AI Developer Preview:</strong> Published versioned governance contracts, a non-production MCP reference server, draft Rego v1 policies, prototype approval and evidence flows, and non-production n8n/Dify examples. Runtime enforcement, production cryptographic evidence, authenticated mobile approval workflows, production connectors and collaborative-agent-team execution remain under development.</span>
-                                    </li>
-                                    <li class="flex items-start gap-3" id="release-v2-4-0">
-                                        <span class="text-teal-700" data-palo-icon=shield></span>
-                                        <span><strong>v2.4.0 - Reliable Operational Evidence:</strong> Added deterministic publication, interoperable local case/evidence files, import/resume handoffs, board packs, the PALO-AM Simulator MVP, and critical browser flows.</span>
-                                    </li>
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-teal-700" data-palo-icon=target></span>
-                                        <span><strong>v2.3.2 - Stakeholder Onboarding:</strong> Added a three-question local onboarding route, personalized module guidance, local JSON and Markdown export, and a guided handoff into the weighted workflow and 3D operational graph.</span>
-                                    </li>
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-teal-700" data-palo-icon=target></span>
-                                        <span><strong>v2.3.1 - From Theory to Practice:</strong> Added the operating loop that connects all core PALO modules to concrete decisions, controls, KPI/KRI, evidence bundles, and review.</span>
-                                    </li>
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-teal-700" data-palo-icon=rocket></span>
-                                        <span><strong>v2.2.0 - Guided Assessment and Evidence Hub:</strong> Added three Start Here entries, the PALO Assessment Path with local JSON and Markdown evidence bundle export, Regulatory Watch 2026, the web-native Documentation Hub, a unified shell, and Proof &amp; Community media kit links.</span>
-                                    </li>
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-teal-700" data-palo-icon=shield></span>
-                                        <span><strong>v2.1.0 - Regulatory Readiness and Trust Foundations:</strong> Updated Article 27 and Article 50 wording, added current Commission timeline notes, refreshed privacy/security/accessibility status, completed page metadata, and published the Recognition and Sources page.</span>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <!-- June 2026 Entry -->
-                            <div class="bg-white rounded-xl p-6 shadow-sm border-2 border-indigo-200">
-                                <div class="flex items-center gap-3 mb-4">
-                                    <span class="bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-full">NEW MODULE</span>
-                                    <span class="text-lg font-bold text-slate-800">June 2026</span>
-                                </div>
-                                <ul class="space-y-3 text-slate-600">
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-indigo-600" data-palo-icon=robot></span>
-                                        <span><strong>v2.0.0 - PALO-AM Agentic Governance Modality:</strong> New PALO extension for governing AI agents and agentic systems. Features five operational object cards (Identity, Authority, Risk Matrix, Control Layer, Evidence Layer), the Action-Space vs Autonomy Matrix with four tiers, a complementary five-activity system lifecycle overlay for agentic systems, 11 KPI/KRI indicators and worked enterprise scenarios. Aligned with IMDA MGF v1.5, EU AI Act, ISO/IEC 42001/42005 and NIST AI RMF.</span>
-                                    </li>
-                                    <li id="changelog-v2-0-1" class="flex items-start gap-3">
-                                        <span class="text-indigo-600" data-palo-icon=clipboard></span>
-                                        <span><strong>v2.0.1 - Documentation Sync:</strong> README, roadmap, CHANGELOG, sitemap, RSS feed, store links and homepage release notes aligned with the live framework state.</span>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <!-- May 2026 Entry -->
-                            <div class="bg-white rounded-xl p-6 shadow-sm border-2 border-emerald-200">
-                                <div class="flex items-center gap-3 mb-4">
-                                    <span class="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">NEW EXTENSION</span>
-                                    <span class="text-lg font-bold text-slate-800">May 2026</span>
-                                </div>
-                                <ul class="space-y-3 text-slate-600">
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-emerald-600" data-palo-icon=shield></span>
-                                        <span><strong>v1.8.0 - Enterprise Security &amp; Governance for AI-Assisted Software Development Environments (Section 4.7.X):</strong> New PALO extension covering governance of AI-assisted software delivery - functional analysis, rapid prototyping and development. Features a three-layer model (Functional Intent, Controlled Environment, Evidence &amp; Assurance), six decision gates, KPIs/KRIs. Includes vibe coding and AI coding assistant governance.</span>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <!-- April 2026 Entry -->
-                            <div class="bg-white rounded-xl p-6 shadow-sm border-2 border-blue-200">
-                                <div class="flex items-center gap-3 mb-4">
-                                    <span class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">MOBILE RELEASE</span>
-                                    <span class="text-lg font-bold text-slate-800">April 2026</span>
-                                </div>
-                                <ul class="space-y-3 text-slate-600">
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-blue-600" data-palo-icon=mobile></span>
-                                        <span><strong>v1.7.1 - P.A.L.O. Framework Toolbox for iOS/iPadOS:</strong> App Store release for iPhone and iPad with Evidence Vault, biometric protection, PDF report generation and direct access to PALO web modules.</span>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <!-- March 2026 Entry -->
-                            <div class="bg-white rounded-xl p-6 shadow-sm border-2 border-violet-200">
-                                <div class="flex items-center gap-3 mb-4">
-                                    <span class="bg-violet-600 text-white text-xs font-bold px-3 py-1 rounded-full">NEW
-                                        MODULE</span>
-                                    <span class="text-lg font-bold text-slate-800">March 2026</span>
-                                </div>
-                                <ul class="space-y-3 text-slate-600">
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-violet-600" data-palo-icon=poison></span>
-                                        <span><strong>v1.7.0 - The Poisoning Boomerang:</strong> New research module analyzing
-                                            the data poisoning ecosystem - 6 tools (Miasma, Nepenthes, Nightshade,
-                                            Glaze, Cloudflare AI Labyrinth, AttackAI), 5 detection strategies, EU AI
-                                            Act governance analysis (Articles 10 & 15), and full PALO lifecycle
-                                            integration for data integrity governance</span>
-                                    </li>
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-violet-600" data-palo-icon=mobile></span>
-                                        <span><strong>v1.6.0 - Android Companion App:</strong> P.A.L.O. Framework Toolbox released on Google Play as an offline, privacy-first mobile pre-screening toolkit for AI governance workflows.</span>
-                                    </li>
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-violet-600" data-palo-icon=search></span>
-                                        <span><strong>v1.5.0 - AuditBench Explorer:</strong> Interactive deep-dive into 14 hidden AI behaviors, auditing techniques, investigator simulations and PALO-aligned mitigation strategies.</span>
-                                    </li>
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-violet-600" data-palo-icon=clipboard></span>
-                                        <span><strong>v1.5.0 - Companion App Landing Page:</strong> Dedicated page for the offline mobile app, with Evidence Vault, assessment tools and mobile-first governance workflow messaging.</span>
-                                    </li>
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-violet-600" data-palo-icon=shield></span>
-                                        <span><strong>PALO Governance Notes:</strong> Data poisoning recognized as a
-                                            cross-cutting risk across all five system lifecycle activities - new compliance
-                                            advisories for Article 10 & 15 obligations, FRIA integration guidance,
-                                            and data integrity KPI recommendations</span>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <!-- January 2026 Entry -->
-                            <div class="bg-white rounded-xl p-6 shadow-sm border-2 border-rose-200">
-                                <div class="flex items-center gap-3 mb-4">
-                                    <span class="bg-rose-600 text-white text-xs font-bold px-3 py-1 rounded-full">2026
-                                        SPOTLIGHT</span>
-                                    <span class="text-lg font-bold text-slate-800">January 2026</span>
-                                </div>
-                                <ul class="space-y-3 text-slate-600">
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-palo-teal" data-palo-icon=users></span>
-                                        <span><strong>Community &amp; Open Collaboration:</strong> Dedicated page for
-                                            open-source contributors, peer review, and partner organizations</span>
-                                    </li>
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-rose-600" data-palo-icon=brain></span>
-                                        <span><strong>Human Agency Risk Map:</strong> New observatory tracking 18
-                                            activities
-                                            humans are delegating to AI, with PALO mitigation strategies and
-                                            psychological
-                                            impact analysis for the age of automation</span>
-                                    </li>
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-indigo-600" data-palo-icon=chart></span>
-                                        <span><strong>2026 Tech Trends Observatory:</strong> Comprehensive analysis of
-                                            technology predictions from McKinsey, BCG, Accenture, PwC, EY, KPMG, and
-                                            Gartner with PALO governance impact assessments</span>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <!-- December 2025 Entry -->
-                            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
-                                <div class="flex items-center gap-3 mb-4">
-                                    <span
-                                        class="bg-amber-700 text-white text-xs font-bold px-3 py-1 rounded-full">NEW</span>
-                                    <span class="text-lg font-bold text-slate-800">December 2025</span>
-                                </div>
-                                <ul class="space-y-3 text-slate-600">
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-palo-teal" data-palo-icon=scale></span>
-                                        <span><strong>Risk Tiering Calculator:</strong> 3-step wizard to classify AI use
-                                            cases into EU AI Act risk tiers (Minimal, Limited, High, Unacceptable) with
-                                            required documentation guidance</span>
-                                    </li>
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-palo-teal" data-palo-icon=chart></span>
-                                        <span><strong>KPI Generator:</strong> Generate personalized Technical, Business,
-                                            and Ethical KPIs based on PALO Table 2 with export to CSV/Markdown</span>
-                                    </li>
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-palo-teal" data-palo-icon=shield></span>
-                                        <span><strong>FRIA Module:</strong> Interactive Fundamental Rights Impact
-                                            Assessment
-                                            tool for EU AI Act Article 27 compliance with 51 EU Charter rights, scenario
-                                            analysis, and risk matrix</span>
-                                    </li>
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-palo-teal" data-palo-icon=accessibility></span>
-                                        <span><strong>Accessibility:</strong> Public accessibility statement and review
-                                            status, with the detailed policy available in the footer</span>
-                                    </li>
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-palo-teal" data-palo-icon=search></span>
-                                        <span><strong>SEO & Trust:</strong> Enhanced meta tags, Open Graph, robots.txt,
-                                            sitemap.xml, and security.txt for better categorization</span>
-                                    </li>
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-palo-teal" data-palo-icon=globe></span>
-                                        <span><strong>RSS Feed:</strong> Subscribe to PALO news and updates via RSS at
-                                            <a href="feed.xml"
-                                                class="text-palo-teal hover:underline">feed.xml</a></span>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
-                                <div class="flex items-center gap-3 mb-4">
-                                    <span
-                                        class="bg-teal-700 text-white text-xs font-bold px-3 py-1 rounded-full">UPDATE</span>
-                                    <span class="text-lg font-bold text-slate-800">November 2025</span>
-                                </div>
-                                <ul class="space-y-3 text-slate-600">
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-palo-teal" data-palo-icon=palette></span>
-                                        <span><strong>Model Canvas AI:</strong> Enhanced wizard mode, use case
-                                            templates,
-                                            import/export functionality, and dynamic risk assessment</span>
-                                    </li>
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-palo-teal" data-palo-icon=scale></span>
-                                        <span><strong>Comparison Tool:</strong> Side-by-side assessment comparison with
-                                            visual scoring</span>
-                                    </li>
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-palo-teal" data-palo-icon=check></span>
-                                        <span><strong>Responsive Design:</strong> Mobile-optimized layouts across all
-                                            tools</span>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
-                                <div class="flex items-center gap-3 mb-4">
-                                    <span
-                                        class="bg-slate-500 text-white text-xs font-bold px-3 py-1 rounded-full">LAUNCH</span>
-                                    <span class="text-lg font-bold text-slate-800">October 2025</span>
-                                </div>
-                                <ul class="space-y-3 text-slate-600">
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-palo-teal" data-palo-icon=rocket></span>
-                                        <span><strong>Initial Launch:</strong> PALO Framework website with Model Canvas
-                                            AI
-                                            tool for responsible AI governance</span>
-                                    </li>
-                                    <li class="flex items-start gap-3">
-                                        <span class="text-palo-teal" data-palo-icon=clipboard></span>
-                                        <span><strong>Documentation:</strong> PALO Principles, Lifecycle stages, and KPI
-                                            framework</span>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            </div>
-        </details>
-    <div class="palo-shell palo-resource-note"><a href="PALO_DataCatalog.html">Download governance datasets and worked indicator examples</a></div>
-<p class="palo-tri-graph-discovery"><a href="PALO_TriGraphGovernance.html">Tri-Graph Governance: knowledge, context and guarded procedures</a>  |  Explore the linked ontology, taxonomy and dictionary, inspect decision checks and review the evidence limits of the additive reference profile.</p>
+      </div>
+    </div>
+  </section>
+  <details class="shell legacy-index">
+    <summary>More PALO tools and project resources</summary>
+    <ul>
+        <li id="latest-updates"><a href="https://paloframework.org/CHANGELOG.html">Recent updates</a></li>
+        <li id="watch-palo"><a href="https://paloframework.org/academy/">Watch PALO in action</a></li>
+        <li id="blueprintbench"><a href="https://paloframework.org/PALO_BlueprintBench.html">BlueprintBench</a></li>
+        <li id="document-workbench-pilot"><a href="https://paloframework.org/PALO_DocumentWorkbench.html">Document Workbench</a></li>
+        <li id="palo-governance-routes"><a href="https://paloframework.org/PALO_PlatformMap.html">Governance routes</a></li>
+        <li id="finops-local-learning"><a href="https://paloframework.org/PALO_FinOps.html">PALO FinOps</a></li>
+        <li id="guided-journeys"><a href="https://paloframework.org/PALO_Guide.html">Guided tools</a></li>
+        <li id="governance-practice"><a href="https://paloframework.org/PALO_DocumentationLibrary.html">Governance in practice</a></li>
+        <li id="theory-to-practice"><a href="https://paloframework.org/designs/theory-to-practice-infographic/">From theory to practice</a></li>
+        <li id="eu-agentic-proposal"><a href="https://paloframework.org/PALO_AgenticGovernance.html">EU agentic governance proposal</a></li>
+        <li id="governance-tools"><a href="https://paloframework.org/PALO_PlatformMap.html">Tools and outcomes</a></li>
+        <li id="about"><a href="https://paloframework.org/PALO_Community.html">About PALO</a></li>
+        <li id="demo"><a href="https://paloframework.org/academy/">Academy and examples</a></li>
+        <li id="principles"><a href="https://paloframework.org/PALO_DocumentationLibrary.html">Principles and documentation</a></li>
+        <li id="model-canvas"><a href="https://paloframework.org/PALO_ModelCanvasAI.html">AI Model Canvas</a></li>
+        <li id="fria"><a href="https://paloframework.org/PALO_FRIA.html">Impact assessment</a></li>
+        <li id="companion-app"><a href="https://paloframework.org/PALO_CompanionApp.html">Companion app</a></li>
+        <li id="auditbench"><a href="https://paloframework.org/PALO_AuditBench.html">AuditBench</a></li>
+        <li id="ai-incident-observatory"><a href="https://paloframework.org/PALO_AIIncidentObservatory.html">AI Incident Observatory</a></li>
+        <li id="poisoning-study"><a href="https://paloframework.org/PALO_PoisoningStudy.html">Poisoning study</a></li>
+        <li id="contact"><a href="https://paloframework.org/PALO_Community.html#creator">Contact Fabrizio Degni</a></li>
+        <li id="changelog"><a href="https://paloframework.org/CHANGELOG.html">Project changelog</a></li>
+        <li id="update-copilot-pilot-20261027"><a href="https://paloframework.org/CHANGELOG.html">Copilot pilot publication</a></li>
+        <li id="update-chatgpt-plugin-20261027"><a href="https://paloframework.org/CHANGELOG.html">ChatGPT plugin publication</a></li>
+    </ul>
+  </details>
 </main>
-
-    <!-- Footer -->
-    <footer class="palo-home-footer" role="contentinfo" data-palo-authorship-container="true">
-<p class="palo-authorship-footer" data-palo-authorship="footer">PALO Framework: conceived, created and maintained by <a href="PALO_Community.html#creator">Fabrizio Degni</a>.</p>
-
-        <div class="palo-home-footer-inner">
-            <div class="palo-home-footer-row">
-                <div class="palo-home-footer-brand">
-                    <img src="assets/logo.webp" alt="PALO Logo" class="w-8 h-8 rounded bg-palo-teal"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
-                    <div class="w-8 h-8 bg-palo-teal text-white rounded hidden items-center justify-center font-bold">
-                        P</div>
-                    <span>PALO Framework</span>
-                </div>
-                <div class="palo-home-footer-links">
-                    <a href="privacy-policy.html" class="hover:text-palo-teal transition-colors">Privacy
-                        Policy</a>
-                    <a href="security-policy.html" class="hover:text-palo-teal transition-colors">Security
-                        Policy</a>
-                    <a href="accessibility.html" class="hover:text-palo-teal transition-colors">Accessibility</a>
-                    <a href="PALO_Community.html"
-                        class="hover:text-palo-teal transition-colors font-semibold"><span data-palo-icon=users class=palo-icon-inline></span>Community</a>
-                    <a href="PALO_Recognition.html"
-                        class="hover:text-palo-teal transition-colors font-semibold"><span data-palo-icon=trophy class=palo-icon-inline></span>Recognition</a>
-                    <a href="PALO_AssessmentPath.html"
-                        class="hover:text-palo-teal transition-colors font-semibold">Assessment Path</a>
-                    <a href="PALO_RegulatoryWatch.html"
-                        class="hover:text-palo-teal transition-colors font-semibold">Regulatory Watch</a>
-                    <a href="PALO_Observatories.html"
-                        class="hover:text-palo-teal transition-colors font-semibold">Observatories</a>
-                    <a href="PALO_DocumentationLibrary.html"
-                        class="hover:text-palo-teal transition-colors font-semibold">Documentation</a>
-                    <a href="PALO_PlatformMap.html"
-                        class="hover:text-palo-teal transition-colors font-semibold">Platform Map</a>
-                    <a href="CHANGELOG.html"
-                        class="hover:text-palo-teal transition-colors font-semibold">Changelog</a>
-                    <a href="release-manifest.json"
-                        class="hover:text-palo-teal transition-colors font-semibold">Release manifest</a>
-                    <a href="PALO_VerificationNote.html"
-                        class="hover:text-palo-teal transition-colors font-semibold">Release verification</a>
-                    <a href="mailto:info@paloframework.org" class="hover:text-palo-teal transition-colors"><span data-palo-icon=mail class=palo-icon-inline></span>Contact</a>
-                    <a href="feed.xml" class="hover:text-palo-teal transition-colors flex items-center gap-1">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
-                            fill="currentColor">
-                            <circle cx="6.18" cy="17.82" r="2.18" />
-                            <path
-                                d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56zm0 5.66v2.83c3.9 0 7.07 3.17 7.07 7.07h2.83c0-5.47-4.43-9.9-9.9-9.9z" />
-                        </svg>
-                        RSS Feed
-                    </a>
-                </div>
-            </div>
-
-            <section class="palo-project-badges" aria-labelledby="palo-project-badges-title">
-                <h2 id="palo-project-badges-title">Project badges</h2>
-                <ul role="list">
-                    <li><a href="https://github.com/sev7enITA/PALOframework/blob/main/LICENSE"><span class="palo-project-badge-label">MIT License</span></a></li>
-                    <li><a href="https://github.com/sev7enITA/PALOframework/releases/latest"><span class="palo-project-badge-label">Latest GitHub release</span></a></li>
-                    <li><a href="PALO_Recognition.html"><span class="palo-project-badge-label">Research and citation</span></a></li>
-                </ul>
-
-                <h3>SonarQube Cloud</h3>
-                <p><strong>New code on main.</strong> The Quality Gate checks new and changed code.</p>
-                <ul role="list">
-                    <li><a href="https://sonarcloud.io/summary/new_code?id=sev7enITA_PALOframework"><img src="https://sonarcloud.io/images/project_badges/sonarcloud-light.svg" alt="Scanned on SonarQube Cloud" loading="lazy" referrerpolicy="no-referrer"></a></li>
-                    <li><a href="https://sonarcloud.io/summary/new_code?id=sev7enITA_PALOframework"><img src="https://sonarcloud.io/api/project_badges/measure?project=sev7enITA_PALOframework&amp;metric=alert_status" alt="SonarQube Cloud Quality Gate status for new code" loading="lazy" referrerpolicy="no-referrer"></a></li>
-                </ul>
-                <p><strong>Overall code on main.</strong> The ratings and metrics below cover all analysed code, including existing issues.</p>
-                <ul role="list">
-                    <li><a href="https://sonarcloud.io/summary/overall?id=sev7enITA_PALOframework"><img src="https://sonarcloud.io/api/project_badges/measure?project=sev7enITA_PALOframework&amp;metric=security_rating" alt="SonarQube Cloud security rating for overall code" loading="lazy" referrerpolicy="no-referrer"></a></li>
-                    <li><a href="https://sonarcloud.io/summary/overall?id=sev7enITA_PALOframework"><img src="https://sonarcloud.io/api/project_badges/measure?project=sev7enITA_PALOframework&amp;metric=reliability_rating" alt="SonarQube Cloud reliability rating for overall code" loading="lazy" referrerpolicy="no-referrer"></a></li>
-                    <li><a href="https://sonarcloud.io/summary/overall?id=sev7enITA_PALOframework"><img src="https://sonarcloud.io/api/project_badges/measure?project=sev7enITA_PALOframework&amp;metric=sqale_rating" alt="SonarQube Cloud maintainability rating for overall code" loading="lazy" referrerpolicy="no-referrer"></a></li>
-                    <li><a href="https://sonarcloud.io/summary/overall?id=sev7enITA_PALOframework"><img src="https://sonarcloud.io/api/project_badges/measure?project=sev7enITA_PALOframework&amp;metric=vulnerabilities" alt="Vulnerabilities reported by SonarQube Cloud" loading="lazy" referrerpolicy="no-referrer"></a></li>
-                    <li><a href="https://sonarcloud.io/summary/overall?id=sev7enITA_PALOframework"><img src="https://sonarcloud.io/api/project_badges/measure?project=sev7enITA_PALOframework&amp;metric=bugs" alt="Bugs reported by SonarQube Cloud" loading="lazy" referrerpolicy="no-referrer"></a></li>
-                    <li><a href="https://sonarcloud.io/summary/overall?id=sev7enITA_PALOframework"><img src="https://sonarcloud.io/api/project_badges/measure?project=sev7enITA_PALOframework&amp;metric=code_smells" alt="Code smells reported by SonarQube Cloud" loading="lazy" referrerpolicy="no-referrer"></a></li>
-                    <li><a href="https://sonarcloud.io/summary/overall?id=sev7enITA_PALOframework"><img src="https://sonarcloud.io/api/project_badges/measure?project=sev7enITA_PALOframework&amp;metric=duplicated_lines_density" alt="Duplicated lines reported by SonarQube Cloud" loading="lazy" referrerpolicy="no-referrer"></a></li>
-                    <li><a href="https://sonarcloud.io/summary/overall?id=sev7enITA_PALOframework"><img src="https://sonarcloud.io/api/project_badges/measure?project=sev7enITA_PALOframework&amp;metric=sqale_index" alt="Technical debt reported by SonarQube Cloud" loading="lazy" referrerpolicy="no-referrer"></a></li>
-                    <li><a href="https://sonarcloud.io/summary/overall?id=sev7enITA_PALOframework"><img src="https://sonarcloud.io/api/project_badges/measure?project=sev7enITA_PALOframework&amp;metric=ncloc" alt="Lines of code analyzed by SonarQube Cloud" loading="lazy" referrerpolicy="no-referrer"></a></li>
-                </ul>
-
-                <h3>GitHub Actions</h3>
-                <p>Latest run of each workflow on the default branch.</p>
-                <ul role="list">
-                    <li><a href="https://github.com/sev7enITA/PALOframework/actions/workflows/deploy.yml?query=branch%3Amain"><img src="https://github.com/sev7enITA/PALOframework/actions/workflows/deploy.yml/badge.svg?branch=main" alt="GitHub Pages validation and deployment status" loading="lazy" referrerpolicy="no-referrer"></a></li>
-                    <li><a href="https://github.com/sev7enITA/PALOframework/actions/workflows/ans-bridge-ci.yml?query=branch%3Amain"><img src="https://github.com/sev7enITA/PALOframework/actions/workflows/ans-bridge-ci.yml/badge.svg?branch=main" alt="PALO ANS SDK bridge validation status" loading="lazy" referrerpolicy="no-referrer"></a></li>
-                    <li><a href="https://github.com/sev7enITA/PALOframework/actions/workflows/n8n-node-ci.yml?query=branch%3Amain"><img src="https://github.com/sev7enITA/PALOframework/actions/workflows/n8n-node-ci.yml/badge.svg?branch=main" alt="PALO n8n community node validation status" loading="lazy" referrerpolicy="no-referrer"></a></li>
-                    <li><a href="https://github.com/sev7enITA/PALOframework/actions/workflows/tri-graph-reference.yml?query=branch%3Amain"><img src="https://github.com/sev7enITA/PALOframework/actions/workflows/tri-graph-reference.yml/badge.svg?branch=main" alt="Tri-Graph reference validation status" loading="lazy" referrerpolicy="no-referrer"></a></li>
-                    <li><a href="https://github.com/sev7enITA/PALOframework/actions/workflows/monitor-knowledge-reader.yml?query=branch%3Amain"><img src="https://github.com/sev7enITA/PALOframework/actions/workflows/monitor-knowledge-reader.yml/badge.svg?branch=main" alt="PALO Knowledge Reader monitoring status" loading="lazy" referrerpolicy="no-referrer"></a></li>
-                    <li><a href="https://github.com/sev7enITA/PALOframework/actions/workflows/publish-knowledge-reader.yml?query=branch%3Amain"><img src="https://github.com/sev7enITA/PALOframework/actions/workflows/publish-knowledge-reader.yml/badge.svg?branch=main" alt="Signed PALO Knowledge Reader publication workflow status" loading="lazy" referrerpolicy="no-referrer"></a></li>
-                    <li><a href="https://github.com/sev7enITA/PALOframework/actions/workflows/sync-policywatcher-signals.yml?query=branch%3Amain"><img src="https://github.com/sev7enITA/PALOframework/actions/workflows/sync-policywatcher-signals.yml/badge.svg?branch=main" alt="PolicyWatcher signal synchronization status" loading="lazy" referrerpolicy="no-referrer"></a></li>
-                </ul>
-            </section>
-
-            <div class="palo-home-footer-legal">
-                Copyright 2025-2026 Fabrizio Degni & PALO Framework. All Rights Reserved.
-            </div>
-        </div>
-    </footer>
-
-    <!-- Scripts -->
-    <script>
-        window.addEventListener('scroll', function () {
-            var nav = document.getElementById('navbar');
-            if (nav) nav.classList.toggle('is-scrolled', window.scrollY > 8);
-        });
-    </script>
-    <!-- JSON-LD Structured Data for Organization -->
-
-    <!-- JSON-LD for WebSite -->
+<footer><div class="shell"><span>© 2026 PALO Framework</span><nav class="footer-links" aria-label="Project information"><a href="https://paloframework.org/privacy-policy.html">Privacy</a><a href="https://paloframework.org/security-policy.html">Security</a><a href="https://paloframework.org/accessibility.html">Accessibility</a><a href="https://paloframework.org/PALO_Community.html">Community</a><a href="https://paloframework.org/PALO_PlatformMap.html">Platform map</a><a href="https://paloframework.org/PALO_VerificationNote.html">Release verification</a><a href="https://paloframework.org/CHANGELOG.html">Changelog</a><a href="https://paloframework.org/feed.xml">RSS</a></nav></div></footer>
+<script src="assets/home-journeys/home.js?v=20261218" defer></script>
 </body>
-
 </html>
