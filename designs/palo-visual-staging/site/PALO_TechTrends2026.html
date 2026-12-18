@@ -1033,6 +1033,7 @@
 }
     </script>
 <link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+<link rel="stylesheet" href="/assets/visual-system/observatory-editorial.css?v=1">
 </head>
 
 <body data-palo-visual="orientation">
@@ -1056,7 +1057,15 @@
                     governance impact assessments for each trend area.</p>
             </section>
 
-            <h2 class="section-title"><i class="fa-solid fa-building"></i> Select Firm</h2>
+
+<nav class="obs-path obs-path--trends" aria-label="Tech Trends reading route">
+  <ol>
+      <li><a href="#select-firm"><span class="obs-path-icon" data-palo-icon="building" aria-hidden="true"></span><span><strong>Inspect firm predictions</strong><small>Switch across seven consulting outlooks and PALO impact assessments.</small></span><span class="obs-path-arrow" aria-hidden="true">↓</span></a></li>
+      <li><a href="#cross-firm-themes"><span class="obs-path-icon" data-palo-icon="users" aria-hidden="true"></span><span><strong>Compare shared themes</strong><small>See where outlooks converge across AI, trust, workforce, and ROI.</small></span><span class="obs-path-arrow" aria-hidden="true">↓</span></a></li>
+      <li><a href="#heatmap"><span class="obs-path-icon" data-palo-icon="chart" aria-hidden="true"></span><span><strong>Examine coverage matrix</strong><small>Compare which themes each firm covers and how strongly.</small></span><span class="obs-path-arrow" aria-hidden="true">↓</span></a></li>
+  </ol>
+</nav>
+            <h2 class="section-title obs-path-target" id="select-firm"><i class="fa-solid fa-building"></i> Select Firm</h2>
             <div class="firm-tabs" role="tablist">
                 <button class="firm-tab active" data-firm="mckinsey" role="tab" aria-selected="true">McKinsey</button>
                 <button class="firm-tab" data-firm="bcg" role="tab" aria-selected="false">BCG</button>
@@ -1069,7 +1078,7 @@
 
             <div id="firmContents"></div>
 
-            <section class="cross-themes">
+            <section class="cross-themes obs-path-target" id="cross-firm-themes">
                 <h3><i class="fa-solid fa-diagram-project"></i> Cross-Firm Shared Themes</h3>
                 <div class="theme-cards">
                     <div class="theme-card">
@@ -1111,7 +1120,7 @@
                 <div class="heatmap-container">
                     <h4><i class="fa-solid fa-chart-simple"></i> Theme Coverage Matrix</h4>
                     <p class="chart-desc">How each firm covers key 2026 themes (darker = stronger focus)</p>
-                    <div class="heatmap" id="heatmap">
+                    <div class="heatmap obs-path-target" id="heatmap">
                         <div class="heatmap-row header">
                             <div class="heatmap-label"></div>
                             <div class="heatmap-cell header">Agentic AI</div>

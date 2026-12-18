@@ -2,7 +2,6 @@
 .observatory-hero::before { position: absolute; top: 0; left: calc(50% + 280px); width: 1px; height: 100%; background: #a9d8da; content: ""; transform: rotate(22deg); transform-origin: top; }
 .observatory-hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, .55fr); gap: 52px; align-items: center; }
 .observatory-method { padding: 24px; color: var(--palo-white); background: var(--palo-ink); border-top: 5px solid var(--palo-gold); }
-.observatory-method .palo-card-kicker { color: #a9d8da; }
 .observatory-method h2 { margin: 0 0 18px; color: var(--palo-white); font-size: 1.25rem; }
 .observatory-method ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid #486581; }
 .observatory-method li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 10px; align-items: center; min-height: 48px; border-bottom: 1px solid #486581; color: #eaf4f5; }
@@ -63,4 +62,82 @@
 
 @media (prefers-reduced-motion: reduce) {
     .observatory-hero::before { transform: none; }
+}
+
+#observatory-register .observatory-grid {
+    gap: clamp(12px, 2vw, 22px);
+    margin-top: clamp(18px, 3vw, 29px);
+}
+
+#observatory-register .observatory-card {
+    min-height: 0;
+    padding: clamp(16px, 3vw, 27px);
+    border-radius: 9px;
+}
+
+#observatory-register .observatory-card-head {
+    margin-bottom: 12px;
+}
+
+#observatory-register .observatory-card dl {
+    margin: 14px 0 16px;
+}
+
+#regulatory-lens .observatory-icon { color: #5b410b; background: #faebbb; }
+#trends-lens .observatory-icon { color: #18395b; background: #ddecfd; }
+#agency-lens .observatory-icon { color: #533268; background: #f0e2f5; }
+
+.observatory-next {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin-top: 1rem;
+}
+
+.observatory-next > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 750;
+}
+
+.observatory-next > a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+
+@media (max-width: 640px) {
+    .observatory-hero-grid { gap: 20px; }
+    .observatory-method { padding: 18px; }
+    .observatory-method ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .observatory-method li {
+        grid-template-columns: 19px minmax(0, 1fr);
+        gap: 4px;
+        min-height: 56px;
+        padding: 6px;
+        font-size: .79rem;
+        line-height: 1.35;
+    }
+}
+
+#observatory-register .observatory-card h3 {
+    margin-bottom: .45rem;
+}
+
+#observatory-register .observatory-card > p:not(.palo-card-kicker) {
+    margin: 0 0 .85rem;
+}
+
+.observatory-card-details {
+    margin-top: .25rem;
+}
+
+.observatory-card-details summary {
+    display: list-item;
+    min-height: 44px;
+    padding-block: .6rem;
+    color: #155761;
+    font-weight: 700;
+    cursor: pointer;
 }
