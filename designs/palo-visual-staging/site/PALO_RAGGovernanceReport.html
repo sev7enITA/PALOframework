@@ -142,6 +142,7 @@
 }
     </script>
 <link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+<link rel="stylesheet" href="/assets/visual-system/evidence-paths.css?v=1">
 </head>
 <body data-palo-visual="research">
   <a class="report-skip" href="#report">Skip to the report</a>
@@ -161,9 +162,29 @@
           <a href="downloads/palo-rag-governance-infographic-original.zip" download>Download the original infographic (ZIP)</a>
         </div>
       </header>
+      <section class="ev-case" id="source-change-case" aria-labelledby="source-change-title">
+        <p class="ev-kicker">Worked case · Synthetic example</p>
+        <h2 id="source-change-title">A source changes. Which decision needs review?</h2>
+        <p>A project assistant answers questions about uploading documents to a supplier. The supplier publishes a new policy limiting uploads to anonymised samples. The assistant still retrieves a passage from the earlier version that allowed internal project documents.</p>
+        <ol class="ev-flow ev-flow--case" aria-label="From a source change to a review decision">
+          <li><strong>Find the change</strong><span>PolicyWatcher surfaces the two public versions. The source owner verifies the changed clause and effective date.</span></li>
+          <li><strong>Check where it applies</strong><span>Use OnToGraPh to relate the clause to the service, region and document type. Retest any retrieval path that still returns the earlier version.</span></li>
+          <li><strong>Reopen the decision</strong><span>The PALO case owner reopens Measure and Prove &amp; Review. Keep the affected upload path on hold until the reviewer records a decision.</span></li>
+        </ol>
+        <details class="ev-disclosure">
+          <summary>What to keep in the review record</summary>
+          <dl>
+            <div><dt>Source</dt><dd>Both versions, the changed clause, the effective date and the applicability rationale.</dd></div>
+            <div><dt>Retest</dt><dd>Replay the same question with the updated index. Record which passage the assistant retrieves and what it recommends for an internal document and for an anonymised sample.</dd></div>
+            <div><dt>Decision</dt><dd>Record the affected route, who reviewed the results, the decision and the conditions for lifting the hold.</dd></div>
+          </dl>
+        </details>
+        <p class="ev-links"><a href="#applying-the-palo-gates">Apply the PALO gates</a><a href="/PALO_PlatformMap.html?phase=measure#navigation-map">Find measurement and evidence tools</a></p>
+      </section>
       <nav class="report-toc" aria-label="Report contents">
         <strong>In this report</strong>
         <ul>
+          <li><a href="#source-change-case">Worked case: a supplier changes its policy</a></li>
           <li><a href="#the-governance-decision">The governance decision</a></li>
           <li><a href="#the-12-entries-in-the-infographic">The 12 entries in the infographic</a></li>
           <li><a href="#why-combinations-also-need-testing">Why combinations also need testing</a></li>

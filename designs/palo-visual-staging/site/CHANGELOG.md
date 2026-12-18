@@ -1,5 +1,11 @@
 # Changelog
 
+## RAG, BlueprintBench and Data Catalog in staging
+
+- Added a worked supplier-policy change in the RAG report, with the evidence needed to retest and reopen the decision.
+- Added a four-step method diagram in BlueprintBench, with independent validation marked as pending.
+- Added four resource cards and an invoice-agent indicator example to the Data Catalog.
+
 ## Research and observatories (18 December 2026)
 
 - Brought the four research lenses to the top of Observatories and kept evidence details in each card.

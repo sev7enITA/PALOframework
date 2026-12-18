@@ -188,6 +188,7 @@
 }
     </script>
 <link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+<link rel="stylesheet" href="/assets/visual-system/evidence-paths.css?v=1">
 </head>
 <body data-palo-visual="orientation">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -201,12 +202,24 @@
       <p>Download the structured definitions behind PALO's indicators and security crosswalk. Each resource includes its scope, version, provenance, reuse terms and practical limits.</p>
       <p>These are curated governance definitions and mappings, not observations of deployed systems. A dataset download does not establish control effectiveness or compliance.</p>
     </header>
+    <nav class="ev-catalog-nav" aria-label="Choose a governance resource">
+      <a href="#kpi-kri-registry">Define indicators</a>
+      <a href="#owasp-crosswalk">Map security controls</a>
+      <a href="#ai-maturity-catalog">Assess maturity</a>
+      <a href="#finops-learning-data">Replay a FinOps comparison</a>
+    </nav>
+    <div class="ev-catalog-grid" id="governance-resources">
     <section id="kpi-kri-registry" aria-labelledby="kpi-title">
       <h2 id="kpi-title">PALO KPI and KRI registry</h2>
       <p>A structured register of 38 AI governance indicator definitions. Entries connect a formula and unit to lifecycle phases, responsible roles, evidence and an action when a threshold is crossed. Suggested thresholds are illustrative and need calibration.</p>
       <dl><dt>Creator</dt><dd>Fabrizio Degni, PALO Framework</dd><dt>Version</dt><dd>Schema 1.0.0; updated 23 August 2026</dd><dt>Status</dt><dd>Educational, non-production</dd><dt>Format</dt><dd>JSON; 38 indicator definitions</dd><dt>License</dt><dd><a href="https://github.com/sev7enITA/PALOframework/blob/main/LICENSE">MIT, under the PALO repository license</a></dd></dl>
       <div class="palo-downloads"><a href="data/kpi-kri-registry.json" download>Download registry JSON</a><a href="schemas/palo-kpi-kri-registry.schema.json">Inspect JSON Schema</a><a href="templates/ai-governance-indicator-register.example.csv" download>Download a worked CSV register</a></div>
       <p>Start with the <a href="docs/ai-governance-kpi-kri-examples.html">worked formulas and denominator examples</a>, then use the <a href="PALO_KPIGenerator.html">KPI Generator</a> to select indicators for a defined use case.</p>
+      <details class="ev-disclosure" id="kpi-registry-example">
+        <summary>Example: measure invoice-agent review completion</summary>
+        <p>Use <a href="/docs/ai-governance-evidence-worked-example.html">the worked invoice-agent case</a> to decide which actions require review. The register’s <strong>Required review completion</strong> indicator divides eligible decisions with a timely recorded review by all eligible decisions.</p>
+        <p>In a synthetic replay, 18 out of 20 eligible decisions have a timely review, or 90%. Keep the measurement period, the eligibility rule and the two late or missing review records together.</p>
+      </details>
     </section>
     <section id="owasp-crosswalk" aria-labelledby="owasp-title">
       <h2 id="owasp-title">PALO OWASP GenAI 2026 crosswalk</h2>
@@ -215,9 +228,11 @@
       <div class="palo-downloads"><a href="data/owasp-genai-2026-crosswalk.json" download>Download crosswalk JSON</a><a href="schemas/palo-owasp-genai-2026-crosswalk.schema.json">Inspect JSON Schema</a></div>
       <p><a href="PALO_OWASPGenAI2026.html">Explore the crosswalk</a> or read its <a href="docs/owasp-genai-llm-top-10-2026-security-crosswalk.html">method and attribution</a>. The register preserves the scope and credit of the named technical contributor.</p>
     </section>
-    <section id="ai-maturity-catalog" aria-labelledby="maturity-catalog-title"><h2 id="maturity-catalog-title">Two-Lens AI Maturity question catalog</h2><p>Version 1.0.0: 22 questions connecting deployment capability and four governance pillars to existing PALO controls and lifecycle gates. Independent experimental PALO rubric, informed by the BCG report and Fabrizio Degni's operational governance perspective. These are question definitions, not measured organizational or national scores.</p><div class="palo-downloads"><a href="data/ai-maturity-assessment.json" download>Download question catalog JSON</a><a href="schemas/palo-maturity-assessment.schema.json">Inspect assessment input schema</a></div><p><a href="PALO_AIMaturity.html">Open the assessment</a> | <a href="docs/palo-ai-maturity-assessment.html">Methodology and source boundary</a></p></section>
+    <section id="ai-maturity-catalog" aria-labelledby="maturity-catalog-title"><h2 id="maturity-catalog-title">Two-Lens AI Maturity question catalog</h2><p>Version 1.0.0: 22 questions connecting deployment capability and four governance pillars to existing PALO controls and lifecycle gates. Independent experimental PALO rubric, informed by the BCG report and Fabrizio Degni's operational governance perspective. These are question definitions, not measured organizational or national scores.</p><dl><dt>Version</dt><dd>Catalog 1.0.0</dd><dt>Format</dt><dd>JSON question definitions</dd><dt>Status</dt><dd>Experimental local assessment</dd><dt>Reuse terms</dt><dd><a href="https://github.com/sev7enITA/PALOframework/blob/main/LICENSE">Repository license</a></dd></dl><div class="palo-downloads"><a href="data/ai-maturity-assessment.json" download>Download question catalog JSON</a><a href="schemas/palo-maturity-assessment.schema.json">Inspect assessment input schema</a></div><p><a href="PALO_AIMaturity.html">Open the assessment</a> | <a href="docs/palo-ai-maturity-assessment.html">Methodology and source boundary</a></p></section>
+  <section class="palo-section" id="finops-learning-data"><div class="palo-shell"><p class="palo-eyebrow">AI FinOps 1.3 | Synthetic research data</p><h2>Reproduce the local-learning comparison</h2><p>Download the evaluator and seven synthetic experiment/report pairs. Input and plan contracts use 1.0.0; reports use 1.0.1. These examples test the method and software, not real model performance or savings.</p><dl><dt>Version</dt><dd>Package 1.0.1</dd><dt>Format</dt><dd>ZIP with evaluator and synthetic JSON examples</dd><dt>License</dt><dd>MIT, declared in the downloadable package</dd></dl><div class="palo-actions"><a class="palo-btn" href="assets/PALO_FinOps_Local_Learning_v1.0.1.zip">Download Local learning 1.0.1</a><a class="palo-btn palo-btn-secondary" href="assets/PALO_FinOps_Local_Learning_v1.0.1.zip.sha256">Verify SHA-256</a><a class="palo-btn palo-btn-secondary" href="schemas/palo-finops-learning-experiment.schema.json">Experiment JSON schema</a><a class="palo-btn palo-btn-secondary" href="docs/palo-finops-local-learning-research.html">Method and evidence limits</a></div></div></section>
+    </div>
     <section aria-labelledby="reuse-title"><h2 id="reuse-title">Use and cite a specific version</h2><p>Save the original JSON, its version and retrieval date with your assessment. Preserve the license and attribution. Review the source record before reusing a mapping or threshold, and document changes you make.</p><p>PALO means <strong>Principled AI Lifecycle Orchestration</strong>. The framework was created and is maintained by <a href="PALO_Community.html#creator">Fabrizio Degni</a>. For research provenance, use the <a href="PALO_Recognition.html">publication and evidence ledger</a>.</p><p><a href="llms.txt">Curated resource index</a> · <a href="llms-full.txt">Text of the selected public resources</a></p></section>
-  <section class="palo-section" id="finops-learning-data"><div class="palo-shell"><p class="palo-eyebrow">AI FinOps 1.3 | Synthetic research data</p><h2>Reproduce the local-learning comparison</h2><p>Download the evaluator and seven synthetic experiment/report pairs. Input and plan contracts use 1.0.0; reports use 1.0.1. These examples test the method and software, not real model performance or savings.</p><div class="palo-actions"><a class="palo-btn" href="assets/PALO_FinOps_Local_Learning_v1.0.1.zip">Download Local learning 1.0.1</a><a class="palo-btn palo-btn-secondary" href="assets/PALO_FinOps_Local_Learning_v1.0.1.zip.sha256">Verify SHA-256</a><a class="palo-btn palo-btn-secondary" href="schemas/palo-finops-learning-experiment.schema.json">Experiment JSON schema</a><a class="palo-btn palo-btn-secondary" href="docs/palo-finops-local-learning-research.html">Method and evidence limits</a></div></div></section></main>
+</main>
   <footer data-palo-authorship-container="true">
 <p class="palo-authorship-footer" data-palo-authorship="footer">PALO Framework: conceived, created and maintained by <a href="PALO_Community.html#creator">Fabrizio Degni</a>.</p>
 <a href="./">PALO Framework</a> · <a href="privacy-policy.html">Privacy</a> · <a href="accessibility.html">Accessibility</a></footer>
