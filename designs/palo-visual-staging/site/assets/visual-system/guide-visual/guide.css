@@ -1,0 +1,117 @@
+.palo-guide-page .palo-guide-hero {
+    padding-block: clamp(24px, 4vw, 56px) clamp(28px, 4.5vw, 64px);
+}
+
+[data-palo-visual] .palo-guide-visual.pvr-intro {
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+    grid-template-areas:
+        "title art"
+        "copy art"
+        "trace trace";
+    grid-template-rows: auto 1fr auto;
+    align-items: start;
+    gap: clamp(12px, 2.2vw, 26px) clamp(20px, 4vw, 56px);
+}
+
+.guide-visual-title { grid-area: title; min-width: 0; align-self: end; }
+.guide-visual-copy { grid-area: copy; min-width: 0; }
+
+.palo-guide-visual .guide-visual-title h1 {
+    font-size: clamp(2.2rem, 5vw, 4.8rem);
+    line-height: 1.04;
+    text-wrap: balance;
+}
+
+.guide-visual-title .palo-eyebrow { margin-bottom: .45rem; }
+.guide-visual-copy .palo-guide-hero-lead { margin-top: 0; }
+
+.guide-visual-art {
+    grid-area: art;
+    align-self: center;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid #557c88;
+    border-radius: 12px;
+    background: #10283e;
+}
+
+.guide-visual-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.palo-guide-visual .guide-visual-trace {
+    grid-area: trace;
+    max-width: none;
+    padding: .8rem;
+    border: 1px solid #b7cfd5;
+    border-radius: 9px;
+    box-shadow: none;
+    background: #f0f7f5;
+}
+
+.guide-visual-trace ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .55rem;
+}
+
+.guide-visual-trace li {
+    position: relative;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    align-items: center;
+    gap: .65rem;
+    padding: .65rem;
+    border: 1px solid #b7cfd5;
+    border-radius: 6px;
+    background: var(--palo-white);
+}
+
+.guide-visual-trace li strong { display: block; font-size: .86rem; }
+.guide-visual-trace li span { color: #155761; }
+
+.guide-visual-trace .guide-visual-icon {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 6px;
+    background: #d3eee7;
+}
+
+.guide-visual-trace li:nth-child(2) .guide-visual-icon {
+    color: #274c71;
+    background: #deebf8;
+}
+
+.guide-visual-trace li:nth-child(3) .guide-visual-icon {
+    color: #664613;
+    background: #f6e8c1;
+}
+
+@media (min-width: 741px) {
+    .guide-visual-trace li:not(:last-child)::after {
+        position: absolute;
+        z-index: 1;
+        top: 50%;
+        right: -.62rem;
+        width: .68rem;
+        height: 2px;
+        background: #67929b;
+        content: "";
+    }
+}
+
+@media (max-width: 740px) {
+    [data-palo-visual] .palo-guide-visual.pvr-intro {
+        grid-template-columns: 1fr;
+        grid-template-areas: "title" "art" "copy" "trace";
+        grid-template-rows: auto;
+        gap: 1rem;
+    }
+
+    .guide-visual-trace ol { grid-template-columns: 1fr; }
+    .guide-visual-trace li { border-top-color: #b7cfd5; }
+}

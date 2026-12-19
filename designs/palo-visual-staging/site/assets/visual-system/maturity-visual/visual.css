@@ -1,0 +1,76 @@
+.maturity-hero .maturity-visual-grid {
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    grid-template-areas: "title art" "intro art";
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(24px, 4vw, 56px);
+    row-gap: 12px;
+    align-items: start;
+    padding-block: clamp(1.25rem, 3vw, 2.45rem);
+}
+
+.maturity-visual-heading { grid-area: title; min-width: 0; }
+.maturity-hero .maturity-visual-heading h1 { font-size: clamp(2.4rem, 4.1vw, 3.7rem); }
+.maturity-visual-copy { grid-area: intro; min-width: 0; }
+.maturity-visual-copy .maturity-lead { margin-block-start: 0; }
+
+.maturity-visual-art {
+    grid-area: art;
+    align-self: center;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid #8099aa;
+    background: #10283e;
+}
+
+.maturity-visual-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.maturity-visual-copy .maturity-hero-actions { margin-top: 1rem; }
+.maturity-visual-copy .maturity-hero-actions > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+.maturity-hero .maturity-lenses {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px clamp(18px, 3vw, 36px);
+    margin-block: clamp(1rem, 3vw, 1.7rem);
+    padding: clamp(14px, 2.5vw, 24px);
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.maturity-hero .maturity-lenses > :is(.maturity-eyebrow, .maturity-lenses-note, .maturity-pillar-labels) {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.maturity-hero .maturity-lenses > .maturity-lens-intro { margin: 0; }
+
+@media (max-width: 740px) {
+    .maturity-hero .maturity-visual-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "title" "art" "intro";
+        grid-template-rows: auto;
+        gap: 12px;
+        padding-block: 1rem 1.35rem;
+    }
+
+    .maturity-hero .maturity-visual-heading h1 {
+        font-size: clamp(2.15rem, 7.6vw, 3.2rem);
+    }
+
+    .maturity-hero .maturity-visual-heading .maturity-eyebrow {
+        margin-block-end: 8px;
+    }
+
+    .maturity-visual-art { border-radius: 9px; }
+    .maturity-hero .maturity-lenses { grid-template-columns: minmax(0, 1fr); }
+}

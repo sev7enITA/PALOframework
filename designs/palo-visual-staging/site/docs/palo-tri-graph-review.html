@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PALO Tri-Graph review and adjudication</title><meta name="author" content="Fabrizio Degni"><link rel="stylesheet" href="../assets/palo-tri-graph.css"><link rel="canonical" href="https://paloframework.org/docs/palo-tri-graph-review.html"><link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+</head><body data-palo-visual="reference"><header><a class="brand" href="../PALO_TriGraphGovernance.html"><img src="../assets/logo.webp" alt="PALO Framework" width="64" height="64">PALO TRI-GRAPH GOVERNANCE</a></header><main><section><h1 id="palo-tri-graph-review-and-adjudication" class="pvr-title">PALO Tri-Graph review and adjudication</h1>
+<p>29 October 2026. Internal review of an additive local reference profile. Model review is advisory and does not constitute independent assurance.</p>
+<h2 id="review-provenance">Review provenance</h2>
+<p>Gemini 4, shown as Argon with Alta reasoning, and GLM 5.3 with Max effort reviewed the design through their authenticated interfaces. GLM 5.3 also reviewed the code twice. Gemini's later code-review interaction displayed a quota notice and changed the selector to Flash-Lite. The exact model of that later response is uncertain; it is not claimed as a Gemini 4 High code review. Private interface captures are retained locally and are not published because they include unrelated account navigation.</p>
+<h2 id="design-findings">Design findings</h2>
+<div class="pvr-scroll-table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A hash of a selected subset cannot prove completeness</td>
+<td>Required closure starts at a curated transition and covers a caller-approved inventory; real-world completeness remains a curation responsibility.</td>
+</tr>
+<tr>
+<td>A local transaction cannot make an external operation atomic</td>
+<td>Target conditional writes, idempotency and authoritative reconciliation are explicit production requirements.</td>
+</tr>
+<tr>
+<td>Semantic changes can invalidate historical replay</td>
+<td>Retain exact evaluator, vocabulary, procedure, inputs and observations; record migration decisions.</td>
+</tr>
+<tr>
+<td>Three pillars do not require three graph databases</td>
+<td>Use logical views; the reference runs on JSON records and a state machine.</td>
+</tr>
+<tr>
+<td>Superiority over IAM, workflow and logging is not demonstrated</td>
+<td>Publish a competent baseline and falsifiable evaluation metrics; do not claim production improvement from synthetic tests.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="code-findings-and-verified-dispositions">Code findings and verified dispositions</h2>
+<div class="pvr-scroll-table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Origin</th>
+<th>Finding</th>
+<th>Disposition and evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GLM R1</td>
+<td>An explicit rejection could be ignored on an optional-approval transition</td>
+<td>A pending rejection in the trusted case scope denies every proposal. Tests cover optional approval and a retry with rotated request ID, nonce and sequence.</td>
+</tr>
+<tr>
+<td>GLM final</td>
+<td>Exact decision-digest matching allowed a rotated retry to evade a rejection</td>
+<td>Adopted the stronger case-scoped pending-rejection rule. Only the trusted service may clear the pending record through an attributable review.</td>
+</tr>
+<tr>
+<td>GLM R2</td>
+<td>An update could have an empty evidence closure</td>
+<td>Mutating update transitions require at least one mandatory evidence root.</td>
+</tr>
+<tr>
+<td>GLM R3</td>
+<td>Vocabulary binding was only caller-asserted</td>
+<td>The generator pins the vocabulary digest to the evaluator build; arbitrary matching caller hashes fail. This is version binding, not authentication of the software.</td>
+</tr>
+<tr>
+<td>GLM R4</td>
+<td>Corrections to excluded facts did not trigger reassessment</td>
+<td>Reverse dependency queries cover both selected and excluded assertions and report them separately.</td>
+</tr>
+<tr>
+<td>GLM R5</td>
+<td>Repeated rule IDs made check results ambiguous</td>
+<td>Receipts use unique check IDs and a separate rule-family identifier.</td>
+</tr>
+<tr>
+<td>Gemini code response, model uncertain</td>
+<td>Approval guard and approval requirement could disagree</td>
+<td>Exact guard/flag agreement is required.</td>
+</tr>
+<tr>
+<td>Gemini code response, model uncertain</td>
+<td>Object key order defeated duplicate detection</td>
+<td>Stable structural duplicate keys are used; AJV independently rejects the same fixture.</td>
+</tr>
+<tr>
+<td>Gemini code response, model uncertain</td>
+<td>Excluded evidence could carry an inverted interval</td>
+<td>All assertion intervals must be ordered, including excluded records. Future-valid evidence recorded earlier remains valid in principle and is not incorrectly prohibited.</td>
+</tr>
+<tr>
+<td>Gemini code response, model uncertain</td>
+<td>Hold/deny and recovery wording could imply authority</td>
+<td>Unknown or contested evidence holds; revoked or untrusted authority denies. The next step does not grant recovery authority.</td>
+</tr>
+<tr>
+<td>Internal</td>
+<td>A fabricated initial state or hidden pending effect could pass</td>
+<td>Trusted observations bind case, current state, pending effect and exact resource.</td>
+</tr>
+<tr>
+<td>Internal</td>
+<td>Negative tests could pass through an unrelated failed check</td>
+<td>An isolated nine-case matrix asserts the exact status and exact failing check set.</td>
+</tr>
+<tr>
+<td>Internal</td>
+<td>Rapid scenario changes could expose an older asynchronous receipt</td>
+<td>The UI publishes only the result of the latest evaluation sequence.</td>
+</tr>
+</tbody>
+</table></div>
+<p>GLM's final static review confirmed the original five fixes and identified the retry issue above; that issue was then corrected and exercised locally. GLM did not execute tests. Its suggestion that a software fork is necessarily detectable from the receipt alone is not adopted: the trusted evaluator and release provenance still require external verification.</p>
+<p>The final report links exact source hashes, 52 automated tests, two full SHACL fixture outcomes and nine browser scenarios. These checks are limited to this extension. They are not a full repository regression, cloud test, independent audit or production qualification.</p></section></main></body></html>

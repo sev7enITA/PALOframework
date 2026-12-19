@@ -1,0 +1,509 @@
+{
+  "schemaVersion": "1.0.0",
+  "release": {
+    "version": "3.1.0",
+    "date": "2026-08-23",
+    "status": "developer-preview",
+    "versioningModel": "platform-release-with-independent-components"
+  },
+  "sharedAssets": {
+    "version": "3.1.0",
+    "files": [
+      "assets/palo-v21.css",
+      "assets/palo-v21.js"
+    ]
+  },
+  "components": {
+    "web": {
+      "version": "3.1.0",
+      "date": "2026-08-23",
+      "productionCommitRunbook": "docs/production-release-commit-checklist.html",
+      "updatedAt": "2026-11-25",
+      "semanticDeepDive": {
+        "version": "1.0.0",
+        "updatedAt": "2026-10-12",
+        "scope": "editorial-taxonomy-ontology-and-dictionaries",
+        "productionRuntimeChange": false,
+        "inventory": "data/semantic-publication-2026-10-12.json",
+        "deploymentReceipt": "data/semantic-publication-2026-10-12-receipt.json"
+      }
+    },
+    "framework": {
+      "version": "2.0.0",
+      "date": "2026-06-22"
+    },
+    "mobileAndroid": {
+      "version": "2.4.1",
+      "date": "2026-07-17"
+    },
+    "mobileIos": {
+      "version": "1.7.1",
+      "date": "2026-04-08"
+    }
+  },
+  "modules": {
+    "agenticMethodology": {
+      "name": "PALO-AM",
+      "version": "2.0.0",
+      "date": "2026-06-22",
+      "status": "methodology",
+      "relationship": "Defines delegated authority and agentic governance methodology; PALO-AI implements reference technical controls against it."
+    },
+    "agenticGovernance": {
+      "name": "PALO-AI",
+      "version": "2.7.0",
+      "date": "2026-08-25",
+      "status": "developer-preview",
+      "methodologyRef": "agenticMethodology"
+    },
+    "semanticFoundation": {
+      "version": "3.1.0",
+      "date": "2026-08-23",
+      "status": "implemented",
+      "semanticSpine": "data/semantic-spine.json",
+      "semanticRelease": "data/semantic-release-manifest.json",
+      "evidenceBoundaryModel": [
+        "canonical-definition",
+        "source-backed-context",
+        "illustrative-local-preview",
+        "human-review-required"
+      ],
+      "workspaces": [
+        "public-catalog",
+        "case-workspace",
+        "assurance-review"
+      ]
+    },
+    "agenticRuntime": {
+      "version": "1.4.0",
+      "date": "2026-08-25",
+      "status": "prototype",
+      "productionUse": false
+    },
+    "dataAssuranceControlPlane": {
+      "version": "0.1.0",
+      "date": "2026-08-25",
+      "status": "developer-preview-prototype",
+      "productionUse": false,
+      "actionClaimVersion": "1.4.0",
+      "contracts": [
+        "schemas/palo-external-evidence-ref.schema.json",
+        "schemas/palo-data-fitness-policy.schema.json",
+        "schemas/palo-data-fitness-decision.schema.json",
+        "schemas/palo-data-disclosure-contract.schema.json",
+        "schemas/palo-data-disclosure-observation.schema.json",
+        "schemas/palo-data-disclosure-receipt.schema.json",
+        "schemas/palo-ai-system-record.schema.json",
+        "schemas/palo-assurance-signal.schema.json"
+      ],
+      "contextProfiles": [
+        "actian-data-intelligence"
+      ],
+      "documentation": "docs/palo-data-assurance-control-plane.md"
+    },
+    "agenticRemoteMcp": {
+      "version": "1.1.0",
+      "transport": "authenticated-streamable-http",
+      "date": "2026-08-23",
+      "status": "prototype",
+      "productionUse": false,
+      "remoteOidcBinding": "explicit-allowlists-and-validated-listener-host-required"
+    },
+    "agenticCapabilityMatrix": {
+      "version": "1.3.0",
+      "date": "2026-08-25",
+      "status": "developer-preview",
+      "capabilityCount": 40,
+      "productionReadyCount": 0
+    },
+    "agenticConnectorGateway": {
+      "version": "1.2.0",
+      "date": "2026-08-23",
+      "status": "prototype",
+      "productionUse": false
+    },
+    "agenticGovernanceHub": {
+      "version": "0.2.0",
+      "date": "2026-08-12",
+      "status": "interactive-product-prototype",
+      "productionUse": false,
+      "webEntry": "governance-hub/",
+      "workspaceLenses": [
+        "executive",
+        "technical"
+      ],
+      "evidenceBoundaryModel": "illustrative-local-preview",
+      "authorityBoundary": "No live authority, source-of-record status or approval decision.",
+      "runtime": "illustrative-local-data"
+    },
+    "n8nGovernanceControlPlane": {
+      "version": "0.2.0",
+      "date": "2026-07-18",
+      "status": "full-cycle-developer-preview",
+      "productionUse": false,
+      "documentation": "docs/palo-ai-n8n-governance-control-plane.md",
+      "package": "packages/n8n-nodes-palo-ai",
+      "npmPublished": false,
+      "n8nVerified": false,
+      "testedWith": "n8n 2.30.7"
+    },
+    "stakeholderOnboarding": {
+      "version": "2.6.0",
+      "date": "2026-08-23",
+      "objectiveAxis": [
+        "approve",
+        "build",
+        "govern",
+        "govern-agent-actions",
+        "deploy",
+        "verify"
+      ],
+      "agenticBuildModes": [
+        "code-first",
+        "no-code-low-code",
+        "rapid-prototyping"
+      ],
+      "routeRibbon": true
+    },
+    "assessmentPath": {
+      "version": "3.1.0",
+      "date": "2026-08-23"
+    },
+    "evidencePack": {
+      "version": "1.0.0",
+      "date": "2026-08-12",
+      "status": "implemented-local-first",
+      "webEntry": "PALO_AssessmentPath.html?sample=agentic-invoice#assessment-form",
+      "goldCases": 3,
+      "validationReceipt": "palo-local-validation-receipt",
+      "telemetryRequired": false,
+      "accountRequired": false
+    },
+    "observatoryIndex": {
+      "version": "3.1.0",
+      "date": "2026-08-25",
+      "status": "public-index",
+      "webEntry": "PALO_Observatories.html",
+      "publicationStates": [
+        "gold-case",
+        "monitoring-brief",
+        "candidate-under-review"
+      ],
+      "policyWatcherBoundary": "Observation and public evidence only; no automated legal or PALO decision. Candidate correlations require human review and temporal association does not establish causation.",
+      "externalIncidentProviderDefaultState": "disabled"
+    },
+    "aiIncidentObservatory": {
+      "version": "3.1.0",
+      "date": "2026-08-25",
+      "status": "source-bounded-case-analysis",
+      "webEntry": "PALO_AIIncidentObservatory.html",
+      "currentCase": "case-001",
+      "authorityBoundary": "Independent technical analysis; not certification, legal advice or proof of causation."
+    },
+    "paloGuideAgent": {
+      "version": "1.1.0",
+      "date": "2026-08-23",
+      "status": "implemented-read-only-inference",
+      "webEntry": "PALO_Guide.html",
+      "mcpPrompt": "palo_guide_agent",
+      "mcpTools": [
+        "palo_explain_framework",
+        "palo_infer_governance_route",
+        "palo_plan_product_integration",
+        "palo_list_knowledge_sources",
+        "palo_search_knowledge",
+        "palo_get_knowledge_record"
+      ],
+      "knowledgeProfiles": {
+        "reader": {
+          "endpoint": "/mcp-guide",
+          "compatibilityAlias": "/mcp-guide/mcp",
+          "toolCount": 6,
+          "stateChange": false,
+          "serviceVersion": "1.0.0",
+          "status": "production-candidate",
+          "contentPolicy": "canonical-immutable-only",
+          "persistence": "none",
+          "releaseManifest": "data/knowledge-reader-release.json",
+          "productionQualification": "deployment-specific-live-gates-required"
+        },
+        "curator": {
+          "endpoint": "/mcp-guide-curator",
+          "compatibilityAlias": "/mcp-guide-curator/mcp",
+          "toolCount": 10,
+          "stateChange": "Immutable local draft and review records only; canonical repository knowledge is unchanged."
+        }
+      },
+      "hostIntegrations": {
+        "namedHostCount": 11,
+        "matrix": "examples/agentic-interface/knowledge-copilot/host-conformance.json",
+        "guide": "docs/palo-knowledge-copilot-integrations.md",
+        "qualification": "docs/palo-mcp-host-qualification.md",
+        "validationLevels": [
+          "protocol",
+          "configuration",
+          "live"
+        ],
+        "liveQualifiedHosts": 0
+      },
+      "inferenceSources": [
+        "data/semantic-spine.json",
+        "data/decision-gates.json",
+        "data/control-library.json",
+        "data/kpi-kri-registry.json",
+        "data/source-registry.json",
+        "data/governance-control-packs.json",
+        "data/owasp-genai-2026-crosswalk.json"
+      ],
+      "authorityBoundary": "Read-only route orientation; no legal conclusion, certification, case approval, deployment authorization or target-system authority."
+    },
+    "governanceControlPlane": {
+      "version": "1.0.0",
+      "date": "2026-08-23",
+      "status": "implemented-governance-specification",
+      "productionUse": false,
+      "domainCount": 12,
+      "controlCount": 31,
+      "indicatorCount": 38,
+      "registry": "data/governance-control-packs.json",
+      "documentation": "docs/palo-v3.1-governance-control-plane.html",
+      "evidenceContractFamilies": 10,
+      "authorityBoundary": "Governance-complete contracts do not establish adopter operating effectiveness, deployment production readiness, legal compliance or ISO/IEC 42001 certification."
+    },
+    "operationalEvidenceCore": {
+      "version": "1.0.0",
+      "date": "2026-07-12"
+    },
+    "adoptionIntegrationLayer": {
+      "version": "1.0.0",
+      "date": "2026-07-12"
+    },
+    "platformMap": {
+      "version": "3.1.0",
+      "date": "2026-08-23",
+      "semanticSpine": "data/semantic-spine.json",
+      "evidenceBoundaryModel": true
+    },
+    "operationalizationExplorer": {
+      "version": "3.1.0",
+      "date": "2026-08-23",
+      "semanticSpine": "data/semantic-spine.json",
+      "generatedProjection": "designs/theory-to-practice-infographic/assets/graph-data.js"
+    },
+    "policyWatcherSignalReceiver": {
+      "version": "1.0.0",
+      "date": "2026-07-12"
+    },
+    "vibeCoding": {
+      "version": "1.8.0",
+      "date": "2026-05-15"
+    },
+    "euAgenticProposal": {
+      "name": "European delegated-action governance proposal",
+      "version": "0.2.0",
+      "date": "2026-09-22",
+      "status": "discussion-proposal",
+      "page": "PALO_EUAgenticGovernance.html",
+      "authorityBoundary": "Independent proposal; no EU endorsement, certification or production qualification."
+    },
+    "aiMaturityAssessment": {
+      "name": "Two-Lens AI Maturity Assessment",
+      "version": "1.0.0",
+      "date": "2026-10-21",
+      "status": "experimental-browser-local",
+      "page": "PALO_AIMaturity.html",
+      "guide": "docs/palo-ai-maturity-assessment.html",
+      "catalog": "data/ai-maturity-assessment.json",
+      "schema": "schemas/palo-maturity-assessment.schema.json",
+      "empiricallyValidated": false,
+      "runtimeAuthorization": false
+    },
+    "finOps": {
+      "name": "PALO AI FinOps",
+      "version": "1.3.0",
+      "date": "2026-10-22",
+      "status": "experimental-local",
+      "page": "PALO_FinOps.html",
+      "guide": "docs/palo-finops.html",
+      "schema": "schemas/palo-finops-workspace.schema.json",
+      "core": "assets/palo-finops-core.js",
+      "localLedger": "packages/palo-finops/ledger.js",
+      "empiricallyValidated": false,
+      "runtimeAuthorization": false,
+      "billingCore": "assets/palo-finops-billing.js",
+      "billingSchema": "schemas/palo-finops-billing-export.schema.json",
+      "billingAdapter": "canonical-json-local",
+      "providerBillingAuthenticated": false,
+      "gatewayProbe": "packages/palo-finops/gateway-probe.js",
+      "gatewayProbeScope": "synthetic-loopback-only",
+      "frozenPeriodSnapshots": true,
+      "operationsCore": "assets/palo-finops-operations.js",
+      "operationsGuide": "docs/palo-finops-operations.md",
+      "readOnlyMcp": "scripts/finops-mcp.mjs",
+      "providerConnector": "packages/palo-finops/provider.js",
+      "controlledGateway": "packages/palo-finops/gateway.js",
+      "routingBenchmark": "packages/palo-finops/benchmark.js",
+      "liveProviderValidated": false,
+      "runtimeScope": "experimental-local-authenticated-pilot",
+      "identityMode": "local-shared-secret",
+      "paper": "assets/PALO_FinOps_Paper_v1.0.pdf",
+      "localLearningEconomics": {
+        "reportVersion": "1.0.1",
+        "schemaVersion": "1.0.0",
+        "researchOverview": "docs/palo-finops-local-learning-research.html",
+        "reproducibility": "assets/PALO_FinOps_Local_Learning_v1.0.1.zip",
+        "version": "1.0.0",
+        "status": "experimental-offline-evaluator",
+        "core": "assets/palo-finops-learning.js",
+        "guide": "docs/palo-finops-learning.html",
+        "schema": "schemas/palo-finops-learning-experiment.schema.json",
+        "cli": "scripts/finops-learning.mjs",
+        "providerCalls": false,
+        "modelTraining": false,
+        "realWorkloadValidated": false
+      }
+    },
+    "triGraphGovernance": {
+      "name": "PALO Tri-Graph Governance",
+      "version": "0.1.0",
+      "date": "2026-10-29",
+      "status": "additive-local-reference-preview",
+      "foundationVersion": "3.1.0",
+      "page": "PALO_TriGraphGovernance.html",
+      "guide": "docs/palo-tri-graph-governance.html",
+      "registry": "data/tri-graph-governance.json",
+      "validation": "docs/palo-tri-graph-validation.json",
+      "core": "packages/palo-tri-graph/evaluator.mjs",
+      "productionUse": false,
+      "runtimeAuthorization": false,
+      "empiricallyValidated": false
+    }
+  },
+  "publication": {
+    "source": "root authoring files",
+    "artifact": "dist",
+    "buildCommand": "npm run build",
+    "sourceBackedSecurityReferences": {
+      "owaspGenAILlmTop10_2026": {
+        "status": "provisional-informative",
+        "reviewedAt": "2026-08-13",
+        "artifact": "assets/OWASP-GenAI-LLM-Top-10-2026-v1.0.pdf",
+        "crosswalk": "data/owasp-genai-2026-crosswalk.json",
+        "webReference": "PALO_OWASPGenAI2026.html",
+        "authorityBoundary": "Source-backed context only; no equivalence, compliance, certification, endorsement or production-authorization claim."
+      }
+    },
+    "semanticFoundation": {
+      "guide": "docs/palo-v3-semantic-foundation.html",
+      "spine": "data/semantic-spine.json",
+      "lifecycle": "data/lifecycle-core.json",
+      "mappings": "data/semantic-mappings.json",
+      "releaseManifest": "data/semantic-release-manifest.json",
+      "ontology": "formal/palo-ontology-v3.ttl",
+      "shapes": "formal/palo-ontology-v3.shacl.ttl"
+    },
+    "governanceControlPlane": {
+      "documentation": "docs/palo-v3.1-governance-control-plane.html",
+      "registry": "data/governance-control-packs.json",
+      "productionProfile": "schemas/palo-production-profile.schema.json",
+      "productionUse": false
+    },
+    "guideAgent": {
+      "webEntry": "PALO_Guide.html",
+      "documentation": "docs/palo-guide-agent-and-mcp.html",
+      "server": "packages/palo-mcp-server/index.js",
+      "transport": [
+        "stdio",
+        "authenticated-streamable-http"
+      ],
+      "productionUse": false
+    },
+    "architecturePreview": {
+      "status": "source-ready",
+      "webEntry": "PALO_AIGovernance.html",
+      "guidedWorkspace": "governance-hub/",
+      "documentationLibrary": "PALO_DocumentationLibrary.html",
+      "capabilityMatrix": "PALO_AgenticCapabilityMatrix.html",
+      "productionReadiness": "PALO_AIProductionReadiness.html",
+      "verificationNote": "PALO_VerificationNote.html",
+      "governanceHubProductSpec": "docs/palo-ai-governance-hub-product-spec.html",
+      "governanceHubUserGuide": "docs/palo-ai-governance-hub-user-guide.html",
+      "governanceHubWorkflows": "docs/palo-ai-governance-hub-workflows.html",
+      "governanceHubStatus": "docs/palo-ai-governance-hub-status.html",
+      "adoptionPaths": "docs/palo-ai-adoption-paths.html",
+      "cloudArchitecture": "docs/palo-ai-cloud-reference-architecture.html",
+      "securityAssurance": "docs/palo-ai-security-assurance-and-scale.html",
+      "communityMarketEntry": "docs/palo-ai-community-and-market-entry.html",
+      "architecture": "docs/palo-ai-n8n-governance-control-plane.html",
+      "integrationGuide": "docs/palo-ai-governance-integration-guide.html",
+      "fullCycleAssurance": "docs/palo-ai-full-cycle-assurance.html",
+      "vpsDeployment": "docs/palo-ai-vps-deployment.html",
+      "publicationStatus": "docs/palo-ai-n8n-publication-status.html",
+      "communityDiscussion": "docs/community/n8n-architecture-preview-post.html",
+      "heroInfographic": "assets/palo-ai-n8n-scenarios/palo-ai-n8n-governance-hero.png",
+      "heroInfographicRefresh": "assets/palo-ai-n8n-scenarios/palo-ai-n8n-governance-hero-v2.png",
+      "patternScreens": [
+        "assets/palo-ai-n8n-scenarios/pattern-a-visual-governance-gate.png",
+        "assets/palo-ai-n8n-scenarios/pattern-b-governed-executor.png",
+        "assets/palo-ai-n8n-scenarios/pattern-c-secure-human-approval.png",
+        "assets/palo-ai-n8n-scenarios/pattern-d-workflow-admission.png"
+      ],
+      "demoVideo": {
+        "path": "media/palo-ai-n8n-architecture-preview-3min.mp4",
+        "captions": "media/palo-ai-n8n-demo-captions.srt",
+        "status": "recorded-developer-preview"
+      },
+      "installablePackage": {
+        "name": "n8n-nodes-palo-ai",
+        "version": "0.2.0",
+        "path": "packages/n8n-nodes-palo-ai",
+        "status": "full-cycle-local-preview",
+        "npmPublished": false
+      },
+      "gates": {
+        "architectureCommit": "ready",
+        "communityDiscussion": "draft-ready-not-posted",
+        "designPartners": "recruiting",
+        "realN8nInstallation": "passed-local-alpha",
+        "communityInstallAfterNpm": "deferred",
+        "npmPublication": "deferred",
+        "n8nTemplatesOrConnector": "deferred"
+      }
+    },
+    "cognitiveFrontDoor": {
+      "status": "evidence-pack-primary",
+      "entry": "PALO_AssessmentPath.html?sample=agentic-invoice#assessment-form",
+      "primaryNavigation": [
+        "Evidence Pack",
+        "Agentic Governance",
+        "Governance Hub",
+        "Tools",
+        "Documentation",
+        "Readiness"
+      ],
+      "documentationLibrary": "PALO_DocumentationLibrary.html",
+      "legacyDocumentationHub": "transition-page",
+      "privacy": "local-first-no-silent-submission"
+    },
+    "agenticPublicOrientation": {
+      "status": "source-ready",
+      "why": "PALO_AIWhy.html",
+      "quickstarts": "PALO_AIQuickstarts.html",
+      "buildModes": [
+        "code-first",
+        "n8n-no-code",
+        "copilot-studio-mcp"
+      ],
+      "comparison": [
+        "without-palo",
+        "with-palo",
+        "authorized-but-wrong"
+      ],
+      "assuranceRail": [
+        "capability-matrix",
+        "production-readiness",
+        "security-boundary"
+      ]
+    }
+  }
+}

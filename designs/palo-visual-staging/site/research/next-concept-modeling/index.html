@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Next-Concept Modeling and AI Governance | PALO Framework</title>
+  <link rel="icon" href="/assets/logo.webp" type="image/webp">
+  <meta name="theme-color" content="#102b3b">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Next-Concept Modeling vs Token-by-Token LLMs | PALO Framework","description":"Seven differences between token-by-token generation and Next-Concept Modeling, with a PALO governance check for each.","thumbnailUrl":"https://paloframework.org/research/next-concept-modeling/cover.jpg","uploadDate":"2026-11-22","duration":"PT1M","embedUrl":"https://www.youtube-nocookie.com/embed/BgkrAGUtf98","inLanguage":"en"}</script>
+  <style>
+    :root{color-scheme:light;--navy:#102b3b;--ink:#183443;--teal:#0b736d;--mint:#7ce5c2;--blue:#9ec5f4;--ivory:#f6f7f2;--paper:#fff;--line:#d2dddd;--muted:#4d6470}
+    *{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--ink);font:1.04rem/1.65 system-ui,sans-serif}
+    a{color:var(--teal);text-underline-offset:.16em}a:focus-visible,summary:focus-visible{outline:3px solid #ae7012;outline-offset:4px}
+    .shell{width:min(1112px,calc(100% - 40px));margin-inline:auto}.skip{position:absolute;left:1rem;top:-5rem;background:white;padding:.5rem;z-index:2}.skip:focus{top:1rem}
+    .mast{background:#081b27;color:var(--ivory)}.mast a{color:var(--ivory)}.mast nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:.8rem}
+    .brand{display:inline-flex;align-items:center;gap:.65rem;font-weight:750;text-decoration:none}.brand img{border-radius:7px}.mast nav>a:last-child{font-size:.87rem;color:#cbdee1}
+    .hero{background:linear-gradient(135deg,#102b3b,#0c343a);color:var(--ivory);padding:clamp(2.4rem,6vw,5rem) 0}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:clamp(2.1rem,7vw,7rem);align-items:center}
+    .hero .eyebrow{color:var(--mint);font-size:.86rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}.hero a{color:var(--mint)}
+    h1,h2{font-family:Georgia,serif;line-height:1.12;margin:0 0 .8rem}h1{font-size:clamp(2.6rem,7vw,5rem);letter-spacing:-.04em;max-width:13ch}h2{font-size:clamp(1.85rem,4vw,2.8rem)}
+    .deck{font-size:clamp(1.12rem,2vw,1.35rem);max-width:42ch;color:#d7e8e8}.meta{font-size:.9rem;color:#cbdee1}.jump{display:inline-block;margin-top:.65rem;font-weight:700}
+    .video{margin:0;width:100%;max-width:300px}.player{overflow:hidden;aspect-ratio:9/16;border-radius:18px;border:1px solid #639198;background:#081b27}
+    .player iframe{display:block;width:100%;height:100%;border:0}.video figcaption{margin-top:.7rem;font-size:.85rem;color:#d7e8e8}.video figcaption a{display:inline-block}
+    .body{padding:clamp(2rem,5vw,4.4rem) 0}.body section{margin:0 0 3.75rem;scroll-margin-top:1rem}.prose{max-width:73ch}.prose p{margin:.75rem 0}
+    .table-region{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+    table{width:100%;min-width:720px;border-collapse:collapse;line-height:1.47}caption{text-align:left;padding:.9rem 1.15rem;font-weight:700}
+    th,td{padding:.85rem 1rem;text-align:left;vertical-align:top;border-top:1px solid var(--line)}thead th{background:var(--navy);color:var(--ivory);font-size:.92rem;white-space:nowrap}
+    tbody th{color:var(--navy);width:14%}tbody td:nth-child(4){background:#eff8f3;width:33%}tbody tr:nth-child(even) th,tbody tr:nth-child(even) td:not(:last-child){background:#f7faf8}
+    .table-note{font-size:.88rem;color:var(--muted);margin:.65rem 0 0}.worked{border-left:5px solid var(--teal);padding:.95rem 1.15rem;background:#e6f1ed;border-radius:0 8px 8px 0}
+    details{margin:1.2rem 0;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.75rem 1rem}summary{cursor:pointer;font-weight:700}
+    footer{border-top:1px solid var(--line);padding-block:1rem 2rem;font-size:.9rem;color:var(--muted)}
+    @media(max-width:700px){.hero-grid{grid-template-columns:1fr}.video{justify-self:center}.mast nav{gap:.45rem}.body section{margin-bottom:2.7rem}}
+  </style>
+    <meta name="description" content="Compare Next-Concept Modeling with token-by-token language generation and see what a PALO pilot would need to test.">
+    <meta name="author" content="Fabrizio Degni">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://paloframework.org/research/next-concept-modeling/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Next-Concept Modeling and AI Governance | PALO Framework">
+    <meta property="og:description" content="Compare Next-Concept Modeling with token-by-token language generation and see what a PALO pilot would need to test.">
+    <meta property="og:url" content="https://paloframework.org/research/next-concept-modeling/">
+    <meta property="og:site_name" content="PALO Framework">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://paloframework.org/research/next-concept-modeling/cover.jpg">
+    <meta property="og:image:alt" content="Next-Concept Modeling and AI Governance | PALO Framework - PALO Framework">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Next-Concept Modeling and AI Governance | PALO Framework">
+    <meta name="twitter:description" content="Compare Next-Concept Modeling with token-by-token language generation and see what a PALO pilot would need to test.">
+    <meta name="twitter:image" content="https://paloframework.org/research/next-concept-modeling/cover.jpg">
+    <meta name="twitter:image:alt" content="Next-Concept Modeling and AI Governance | PALO Framework - PALO Framework">
+    <script type="application/ld+json" id="palo-seo-graph">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://paloframework.org/PALO_Community.html#creator",
+      "name": "Fabrizio Degni",
+      "url": "https://paloframework.org/PALO_Community.html#creator",
+      "description": "Creator and maintainer of PALO Framework, its AI governance methodology, software and documentation.",
+      "sameAs": [
+        "https://www.linkedin.com/in/fdegni/"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://paloframework.org/#framework",
+      "name": "PALO Framework",
+      "alternateName": "Principled AI Lifecycle Orchestration",
+      "url": "https://paloframework.org/",
+      "creator": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "description": "An open-source AI governance framework connecting lifecycle decisions, risk and impact assessment, controls, indicators and reviewable evidence.",
+      "sameAs": [
+        "https://github.com/sev7enITA/PALOframework"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://paloframework.org/#website",
+      "url": "https://paloframework.org/",
+      "name": "PALO Framework",
+      "alternateName": "PALO",
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "inLanguage": [
+        "en",
+        "it"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://paloframework.org/research/next-concept-modeling/#webpage",
+      "url": "https://paloframework.org/research/next-concept-modeling/",
+      "name": "Next-Concept Modeling and AI Governance | PALO Framework",
+      "description": "Compare Next-Concept Modeling with token-by-token language generation and see what a PALO pilot would need to test.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://paloframework.org/#website"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "dateModified": "2026-11-22",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://paloframework.org/research/next-concept-modeling/cover.jpg"
+      },
+      "breadcrumb": {
+        "@id": "https://paloframework.org/research/next-concept-modeling/#breadcrumb"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://paloframework.org/research/next-concept-modeling/#article",
+      "headline": "Next-Concept Modeling and AI Governance | PALO Framework",
+      "description": "Compare Next-Concept Modeling with token-by-token language generation and see what a PALO pilot would need to test.",
+      "inLanguage": "en-GB",
+      "dateModified": "2026-11-22",
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://paloframework.org/research/next-concept-modeling/#webpage"
+      },
+      "image": "https://paloframework.org/research/next-concept-modeling/cover.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paloframework.org/research/next-concept-modeling/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PALO Framework",
+          "item": "https://paloframework.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Documentation Library",
+          "item": "https://paloframework.org/PALO_DocumentationLibrary.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Next-Concept Modeling and AI Governance | PALO Framework",
+          "item": "https://paloframework.org/research/next-concept-modeling/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+<link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+<link rel="stylesheet" href="/assets/visual-system/editorial.css?v=20261218">
+</head>
+<body data-pvr-editorial="next-concept" data-palo-visual="research">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast"><nav class="shell" aria-label="Site navigation">
+    <a class="brand" href="/"><img src="/assets/logo.webp" width="32" height="32" alt="">PALO Framework</a>
+    <a href="/research/model-governance/">Model governance research</a>
+  </nav></header>
+  <main id="main">
+    <header class="hero"><div class="shell hero-grid pvr-intro">
+      <div>
+        <p class="eyebrow">PALO research · Model governance</p>
+        <h1 class="pvr-title">Next token or next concept?</h1>
+        <p class="deck">Next-Concept Modeling generates text coarse to fine. Here is what the change means for evidence, release gates and the cost of an accepted result.</p>
+        <p class="meta">By <a href="/PALO_Community.html#creator">Fabrizio Degni</a> · <time datetime="2026-11-22">22 November 2026</time></p>
+        <a class="jump" href="#comparison">Compare the two approaches ↓</a>
+      </div>
+      <figure class="video" id="watch">
+        <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/BgkrAGUtf98" title="Next token or next concept? One-minute PALO explainer" width="300" height="533" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+        <figcaption>60 seconds · English captions · Original AI narration produced locally with MakeMyVoice. <a href="https://www.youtube.com/shorts/BgkrAGUtf98">Watch on YouTube</a></figcaption>
+      </figure>
+    </div></header>
+    <article class="shell body"><ul class="pvr-editorial-flow pvr-editorial-relations" aria-label="Generation mechanisms and their governance review"><li><a href="#comparison"><strong>Token by token</strong><span>A model predicts the next text token from the prefix.</span></a></li><li><a href="#mechanism"><strong>Coarse to fine</strong><span>The NCM prototype refines learned codes before decoding text.</span></a></li><li><a href="#readiness"><strong>Test the whole workflow</strong><span>Measure source fidelity, time to accepted output and cost.</span></a></li></ul>
+      <section class="prose" aria-labelledby="mechanism">
+        <h2 id="mechanism">What changes inside the model</h2>
+        <p>A conventional autoregressive language model predicts the next text token from the tokens it already has. In Next-Concept Modeling (NCM), a separately trained tokenizer learns a hierarchy of discrete codes. A Transformer predicts one level at a time, generating the codes within that level in parallel. Later levels add detail to earlier ones, and a decoder turns the accumulated representation into text.</p>
+        <p>The word <em>concept</em> refers to a learned code. Coarse levels can preserve some broad structure while later levels change names, details and wording. The generation is autoregressive across levels. A sufficiently large implementation could still be a large language model. For a governance review, record the generation mechanism alongside the model’s purpose, downstream influence and authority.</p>
+        <p>The preprint reports speedups of 10–31× against selected diffusion baselines. The main experiments use task-specific generators of roughly 100 million parameters, with preliminary scaling up to 725 million on one dataset. A production decision needs end-to-end measurements against the baseline used for the proposed task. <a href="https://arxiv.org/html/2610.14162v1">Kumbong et al., §§3–4 and Appendices G–I</a></p>
+      </section>
+      <section id="comparison" aria-labelledby="comparison-title">
+        <h2 id="comparison-title">Seven differences and the PALO checks they suggest</h2>
+        <div class="table-region" role="region" aria-label="Comparison table" tabindex="0">
+          <table>
+            <caption>Token-by-token generation and the published NCM prototype</caption>
+            <thead><tr><th scope="col">Dimension</th><th scope="col">Autoregressive LLM</th><th scope="col">NCM</th><th scope="col">PALO check</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Prediction unit</th><td>One text token per decoding step.</td><td>Learned codes within a level.</td><td>Link the generator, tokenizer, codebooks, decoder and settings to the evaluated system version.</td></tr>
+              <tr><th scope="row">Generation order</th><td>Left to right.</td><td>Coarse to fine, with parallel prediction within each level.</td><td>Test the final text against the source, focusing on names, amounts, units and negations.</td></tr>
+              <tr><th scope="row">Sequential steps</th><td>Typically one step per generated token under ordinary decoding.</td><td>One generation step per level, plus the final decode.</td><td>Time the entire workflow on matched cases and quality thresholds. Count decoder, validation and review time.</td></tr>
+              <tr><th scope="row">Cost per step</th><td>The next position can reuse cached context.</td><td>Finer levels process more positions than the coarse levels.</td><td>Measure p95 latency and throughput under realistic load. Include failures, retries and human review in cost per accepted result.</td></tr>
+              <tr><th scope="row">Streaming</th><td>Text can appear as tokens arrive.</td><td>The prototype releases the text after the final decode.</td><td>Measure time to a validated answer. If the interface shows progress, distinguish it from an approved result.</td></tr>
+              <tr><th scope="row">Output revision</th><td>The generated prefix stays fixed during a pass.</td><td>The decoded sequence can change across levels.</td><td>Validate and retain the final output. If it triggers an external action, check authority and the exact proposed action before execution.</td></tr>
+              <tr><th scope="row">Maturity</th><td>Deployed across a range of use cases.</td><td>Published research prototypes and task benchmarks.</td><td>Set a scoped pilot gate with an owner, acceptance criteria, evidence requirements and conditions for holding release.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">The comparison describes the tested NCM implementation and ordinary autoregressive decoding. <a href="https://arxiv.org/html/2610.14162v1">Architecture and experiments</a> · <a href="/PALO_Guide.html">PALO lifecycle and gates</a></p>
+      </section>
+      <section class="prose" aria-labelledby="readiness">
+        <h2 id="readiness">What PALO can assess today</h2>
+        <p>The lifecycle, system registry, change gate and Case File give a team a way to assess an NCM deployment. The system record links the deployed version, owner, model identifiers and evidence. A companion configuration record can identify the exact generator and tokenizer checkpoints, codebooks, decoder, hierarchy and sampling settings. A material change in that configuration should reopen review.</p>
+        <p>The missing piece is a worked NCM assessment with task-specific acceptance tests and observed results. The tokenizer’s reconstruction test and the whole system’s source-fidelity test answer different questions. The paper reports reconstruction failures involving names, numbers and markup even at high aggregate accuracy. A reviewer needs those error categories, their consequences and a clear decision on when to hold an output. <a href="/schemas/palo-ai-system-record.schema.json">AI System Record</a> · <a href="/schemas/palo-case-file.schema.json">Case File</a> · <a href="https://arxiv.org/html/2610.14162v1#A7">Tokenizer analysis</a></p>
+        <p class="worked"><strong>A pilot can start with short source-grounded summaries.</strong> Use the same inputs and acceptance rubric for a competent autoregressive baseline and NCM. Hold any summary with a material factual error. Record p95 time to validated output, reviewer corrections and cost per accepted summary. Reopen the decision if a component changes or errors exceed the agreed threshold.</p>
+        <p>Authority matters when the workflow can act. A draft supplier notice calls for source checks and human review. Sending that notice also requires an authorised sender, an exact recipient and payload, any required approval, and verification of the resulting state. PALO-AM provides the delegated-action model. PALO-AI v2.7 is a developer preview for isolated testing. Production enforcement requires deployment-specific qualification and evidence that the protected path cannot be bypassed. <a href="/PALO_AgenticGovernance.html">PALO-AM</a> · <a href="/docs/palo-data-assurance-control-plane.html">Runtime and maturity boundary</a></p>
+      </section>
+      <section class="prose" aria-labelledby="transcript-title">
+        <h2 id="transcript-title">Video transcript</h2>
+        <details>
+          <summary>Read the English transcript</summary>
+          <p>Next token or next concept?</p>
+          <p>Token models predict text tokens. NCM predicts learned codes. PALO records the full configuration.</p>
+          <p>Token decoding moves left to right. NCM fills each level in parallel. PALO tests whether material facts survive.</p>
+          <p>NCM can use fewer sequential steps. PALO times the whole job. The headline speedups were against diffusion models.</p>
+          <p>Finer levels process more positions. PALO measures cost per accepted result at realistic load.</p>
+          <p>Token based chat can stream. NCM waits for the final decode. PALO times the validated answer.</p>
+          <p>NCM can refine the whole sequence. PALO validates the final text and checks consequential actions.</p>
+          <p>NCM is still at the research stage. PALO can assess a pilot. Production readiness needs deployment evidence.</p>
+          <p>Explore the governance lifecycle at PALO Framework.</p>
+        </details>
+      </section>
+    </article>
+  </main>
+  <footer><div class="shell">PALO Framework, conceived, created and maintained by <a href="/PALO_Community.html#creator">Fabrizio Degni</a>. <a href="/PALO_DocumentationLibrary.html">Documentation Library</a></div></footer>
+</body>
+</html>

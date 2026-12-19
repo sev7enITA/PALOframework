@@ -1,0 +1,106 @@
+.obs-path {
+    margin: 0 auto clamp(1.25rem, 3vw, 2rem);
+    color: #123048;
+}
+
+.obs-path--regulatory {
+    width: min(1160px, calc(100% - 28px));
+    padding-top: clamp(1rem, 3vw, 1.8rem);
+}
+
+.obs-path ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.obs-path li {
+    display: grid;
+    min-width: 0;
+}
+
+.obs-path li > a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: .7rem;
+    align-items: center;
+    min-height: 68px;
+    padding: .65rem .8rem;
+    border: 1px solid #9dbcc0;
+    border-radius: 7px;
+    color: #104955;
+    background: #edf7f5;
+    text-decoration: none;
+}
+
+.obs-path--regulatory li > a {
+    border-left: 4px solid #188086;
+}
+
+.obs-path li > a:hover strong { text-decoration: underline; }
+
+.obs-path li > a:focus-visible {
+    outline: 2px solid #127078;
+    outline-offset: 3px;
+}
+
+.obs-path strong,
+.obs-path small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.obs-path strong {
+    color: inherit;
+    line-height: 1.25;
+}
+
+.obs-path small {
+    padding-top: .18rem;
+    color: #354e62;
+    font-size: .79rem;
+    line-height: 1.4;
+}
+
+.obs-path-icon {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    color: #164b57;
+    background: #dceeea;
+}
+
+.obs-path-icon .palo-svg-icon { width: 18px; height: 18px; }
+
+.obs-path-arrow {
+    line-height: 1;
+    color: inherit;
+    font-weight: 850;
+}
+
+.obs-path--trends li > a {
+    border-color: #698ca4;
+    background: #17364f;
+    color: #f0f8ff;
+}
+
+.obs-path--trends li > a:hover { background: #23465d; }
+
+.obs-path--trends li > a:focus-visible { outline-color: #b6e8df; }
+
+.obs-path--trends small { color: #c9dfe9; }
+
+.obs-path--trends li:nth-child(2) .obs-path-icon { background: #d6e8f9; }
+.obs-path--trends li:nth-child(3) .obs-path-icon { background: #f7e3ac; }
+
+.obs-path-target { scroll-margin-block-start: 1rem; }
+
+@media (max-width: 685px) {
+    .obs-path ol { grid-template-columns: 1fr; }
+    .obs-path li > a { min-height: 57px; padding-block: .4rem; }
+}

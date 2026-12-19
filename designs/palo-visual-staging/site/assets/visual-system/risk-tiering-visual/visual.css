@@ -1,0 +1,136 @@
+[data-runtime-visual="risk"] .header.risk-visual-hero {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    grid-template-areas: "title art" "copy art";
+    grid-template-rows: 1fr 1fr;
+    gap: 12px clamp(16px, 3.4vw, 36px);
+    align-items: start;
+    margin-bottom: 12px;
+    padding: clamp(14px, 3vw, 28px);
+    text-align: left;
+}
+
+.risk-visual-hero h1 {
+    grid-area: title;
+    align-self: end;
+    margin: 0;
+    font-size: clamp(1.65rem, 3.7vw, 2.85rem);
+    line-height: 1.08;
+}
+
+.risk-visual-art {
+    grid-area: art;
+    align-self: center;
+    overflow: hidden;
+    border: 1px solid #496675;
+    border-radius: 10px;
+    background: #091c2c;
+}
+
+.risk-visual-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.risk-visual-copy { grid-area: copy; }
+
+[data-runtime-visual="risk"] .risk-visual-copy p {
+    margin: 0;
+    color: #e6f4f3;
+    line-height: 1.4;
+    opacity: 1;
+}
+
+.risk-visual-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px clamp(10px, 1.8vw, 18px);
+    margin-block: 10px;
+}
+
+.risk-visual-actions > a {
+    display: inline-flex;
+    align-items: center;
+    padding-inline: 8px;
+    border-radius: 7px;
+    color: #b6eedb;
+    font-size: .875rem;
+    font-weight: 700;
+    text-underline-offset: .2em;
+}
+
+.risk-visual-actions > .risk-visual-primary {
+    padding-inline: 12px;
+    color: #10283e;
+    background: #b6eedb;
+    text-decoration: none;
+}
+
+.risk-visual-actions > .risk-visual-primary:hover { background: #d3f8e9; }
+.risk-visual-hero :is(h1, a):focus-visible { outline-color: #efc767; }
+
+[data-runtime-visual="risk"] .risk-visual-copy .risk-visual-boundary {
+    color: #c4d9df;
+    font-size: .81rem;
+}
+
+[data-runtime-visual="risk"] .palo-discovery-breadcrumb {
+    margin-block: 0;
+    padding-block: 0;
+    background: transparent;
+}
+
+[data-runtime-visual="risk"] .palo-discovery-breadcrumb > a {
+    display: inline-flex;
+    align-items: center;
+}
+
+[data-runtime-visual="risk"] .progress-step {
+    min-width: 0;
+    padding-inline: 5px;
+}
+
+#risk-calculator {
+    scroll-margin-top: 12px;
+}
+
+#risk-calculator:focus-visible {
+    outline-offset: -3px;
+}
+
+.risk-visual-support {
+    padding: 0 clamp(12px, 2.8vw, 24px);
+}
+
+.risk-visual-support .palo-tool-intro {
+    padding-inline: 0;
+}
+
+@media (max-width: 640px) {
+    [data-runtime-visual="risk"] .header.risk-visual-hero {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "title" "art" "copy";
+        grid-template-rows: auto;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    [data-runtime-visual="risk"] .container { padding: 10px; }
+    [data-runtime-visual="risk"] .nav {
+        gap: 10px;
+        padding: 6px 12px;
+        margin-bottom: 10px;
+    }
+
+    [data-runtime-visual="risk"] .nav > a {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    [data-runtime-visual="risk"] .nav img { height: 32px; }
+    [data-runtime-visual="risk"] .header.risk-visual-hero { padding: 11px; }
+    .risk-visual-actions { margin-block: 6px; }
+}

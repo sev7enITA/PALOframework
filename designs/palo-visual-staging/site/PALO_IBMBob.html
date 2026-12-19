@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PALO Reader in IBM Bob | PALO Framework</title>
+    <meta name="description" content="Connect the public PALO Knowledge Reader to IBM Bob. Copy the MCP configuration, try six tools and get help troubleshooting the workspace connection.">
+    <meta name="author" content="Fabrizio Degni">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://paloframework.org/PALO_IBMBob.html">
+    <link rel="icon" type="image/webp" href="assets/logo.webp">
+    <link rel="stylesheet" href="assets/palo-ibm-bob.css">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="PALO Reader in IBM Bob | PALO Framework">
+    <meta property="og:description" content="Connect the public PALO Knowledge Reader to IBM Bob. Copy the MCP configuration, try six tools and get help troubleshooting the workspace connection.">
+    <meta property="og:url" content="https://paloframework.org/PALO_IBMBob.html">
+    <meta property="og:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta property="og:site_name" content="PALO Framework">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "PALO Reader in IBM Bob | PALO Framework", "description": "Connect the public PALO Knowledge Reader to IBM Bob. Copy the MCP configuration, try six tools and get help troubleshooting the workspace connection.", "url": "https://paloframework.org/PALO_IBMBob.html", "dateModified": "2026-11-18", "inLanguage": "en", "author": {"@type": "Person", "name": "Fabrizio Degni", "url": "https://paloframework.org/PALO_Community.html#creator"}}</script>
+    <script src="assets/palo-ibm-bob.js" defer></script>
+<link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+</head>
+<body class="palo-v21" data-palo-visual="orientation">
+    <a class="bob-skip" href="#main-content">Skip to content</a>
+    <header class="bob-header">
+        <div class="bob-wrap bob-header-inner">
+            <a class="bob-brand" href="./">
+                <img src="assets/logo.webp" width="42" height="42" alt="">
+                <span>PALO Framework</span>
+            </a>
+            <nav aria-label="On this page">
+                <a href="#setup">Setup</a>
+                <a href="#tools">Tools</a>
+                <a href="#support">Support</a>
+            </nav>
+        </div>
+    </header>
+    <main id="main-content">
+        <section class="bob-hero" aria-labelledby="bob-title">
+            <div class="bob-wrap bob-hero-inner pvr-intro">
+                <div>
+                    <h1 id="bob-title" class="pvr-title">PALO Reader<br>in IBM Bob</h1>
+                    <p>Bring published AI governance guidance into your workspace through six read-only MCP tools. Ask a question, retrieve the source and check the record before using the answer.</p>
+                    <div class="bob-actions">
+                        <a class="bob-action bob-action-primary" href="#setup">Connect the Reader</a>
+                        <a class="bob-action bob-action-secondary" href="assets/PALO-Reader-in-IBM-Bob.pdf" download>Download the guide <span>PDF</span></a>
+                    </div>
+                </div>
+                <img class="bob-icon" src="assets/ibm-bob-app.webp" alt="IBM Bob application icon" width="544" height="544" fetchpriority="high">
+            </div>
+        </section>
+
+        <section id="setup" class="bob-wrap bob-section" aria-labelledby="setup-title">
+            <h2 id="setup-title">Connect your workspace</h2>
+            <div class="bob-setup">
+                <ol>
+                    <li>Sign in to IBM Bob and open your project. In Bob chat, select the gear icon, then <strong>MCP</strong>. On macOS, Option + Command + B opens Bob chat.</li>
+                    <li>Select <strong>+</strong>, choose the workspace and open <code>.bob/mcp.json</code>. Save the configuration shown here. If the file already has servers, add the entry to its existing <code>mcpServers</code> object.</li>
+                    <li>Refresh MCP settings and look for <strong>Connected</strong> next to <code>palo-reader-public</code>. Keep MCP enabled for new tasks.</li>
+                    <li>Open a fresh chat in <strong>Ask</strong> mode. Paste one prompt and approve the matching tool call.</li>
+                </ol>
+                <div class="bob-config">
+                    <div class="bob-config-head"><span>.bob/mcp.json</span><button class="bob-copy" type="button" data-bob-copy="bob-config" hidden>Copy configuration</button></div>
+                    <pre id="bob-config"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;palo-reader-public&quot;: {
+      &quot;type&quot;: &quot;streamable-http&quot;,
+      &quot;url&quot;: &quot;https://guide-api.paloframework.org/mcp-public&quot;,
+      &quot;protocolNegotiation&quot;: &quot;legacy&quot;,
+      &quot;alwaysAllow&quot;: []
+    }
+  }
+}</code></pre>
+                </div>
+            </div>
+            <p class="bob-aside">The public endpoint uses Streamable HTTP without an API key. <code>legacy</code> starts the standard MCP handshake. The workspace entry keeps per-tool auto-approval off.</p>
+        </section>
+
+        <section id="tools" class="bob-tools-band" aria-labelledby="tools-title">
+            <div class="bob-wrap bob-section">
+                <h2 id="tools-title">Try the six tools</h2>
+                <p class="bob-lead">Each tool has a general prompt and a worked example. The last two examples show how to carry a record ID from search into an exact retrieval.</p>
+                <p class="bob-copy-status" id="bob-copy-status" role="status" aria-live="polite"></p>
+                <div class="bob-tools">
+                <article class="bob-tool" aria-labelledby="tool-1">
+                    <p class="bob-tool-id"><code>palo_explain_framework</code></p>
+                    <h3 id="tool-1">Explain the framework</h3>
+                    <p>Explain PALO&#x27;s canonical lifecycle and retrieve relevant guidance.</p>
+                    <details>
+                        <summary>General example</summary>
+                        <p id="general-1" class="bob-prompt">Use only palo_explain_framework from palo-reader-public. Explain what PALO is and what its lifecycle is used for.</p>
+                        <button class="bob-copy" type="button" data-bob-copy="general-1" aria-label="Copy general example for Explain the framework" hidden>Copy prompt</button>
+                    </details>
+                    <details>
+                        <summary>Specific example</summary>
+                        <p id="specific-1" class="bob-prompt">Use only palo_explain_framework from palo-reader-public. List the six canonical PALO phases in order. Explain what Frame and Classify ask a team to document for a pilot chatbot that answers questions from public documents.</p>
+                        <p class="bob-result"><strong>What to look for</strong> The tool card and the six phase names. Zoom in on how Bob explains Frame and Classify for the pilot.</p>
+                        <button class="bob-copy" type="button" data-bob-copy="specific-1" aria-label="Copy specific example for Explain the framework" hidden>Copy prompt</button>
+                    </details>
+                </article>
+                <article class="bob-tool" aria-labelledby="tool-2">
+                    <p class="bob-tool-id"><code>palo_infer_governance_route</code></p>
+                    <h3 id="tool-2">Suggest a governance route</h3>
+                    <p>Turn known facts about a use case into starting review steps and open questions.</p>
+                    <details>
+                        <summary>General example</summary>
+                        <p id="general-2" class="bob-prompt">Use only palo_infer_governance_route from palo-reader-public. Suggest where an organisation should start when reviewing a fictional read-only help desk assistant.</p>
+                        <button class="bob-copy" type="button" data-bob-copy="general-2" aria-label="Copy general example for Suggest a governance route" hidden>Copy prompt</button>
+                    </details>
+                    <details>
+                        <summary>Specific example</summary>
+                        <p id="specific-2" class="bob-prompt">Use only palo_infer_governance_route from palo-reader-public. A fictional internal chatbot summarises public documentation for engineers. It is a pilot that uses an LLM and retrieval, with read-only access and no ability to take actions. Show the starting route, one reason and one open question.</p>
+                        <p class="bob-result"><strong>What to look for</strong> The ordered route, a reason for one step and an unanswered governance question.</p>
+                        <button class="bob-copy" type="button" data-bob-copy="specific-2" aria-label="Copy specific example for Suggest a governance route" hidden>Copy prompt</button>
+                    </details>
+                </article>
+                <article class="bob-tool" aria-labelledby="tool-3">
+                    <p class="bob-tool-id"><code>palo_plan_product_integration</code></p>
+                    <h3 id="tool-3">Plan an integration</h3>
+                    <p>Return an integration class, topology, trust boundaries and implementation steps.</p>
+                    <details>
+                        <summary>General example</summary>
+                        <p id="general-3" class="bob-prompt">Use only palo_plan_product_integration from palo-reader-public. Sketch a read-only MCP integration for a fictional documentation assistant.</p>
+                        <button class="bob-copy" type="button" data-bob-copy="general-3" aria-label="Copy general example for Plan an integration" hidden>Copy prompt</button>
+                    </details>
+                    <details>
+                        <summary>Specific example</summary>
+                        <p id="specific-3" class="bob-prompt">Use only palo_plan_product_integration from palo-reader-public. Plan a read-only Streamable HTTP connection from IBM Bob to the public PALO Reader. Identify the integration class, one trust boundary and the first setup step.</p>
+                        <p class="bob-result"><strong>What to look for</strong> The integration class, transport and one named trust boundary. Compare the first step with the actual Bob settings.</p>
+                        <button class="bob-copy" type="button" data-bob-copy="specific-3" aria-label="Copy specific example for Plan an integration" hidden>Copy prompt</button>
+                    </details>
+                </article>
+                <article class="bob-tool" aria-labelledby="tool-4">
+                    <p class="bob-tool-id"><code>palo_list_knowledge_sources</code></p>
+                    <h3 id="tool-4">Inspect the source catalogues</h3>
+                    <p>Enumerate the released source catalogues the Reader can use. This tool takes no inputs.</p>
+                    <details>
+                        <summary>General example</summary>
+                        <p id="general-4" class="bob-prompt">Use only palo_list_knowledge_sources from palo-reader-public. List the canonical source catalogues available to this Reader.</p>
+                        <button class="bob-copy" type="button" data-bob-copy="general-4" aria-label="Copy general example for Inspect the source catalogues" hidden>Copy prompt</button>
+                    </details>
+                    <details>
+                        <summary>Specific example</summary>
+                        <p id="specific-4" class="bob-prompt">Use only palo_list_knowledge_sources from palo-reader-public. Count the catalogues, then highlight semantic-spine and source-registry with their source paths. Do the highlighting in your summary.</p>
+                        <p class="bob-result"><strong>What to look for</strong> The total catalogue count and the difference between the semantic spine and the source registry. The highlighting is done by Bob after the call.</p>
+                        <button class="bob-copy" type="button" data-bob-copy="specific-4" aria-label="Copy specific example for Inspect the source catalogues" hidden>Copy prompt</button>
+                    </details>
+                </article>
+                <article class="bob-tool" aria-labelledby="tool-5">
+                    <p class="bob-tool-id"><code>palo_search_knowledge</code></p>
+                    <h3 id="tool-5">Find relevant records</h3>
+                    <p>Search released canonical records by topic and return identifiers and source paths.</p>
+                    <details>
+                        <summary>General example</summary>
+                        <p id="general-5" class="bob-prompt">Use only palo_search_knowledge from palo-reader-public. Find up to three canonical records about human oversight and show their titles and source paths.</p>
+                        <button class="bob-copy" type="button" data-bob-copy="general-5" aria-label="Copy general example for Find relevant records" hidden>Copy prompt</button>
+                    </details>
+                    <details>
+                        <summary>Specific example</summary>
+                        <p id="specific-5" class="bob-prompt">Use only palo_search_knowledge from palo-reader-public. Search for PALO External Agentic Evidence Contract with a limit of three. Show each matching title with its recordId and sourcePath.</p>
+                        <p class="bob-result"><strong>What to look for</strong> The matching records and their metadata. Copy the ID of PALO External Agentic Evidence Contract for the next clip.</p>
+                        <button class="bob-copy" type="button" data-bob-copy="specific-5" aria-label="Copy specific example for Find relevant records" hidden>Copy prompt</button>
+                    </details>
+                </article>
+                <article class="bob-tool" aria-labelledby="tool-6">
+                    <p class="bob-tool-id"><code>palo_get_knowledge_record</code></p>
+                    <h3 id="tool-6">Retrieve the exact record</h3>
+                    <p>Retrieve a single canonical record by its stable identifier.</p>
+                    <details>
+                        <summary>General example</summary>
+                        <p id="general-6" class="bob-prompt">Use only palo_get_knowledge_record from palo-reader-public. Retrieve the record with the ID I paste. Show its title, source path and authority boundary.</p>
+                        <button class="bob-copy" type="button" data-bob-copy="general-6" aria-label="Copy general example for Retrieve the exact record" hidden>Copy prompt</button>
+                    </details>
+                    <details>
+                        <summary>Specific example</summary>
+                        <p id="specific-6" class="bob-prompt">Use only palo_get_knowledge_record from palo-reader-public. Retrieve source-registry:src-palo-external-evidence-contract. Show its title, exact recordId, sourcePath and authority boundary.</p>
+                        <p class="bob-result"><strong>What to look for</strong> The exact ID, the title and data/source-registry.json. Read the authority boundary aloud to show how the record can be used.</p>
+                        <button class="bob-copy" type="button" data-bob-copy="specific-6" aria-label="Copy specific example for Retrieve the exact record" hidden>Copy prompt</button>
+                    </details>
+                </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="support" class="bob-wrap bob-section" aria-labelledby="support-title">
+            <h2 id="support-title">Documentation and support</h2>
+            <div class="bob-help">
+                <div>
+                    <h3>Check the connection</h3>
+                    <ul>
+                        <li>If the Reader is missing, confirm the file is in the current workspace and that MCP is enabled for new tasks. Open a new task after saving.</li>
+                        <li>If Bob reports a connection timeout, confirm the endpoint ends in <code>/mcp-public</code> and <code>protocolNegotiation</code> is <code>legacy</code>.</li>
+                        <li>To isolate one tool, expand the server in MCP settings and enable only that tool before opening a fresh task.</li>
+                    </ul>
+                    <p>For Reader issues, include the Bob version, tool name and a redacted error message.</p>
+                    <a href="mailto:info@paloframework.org?subject=PALO%20Reader%20in%20IBM%20Bob">Email PALO Reader support</a>
+                </div>
+                <div>
+                    <h3>Read the references</h3>
+                    <ul>
+                        <li><a href="docs/palo-guide-agent-and-mcp.html">PALO Guide Agent and MCP Integration</a></li>
+                        <li><a href="https://bob.ibm.com/docs/ide/configuration/mcp/mcp-in-bob">IBM Bob MCP configuration</a></li>
+                        <li><a href="https://bob.ibm.com/docs/ide/features/auto-approving-actions">IBM Bob tool approvals</a></li>
+                        <li><a href="https://modelcontextprotocol.io/docs/tools/inspector">MCP Inspector</a></li>
+                        <li><a href="https://www.ibm.com/mysupport/s/">IBM product support</a> for Bob account or application issues</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="bob-aside"><strong>Verified on 18 November 2026</strong> Bob IDE 2.3.0 showed the workspace connection as Connected, and all six calls returned successfully from Bob Shell with PALO release 3.1.0. This integration uses manual setup. IBM Bob is an IBM product.</p>
+        </section>
+    </main>
+    <footer class="bob-footer" data-palo-authorship-container="true">
+        <div class="bob-wrap">
+            <p class="palo-authorship-footer" data-palo-authorship="footer">PALO Framework: conceived, created and maintained by <a href="PALO_Community.html#creator">Fabrizio Degni</a>.</p>
+            <p><a href="PALO_Guide.html#integrate">PALO integration guide</a></p>
+        </div>
+    </footer>
+</body>
+</html>

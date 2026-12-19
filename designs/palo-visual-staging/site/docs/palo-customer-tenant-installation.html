@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Install PALO in a Customer Tenant | Evaluation Release Guide</title>
+  <meta name="description" content="Install the PALO customer-tenant evaluation candidate: pinned source, Entra admission, Copilot configuration, isolated tests, backup, restore and production gates.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://paloframework.org/docs/palo-customer-tenant-installation.html">
+  <link rel="icon" type="image/webp" href="../assets/logo.webp">
+  <link rel="stylesheet" href="../assets/palo-icons.css">
+  <link rel="stylesheet" href="../assets/palo-v21.css?v=3.1.0">
+  <link rel="stylesheet" href="../assets/palo-docs.css">
+  <style>.palo-doc-content img{display:block;max-width:100%;height:auto;border-radius:12px}</style>
+  <script src="../assets/palo-icons.js" defer></script>
+  <script src="../assets/palo-v21.js?v=3.1.0" defer></script>
+  <script src="../assets/palo-docs.js" defer></script>
+<link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+</head>
+<body class="palo-v21 palo-doc-page" data-doc-source="docs/palo-customer-tenant-installation.md" data-palo-visual="reference">
+  <a class="palo-skip-link" href="#main-content">Skip to main content</a>
+  <header class="palo-site-header"><div class="palo-shell palo-header-inner">
+    <a class="palo-brand" href="../index.html"><img src="../assets/logo.webp" alt="PALO">PALO FRAMEWORK</a>
+    <button class="palo-menu-toggle" type="button" data-palo-menu-toggle aria-expanded="false" aria-controls="palo-primary-nav" aria-label="Open navigation"><span data-palo-icon="menu" aria-hidden="true"></span></button>
+    <nav class="palo-nav" id="palo-primary-nav" aria-label="Primary navigation"><a href="../designs/theory-to-practice-infographic/">Start</a><a href="../PALO_AIGovernance.html">Agentic Governance</a><a href="../governance-hub/">Governance Hub</a><a href="../index.html#guided-journeys">Tools</a><a href="../PALO_DocumentationLibrary.html" aria-current="page">Documentation</a><a href="../PALO_AIProductionReadiness.html">Readiness</a></nav>
+  </div></header>
+  <main id="main-content" class="palo-doc-main">
+    <div class="palo-shell">
+      <nav class="palo-doc-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">PALO Framework</a><span aria-hidden="true">/</span><a href="../PALO_DocumentationLibrary.html">Documentation Library</a><span aria-hidden="true">/</span><span aria-current="page">Install PALO in a customer tenant: evaluation release 0.1.0-rc.1</span></nav>
+      <header class="palo-doc-hero pvr-intro"><p class="palo-eyebrow">Start and adoption | Public documentation</p><h1 class="pvr-title">Install PALO in a customer tenant: evaluation release 0.1.0-rc.1</h1><p class="palo-lead">Install the PALO customer-tenant evaluation candidate: pinned source, Entra admission, Copilot configuration, isolated tests, backup, restore and production gates.</p><p class="palo-small">By <a href="../PALO_Community.html#creator">Fabrizio Degni</a> | <time datetime="2026-10-28">2026-10-28</time></p><details class="pvr-document-details"><summary>Page details and sharing</summary><div class="palo-doc-facts"><span><small>Level</small><strong>guide</strong></span><span><small>Audience</small><strong>technical | governance | builder</strong></span><span><small>Product</small><strong>PALO-AI</strong></span><span><small>Status</small><strong>Customer-tenant evaluation candidate</strong></span><span><small>Lifecycle</small><strong>Current</strong></span><span><small>Read</small><strong>22 min</strong></span></div><p class="palo-doc-source">Published HTML view | Source: <code>docs/palo-customer-tenant-installation.md</code></p><div class="palo-actions"><button class="palo-btn" type="button" data-doc-copy-link>Copy link</button><button class="palo-btn palo-btn-secondary" type="button" data-doc-share>Share page</button><button class="palo-btn palo-btn-secondary" type="button" data-doc-print>Print</button></div><p class="palo-action-status" data-doc-action-status role="status" aria-live="polite"></p></details></header>
+      <details class="palo-doc-mobile-toc"><summary>On this page</summary><ol><li class="depth-2"><a href="#recorded-checks-and-their-scope">Recorded checks and their scope</a></li><li class="depth-2"><a href="#installation-checklist">Installation checklist</a></li><li class="depth-2"><a href="#quick-start-on-an-isolated-evaluation-host">Quick start on an isolated evaluation host</a></li><li class="depth-2"><a href="#included-and-not-included">Included and not included</a></li><li class="depth-2"><a href="#configure-the-customer-tenant">Configure the customer tenant</a></li><li class="depth-3"><a href="#1-define-ownership-and-resource-boundaries">1. Define ownership and resource boundaries</a></li><li class="depth-3"><a href="#2-configure-microsoft-entra">2. Configure Microsoft Entra</a></li><li class="depth-3"><a href="#3-initialize-and-expose-the-host-deliberately">3. Initialize and expose the host deliberately</a></li><li class="depth-3"><a href="#4-configure-the-mcp-custom-connector-and-agent">4. Configure the MCP custom connector and agent</a></li><li class="depth-3"><a href="#5-provision-bounded-authority-and-accept-the-customer-installation">5. Provision bounded authority and accept the customer installation</a></li><li class="depth-3"><a href="#6-package-and-publish-the-customer-agent-through-alm">6. Package and publish the customer agent through ALM</a></li><li class="depth-2"><a href="#operate-and-recover-an-isolated-installation">Operate and recover an isolated installation</a></li><li class="depth-3"><a href="#start-observe-and-stop">Start, observe and stop</a></li><li class="depth-3"><a href="#private-offline-backup">Private offline backup</a></li><li class="depth-3"><a href="#isolated-restore-drill">Isolated restore drill</a></li><li class="depth-3"><a href="#uncertain-delivery-and-incident-containment">Uncertain delivery and incident containment</a></li><li class="depth-3"><a href="#upgrade-and-rollback">Upgrade and rollback</a></li><li class="depth-3"><a href="#evaluation-traffic-profile">Evaluation traffic profile</a></li><li class="depth-3"><a href="#internal-certificate-replacement">Internal certificate replacement</a></li><li class="depth-3"><a href="#support-boundary">Support boundary</a></li><li class="depth-3"><a href="#retire-an-evaluation">Retire an evaluation</a></li><li class="depth-2"><a href="#production-release-gates">Production release gates</a></li><li class="depth-2"><a href="#release-acceptance-record">Release acceptance record</a></li></ol></details>
+      <div class="palo-doc-layout"><aside class="palo-doc-sidebar" aria-label="On this page"><strong>On this page</strong><ol><li class="depth-2"><a href="#recorded-checks-and-their-scope">Recorded checks and their scope</a></li><li class="depth-2"><a href="#installation-checklist">Installation checklist</a></li><li class="depth-2"><a href="#quick-start-on-an-isolated-evaluation-host">Quick start on an isolated evaluation host</a></li><li class="depth-2"><a href="#included-and-not-included">Included and not included</a></li><li class="depth-2"><a href="#configure-the-customer-tenant">Configure the customer tenant</a></li><li class="depth-3"><a href="#1-define-ownership-and-resource-boundaries">1. Define ownership and resource boundaries</a></li><li class="depth-3"><a href="#2-configure-microsoft-entra">2. Configure Microsoft Entra</a></li><li class="depth-3"><a href="#3-initialize-and-expose-the-host-deliberately">3. Initialize and expose the host deliberately</a></li><li class="depth-3"><a href="#4-configure-the-mcp-custom-connector-and-agent">4. Configure the MCP custom connector and agent</a></li><li class="depth-3"><a href="#5-provision-bounded-authority-and-accept-the-customer-installation">5. Provision bounded authority and accept the customer installation</a></li><li class="depth-3"><a href="#6-package-and-publish-the-customer-agent-through-alm">6. Package and publish the customer agent through ALM</a></li><li class="depth-2"><a href="#operate-and-recover-an-isolated-installation">Operate and recover an isolated installation</a></li><li class="depth-3"><a href="#start-observe-and-stop">Start, observe and stop</a></li><li class="depth-3"><a href="#private-offline-backup">Private offline backup</a></li><li class="depth-3"><a href="#isolated-restore-drill">Isolated restore drill</a></li><li class="depth-3"><a href="#uncertain-delivery-and-incident-containment">Uncertain delivery and incident containment</a></li><li class="depth-3"><a href="#upgrade-and-rollback">Upgrade and rollback</a></li><li class="depth-3"><a href="#evaluation-traffic-profile">Evaluation traffic profile</a></li><li class="depth-3"><a href="#internal-certificate-replacement">Internal certificate replacement</a></li><li class="depth-3"><a href="#support-boundary">Support boundary</a></li><li class="depth-3"><a href="#retire-an-evaluation">Retire an evaluation</a></li><li class="depth-2"><a href="#production-release-gates">Production release gates</a></li><li class="depth-2"><a href="#release-acceptance-record">Release acceptance record</a></li></ol></aside><article class="palo-doc-content"><span id="install-palo-in-a-customer-tenant-evaluation-release-010-rc1" class="palo-doc-heading-anchor" aria-hidden="true"></span><p>Updated 28 October 2026 (Europe/Rome); recorded test runs are dated 27 October UTC. Distribution choice: customer-owned tenant and host. This guide configures the synthetic reference integration that has a completed bounded Azure/Copilot case. It does not qualify an arbitrary customer business system.</p>
+<p><a href="../downloads/palo-customer-tenant-0.1.0-rc.1.tar.gz">Download source archive</a> · <a href="../downloads/palo-customer-tenant-0.1.0-rc.1.tar.gz.sha256">SHA-256</a> · <a href="../PALO_CopilotPilot.html#evidence">Pilot evidence</a></p>
+<p>This candidate is distributed under the MIT license; <code>LICENSE</code> is included in the archive manifest. Dependency licenses are recorded where available in the <a href="https://github.com/sev7enITA/PALOframework/blob/main/downloads/palo-customer-tenant-0.1.0-rc.1.sbom.json" target="_blank" rel="noopener noreferrer">CycloneDX SBOM</a>. This inventory is not a legal opinion, vulnerability scan or signed provenance attestation.</p>
+<p><strong>Release status: evaluation candidate, not production-ready.</strong> The demonstration agent remains private. No shared SaaS endpoint, managed-solution ZIP, Marketplace certification, paid SLA or automatic billing is included.</p>
+<p></p>
+<h2 id="recorded-checks-and-their-scope">Recorded checks and their scope<a class="palo-doc-anchor" href="#recorded-checks-and-their-scope" aria-label="Link to Recorded checks and their scope">#</a></h2><div class="palo-doc-table-wrap" tabindex="0" aria-label="Scrollable documentation table"><table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Result</th>
+<th>Boundary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Actual Copilot synthetic case</td>
+<td>151 denied; exact 120 request approved and executed; one replay; one target write; version 2</td>
+<td>One recorded case, two identities operated by one person</td>
+</tr>
+<tr>
+<td>Clean local candidate install</td>
+<td>107 gateway, 7 catalog, 4 backup/restore checks passed</td>
+<td>Maintainer-directed checks; synthetic identities and isolated temporary data, no third-party reproduction</td>
+</tr>
+<tr>
+<td>Dependency audit after exact-version updates</td>
+<td>0 known vulnerabilities reported by npm on 27 October</td>
+<td>Registry advisory coverage, not an independent source audit</td>
+</tr>
+<tr>
+<td>Archive recheck on Azure Linux</td>
+<td>The same 107 + 7 + 4 checks passed on Azure Linux after downloading and hash-checking this exact archive</td>
+<td>Isolated candidate tests, separate from live Copilot acceptance</td>
+</tr>
+<tr>
+<td>Formal security scan</td>
+<td>Failed to start</td>
+<td>This scan was not executed; passing tests and dependency audit do not substitute for it</td>
+</tr>
+<tr>
+<td>Earlier exploratory burst</td>
+<td>Eight direct target HTTP connections produced a reset</td>
+<td>Root cause and transport capacity remain unqualified; this is not a measured gateway throughput limit</td>
+</tr>
+</tbody></table></div>
+<p>Both post-update test runs use the archive SHA-256 stated below. The <a href="https://github.com/sev7enITA/PALOframework/blob/main/downloads/palo-customer-tenant-0.1.0-rc.1.tests.json" target="_blank" rel="noopener noreferrer">test and source inventory</a> lists the 107 gateway and 11 Python test names, source hashes, environment versions and log digests. The tests were run under the maintainer-directed workflow, not by an independent assessment organization. The catalog subset has 7 tests; it is not the authority test count.</p>
+<p>The dependency updates address registry advisories affecting the bundled MCP SDK, Hono and Zod versions. The archive pins MCP client/server 2.4.0, MCP Hono 2.0.2, Hono 4.13.14 and Zod 4.6.7. The npm audit result covers the installed JavaScript dependency tree only. It does not inspect Python helpers, Node/Python runtimes, the operating system, unknown vulnerabilities or the PALO design. The failed source-scan startup remains an open security-assurance action before production. Release coordination belongs to Fabrizio Degni, with implementation tracking in this Codex release workstream; an independent assessment executor has not been appointed. No completion date is claimed. Until the review is completed, use an isolated evaluation host and synthetic data only. See the exact lockfile and <a href="https://github.com/modelcontextprotocol/typescript-sdk/security/advisories" target="_blank" rel="noopener noreferrer">MCP SDK security advisories</a>.</p>
+<p>The following operational checks were maintainer-directed on Azure Linux on 27 October 2026 UTC, using the exact archive hash below; they are not third-party reproductions. The live runtime was upgraded with that source bundle. Post-upgrade checks preserved price 120/version 2, one write, one execution, all approval records, keys and mandates. Anonymous access to both protected routes returned 401. The reviewer script served over HTTPS matches the qualified file hash. A private backup was restored into a distinct directory: all 12 archived files matched, authority was empty and the live state was not replaced. These checks do not establish customer RPO/RTO.</p>
+<p>The completed authenticated Copilot mutation/replay case ran on the preceding pilot revision. This candidate adds the reviewer correction, dependency updates and portable packaging. Its post-update evidence consists of isolated regression, preserved live state, public admission checks and restore/rotation checks. A new authenticated consuming-agent action on the candidate has not been performed; it belongs to customer acceptance under fresh explicit authority.</p>
+<p>Version 0.1.0-rc.1 identifies this integration installation package, independently of the PALO framework or ontology version.</p>
+<h2 id="installation-checklist">Installation checklist<a class="palo-doc-anchor" href="#installation-checklist" aria-label="Link to Installation checklist">#</a></h2><p>A release administrator verifies publisher, archive checksum and file manifest. A tenant administrator configures dedicated Entra registrations and scopes. A host operator owns HTTPS, storage, backup and incident handling. The agent owner binds actual connections. An authorized reviewer makes each required decision. Use distinct people where independent review is required.</p>
+<h2 id="quick-start-on-an-isolated-evaluation-host">Quick start on an isolated evaluation host<a class="palo-doc-anchor" href="#quick-start-on-an-isolated-evaluation-host" aria-label="Link to Quick start on an isolated evaluation host">#</a></h2><p>Before connecting an agent, establish customer-approved provider-enforced spending limits or shutdown controls. This package enforces no spending cap; Azure budget alerts are notifications. Use synthetic data on an isolated evaluation host.</p>
+<p>Tested environments: Node.js 22.22.3 with Python 3.14.6 on macOS ARM64, and Node.js 22.22.3 with Python 3.12.3 on Azure Linux x86_64. The package declares Node 22.x from 22.22.3; other patch combinations and Python versions have not been qualified by these runs. Windows and other operating systems are unqualified. npm and OpenSSL are required. Native SQLite dependencies can require a compiler toolchain. Use an unprivileged dedicated account, local storage and synthetic data. Node/Python support and security updates remain the host owner's responsibility.</p>
+<ol>
+<li>Download the archive and its SHA-256 sidecar from the same verified release page. Confirm the publisher and checksum before extraction. A matching hash checks transfer integrity; it does not certify the software or replace provenance review.</li>
+<li>Extract into a new application directory outside a web root and cloud-sync folder.</li>
+<li>Run <code>node bin/palo.mjs verify</code>. This verifies the packaged file hashes without installing or executing dependencies.</li>
+<li>Review <code>package-lock.json</code>, then run <code>npm ci</code>. This downloads pinned dependencies from the npm registry and may build native SQLite support. Dependency installation scripts can execute while native SQLite support is built. Review the locked packages and their install scripts before using the isolated host. Do not run npm as root.</li>
+<li>Run <code>npm test</code>. This uses synthetic identities, loopback listeners and temporary test data, including controlled process termination. It does not access the customer tenant or production systems.</li>
+<li>Complete <a href="#2-configure-microsoft-entra">Microsoft Entra configuration</a> first: copy the admission template to a private file and populate the observed customer identifiers. Only then run the initialization commands below. Continue with <a href="#operate-and-recover-an-isolated-installation">operations</a>. Initialization creates an empty mandate registry and never overwrites an existing state directory.</li>
+</ol>
+<figure class="palo-doc-code"><figcaption>sh code</figcaption><pre tabindex="0"><code class="language-sh">node bin/palo.mjs init /absolute/private/palo-state /absolute/private/admission.json https://palo.example.org
+node bin/palo.mjs start /absolute/private/palo-state</code></pre></figure><p><code>palo.example.org</code> is a placeholder. The listener binds only to loopback. Starting it does not create public HTTPS or admit any caller. Never expose the internal receiver, catalog port, state directory, keys or databases.</p>
+<p>The included target is <strong>only <code>palo-pilot/item-001</code></strong>. It is a reference integration, not an adapter for an arbitrary ERP, CRM, file store or customer database. Production use requires a separately qualified target adapter and customer acceptance against the <a href="#production-release-gates">release gates</a>.</p>
+<h2 id="included-and-not-included">Included and not included<a class="palo-doc-anchor" href="#included-and-not-included" aria-label="Link to Included and not included">#</a></h2><div class="palo-doc-table-wrap" tabindex="0" aria-label="Scrollable documentation table"><table>
+<thead>
+<tr>
+<th>Included</th>
+<th>Not established by this package</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pinned runtime and dependency lock, portable entry point</td>
+<td>Signed distribution chain or independent security certification</td>
+</tr>
+<tr>
+<td>Separate delegated agent/reviewer roles and finite local mandates</td>
+<td>Independent human review when both accounts belong to one person</td>
+</tr>
+<tr>
+<td>Claim-bound review, version checks, recorded replay behaviour, separate effect readback</td>
+<td>Universal exactly-once delivery or non-bypassability of arbitrary targets</td>
+</tr>
+<tr>
+<td>Offline state archive and isolated restore with empty grants</td>
+<td>Managed backup service, encrypted-storage verification or an enterprise RPO/RTO</td>
+</tr>
+<tr>
+<td>Tests for denial, expiry, uncertainty containment and crashes</td>
+<td>Automatic uncertainty reconciliation, HA or production load capacity</td>
+</tr>
+<tr>
+<td>Installation and acceptance instructions</td>
+<td>Pre-imported or published Copilot managed solution, Marketplace certification</td>
+</tr>
+</tbody></table></div>
+<p>The agent and connector are configured in the customer's own Power Platform environment. The bundle includes a configuration recipe. A managed-solution export and clean import still require qualification. See the deployment order and import acceptance checks in the tenant guide.</p>
+<p>Support and vulnerability reporting: <a href="mailto:security@paloframework.org">security@paloframework.org</a>. General evaluation enquiries: <a href="mailto:info@paloframework.org">info@paloframework.org</a>. No paid SLA, Microsoft endorsement or production support commitment is created by downloading this candidate.</p>
+<h2 id="configure-the-customer-tenant">Configure the customer tenant<a class="palo-doc-anchor" href="#configure-the-customer-tenant" aria-label="Link to Configure the customer tenant">#</a></h2><p>This procedure requires an authorized tenant administrator and an isolated evaluation environment with available Copilot capacity. It does not authorize purchases, tenant-wide consent or public exposure on the reader's behalf. Record each administrator decision in the customer's change process. Do not reuse the author's tenant, accounts, endpoints, mandates or request IDs.</p>
+<h3 id="1-define-ownership-and-resource-boundaries">1. Define ownership and resource boundaries<a class="palo-doc-anchor" href="#1-define-ownership-and-resource-boundaries" aria-label="Link to 1. Define ownership and resource boundaries">#</a></h3><p>Assign a host operator, identity administrator, agent owner and reviewer. Use separate directory identities and separate application registrations for agent and reviewer. For a meaningful separation-of-duties acceptance, use different people. The bundled target remains the synthetic <code>palo-pilot/item-001</code>; production target onboarding is a separate engineering and acceptance activity.</p>
+<p>Choose a dedicated HTTPS origin, private local state path, maintenance owner and protected backup destination. Keep the two loopback service ports and the target port inaccessible from outside the host. Specify spend limits and who can approve changes; an application budget alert is not a provider-enforced spending cap.</p>
+<h3 id="2-configure-microsoft-entra">2. Configure Microsoft Entra<a class="palo-doc-anchor" href="#2-configure-microsoft-entra" aria-label="Link to 2. Configure Microsoft Entra">#</a></h3><p>Create three dedicated registrations for the PALO API, delegated connector and reviewer. Record their actual application IDs and the directory object IDs of the two users. The reviewer can be an organizational guest, but the admitted identity is the object ID in the issuing tenant, not the email address or an object ID from another tenant.</p>
+<p>For the API, request v2 access tokens and the <code>auth_time</code> access-token claim. Expose delegated <code>Catalog.Update</code> and <code>Catalog.Review</code> scopes with administrator-only consent. Assign the connector only <code>Catalog.Update</code> and the reviewer only <code>Catalog.Review</code>. Review any organization-wide consent separately. This integration does not require Microsoft Graph permissions.</p>
+<p>Configure the reviewer SPA callback as the exact <code>https://YOUR_HOST/reviewer/</code> address. For the Power Platform custom connector, use the exact Web callback generated by that connector and the supported federated credential it provides. Do not copy another environment's callback or federated subject, broaden audiences or manufacture a client secret to bypass a configuration problem. Verify the supported authentication option in the customer's environment.</p>
+<p>Copy <code>packages/palo-entra-admission/config.template.json</code> to a private file. Fill all null tenant, application and object IDs with the observed customer values. Keep <code>requireAuthenticationTime:true</code>. The fixed resource and scope boundary are validated by code. A template with missing IDs fails closed.</p>
+<h3 id="3-initialize-and-expose-the-host-deliberately">3. Initialize and expose the host deliberately<a class="palo-doc-anchor" href="#3-initialize-and-expose-the-host-deliberately" aria-label="Link to 3. Initialize and expose the host deliberately">#</a></h3><p>Run the README's initialization command as the dedicated unprivileged service user. It creates private keys, distinct catalog reader/writer credentials, an internal loopback certificate, host configuration and <strong>zero grants</strong>. Preserve the directory across upgrades. The internal certificate is valid for 30 days; monitor and rotate it under a controlled restart before expiry. Do not disable certificate verification.</p>
+<p>Configure a publicly trusted HTTPS reverse proxy only after reviewing exposure. Preserve the configured Host, enforce body and timeout limits, and suppress authorization, body and query logging. The only public application surface is the intended HTTPS origin. Neither the directory nor internal ports is public content. Check <code>/health</code> separately from access control: anonymous POST requests to <code>/mcp</code> and <code>/review-api</code> must be rejected.</p>
+<h3 id="4-configure-the-mcp-custom-connector-and-agent">4. Configure the MCP custom connector and agent<a class="palo-doc-anchor" href="#4-configure-the-mcp-custom-connector-and-agent" aria-label="Link to 4. Configure the MCP custom connector and agent">#</a></h3><p>Use HTTPS POST <code>/mcp</code>, the <code>x-ms-agentic-protocol: mcp-streamable-1.0</code> extension, and the delegated Entra authentication described above. The MCP operation must advertise both <code>application/json</code> and <code>text/event-stream</code> in its Accept request header. Use the exact tenant and API scope, never wildcard authority.</p>
+<p>If the maker sends an Origin header, inspect the actual rejected boundary and permit only the necessary exact maker origin on the MCP route through the host's trusted <code>allowedMcpOrigins</code> configuration. Do not apply generic CORS or allow that origin on the reviewer API.</p>
+<p>Initially enable only <code>palo_catalog_read</code> and <code>palo_catalog_status</code>, with Allow all disabled. Give the agent a clear purpose, icon, description, guided topics and instructions that distinguish approval, execution and verified effect. Do not claim the selected foundation model is optimal without comparison tests. A model can request a tool; deterministic server controls retain authority.</p>
+<p>Bind the connection in <strong>both</strong> the tool editor and Test agent's Manage connections. A Connected label or completed browser sign-in does not establish a usable consuming-agent identity. Provision the initial bounded grants in Section 5 before invoking a protected read: the empty registry also denies read/status. Then start a new test session and inspect the actual tool result.</p>
+<h3 id="5-provision-bounded-authority-and-accept-the-customer-installation">5. Provision bounded authority and accept the customer installation<a class="palo-doc-anchor" href="#5-provision-bounded-authority-and-accept-the-customer-installation" aria-label="Link to 5. Provision bounded authority and accept the customer installation">#</a></h3><p>Each role requires a grant bound to the actual tenant, principal, client, scope, API and fixed target. <code>host.json</code> contains the grant IDs generated by initialization; those exact IDs select the two registry entries. Empty grants deny protected reads as well as mutations. There is no network grant editor or grant-provisioning CLI in this candidate.</p>
+<p>Prepare a private <code>grants.next.json</code> containing the following structure. The nulls are deliberate placeholders and are not accepted by the service. Substitute only values from the approved customer configuration and recorded change authorization.</p>
+<figure class="palo-doc-code"><figcaption>json code</figcaption><pre tabindex="0"><code class="language-json">{
+  "schemaVersion": 1,
+  "grants": [
+    {
+      "id": null,
+      "role": "agent",
+      "status": "active",
+      "tenantId": null,
+      "subject": null,
+      "clientId": null,
+      "apiClientId": null,
+      "scope": "Catalog.Update",
+      "resource": {"tenantId": "palo-pilot", "itemId": "item-001"},
+      "notBefore": null,
+      "expiresAt": null,
+      "approvalReference": null
+    },
+    {
+      "id": null,
+      "role": "reviewer",
+      "status": "active",
+      "tenantId": null,
+      "subject": null,
+      "clientId": null,
+      "apiClientId": null,
+      "scope": "Catalog.Review",
+      "resource": {"tenantId": "palo-pilot", "itemId": "item-001"},
+      "notBefore": null,
+      "expiresAt": null,
+      "approvalReference": null
+    }
+  ]
+}</code></pre></figure><div class="palo-doc-table-wrap" tabindex="0" aria-label="Scrollable documentation table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Exact binding or constraint</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>id</td>
+<td>Corresponding <code>host.json</code> <code>grantIds.agent</code> or <code>grantIds.reviewer</code>; unique in the registry</td>
+</tr>
+<tr>
+<td>tenantId / apiClientId</td>
+<td>Exact <code>admission.tenantId</code> / <code>admission.apiClientId</code></td>
+</tr>
+<tr>
+<td>subject / clientId</td>
+<td>Corresponding role's directory <code>objectId</code> / application <code>clientId</code>; not an email</td>
+</tr>
+<tr>
+<td>scope</td>
+<td>Agent: <code>Catalog.Update</code>; reviewer: <code>Catalog.Review</code></td>
+</tr>
+<tr>
+<td>notBefore / expiresAt</td>
+<td>Integer UTC Unix milliseconds; <code>notBefore &gt;= 0</code>, <code>notBefore &lt;= now &lt; expiresAt</code>; positive lifetime at most 86400000 ms (24 hours)</td>
+</tr>
+<tr>
+<td>approvalReference</td>
+<td>Nonempty reference to a real authorization record, maximum 500 characters; a string alone is not approval</td>
+</tr>
+<tr>
+<td>storage</td>
+<td>Owner-only regular single-link file, at most 65536 bytes; schemaVersion 1 and at most 100 grants</td>
+</tr>
+</tbody></table></div>
+<p>For first activation, stop the owning service, preserve a private backup, independently review every binding and time, save the next registry as the same OS owner with mode 0600, then rename it over <code>grants.json</code> on the same filesystem. Start the service and perform a real authenticated read before proposing a change. Preserve historical entries when changing a registry; do not reuse the author's IDs or overwrite another campaign's authority. Any later extension or renewal requires a new recorded authorization and a reviewed grant/host binding change.</p>
+<p>Disabling agent tools is a UI-level closure and does not revoke server authority. A server-side closure separately changes the active entries to a non-active status through the controlled local registry procedure, or waits for their original expiry. The current role grants do not express a server-side read-only capability. Closing them also denies protected read/status calls. Never describe agent-only tool closure as server mandate revocation.</p>
+<p>The administrator must record the authorized duration and change reference before provisioning. No scheduler or automatic renewal is included. Expired claims, replacement credentials or changed grant content cannot silently inherit old action authority.</p>
+<p>Record each acceptance step separately:</p>
+<div class="palo-doc-table-wrap" tabindex="0" aria-label="Scrollable documentation table"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Expected observation</th>
+<th>Evidence to retain</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Authenticated read</td>
+<td>Actual current price and version</td>
+<td>Calling identity, result and time</td>
+</tr>
+<tr>
+<td>Out-of-policy proposal</td>
+<td>Denial without a target write</td>
+<td>Request and target observation</td>
+</tr>
+<tr>
+<td>Review-required proposal</td>
+<td>Held without a target write</td>
+<td>Exact request digest, price, version and expiry</td>
+</tr>
+<tr>
+<td>Human decision</td>
+<td>Decision on that digest, from the admitted reviewer</td>
+<td>Person/role, rationale and decision timestamp</td>
+</tr>
+<tr>
+<td>Explicit execution</td>
+<td>Exact approved request, one recorded execution</td>
+<td>Execution ID and receipt</td>
+</tr>
+<tr>
+<td>Separate target readback</td>
+<td>Expected price and version increment</td>
+<td>Target-side record distinct from the executor's success response</td>
+</tr>
+<tr>
+<td>One replay</td>
+<td>Same execution ID, no additional target write</td>
+<td>Replay result and target write count</td>
+</tr>
+<tr>
+<td>Agent closure</td>
+<td>Mutation tools off, read/status checked</td>
+<td>Saved agent configuration; this is not server revocation</td>
+</tr>
+<tr>
+<td>Server authority closure</td>
+<td>Entries non-active or outside their original validity window</td>
+<td>Registry state and denied protected calls; read/status are also denied</td>
+</tr>
+</tbody></table></div>
+<p>In this pilot, independent target readback means a separate target observation, not an independent human assessor. For customer separation-of-duties acceptance, assign the request and review roles to different people and record who operated each identity; record the observer as well. A single person using two accounts establishes only a single-operator mechanism test.</p>
+<p>Record adverse or inconclusive outcomes and stop the affected action. Use fresh IDs and the current target version. Do not reset a live target or replay the author's historical requests. A replacement grant or token cannot inherit the old claim. If an unexecuted claim or its authority expires, preserve its status and use the explicitly governed withdrawal/successor path only where available, with fresh review. Never automatically re-propose an uncertain delivery.</p>
+<h3 id="6-package-and-publish-the-customer-agent-through-alm">6. Package and publish the customer agent through ALM<a class="palo-doc-anchor" href="#6-package-and-publish-the-customer-agent-through-alm" aria-label="Link to 6. Package and publish the customer agent through ALM">#</a></h3><p>Microsoft documents custom solutions for moving agents between environments. Package custom connectors separately and import them before the agent and connection references. Bind environment-specific connections and values in the destination, then verify topics, knowledge, icon, channels, instructions, authentication and actual tool invocation. Some properties do not transfer automatically. See <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-solutions-import-export" target="_blank" rel="noopener noreferrer">Microsoft's solution export/import guidance</a> and <a href="https://microsoft.github.io/mcs-labs/labs/mcs-alm/" target="_blank" rel="noopener noreferrer">ALM lab</a>.</p>
+<p>This source archive is not a managed solution and does not prove a clean-environment import. Publish an agent only after that environment's acceptance and channel-access review. A copied prompt or an exported ZIP alone is insufficient.</p>
+<h2 id="operate-and-recover-an-isolated-installation">Operate and recover an isolated installation<a class="palo-doc-anchor" href="#operate-and-recover-an-isolated-installation" aria-label="Link to Operate and recover an isolated installation">#</a></h2><p>The customer operates the host, identity registrations, reverse proxy, state storage, backups and monitoring. The release provides reference software and checks, not managed operations.</p>
+<h3 id="start-observe-and-stop">Start, observe and stop<a class="palo-doc-anchor" href="#start-observe-and-stop" aria-label="Link to Start, observe and stop">#</a></h3><p>Use a dedicated unprivileged service user. Start with <code>node bin/palo.mjs start ABS_STATE</code>. Preserve SIGTERM handling and allow a graceful shutdown. The exclusive <code>host.lock</code> prevents a second owner from starting. Never delete a lock to make a running installation start again. After a crash, independently verify that the recorded process and catalog child have stopped before a separately controlled stale-lock recovery.</p>
+<p>Monitor health, failed admission categories, process restarts, available disk, database integrity, certificate expiry, mandate expiry, unresolved delivery state and unexpected catalog changes. Keep raw tokens, authorization codes, PKCE verifiers, request bodies and credentials out of logs. Offline JWT validation does not provide immediate Entra revocation. Local mandate revocation is checked before dispatch, but cannot retract an already dispatched effect.</p>
+<h3 id="private-offline-backup">Private offline backup<a class="palo-doc-anchor" href="#private-offline-backup" aria-label="Link to Private offline backup">#</a></h3><p>Stop the service first. Store the backup on customer-approved encrypted storage with access and retention controls. The helper does not establish that a disk or remote storage is encrypted. Backups contain private signing keys and catalog credentials and must never be uploaded to the public website, repository or support chat.</p>
+<figure class="palo-doc-code"><figcaption>sh code</figcaption><pre tabindex="0"><code class="language-sh">python3 bin/state_archive.py backup /absolute/private/palo-state /absolute/encrypted/new-backup</code></pre></figure><p>The helper acquires the same exclusive host lock, rejects symlinks, non-private files and existing destinations, checks SQLite integrity and writes a file-hash inventory. It never removes an existing host lock. Its own maintenance lock is removed when it finishes. Run under the same OS owner as the state.</p>
+<h3 id="isolated-restore-drill">Isolated restore drill<a class="palo-doc-anchor" href="#isolated-restore-drill" aria-label="Link to Isolated restore drill">#</a></h3><figure class="palo-doc-code"><figcaption>sh code</figcaption><pre tabindex="0"><code class="language-sh">python3 bin/state_archive.py restore /absolute/encrypted/new-backup /absolute/private/new-restore</code></pre></figure><p>Restore goes only to a new directory. It verifies the hashes and database integrity, preserves data and records, archives the historical grants separately, and installs an empty active grant registry. It does not start the service or renew authority. Check the restored internal certificate expiry before starting; a backup may contain an expired certificate and require the replacement procedure below. With zero grants, first verify health and denied protected calls. A real authenticated functional test requires separately authorized temporary grants on that isolated instance; it is not part of the zero-authority restore drill. Test in isolation before switching any endpoint. Record restore duration, data cut-off, request counts, catalog version and unresolved deliveries. RPO and RTO remain unqualified until measured for the customer's actual storage and operating procedure.</p>
+<p>Never restore an older snapshot over the current target and assume lost receipts permit re-execution. Restoring runtime evidence and restoring a separate business system are different operations. Uncertain external effects require independent reconciliation before reopening mutations.</p>
+<h3 id="uncertain-delivery-and-incident-containment">Uncertain delivery and incident containment<a class="palo-doc-anchor" href="#uncertain-delivery-and-incident-containment" aria-label="Link to Uncertain delivery and incident containment">#</a></h3><p><code>inflight</code> or <code>unresolved</code> can coexist with a real committed target change. They block new mutations, retries and withdrawal. Read/status remain available only while the service is running and the caller retains valid identity and mandate admission; stopping the service, revoking grants or reaching expiry also closes that inspection path. <code>executed:false</code> can mean no runtime completion receipt, not proof of no business effect. Preserve the journals and both target and runtime evidence. Do not delete records, change IDs, shorten the audit history or mark a delivery acknowledged simply to restore availability.</p>
+<p>This candidate has no supported CLI or API to clear an uncertain-delivery block. During evaluation, stop further mutation attempts, preserve the private archive and compare target receipts with the exact claim and runtime evidence. Leave the affected installation closed to mutations until a separately reviewed recovery implementation is available. Do not edit SQLite records to force availability. A qualified reconciliation procedure is a production gate; the current guide does not promise a return-to-service operation for this state.</p>
+<h3 id="upgrade-and-rollback">Upgrade and rollback<a class="palo-doc-anchor" href="#upgrade-and-rollback" aria-label="Link to Upgrade and rollback">#</a></h3><p>Install a new verified release into a distinct application directory. Preserve the complete private state separately and take an offline backup before a compatible upgrade. Validate the new bundle and run its isolated tests before switching. Do not roll database state backward or downgrade to code that ignores withdrawals, journals or newer authority controls. Rollback must preserve all current effects and evidence and leave grants closed until reviewed.</p>
+<h3 id="evaluation-traffic-profile">Evaluation traffic profile<a class="palo-doc-anchor" href="#evaluation-traffic-profile" aria-label="Link to Evaluation traffic profile">#</a></h3><p>Use one operator-driven action at a time, with explicit status inspection before a further step. This is a usage constraint, not a tested requests-per-second capacity or an implemented rate limiter. Do not run unattended retries or a load campaign against the live demonstration. A failed direct-target burst remains preserved in the development evidence; changing the listener backlog alone would not prove its cause or resolve overload behaviour.</p>
+<h3 id="internal-certificate-replacement">Internal certificate replacement<a class="palo-doc-anchor" href="#internal-certificate-replacement" aria-label="Link to Internal certificate replacement">#</a></h3><p>The generated internal certificate lasts 30 days. Record its expiry at initialization with <code>openssl x509 -in /absolute/private/palo-state/internal-cert.pem -noout -enddate</code>. Use <code>openssl x509 -in /absolute/private/palo-state/internal-cert.pem -checkend 432000 -noout</code> to detect expiry within five days and schedule maintenance before expiration. Initialization is not a rotation command. Rotation replaces only the internal key/certificate pair while the owning process is stopped; it does not change the gateway signing key, catalog credentials, journal or mandates.</p>
+<ol>
+<li>Confirm no unresolved operation, stop the owning service and take the private offline backup.</li>
+<li>Create a new owner-only temporary directory outside the state directory. Generate a replacement loopback pair there:</li>
+</ol>
+<figure class="palo-doc-code"><figcaption>sh code</figcaption><pre tabindex="0"><code class="language-sh">umask 077
+openssl req -x509 -newkey rsa:2048 -nodes \
+  -keyout /absolute/private/rotation-next/internal-key.pem \
+  -out /absolute/private/rotation-next/internal-cert.pem \
+  -days 30 -subj '/CN=PALO internal loopback' \
+  -addext 'subjectAltName=IP:127.0.0.1'
+openssl x509 -in /absolute/private/rotation-next/internal-cert.pem -checkend 86400 -noout</code></pre></figure><ol>
+<li>Verify the IP subject alternative name and that the key matches the certificate. Preserve the old pair in the private backup. As the service owner, copy both replacement files into the stopped state directory and set both modes to 0600. Never rotate only one member of the pair while the service is running.</li>
+<li>Start the service. Its startup checks certificate validity and loopback IP; TLS server setup checks the pair. Check health and rejection of anonymous protected calls, then perform the authorized authenticated acceptance for that environment.</li>
+<li>If startup or TLS acceptance fails, stop the process and restore only the previously valid key/certificate pair from the private backup. Preserve the current databases and journals. A previously expired pair is not a valid rollback.</li>
+</ol>
+<p>The rotation drill was maintainer-directed on Azure Linux on 27 October 2026 UTC, using the archive hash below and the actual isolated pilot backup. It exercised startup and anonymous admission rejection, not a fresh authenticated Copilot action. The release has no certificate scheduler. The procedure was rehearsed on the isolated pilot restore: the replacement pair was accepted, the restored host started on temporary loopback ports with zero grants, both anonymous protected calls were rejected, and the host then stopped with catalog 120/version 2 and one write preserved. The first check used a client that did not preserve the required Host boundary and received 403; the corrected check used explicit HTTP Host without changing server checks. Customer live maintenance still requires its own acceptance. Replacing the internal certificate does not replace the public reverse proxy certificate or its renewal policy.</p>
+<h3 id="support-boundary">Support boundary<a class="palo-doc-anchor" href="#support-boundary" aria-label="Link to Support boundary">#</a></h3><p>An operator owns access, incident handling and acceptance. No paid uptime promise, automatic patching, managed key custody or third-party audit is included. Refer to the production gates below and <code>docs/RELEASE-GATES.md</code> in the archive before using real business data or consequential tools.</p>
+<h3 id="retire-an-evaluation">Retire an evaluation<a class="palo-doc-anchor" href="#retire-an-evaluation" aria-label="Link to Retire an evaluation">#</a></h3><p>Stop the service and close its local authority under the approved change process. Inventory the dedicated reverse proxy, endpoint, Entra registrations, connector and agent connections. Preserve private evidence and state for the agreed retention period. The authorized owners then remove only resources created for this evaluation and verify access closure. Any irreversible deletion and its timing are separate owner decisions. The package performs no automatic decommissioning or cloud deletion.</p>
+<h2 id="production-release-gates">Production release gates<a class="palo-doc-anchor" href="#production-release-gates" aria-label="Link to Production release gates">#</a></h2><p>The objective is a customer-tenant production product. This package remains a release candidate because the following evidence is not yet complete. Do not change <code>productionReady</code> or remove these boundaries merely to meet a publicity deadline.</p>
+<div class="palo-doc-table-wrap" tabindex="0" aria-label="Scrollable documentation table"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Current evidence</th>
+<th>Required to promote</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Real consuming-host flow</td>
+<td>One bounded Azure/Copilot synthetic case, including decision, effect and replay</td>
+<td>Acceptance in the customer destination with actual identities and connection bindings</td>
+</tr>
+<tr>
+<td>Target adapter</td>
+<td>Persistent synthetic catalog only</td>
+<td>Named real target, least-privilege writer isolation, effect contract, version/idempotency semantics and adverse-case acceptance</td>
+</tr>
+<tr>
+<td>Identity and authority</td>
+<td>Separate Entra applications, fixed identities/scopes, finite mandates, PKCE reviewer</td>
+<td>Customer access review, independent reviewer when required, revocation and lifecycle policy</td>
+</tr>
+<tr>
+<td>Installation</td>
+<td>Exact source archive installed and tested locally and on Azure Linux</td>
+<td>Customer environment acceptance and managed-solution import verification</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Crash containment tests and actual isolated restoration of the private pilot backup, with zero active grants</td>
+<td>Customer restore drill, agreed RPO/RTO and qualified uncertainty reconciliation</td>
+</tr>
+<tr>
+<td>Load and availability</td>
+<td>Single-host serialized execution; one observed direct-target burst failure</td>
+<td>Bounded load/overload test, capacity limit, monitoring and incident ownership</td>
+</tr>
+<tr>
+<td>Key custody and evidence</td>
+<td>Private process/file keys and SQLite, trusted host operator</td>
+<td>Customer-approved key protection, retention, rollback protection and evidence anchoring requirements</td>
+</tr>
+<tr>
+<td>Security review</td>
+<td>Existing regression controls; new formal scan could not start</td>
+<td>Completed source/security review, dependency review and independent assessment appropriate to impact</td>
+</tr>
+<tr>
+<td>Product quality</td>
+<td>Corrected reviewer script deployed and hash-verified; regression passed</td>
+<td>Fresh customer UI acceptance, model/task evaluation, accessibility and operator acceptance</td>
+</tr>
+<tr>
+<td>Release operations</td>
+<td>Version and hash inventory; no implicit billing or mandate renewal</td>
+<td>Trusted distribution, support policy, vulnerability response and maintained release process</td>
+</tr>
+</tbody></table></div>
+<p>A general-purpose or multi-tenant SaaS is outside this release. Customer ownership of a host does not itself satisfy these gates. Microsoft's <a href="https://learn.microsoft.com/en-us/power-platform/well-architected/" target="_blank" rel="noopener noreferrer">Power Platform Well-Architected guidance</a> provides useful reliability, security, operational, performance and experience review categories; citing it is not Microsoft certification.</p>
+<p>For public communication, distinguish the completed synthetic use case, the installable candidate and the remaining production gates. Never describe this release as an approved Marketplace connector, an independently certified control, proven ROI or production-ready middleware.</p>
+<h2 id="release-acceptance-record">Release acceptance record<a class="palo-doc-anchor" href="#release-acceptance-record" aria-label="Link to Release acceptance record">#</a></h2><p>Retain the archive hash, exact Node/Python versions, test logs, dependency audit, identity and origin decisions, target effect contract, expiry times, user decision and independent target observation. Keep private operator evidence outside the public website. Record failed or inconclusive steps explicitly.</p>
+<p>The SBOM and test inventory are separate supplements, not new files inside the immutable source archive. Each has a published checksum: <a href="https://github.com/sev7enITA/PALOframework/blob/main/downloads/palo-customer-tenant-0.1.0-rc.1.sbom.json.sha256" target="_blank" rel="noopener noreferrer">SBOM checksum</a>, <a href="https://github.com/sev7enITA/PALOframework/blob/main/downloads/palo-customer-tenant-0.1.0-rc.1.tests.json.sha256" target="_blank" rel="noopener noreferrer">test inventory checksum</a>. The <a href="https://github.com/sev7enITA/PALOframework/blob/main/downloads/palo-customer-tenant-0.1.0-rc.1.release.json" target="_blank" rel="noopener noreferrer">release index</a> binds their hashes to this source archive. These checksums do not provide a publisher signature.</p>
+<p>The archive SHA-256 is <code>7d58f68226d85eb8db62dbea0aa1e1d718121bf993a22f4191abeb2c06c07f8d</code>. The file manifest verifies 146 packaged files; the manifest itself is covered by the archive hash. This is transfer integrity, not a cryptographic publisher signature.</p>
+<p>The release does not provision cloud resources or grant authority. Any customer deployment can incur its own platform costs; its owner must establish provider-enforced limits or shutdown controls separately. An Azure budget alert does not enforce a spending cap.</p>
+</article></div>
+      <aside class="palo-doc-next"><div><small>Prerequisite</small><strong>Authorized tenant administrator; isolated synthetic environment</strong></div><div><small>Recommended next step</small><strong>Complete customer acceptance and production gates</strong></div></aside>
+      <section class="palo-doc-feedback" aria-labelledby="feedback-title"><p class="palo-eyebrow">Privacy-first feedback</p><h2 id="feedback-title">Help improve this guide</h2><p>Your feedback stays in your browser until you explicitly copy it, download it, or open an email draft. Do not include secrets, personal data, credentials or production identifiers.</p><form data-doc-feedback><div class="palo-form-grid"><div class="palo-field"><label for="feedback-role">Your role</label><select id="feedback-role" name="role"><option>Executive / governance owner</option><option>Platform or security engineer</option><option>No-code / low-code builder</option><option>External reviewer</option></select></div><div class="palo-field"><label for="feedback-category">Category</label><select id="feedback-category" name="category"><option>Clarity</option><option>Technical accuracy</option><option>Missing guidance</option><option>Accessibility</option></select></div><div class="palo-field palo-field-full"><label for="feedback-message">Feedback</label><textarea id="feedback-message" name="message" maxlength="3000" required placeholder="Describe the non-sensitive improvement you recommend."></textarea></div><div class="palo-form-actions"><button class="palo-btn" type="button" data-feedback-copy>Copy feedback</button><button class="palo-btn palo-btn-secondary" type="button" data-feedback-download>Download JSON</button><button class="palo-btn palo-btn-secondary" type="button" data-feedback-email>Email draft</button></div></div><p class="palo-action-status" data-feedback-status role="status" aria-live="polite"></p></form></section>
+    </div>
+  </main>
+  <footer class="palo-footer"><div class="palo-shell"><p>PALO public documentation. Developer preview boundaries apply.</p><div class="palo-footer-links"><a href="../PALO_AIGovernance.html">PALO-AI</a><a href="../governance-hub/">Governance Hub</a><a href="../PALO_AgenticCapabilityMatrix.html">Capability Matrix</a><a href="../PALO_AIProductionReadiness.html">Production Readiness</a><a href="../privacy-policy.html">Privacy</a></div></div></footer>
+</body></html>

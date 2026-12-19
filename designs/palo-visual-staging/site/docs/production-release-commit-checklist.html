@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Production release commit checklist | PALO Documentation</title>
+  <link rel="icon" type="image/webp" href="../assets/logo.webp">
+  <link rel="stylesheet" href="../assets/palo-icons.css?v=3.1.0-2140f91eb421cb89">
+  <link rel="stylesheet" href="../assets/palo-v21.css?v=3.1.0-dffc45de998d7015">
+  <link rel="stylesheet" href="../assets/palo-docs.css?v=3.1.0-ddd04330b05868ab">
+  <script src="../assets/palo-icons.js?v=3.1.0-c07be8daa6f1971f" defer></script>
+  <script src="../assets/palo-v21.js?v=3.1.0-46dec1ba310fa4e3" defer></script>
+  <script src="../assets/palo-docs.js?v=3.1.0-ab530e5da828995e" defer></script>
+    <link rel="stylesheet" href="../assets/palo-authorship.css?v=3.1.0-5d2afd7a8195555d" data-palo-authorship-style="true">
+    <meta name="description" content="Follow the PALO maintainer checklist for reviewing source changes, validating publication artifacts and preserving release and privacy boundaries.">
+    <meta name="author" content="Fabrizio Degni">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://paloframework.org/docs/production-release-commit-checklist.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Production release commit checklist | PALO Documentation">
+    <meta property="og:description" content="Follow the PALO maintainer checklist for reviewing source changes, validating publication artifacts and preserving release and privacy boundaries.">
+    <meta property="og:url" content="https://paloframework.org/docs/production-release-commit-checklist.html">
+    <meta property="og:site_name" content="PALO Framework">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta property="og:image:alt" content="Production release commit checklist | PALO Documentation - PALO Framework">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Production release commit checklist | PALO Documentation">
+    <meta name="twitter:description" content="Follow the PALO maintainer checklist for reviewing source changes, validating publication artifacts and preserving release and privacy boundaries.">
+    <meta name="twitter:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta name="twitter:image:alt" content="Production release commit checklist | PALO Documentation - PALO Framework">
+    <script type="application/ld+json" id="palo-seo-graph">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://paloframework.org/PALO_Community.html#creator",
+      "name": "Fabrizio Degni",
+      "url": "https://paloframework.org/PALO_Community.html#creator",
+      "description": "Creator and maintainer of PALO Framework, its AI governance methodology, software and documentation.",
+      "sameAs": [
+        "https://www.linkedin.com/in/fdegni/"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://paloframework.org/#framework",
+      "name": "PALO Framework",
+      "alternateName": "Principled AI Lifecycle Orchestration",
+      "url": "https://paloframework.org/",
+      "creator": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "description": "An open-source AI governance framework connecting lifecycle decisions, risk and impact assessment, controls, indicators and reviewable evidence.",
+      "sameAs": [
+        "https://github.com/sev7enITA/PALOframework"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://paloframework.org/#website",
+      "url": "https://paloframework.org/",
+      "name": "PALO Framework",
+      "alternateName": "PALO",
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "inLanguage": [
+        "en",
+        "it"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://paloframework.org/docs/production-release-commit-checklist.html#webpage",
+      "url": "https://paloframework.org/docs/production-release-commit-checklist.html",
+      "name": "Production release commit checklist | PALO Documentation",
+      "description": "Follow the PALO maintainer checklist for reviewing source changes, validating publication artifacts and preserving release and privacy boundaries.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://paloframework.org/#website"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "dateModified": "2026-09-23",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://paloframework.org/assets/seo/palo-governance.png"
+      },
+      "breadcrumb": {
+        "@id": "https://paloframework.org/docs/production-release-commit-checklist.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://paloframework.org/docs/production-release-commit-checklist.html#article",
+      "headline": "Production release commit checklist",
+      "description": "Follow the PALO maintainer checklist for reviewing source changes, validating publication artifacts and preserving release and privacy boundaries.",
+      "inLanguage": "en",
+      "dateModified": "2026-09-23",
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://paloframework.org/docs/production-release-commit-checklist.html#webpage"
+      },
+      "image": "https://paloframework.org/assets/seo/palo-governance.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paloframework.org/docs/production-release-commit-checklist.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PALO Framework",
+          "item": "https://paloframework.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Documentation Library",
+          "item": "https://paloframework.org/PALO_DocumentationLibrary.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Production release commit checklist",
+          "item": "https://paloframework.org/docs/production-release-commit-checklist.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+<link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+</head>
+<body class="palo-v21 palo-doc-page" data-doc-source="docs/production-release-commit-checklist.md" data-palo-visual="reference">
+  <a class="palo-skip-link" href="#main-content">Skip to main content</a>
+  <header class="palo-site-header"><div class="palo-shell palo-header-inner">
+    <a class="palo-brand" href="../"><img src="../assets/logo.webp" alt="PALO">PALO FRAMEWORK</a>
+    <button class="palo-menu-toggle" type="button" data-palo-menu-toggle aria-expanded="false" aria-controls="palo-primary-nav" aria-label="Open navigation"><span data-palo-icon="menu" aria-hidden="true"></span></button>
+    <nav class="palo-nav" id="palo-primary-nav" aria-label="Primary navigation"><a href="../designs/theory-to-practice-infographic/">Start</a><a href="../PALO_AIGovernance.html">Agentic Governance</a><a href="../governance-hub/">Governance Hub</a><a href="../#guided-journeys">Tools</a><a href="../PALO_DocumentationLibrary.html" aria-current="page">Documentation</a><a href="../PALO_AIProductionReadiness.html">Readiness</a></nav>
+  </div></header>
+  <main id="main-content" class="palo-doc-main">
+    <div class="palo-shell">
+      <nav class="palo-doc-breadcrumb" aria-label="Breadcrumb"><a href="../">PALO Framework</a><span aria-hidden="true">/</span><a href="../PALO_DocumentationLibrary.html">Documentation Library</a><span aria-hidden="true">/</span><span aria-current="page">Production release commit checklist</span></nav>
+      <header class="palo-doc-hero pvr-intro"><p class="palo-eyebrow">Start and adoption | Public documentation</p><h1 class="pvr-title">Production release commit checklist</h1><p class="palo-lead">Follow the PALO maintainer checklist for reviewing source changes, validating publication artifacts and preserving release and privacy boundaries.</p><p class="palo-small">By <a href="../PALO_Community.html#creator">Fabrizio Degni</a> | <time datetime="2026-09-23">2026-09-23</time></p><details class="pvr-document-details"><summary>Page details and sharing</summary><div class="palo-doc-facts"><span><small>Level</small><strong>guide</strong></span><span><small>Audience</small><strong>technical</strong></span><span><small>Product</small><strong>PALO Platform</strong></span><span><small>Status</small><strong>Maintainer Runbook</strong></span><span><small>Lifecycle</small><strong>Current</strong></span><span><small>Read</small><strong>4 min</strong></span></div><p class="palo-doc-source">Published HTML view | Source: <code>docs/production-release-commit-checklist.md</code></p><div class="palo-actions"><button class="palo-btn" type="button" data-doc-copy-link>Copy link</button><button class="palo-btn palo-btn-secondary" type="button" data-doc-share>Share page</button><button class="palo-btn palo-btn-secondary" type="button" data-doc-print>Print</button></div><p class="palo-action-status" data-doc-action-status role="status" aria-live="polite"></p></details></header>
+      <details class="palo-doc-mobile-toc"><summary>On this page</summary><ol><li class="depth-2"><a href="#safety-rule">Safety rule</a></li><li class="depth-2"><a href="#required-branch-state">Required branch state</a></li><li class="depth-2"><a href="#commit-group-1-remote-oidc-fail-closed-binding">Commit group 1: remote OIDC fail-closed binding</a></li><li class="depth-2"><a href="#commit-group-2-knowledge-reader-candidate">Commit group 2: Knowledge Reader candidate</a></li><li class="depth-2"><a href="#commit-group-3-observatory-and-website-shell">Commit group 3: Observatory and website shell</a></li><li class="depth-2"><a href="#commit-group-4-public-documentation-and-generated-site">Commit group 4: public documentation and generated site</a></li><li class="depth-2"><a href="#mandatory-validation-gates">Mandatory validation gates</a></li><li class="depth-2"><a href="#production-handoff-record">Production handoff record</a></li></ol></details>
+      <div class="palo-doc-layout"><aside class="palo-doc-sidebar" aria-label="On this page"><strong>On this page</strong><ol><li class="depth-2"><a href="#safety-rule">Safety rule</a></li><li class="depth-2"><a href="#required-branch-state">Required branch state</a></li><li class="depth-2"><a href="#commit-group-1-remote-oidc-fail-closed-binding">Commit group 1: remote OIDC fail-closed binding</a></li><li class="depth-2"><a href="#commit-group-2-knowledge-reader-candidate">Commit group 2: Knowledge Reader candidate</a></li><li class="depth-2"><a href="#commit-group-3-observatory-and-website-shell">Commit group 3: Observatory and website shell</a></li><li class="depth-2"><a href="#commit-group-4-public-documentation-and-generated-site">Commit group 4: public documentation and generated site</a></li><li class="depth-2"><a href="#mandatory-validation-gates">Mandatory validation gates</a></li><li class="depth-2"><a href="#production-handoff-record">Production handoff record</a></li></ol></aside><article class="palo-doc-content"><span id="production-release-commit-checklist" class="palo-doc-heading-anchor" aria-hidden="true"></span><p>Status: maintainer runbook for preparing a reviewable PALO website and Knowledge Reader production-candidate change. This checklist does not qualify PALO-AI as a production authorization service.</p>
+<h2 id="safety-rule">Safety rule<a class="palo-doc-anchor" href="#safety-rule" aria-label="Link to Safety rule">#</a></h2><p>Never use <code>git add -A</code> for this release. The workspace may contain private research inputs, temporary browser data, unpublished papers and unrelated deliverables. Stage only the explicit paths in the relevant commit group, inspect the staged diff, and stop if the branch is not synchronized with <code>origin/main</code>.</p>
+<p>Some integration files contain changes belonging to more than one group. In the current dirty workspace, a whole-file stage can therefore mix concerns even when the path is listed below. Reproduce the groups in a clean worktree or use interactive hunk staging and verify every staged line. The path lists define scope, not permission to accept unrelated hunks.</p>
+<h2 id="required-branch-state">Required branch state<a class="palo-doc-anchor" href="#required-branch-state" aria-label="Link to Required branch state">#</a></h2><p>Run these read-only checks before staging:</p>
+<figure class="palo-doc-code"><figcaption>sh code</figcaption><pre tabindex="0"><code class="language-sh">git fetch origin main
+git status --short
+git rev-list --left-right --count HEAD...origin/main</code></pre></figure><p>The final command must report <code>0 0</code> for a direct production commit. If the branch is behind or ahead, prepare the release in a clean worktree based on the current <code>origin/main</code>, apply the reviewed commit groups there, and rerun every validation gate. Do not rebase a dirty worktree and do not force-push a release branch.</p>
+<h2 id="commit-group-1-remote-oidc-fail-closed-binding">Commit group 1: remote OIDC fail-closed binding<a class="palo-doc-anchor" href="#commit-group-1-remote-oidc-fail-closed-binding" aria-label="Link to Commit group 1: remote OIDC fail-closed binding">#</a></h2><p>Purpose: prevent a non-loopback OIDC MCP listener from starting without explicit OAuth client and tenant allowlists, and prevent a validated loopback app from being rebound to another interface.</p>
+<p>Stage only:</p>
+<figure class="palo-doc-code"><figcaption>sh code</figcaption><pre tabindex="0"><code class="language-sh">git add -- \
+  packages/palo-mcp-server/auth.js \
+  packages/palo-mcp-server/http.js \
+  packages/palo-mcp-server/network.js \
+  packages/palo-mcp-server/reader-http.js \
+  packages/palo-mcp-server/auth.test.js \
+  packages/palo-mcp-server/mcp.test.js \
+  packages/palo-mcp-server/deployment.test.js \
+  packages/palo-mcp-server/README.md \
+  examples/agentic-interface/mcp-server-spec.json</code></pre></figure><p>Suggested subject: <code>fix(mcp): bind remote OIDC admission to listener host</code></p>
+<h2 id="commit-group-2-knowledge-reader-candidate">Commit group 2: Knowledge Reader candidate<a class="palo-doc-anchor" href="#commit-group-2-knowledge-reader-candidate" aria-label="Link to Commit group 2: Knowledge Reader candidate">#</a></h2><p>Purpose: add the six-tool canonical Reader, ten-tool Curator boundary, deterministic knowledge release, host profiles, deployment controls and qualification evidence.</p>
+<p>Stage only the reviewed files under these paths:</p>
+<figure class="palo-doc-code"><figcaption>text code</figcaption><pre tabindex="0"><code class="language-text">.github/workflows/monitor-knowledge-reader.yml
+.github/workflows/publish-knowledge-reader.yml
+.dockerignore
+audit/knowledge-reader-production-candidate-2026-08-27/README.md
+audit/knowledge-reader-production-candidate-2026-08-27/copilot-studio-staging-2026-08-28.json
+audit/knowledge-reader-production-candidate-2026-08-27/edge-host-origin-denial-2026-08-28.json
+audit/knowledge-reader-production-candidate-2026-08-27/entra-qualification-2026-08-28.json
+audit/knowledge-reader-production-candidate-2026-08-27/github-production-environment-demo-2026-08-28.json
+audit/knowledge-reader-production-candidate-2026-08-27/reader-v1.0.0-candidate-evidence.json
+audit/knowledge-reader-production-candidate-2026-08-27/reader-v1.0.0-live-deployment-2026-08-28.json
+audit/knowledge-reader-production-candidate-2026-08-27/reader-v1.0.0-release-evidence.json
+audit/knowledge-reader-production-candidate-2026-08-27/reader-v1.0.0.spdx.json
+audit/knowledge-reader-production-candidate-2026-08-27/reader-v1.0.0-trivy-high-critical.json
+audit/knowledge-reader-production-candidate-2026-08-27/student-funding-route-2026-08-28.json
+audit/knowledge-reader-production-candidate-2026-08-27/synthetic-monitor-2026-08-28.json
+data/knowledge-reader-release.json
+deploy/vps/palo-ai/
+deploy/vps/palo-guide-mcp-standalone/
+docs/palo-knowledge-copilot-integrations.md
+docs/palo-knowledge-reader-production.md
+docs/palo-mcp-host-qualification.md
+examples/agentic-interface/knowledge-copilot/
+packages/palo-knowledge-reader-runtime/
+packages/palo-mcp-server/knowledge-base.js
+packages/palo-mcp-server/knowledge-base.test.js
+packages/palo-mcp-server/knowledge-catalog.js
+packages/palo-mcp-server/knowledge-tools.js
+packages/palo-mcp-server/reader-http.js
+packages/palo-mcp-server/reader-http.test.js
+packages/palo-mcp-server/reader-integrity.js
+packages/palo-mcp-server/reader-integrity.test.js
+packages/palo-mcp-server/reader-knowledge-base.js
+packages/palo-mcp-server/reader-knowledge-base.test.js
+packages/palo-mcp-server/reader-server.js
+packages/palo-mcp-server/reader-server.test.js
+scripts/validate-knowledge-copilot-integrations.mjs
+scripts/validate-knowledge-reader-gold-set.mjs</code></pre></figure><p>Do not stage a deployment <code>.env</code>, secret directory, token, certificate, private tenant inventory or unredacted qualification artifact.</p>
+<p>Suggested subject: <code>feat(reader): add canonical production-candidate service</code></p>
+<h2 id="commit-group-3-observatory-and-website-shell">Commit group 3: Observatory and website shell<a class="palo-doc-anchor" href="#commit-group-3-observatory-and-website-shell" aria-label="Link to Commit group 3: Observatory and website shell">#</a></h2><p>Purpose: publish the Observatory index, AI Incident case, Community brand migration, Platform Map routes and their required local assets.</p>
+<p>Stage only:</p>
+<figure class="palo-doc-code"><figcaption>sh code</figcaption><pre tabindex="0"><code class="language-sh">palo_asset_dir=assets
+git add -- \
+  index.html \
+  PALO_Community.html \
+  PALO_Observatories.html \
+  PALO_AIIncidentObservatory.html \
+  PALO_PlatformMap.html \
+  PALO_DocumentationLibrary.html \
+  PALO_RegulatoryWatch.html \
+  PALO_TechTrends2026.html \
+  PALO_HumanAgencyRiskMap.html \
+  "$palo_asset_dir/palo-v21.css" \
+  "$palo_asset_dir/palo-community.css" \
+  "$palo_asset_dir/palo-observatories.css" \
+  "$palo_asset_dir/palo-ai-incident-observatory.css" \
+  "$palo_asset_dir/palo-ai-incident-observatory.js" \
+  media/social/hugging-face-incident-palo/</code></pre></figure><p>The supplied incident PDF is a private research input and must not be staged or copied into <code>dist</code>. The public page may publish source-bounded analysis and original PALO graphics only.</p>
+<p>Suggested subject: <code>feat(web): publish the PALO Observatory system</code></p>
+<h2 id="commit-group-4-public-documentation-and-generated-site">Commit group 4: public documentation and generated site<a class="palo-doc-anchor" href="#commit-group-4-public-documentation-and-generated-site" aria-label="Link to Commit group 4: public documentation and generated site">#</a></h2><p>Purpose: synchronize source documentation, release metadata, public file inventory and deterministic web output.</p>
+<p>Stage source files first:</p>
+<figure class="palo-doc-code"><figcaption>sh code</figcaption><pre tabindex="0"><code class="language-sh">git add -- \
+  .gitignore \
+  CHANGELOG.md \
+  README.md \
+  feed.xml \
+  release-manifest.json \
+  sitemap.xml \
+  docs/production-release-commit-checklist.md \
+  docs/palo-knowledge-reader-production.md \
+  docs/palo-microsoft-startup-student-credits.md \
+  scripts/public-files.mjs \
+  scripts/render-public-docs.mjs \
+  scripts/validate.mjs \
+  scripts/browser-smoke.mjs</code></pre></figure><p>After a clean build, stage the deterministic public output. <code>dist</code> is ignored for ordinary local work but is tracked as the published static release, so new generated files require the explicit force flag:</p>
+<figure class="palo-doc-code"><figcaption>sh code</figcaption><pre tabindex="0"><code class="language-sh">git add -u -- dist
+git add -f -- dist</code></pre></figure><p>Suggested subject: <code>docs(release): synchronize public site and production runbook</code></p>
+<h2 id="mandatory-validation-gates">Mandatory validation gates<a class="palo-doc-anchor" href="#mandatory-validation-gates" aria-label="Link to Mandatory validation gates">#</a></h2><p>Run from the repository root:</p>
+<figure class="palo-doc-code"><figcaption>sh code</figcaption><pre tabindex="0"><code class="language-sh">npm run validate:agentic
+npm run validate:knowledge-reader
+npm run validate:knowledge-gold
+npm run validate:knowledge-copilot
+npm run validate
+npm run build
+npm run validate:dist
+npm run build:check
+npm run smoke
+npm run package:hostinger</code></pre></figure><p>Then inspect the exact staged result:</p>
+<figure class="palo-doc-code"><figcaption>sh code</figcaption><pre tabindex="0"><code class="language-sh">git diff --cached --check
+git diff --cached --stat
+git diff --cached --name-status
+git status --short</code></pre></figure><p>The staged set must contain no U+2014 character, secret value, private key, bearer token, personal account address, private tenant identifier or third-party research PDF. A passing repository test suite proves conformance to the checked assertions, not independent production qualification.</p>
+<h2 id="production-handoff-record">Production handoff record<a class="palo-doc-anchor" href="#production-handoff-record" aria-label="Link to Production handoff record">#</a></h2><p>Record the following outside the source commit and attach it to the release review:</p>
+<ul>
+<li>source commit and tree digest;</li>
+<li>build and package checksums;</li>
+<li>test command, timestamp and result;</li>
+<li>container digest and SBOM reference where applicable;</li>
+<li>accountable release owner and independent reviewer;</li>
+<li>target hostname and rollback reference;</li>
+<li>unresolved gates and exact maturity label.</li>
+</ul>
+<p>Only a synchronized, reviewed and reproducible commit may be promoted to the production branch or deployment workflow.</p>
+</article></div>
+      <aside class="palo-doc-next"><div><small>Prerequisite</small><strong>Synchronized release branch and reviewed change groups</strong></div><div><small>Recommended next step</small><strong>Run the mandatory validation gates</strong></div></aside>
+      <section class="palo-doc-feedback" aria-labelledby="feedback-title"><p class="palo-eyebrow">Privacy-first feedback</p><h2 id="feedback-title">Help improve this guide</h2><p>Your feedback stays in your browser until you explicitly copy it, download it, or open an email draft. Do not include secrets, personal data, credentials or production identifiers.</p><form data-doc-feedback><div class="palo-form-grid"><div class="palo-field"><label for="feedback-role">Your role</label><select id="feedback-role" name="role"><option>Executive / governance owner</option><option>Platform or security engineer</option><option>No-code / low-code builder</option><option>External reviewer</option></select></div><div class="palo-field"><label for="feedback-category">Category</label><select id="feedback-category" name="category"><option>Clarity</option><option>Technical accuracy</option><option>Missing guidance</option><option>Accessibility</option></select></div><div class="palo-field palo-field-full"><label for="feedback-message">Feedback</label><textarea id="feedback-message" name="message" maxlength="3000" required placeholder="Describe the non-sensitive improvement you recommend."></textarea></div><div class="palo-form-actions"><button class="palo-btn" type="button" data-feedback-copy>Copy feedback</button><button class="palo-btn palo-btn-secondary" type="button" data-feedback-download>Download JSON</button><button class="palo-btn palo-btn-secondary" type="button" data-feedback-email>Email draft</button></div></div><p class="palo-action-status" data-feedback-status role="status" aria-live="polite"></p></form></section>
+    </div>
+  </main>
+  <footer class="palo-footer" data-palo-authorship-container="true">
+<p class="palo-authorship-footer" data-palo-authorship="footer">PALO Framework: conceived, created and maintained by <a href="../PALO_Community.html#creator">Fabrizio Degni</a>.</p>
+<div class="palo-shell"><p>PALO public documentation. Developer preview boundaries apply.</p><div class="palo-footer-links"><a href="../PALO_AIGovernance.html">PALO-AI</a><a href="../governance-hub/">Governance Hub</a><a href="../PALO_AgenticCapabilityMatrix.html">Capability Matrix</a><a href="../PALO_AIProductionReadiness.html">Production Readiness</a><a href="../privacy-policy.html">Privacy</a></div></div></footer>
+</body></html>

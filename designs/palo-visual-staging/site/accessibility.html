@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessibility Statement | PALO Framework</title>
+    <link rel="icon" type="image/webp" href="assets/logo.webp">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #21808D;
+            --color-primary-light: #2A9BAA;
+            --color-text: #1E293B;
+            --color-text-secondary: #64748B;
+            --color-background: #FFFFFF;
+            --color-surface: #F8FAFC;
+            --color-border: #E2E8F0;
+            --color-success: #10B981;
+            --radius-base: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f0f9fa 0%, #e8f4f5 100%);
+            min-height: 100vh;
+            color: var(--color-text);
+            line-height: 1.7;
+        }
+
+        /* Focus visible styles for keyboard navigation - EN 301549 requirement */
+        *:focus-visible {
+            outline: 3px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 24px;
+            background: var(--color-background);
+            border-radius: var(--radius-base);
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .header img {
+            height: 40px;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            color: var(--color-primary);
+            flex: 1;
+        }
+
+        .nav-link {
+            padding: 10px 18px;
+            background: var(--color-primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .nav-link:hover {
+            background: var(--color-primary-light);
+        }
+
+        .content {
+            background: var(--color-background);
+            border-radius: var(--radius-base);
+            padding: 40px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 16px;
+            color: var(--color-text);
+        }
+
+        h2 {
+            font-size: 22px;
+            margin-top: 32px;
+            margin-bottom: 16px;
+            color: var(--color-text);
+            border-bottom: 2px solid var(--color-border);
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            font-size: 18px;
+            margin-top: 24px;
+            margin-bottom: 12px;
+            color: var(--color-text);
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--color-text-secondary);
+        }
+
+        ul,
+        ol {
+            margin-bottom: 16px;
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: var(--color-text-secondary);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: var(--color-success);
+            color: white;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .badge-secondary {
+            background: var(--color-primary);
+        }
+
+        .compliance-box {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--color-success);
+            border-radius: var(--radius-base);
+            padding: 24px;
+            margin: 24px 0;
+        }
+
+        .compliance-box h3 {
+            color: var(--color-success);
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        th {
+            background: var(--color-surface);
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        td {
+            color: var(--color-text-secondary);
+        }
+
+        .contact-box {
+            background: var(--color-surface);
+            border-radius: var(--radius-base);
+            padding: 20px;
+            margin-top: 24px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--color-text-secondary);
+            font-size: 13px;
+            margin-top: 24px;
+        }
+
+        .footer a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        .last-updated {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            margin-bottom: 24px;
+        }
+    </style>
+    <link rel="stylesheet" href="assets/palo-icons.css?v=3.1.0-2140f91eb421cb89">
+    <script src="assets/palo-icons.js?v=3.1.0-c07be8daa6f1971f"></script>
+    <link rel="stylesheet" href="assets/palo-authorship.css?v=3.1.0-5d2afd7a8195555d" data-palo-authorship-style="true">
+    <meta name="description" content="PALO Framework accessibility statement, current limitations, and ongoing review against WCAG 2.1 Level AA and EN 301549.">
+    <meta name="author" content="Fabrizio Degni">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://paloframework.org/accessibility.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Accessibility Statement | PALO Framework">
+    <meta property="og:description" content="PALO Framework accessibility statement, current limitations, and ongoing review against WCAG 2.1 Level AA and EN 301549.">
+    <meta property="og:url" content="https://paloframework.org/accessibility.html">
+    <meta property="og:site_name" content="PALO Framework">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta property="og:image:alt" content="Accessibility Statement | PALO Framework - PALO Framework">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Accessibility Statement | PALO Framework">
+    <meta name="twitter:description" content="PALO Framework accessibility statement, current limitations, and ongoing review against WCAG 2.1 Level AA and EN 301549.">
+    <meta name="twitter:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta name="twitter:image:alt" content="Accessibility Statement | PALO Framework - PALO Framework">
+    <script type="application/ld+json" id="palo-seo-graph">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://paloframework.org/PALO_Community.html#creator",
+      "name": "Fabrizio Degni",
+      "url": "https://paloframework.org/PALO_Community.html#creator",
+      "description": "Creator and maintainer of PALO Framework, its AI governance methodology, software and documentation.",
+      "sameAs": [
+        "https://www.linkedin.com/in/fdegni/"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://paloframework.org/#framework",
+      "name": "PALO Framework",
+      "alternateName": "Principled AI Lifecycle Orchestration",
+      "url": "https://paloframework.org/",
+      "creator": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "description": "An open-source AI governance framework connecting lifecycle decisions, risk and impact assessment, controls, indicators and reviewable evidence.",
+      "sameAs": [
+        "https://github.com/sev7enITA/PALOframework"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://paloframework.org/#website",
+      "url": "https://paloframework.org/",
+      "name": "PALO Framework",
+      "alternateName": "PALO",
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "inLanguage": [
+        "en",
+        "it"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://paloframework.org/accessibility.html#webpage",
+      "url": "https://paloframework.org/accessibility.html",
+      "name": "Accessibility Statement | PALO Framework",
+      "description": "PALO Framework accessibility statement, current limitations, and ongoing review against WCAG 2.1 Level AA and EN 301549.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://paloframework.org/#website"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "dateModified": "2026-09-23",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://paloframework.org/assets/seo/palo-governance.png"
+      }
+    }
+  ]
+}
+    </script>
+<link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+</head>
+
+<body data-palo-visual="records">
+    <a href="#main-content" class="skip-link"
+        style="position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 9999; background: var(--color-primary); color: white; padding: 12px; text-decoration: none;"
+        onfocus="this.style.left='16px'; this.style.width='auto'; this.style.height='auto';"
+        onblur="this.style.left='-9999px'; this.style.width='1px'; this.style.height='1px';">Skip to main content</a>
+
+    <div class="container">
+        <nav class="header" role="navigation" aria-label="Page navigation">
+            <a href="./" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
+                <img src="assets/logo.webp" alt="PALO Logo">
+            </a>
+            <div class="header-title"><span data-palo-icon=accessibility class=palo-icon-inline></span>Accessibility Statement</div>
+            <a href="./" class="nav-link" aria-label="Return to homepage">&larr; Home</a>
+        </nav>
+
+        <main class="content" role="main" id="main-content">
+            <h1 tabindex="-1" class="pvr-title"><span data-palo-icon=accessibility class=palo-icon-inline></span>Accessibility Statement</h1>
+            <p class="last-updated">
+                <span class="badge">Accessibility review in progress</span>
+                <span class="badge badge-secondary">Target: WCAG 2.1 Level AA</span>
+                Last reviewed: July 11, 2026
+            </p>
+
+            <div class="compliance-box">
+                <h3><span data-palo-icon=check class=palo-icon-inline></span>Accessibility Status</h3>
+                <p style="margin-bottom: 0;">PALO Framework is committed to ensuring digital accessibility for people
+                    with disabilities. The website is being reviewed against WCAG 2.1 Level AA and EN 301549; it has
+                    not yet completed an independent conformance audit.</p>
+            </div>
+
+            <h2>Standards Used for Review</h2>
+            <p>PALO Framework uses the following references to guide ongoing accessibility improvements:</p>
+            <ul>
+                <li><strong>EN 301549 V3.2.1 (2021-03)</strong> - European accessibility requirements for ICT products
+                    and services</li>
+                <li><strong>Web Content Accessibility Guidelines (WCAG) 2.1 Level AA</strong> - W3C Recommendation</li>
+                <li><strong>European Accessibility Act (EAA)</strong> - Directive (EU) 2019/882</li>
+            </ul>
+
+            <h2>Accessibility Features</h2>
+            <p>We have implemented the following accessibility features in many pages and are standardizing them across
+                the full toolkit:</p>
+
+            <h3>Perceivable</h3>
+            <ul>
+                <li>Text alternatives for all non-text content (images, icons)</li>
+                <li>Color contrast ratio of at least 4.5:1 for normal text</li>
+                <li>Content can be resized up to 200% without loss of functionality</li>
+                <li>Information is not conveyed by color alone</li>
+            </ul>
+
+            <h3>Operable</h3>
+            <ul>
+                <li>All functionality available via keyboard navigation</li>
+                <li>Visible focus indicators for keyboard users</li>
+                <li>Skip navigation links on core pages, with rollout in progress across remaining modules</li>
+                <li>No keyboard traps</li>
+                <li>Sufficient time to complete forms and assessments</li>
+            </ul>
+
+            <h3>Understandable</h3>
+            <ul>
+                <li>Page language is programmatically determinable (lang="en")</li>
+                <li>Consistent navigation and identification across pages</li>
+                <li>Clear labels and instructions for all form inputs</li>
+                <li>Error messages and suggestions provided</li>
+            </ul>
+
+            <h3>Robust</h3>
+            <ul>
+                <li>Valid HTML5 markup</li>
+                <li>Proper use of ARIA landmarks and roles</li>
+                <li>Compatible with assistive technologies (screen readers, voice control)</li>
+            </ul>
+
+            <h2>Accessibility Features by Tool</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Tool</th>
+                        <th scope="col">Accessibility Features</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Homepage</td>
+                        <td>Skip links, semantic headings, ARIA landmarks, keyboard navigation</td>
+                    </tr>
+                    <tr>
+                        <td>Model Canvas AI</td>
+                        <td>Form labels, keyboard-accessible wizard, progress indicators, focus management</td>
+                    </tr>
+                    <tr>
+                        <td><span data-palo-icon=shield class=palo-icon-inline></span>FRIA Assessment</td>
+                        <td>Step-by-step guidance, form validation, export options</td>
+                    </tr>
+                    <tr>
+                        <td>Comparison Tool</td>
+                        <td>Data tables with proper headers, file upload with keyboard access</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Assistive Technology Compatibility</h2>
+            <p>PALO Framework has been tested with:</p>
+            <ul>
+                <li>VoiceOver (macOS/iOS)</li>
+                <li>NVDA (Windows)</li>
+                <li>Keyboard-only navigation</li>
+                <li>High contrast mode</li>
+                <li>Screen magnification (up to 400%)</li>
+            </ul>
+
+            <h2>Known Limitations</h2>
+            <p>We are aware of the following accessibility limitations and are working to address them:</p>
+            <ul>
+                <li>Some dynamically generated charts may not be fully accessible to screen readers - we provide
+                    alternative text descriptions</li>
+                <li>PDF exports are currently not fully tagged for accessibility - we recommend using the JSON/Markdown
+                    export options</li>
+            </ul>
+
+            <h2>Feedback and Contact</h2>
+            <p>We welcome your feedback on the accessibility of PALO Framework. Please let us know if you encounter
+                accessibility barriers:</p>
+
+            <div class="contact-box">
+                <p><strong><span data-palo-icon=mail class=palo-icon-inline></span>Email:</strong> <a href="mailto:info@paloframework.org">info@paloframework.org</a></p>
+                <p><strong><span data-palo-icon=globe class=palo-icon-inline></span>Website:</strong> <a href="/">https://paloframework.org</a></p>
+                <p style="margin-bottom: 0;"><strong>Response Time:</strong> We aim to respond to accessibility
+                    feedback within 5 business days.</p>
+            </div>
+
+            <h2>Enforcement Procedure</h2>
+            <p>If you are not satisfied with our response to your accessibility concern, you may contact the relevant
+                national enforcement body in your EU Member State, as designated under Directive (EU) 2016/2102.</p>
+
+            <h2>Technical Specifications</h2>
+            <p>Accessibility of PALO Framework relies on the following technologies:</p>
+            <ul>
+                <li>HTML5</li>
+                <li>WAI-ARIA 1.2</li>
+                <li>CSS3</li>
+                <li>JavaScript (ES6+)</li>
+            </ul>
+            <p>These technologies are relied upon for conformance with the accessibility standards used.</p>
+
+            <p style="margin-top: 32px; font-style: italic; color: var(--color-text-secondary);">
+                This statement was created on December 19, 2025 and materially revised on July 11, 2026.
+            </p>
+        </main>
+
+        <footer class="footer" role="contentinfo" data-palo-authorship-container="true">
+<p class="palo-authorship-footer" data-palo-authorship="footer">PALO Framework: conceived, created and maintained by <a href="PALO_Community.html#creator">Fabrizio Degni</a>.</p>
+
+            <p>Copyright 2026 PALO Framework. All rights reserved.</p>
+            <p>
+                <a href="./"><span data-palo-icon=home class=palo-icon-inline></span>Home</a> |
+                <a href="PALO_FRIA.html"><span data-palo-icon=shield class=palo-icon-inline></span>FRIA</a> |
+                <a href="PALO_ModelCanvasAI.html"><span data-palo-icon=palette class=palo-icon-inline></span>Model Canvas</a> |
+                <a href="privacy-policy.html">Privacy Policy</a> |
+                <a href="security-policy.html"><span data-palo-icon=lock class=palo-icon-inline></span>Security Policy</a>
+            </p>
+            <p style="margin-top: 8px; font-size: 11px; opacity: 0.7;">Accessibility review in progress | WCAG 2.1 AA target</p>
+        </footer>
+    </div>
+</body>
+
+</html>

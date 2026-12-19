@@ -1,0 +1,252 @@
+/* Each independent runtime keeps its native controls and document hierarchy. */
+[data-runtime-visual] {
+  --runtime-ink: #172e45;
+  --runtime-navy: #10283e;
+  --runtime-teal: #185c68;
+  --runtime-mist: #e6f1ee;
+  --runtime-line: #b7cfca;
+  --runtime-amber: #efc767;
+}
+
+.runtime-flow {
+  display: grid;
+  gap: .9rem;
+  padding: clamp(.85rem, 2.2vw, 1.35rem);
+  margin: 0 0 1.1rem;
+  border: 1px solid var(--runtime-line);
+  border-left: 4px solid var(--runtime-teal);
+  border-radius: 9px;
+  background: #f0f7f3;
+  color: var(--runtime-ink);
+  text-align: left;
+}
+
+.runtime-flow--article {
+  width: min(1120px, calc(100% - 2rem));
+  margin: clamp(1.3rem, 4vw, 3rem) auto .5rem;
+}
+
+.runtime-flow--illustrated {
+  grid-template-columns: minmax(0, .6fr) minmax(0, 3fr);
+  align-items: stretch;
+}
+
+.runtime-flow > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100px;
+  max-height: 168px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.runtime-flow-body {
+  min-width: 0;
+}
+
+.runtime-flow-body > p {
+  margin: 0 0 .58rem;
+  color: var(--runtime-navy);
+  font-size: clamp(1rem, 2.5vw, 1.24rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.runtime-flow ol {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .48rem;
+  list-style: none;
+}
+
+.runtime-flow li {
+  min-width: 0;
+  display: flex;
+  padding: 0;
+  margin: 0;
+}
+
+.runtime-flow li > :is(a, div) {
+  display: grid;
+  align-content: start;
+  gap: .16rem;
+  flex: 1;
+  min-height: 44px;
+  padding: .6rem .65rem;
+  border: 1px solid #c9ded8;
+  border-radius: 5px;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.runtime-flow li > a {
+  color: #144752;
+  text-decoration: none;
+}
+
+.runtime-flow li > a strong {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.runtime-flow li > a:hover {
+  background: #e5f1ee;
+}
+
+.runtime-flow li > :is(a, div) strong {
+  font-size: .88rem;
+  line-height: 1.22;
+}
+
+.runtime-flow li > :is(a, div) span {
+  color: #3e5863;
+  font-size: .81rem;
+  line-height: 1.28;
+}
+
+.runtime-flow a:focus-visible {
+  outline: 3px solid #a35400;
+  outline-offset: 2px;
+}
+
+[data-runtime-visual]:is([data-runtime-visual="comparison"], [data-runtime-visual="fria"], [data-runtime-visual="canvas"]) .header {
+  background: #edf5f2;
+  border-bottom: 3px solid #c0d8d0;
+}
+
+[data-runtime-visual]:is([data-runtime-visual="comparison"], [data-runtime-visual="fria"], [data-runtime-visual="canvas"]) .header :is(h1, p) {
+  color: var(--runtime-ink);
+}
+
+[data-runtime-visual]:is([data-runtime-visual="kpi"], [data-runtime-visual="risk"]) .header {
+  background: var(--runtime-navy);
+  color: #fff;
+  border-bottom: 3px solid var(--runtime-amber);
+}
+
+[data-runtime-visual]:is([data-runtime-visual="kpi"], [data-runtime-visual="risk"]) .header :is(h1, p) {
+  color: #fff;
+}
+
+[data-runtime-visual] .palo-tool-intro {
+  margin: 0 0 .85rem;
+  padding: .6rem .75rem;
+  line-height: 1.48;
+}
+
+[data-runtime-visual] .palo-tool-intro a {
+  color: #144752;
+  text-underline-offset: .15em;
+}
+
+[data-runtime-visual] .header h1,
+[data-runtime-visual="hub"] .page-header h1,
+[data-runtime-visual="study"] #hero h1 {
+  text-wrap: balance;
+}
+
+[data-runtime-visual="comparison"] .upload-area {
+  background: #f6fbf8;
+  border-color: #6f9c97;
+}
+
+[data-runtime-visual]:is([data-runtime-visual="kpi"], [data-runtime-visual="risk"]) .nav {
+  background: #f7faf8;
+}
+
+[data-runtime-visual="hub"] .app-mark {
+  border-bottom-color: var(--runtime-line);
+}
+
+[data-runtime-visual="hub"] .topbar {
+  border-bottom-color: var(--runtime-line);
+  background: #f7faf8;
+}
+
+[data-runtime-visual="hub"] .sidebar nav button.active {
+  border-color: #c1d9d4;
+  background: var(--runtime-mist);
+  color: #144752;
+}
+
+[data-runtime-visual="hub"] .preview-boundary {
+  border-bottom: 1px solid #dec994;
+  background: #fbf5e6;
+  color: #513e1b;
+}
+
+[data-runtime-visual="hub"] :is(.connector-page-header, .enforcement-panel) {
+  border-color: var(--runtime-line);
+  background-color: #eef6f2;
+}
+
+[data-runtime-visual="finops"] .status-board {
+  border-top: 3px solid var(--runtime-teal);
+}
+
+[data-runtime-visual="study"] #hero {
+  border-bottom: 3px solid var(--runtime-amber);
+}
+
+[data-runtime-visual="study"] .evidence-table-wrapper {
+  max-width: 100%;
+  overflow: auto;
+}
+
+[data-runtime-visual="study"] .evidence-table-wrapper:focus-visible {
+  outline: 3px solid var(--runtime-amber);
+  outline-offset: 3px;
+}
+
+@media (max-width: 620px) {
+  .runtime-flow--illustrated {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .runtime-flow > img {
+    height: 100px;
+    object-position: center 45%;
+  }
+
+  .runtime-flow ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .38rem;
+  }
+
+  .runtime-flow li > :is(a, div) {
+    padding: .46rem .58rem;
+  }
+
+  [data-runtime-visual]:is([data-runtime-visual="comparison"], [data-runtime-visual="fria"], [data-runtime-visual="canvas"]) .header {
+    flex-wrap: wrap;
+  }
+
+  [data-runtime-visual]:is([data-runtime-visual="kpi"], [data-runtime-visual="risk"]) .header {
+    padding: 1.35rem 1rem;
+  }
+
+  [data-runtime-visual="comparison"] .executive-summary > div:first-child {
+    gap: .6rem;
+    flex-wrap: wrap;
+  }
+
+  [data-runtime-visual="canvas"] #modeToggle {
+    flex-wrap: wrap;
+  }
+
+  [data-runtime-visual="canvas"] .tooltip-row::after {
+    max-width: 100%;
+  }
+
+  [data-runtime-visual="study"] :is(.ethics-cards, .palo-phase-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-runtime-visual="study"] :is(.ethics-card, .palo-phase-item, .tool-details) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

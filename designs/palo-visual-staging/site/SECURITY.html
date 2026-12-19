@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Security Policy | PALO Documentation</title>
+  <link rel="icon" type="image/webp" href="assets/logo.webp">
+  <link rel="stylesheet" href="assets/palo-icons.css?v=3.1.0-2140f91eb421cb89">
+  <link rel="stylesheet" href="assets/palo-v21.css?v=3.1.0-dffc45de998d7015">
+  <link rel="stylesheet" href="assets/palo-docs.css?v=3.1.0-ddd04330b05868ab">
+  <script src="assets/palo-icons.js?v=3.1.0-c07be8daa6f1971f" defer></script>
+  <script src="assets/palo-v21.js?v=3.1.0-46dec1ba310fa4e3" defer></script>
+  <script src="assets/palo-docs.js?v=3.1.0-ab530e5da828995e" defer></script>
+    <link rel="stylesheet" href="assets/palo-authorship.css?v=3.1.0-5d2afd7a8195555d" data-palo-authorship-style="true">
+    <meta name="description" content="Read PALO's supported versions, vulnerability-reporting process and security boundaries for the website, assessment tools and developer-preview runtime.">
+    <meta name="author" content="Fabrizio Degni">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://paloframework.org/SECURITY.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Security Policy | PALO Documentation">
+    <meta property="og:description" content="Read PALO's supported versions, vulnerability-reporting process and security boundaries for the website, assessment tools and developer-preview runtime.">
+    <meta property="og:url" content="https://paloframework.org/SECURITY.html">
+    <meta property="og:site_name" content="PALO Framework">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta property="og:image:alt" content="Security Policy | PALO Documentation - PALO Framework">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Security Policy | PALO Documentation">
+    <meta name="twitter:description" content="Read PALO's supported versions, vulnerability-reporting process and security boundaries for the website, assessment tools and developer-preview runtime.">
+    <meta name="twitter:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta name="twitter:image:alt" content="Security Policy | PALO Documentation - PALO Framework">
+    <script type="application/ld+json" id="palo-seo-graph">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://paloframework.org/PALO_Community.html#creator",
+      "name": "Fabrizio Degni",
+      "url": "https://paloframework.org/PALO_Community.html#creator",
+      "description": "Creator and maintainer of PALO Framework, its AI governance methodology, software and documentation.",
+      "sameAs": [
+        "https://www.linkedin.com/in/fdegni/"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://paloframework.org/#framework",
+      "name": "PALO Framework",
+      "alternateName": "Principled AI Lifecycle Orchestration",
+      "url": "https://paloframework.org/",
+      "creator": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "description": "An open-source AI governance framework connecting lifecycle decisions, risk and impact assessment, controls, indicators and reviewable evidence.",
+      "sameAs": [
+        "https://github.com/sev7enITA/PALOframework"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://paloframework.org/#website",
+      "url": "https://paloframework.org/",
+      "name": "PALO Framework",
+      "alternateName": "PALO",
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "inLanguage": [
+        "en",
+        "it"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://paloframework.org/SECURITY.html#webpage",
+      "url": "https://paloframework.org/SECURITY.html",
+      "name": "Security Policy | PALO Documentation",
+      "description": "Read PALO's supported versions, vulnerability-reporting process and security boundaries for the website, assessment tools and developer-preview runtime.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://paloframework.org/#website"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "dateModified": "2026-09-23",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://paloframework.org/assets/seo/palo-governance.png"
+      },
+      "breadcrumb": {
+        "@id": "https://paloframework.org/SECURITY.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://paloframework.org/SECURITY.html#article",
+      "headline": "Security Policy",
+      "description": "Read PALO's supported versions, vulnerability-reporting process and security boundaries for the website, assessment tools and developer-preview runtime.",
+      "inLanguage": "en",
+      "dateModified": "2026-09-23",
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://paloframework.org/SECURITY.html#webpage"
+      },
+      "image": "https://paloframework.org/assets/seo/palo-governance.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paloframework.org/SECURITY.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PALO Framework",
+          "item": "https://paloframework.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Documentation Library",
+          "item": "https://paloframework.org/PALO_DocumentationLibrary.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Security Policy",
+          "item": "https://paloframework.org/SECURITY.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+<link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+</head>
+<body class="palo-v21 palo-doc-page" data-doc-source="SECURITY.md" data-palo-visual="orientation">
+  <a class="palo-skip-link" href="#main-content">Skip to main content</a>
+  <header class="palo-site-header"><div class="palo-shell palo-header-inner">
+    <a class="palo-brand" href="./"><img src="assets/logo.webp" alt="PALO">PALO FRAMEWORK</a>
+    <button class="palo-menu-toggle" type="button" data-palo-menu-toggle aria-expanded="false" aria-controls="palo-primary-nav" aria-label="Open navigation"><span data-palo-icon="menu" aria-hidden="true"></span></button>
+    <nav class="palo-nav" id="palo-primary-nav" aria-label="Primary navigation"><a href="designs/theory-to-practice-infographic/">Start</a><a href="PALO_AIGovernance.html">Agentic Governance</a><a href="governance-hub/">Governance Hub</a><a href="./#guided-journeys">Tools</a><a href="PALO_DocumentationLibrary.html" aria-current="page">Documentation</a><a href="PALO_AIProductionReadiness.html">Readiness</a></nav>
+  </div></header>
+  <main id="main-content" class="palo-doc-main">
+    <div class="palo-shell">
+      <nav class="palo-doc-breadcrumb" aria-label="Breadcrumb"><a href="./">PALO Framework</a><span aria-hidden="true">/</span><a href="PALO_DocumentationLibrary.html">Documentation Library</a><span aria-hidden="true">/</span><span aria-current="page">Security Policy</span></nav>
+      <header class="palo-doc-hero pvr-intro"><p class="palo-eyebrow">Security and production readiness | Public documentation</p><h1 class="pvr-title">Security Policy</h1><p class="palo-lead">Read PALO&#039;s supported versions, vulnerability-reporting process and security boundaries for the website, assessment tools and developer-preview runtime.</p><p class="palo-small">By <a href="PALO_Community.html#creator">Fabrizio Degni</a> | <time datetime="2026-09-23">2026-09-23</time></p><details class="pvr-document-details"><summary>Page details and sharing</summary><div class="palo-doc-facts"><span><small>Level</small><strong>reference</strong></span><span><small>Audience</small><strong>governance | executive | technical</strong></span><span><small>Product</small><strong>PALO Core</strong></span><span><small>Status</small><strong>Current Guidance</strong></span><span><small>Lifecycle</small><strong>Current</strong></span><span><small>Read</small><strong>4 min</strong></span></div><p class="palo-doc-source">Published HTML view | Source: <code>SECURITY.md</code></p><div class="palo-actions"><button class="palo-btn" type="button" data-doc-copy-link>Copy link</button><button class="palo-btn palo-btn-secondary" type="button" data-doc-share>Share page</button><button class="palo-btn palo-btn-secondary" type="button" data-doc-print>Print</button></div><p class="palo-action-status" data-doc-action-status role="status" aria-live="polite"></p></details></header>
+      <details class="palo-doc-mobile-toc"><summary>On this page</summary><ol><li class="depth-2"><a href="#supported-versions">Supported Versions</a></li><li class="depth-2"><a href="#reporting-a-vulnerability">Reporting a Vulnerability</a></li><li class="depth-2"><a href="#palo-ai-developer-preview-boundary">PALO-AI developer-preview boundary</a></li><li class="depth-3"><a href="#please-do-not">Please do NOT:</a></li><li class="depth-3"><a href="#please-do">Please DO:</a></li><li class="depth-2"><a href="#what-to-expect">What to Expect</a></li><li class="depth-2"><a href="#security-measures">Security Measures</a></li><li class="depth-3"><a href="#technical-controls">Technical Controls</a></li><li class="depth-3"><a href="#data-privacy">Data Privacy</a></li><li class="depth-2"><a href="#securitytxt">Security.txt</a></li><li class="depth-2"><a href="#responsible-disclosure">Responsible Disclosure</a></li></ol></details>
+      <div class="palo-doc-layout"><aside class="palo-doc-sidebar" aria-label="On this page"><strong>On this page</strong><ol><li class="depth-2"><a href="#supported-versions">Supported Versions</a></li><li class="depth-2"><a href="#reporting-a-vulnerability">Reporting a Vulnerability</a></li><li class="depth-2"><a href="#palo-ai-developer-preview-boundary">PALO-AI developer-preview boundary</a></li><li class="depth-3"><a href="#please-do-not">Please do NOT:</a></li><li class="depth-3"><a href="#please-do">Please DO:</a></li><li class="depth-2"><a href="#what-to-expect">What to Expect</a></li><li class="depth-2"><a href="#security-measures">Security Measures</a></li><li class="depth-3"><a href="#technical-controls">Technical Controls</a></li><li class="depth-3"><a href="#data-privacy">Data Privacy</a></li><li class="depth-2"><a href="#securitytxt">Security.txt</a></li><li class="depth-2"><a href="#responsible-disclosure">Responsible Disclosure</a></li></ol></aside><article class="palo-doc-content"><span id="security-policy" class="palo-doc-heading-anchor" aria-hidden="true"></span><h2 id="supported-versions">Supported Versions<a class="palo-doc-anchor" href="#supported-versions" aria-label="Link to Supported Versions">#</a></h2><div class="palo-doc-table-wrap" tabindex="0" aria-label="Scrollable documentation table"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Supported</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3.1.x website, schemas and static tools</td>
+<td>:white_check_mark:</td>
+</tr>
+<tr>
+<td>PALO-AI 2.7 reference runtime</td>
+<td>:x: released developer preview; non-production</td>
+</tr>
+<tr>
+<td>3.0.x website and static tools</td>
+<td>:white_check_mark: security fixes only</td>
+</tr>
+<tr>
+<td>2.5.0 PALO-AI full-cycle runtime and Governance Hub</td>
+<td>:x: developer preview; non-production</td>
+</tr>
+<tr>
+<td>2.5.x website and static tools</td>
+<td>:white_check_mark: security fixes only</td>
+</tr>
+<tr>
+<td>2.4.x website and static tools</td>
+<td>:x: superseded</td>
+</tr>
+<tr>
+<td>2.4.1 PALO-AI developer preview runtime</td>
+<td>:x: superseded; non-production</td>
+</tr>
+<tr>
+<td>1.3.x</td>
+<td>:white_check_mark:</td>
+</tr>
+<tr>
+<td>1.2.x</td>
+<td>:white_check_mark:</td>
+</tr>
+<tr>
+<td>1.1.x</td>
+<td>:x:</td>
+</tr>
+<tr>
+<td>&lt; 1.1</td>
+<td>:x:</td>
+</tr>
+</tbody></table></div>
+<h2 id="reporting-a-vulnerability">Reporting a Vulnerability<a class="palo-doc-anchor" href="#reporting-a-vulnerability" aria-label="Link to Reporting a Vulnerability">#</a></h2><p>We take the security of PALO Framework seriously. If you believe you have found a security vulnerability, please report it to us as described below.</p>
+<h2 id="palo-ai-developer-preview-boundary">PALO-AI developer-preview boundary<a class="palo-doc-anchor" href="#palo-ai-developer-preview-boundary" aria-label="Link to PALO-AI developer-preview boundary">#</a></h2><p>PALO-AI v2.7 runtime code, the Governance Hub, remote MCP transport, data-fitness/disclosure flows, approval flows, evidence chain, governed-execution reference adapters, Vibe Gate metadata, and n8n/Dify examples are published for isolated developer evaluation. They are not supported for production authorization, sensitive-data processing, consequential tool execution, compliance certification, or multi-tenant operation.</p>
+<p>Known preview limitations are documented in the public <code>PALO_AIProductionReadiness.html</code>, <code>PALO_AgenticCapabilityMatrix.html</code>, <code>docs/palo-ai-governance-integration-guide.md</code>, <code>packages/palo-mcp-server/README.md</code>, and <code>agentic/capability-matrix.json</code>. Internal assessment workpapers are intentionally not published. In particular:</p>
+<ul>
+<li>the Governance Hub is an interactive mock-data prototype and does not connect directly to the Gateway;</li>
+<li>the browser must never receive the shared preview bearer token; online Hub operation requires a backend-for-frontend, OIDC, tenant-aware RBAC/ABAC, redaction, and separation of duties;</li>
+<li>the v2.5 baseline uses coarse shared preview tokens; v2.7 can validate OIDC/JWKS identity, tenant claim and scopes for remote MCP, while the REST Gateway still retains a separate coarse preview token;</li>
+<li>environment/file-provided HMAC keys, SQLite WAL, in-process adapters, and single-instance recovery are reference mechanisms rather than production key custody or distributed durability;</li>
+<li>PALO-to-OPA traffic is restricted to the internal Docker network in the reference deployment but is not mutually authenticated; production requires a threat-modelled policy plane, signed bundle promotion, evaluated-bundle attestation, and service identity appropriate to the deployment;</li>
+<li>exactly-once behavior is not universally claimed, protected credentials may remain bypassable unless isolated behind the governed executor, and n8n/Dify integrations are not certified production connectors;</li>
+<li>reviewer authentication, multi-tenant isolation, HA, backup/restore, external evidence anchoring, incident operations, and independent penetration/cryptographic assessment remain open production gates.</li>
+</ul>
+<p>PALO-AI v2.7 includes a strict production profile and fail-closed startup check. The bundled runtime declares SQLite persistence, no storage-level tenant isolation, process-held keys and in-process connectors, so it is denied by its own production admission contract. Context evidence and disclosure observations are connector assertions, not independent proof of source truth or non-bypassability. Passing the schema or supplying evidence references must not be represented as production assurance.</p>
+<p>The append-only SQLite triggers and HMAC/hash-chain checks detect selected modifications inside the reference key and host boundary. They do not make evidence immutable against a privileged host operator and do not provide third-party non-repudiation.</p>
+<p>The Case File, Evidence Bundle, and PolicyWatcher schemas intentionally preserve additive fields for forward compatibility. Unknown fields remain untrusted, must not be executed or promoted to authority, and consumers must use only validated known fields at security-sensitive sinks.</p>
+<p>Security researchers may report additional issues through the private process below. Do not test the preview against systems, accounts, data, or tools you do not own or have explicit authorization to assess.</p>
+<h3 id="please-do-not">Please do NOT:<a class="palo-doc-anchor" href="#please-do-not" aria-label="Link to Please do NOT:">#</a></h3><ul>
+<li>Open a public GitHub issue for security vulnerabilities</li>
+<li>Disclose the vulnerability publicly before we've had a chance to address it</li>
+</ul>
+<h3 id="please-do">Please DO:<a class="palo-doc-anchor" href="#please-do" aria-label="Link to Please DO:">#</a></h3><ol>
+<li><p><strong>Email us</strong> at <a href="mailto:security@paloframework.org">security@paloframework.org</a> with:</p>
+<ul>
+<li>Description of the vulnerability</li>
+<li>Steps to reproduce</li>
+<li>Potential impact</li>
+<li>Any suggested fixes (optional)</li>
+</ul>
+</li>
+<li><p><strong>Allow reasonable time</strong> for us to respond (typically within 48 hours)</p>
+</li>
+<li><p><strong>Work with us</strong> to understand and resolve the issue</p>
+</li>
+</ol>
+<h2 id="what-to-expect">What to Expect<a class="palo-doc-anchor" href="#what-to-expect" aria-label="Link to What to Expect">#</a></h2><ul>
+<li><strong>Acknowledgment</strong>: We will acknowledge your report within 48 hours</li>
+<li><strong>Assessment</strong>: We will assess the vulnerability and determine its severity</li>
+<li><strong>Timeline</strong>: We will provide an estimated timeline for a fix</li>
+<li><strong>Disclosure</strong>: We will coordinate with you on public disclosure timing</li>
+<li><strong>Credit</strong>: We will credit you for the discovery (unless you prefer anonymity)</li>
+</ul>
+<h2 id="security-measures">Security Measures<a class="palo-doc-anchor" href="#security-measures" aria-label="Link to Security Measures">#</a></h2><p>The PALO Framework website implements the following security measures:</p>
+<h3 id="technical-controls">Technical Controls<a class="palo-doc-anchor" href="#technical-controls" aria-label="Link to Technical Controls">#</a></h3><ul>
+<li>HTTPS-only access</li>
+<li>Security headers (CSP, X-Frame-Options, etc.)</li>
+<li>No server-side data storage (static site)</li>
+<li>No external tracking or analytics</li>
+<li>Subresource Integrity (SRI) for CDN resources</li>
+</ul>
+<h3 id="data-privacy">Data Privacy<a class="palo-doc-anchor" href="#data-privacy" aria-label="Link to Data Privacy">#</a></h3><ul>
+<li>No personal data collection</li>
+<li>No cookies (except essential functionality)</li>
+<li>No third-party data sharing</li>
+<li>All tools operate client-side only</li>
+</ul>
+<h2 id="securitytxt">Security.txt<a class="palo-doc-anchor" href="#securitytxt" aria-label="Link to Security.txt">#</a></h2><p>Our security contact information is also available at:</p>
+<figure class="palo-doc-code"><figcaption>text code</figcaption><pre tabindex="0"><code class="language-text">https://paloframework.org/.well-known/security.txt</code></pre></figure><h2 id="responsible-disclosure">Responsible Disclosure<a class="palo-doc-anchor" href="#responsible-disclosure" aria-label="Link to Responsible Disclosure">#</a></h2><p>We believe in responsible disclosure and will:</p>
+<ol>
+<li>Work with security researchers in good faith</li>
+<li>Not pursue legal action against researchers who follow this policy</li>
+<li>Publicly acknowledge researchers who help improve our security</li>
+</ol>
+<hr />
+<p>Thank you for helping keep PALO Framework and its users safe!</p>
+</article></div>
+      <aside class="palo-doc-next"><div><small>Prerequisite</small><strong>No specialist prerequisite stated</strong></div><div><small>Recommended next step</small><strong>Return to the Documentation Library</strong></div></aside>
+      <section class="palo-doc-feedback" aria-labelledby="feedback-title"><p class="palo-eyebrow">Privacy-first feedback</p><h2 id="feedback-title">Help improve this guide</h2><p>Your feedback stays in your browser until you explicitly copy it, download it, or open an email draft. Do not include secrets, personal data, credentials or production identifiers.</p><form data-doc-feedback><div class="palo-form-grid"><div class="palo-field"><label for="feedback-role">Your role</label><select id="feedback-role" name="role"><option>Executive / governance owner</option><option>Platform or security engineer</option><option>No-code / low-code builder</option><option>External reviewer</option></select></div><div class="palo-field"><label for="feedback-category">Category</label><select id="feedback-category" name="category"><option>Clarity</option><option>Technical accuracy</option><option>Missing guidance</option><option>Accessibility</option></select></div><div class="palo-field palo-field-full"><label for="feedback-message">Feedback</label><textarea id="feedback-message" name="message" maxlength="3000" required placeholder="Describe the non-sensitive improvement you recommend."></textarea></div><div class="palo-form-actions"><button class="palo-btn" type="button" data-feedback-copy>Copy feedback</button><button class="palo-btn palo-btn-secondary" type="button" data-feedback-download>Download JSON</button><button class="palo-btn palo-btn-secondary" type="button" data-feedback-email>Email draft</button></div></div><p class="palo-action-status" data-feedback-status role="status" aria-live="polite"></p></form></section>
+    </div>
+  </main>
+  <footer class="palo-footer" data-palo-authorship-container="true">
+<p class="palo-authorship-footer" data-palo-authorship="footer">PALO Framework: conceived, created and maintained by <a href="PALO_Community.html#creator">Fabrizio Degni</a>.</p>
+<div class="palo-shell"><p>PALO public documentation. Developer preview boundaries apply.</p><div class="palo-footer-links"><a href="PALO_AIGovernance.html">PALO-AI</a><a href="governance-hub/">Governance Hub</a><a href="PALO_AgenticCapabilityMatrix.html">Capability Matrix</a><a href="PALO_AIProductionReadiness.html">Production Readiness</a><a href="privacy-policy.html">Privacy</a></div></div></footer>
+</body></html>

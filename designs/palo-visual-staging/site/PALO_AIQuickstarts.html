@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PALO-AI Quickstarts | Code, n8n and Copilot Studio</title>
+    <link rel="icon" type="image/webp" href="assets/logo.webp" />
+    <link rel="stylesheet" href="assets/palo-icons.css?v=3.1.0-2140f91eb421cb89" />
+    <link rel="stylesheet" href="assets/palo-v21.css?v=3.1.0-dffc45de998d7015" />
+    <script src="assets/palo-icons.js?v=3.1.0-c07be8daa6f1971f" defer></script>
+    <script src="assets/palo-v21.js?v=3.1.0-46dec1ba310fa4e3" defer></script>
+    <script src="assets/palo-ai-demo.js?v=3.1.0-ea327757c939732d" defer></script>
+    <link rel="stylesheet" href="assets/palo-authorship.css?v=3.1.0-5d2afd7a8195555d" data-palo-authorship-style="true">
+    <meta name="description" content="Evidence-disciplined PALO-AI v2.7 quickstarts for code-first developers, data-assurance integrations, n8n builders and MCP prototypers.">
+    <meta name="author" content="Fabrizio Degni">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://paloframework.org/PALO_AIQuickstarts.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="PALO-AI Quickstarts | Code, n8n and Copilot Studio">
+    <meta property="og:description" content="Evidence-disciplined PALO-AI v2.7 quickstarts for code-first developers, data-assurance integrations, n8n builders and MCP prototypers.">
+    <meta property="og:url" content="https://paloframework.org/PALO_AIQuickstarts.html">
+    <meta property="og:site_name" content="PALO Framework">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta property="og:image:alt" content="PALO-AI Quickstarts | Code, n8n and Copilot Studio - PALO Framework">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PALO-AI Quickstarts | Code, n8n and Copilot Studio">
+    <meta name="twitter:description" content="Evidence-disciplined PALO-AI v2.7 quickstarts for code-first developers, data-assurance integrations, n8n builders and MCP prototypers.">
+    <meta name="twitter:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta name="twitter:image:alt" content="PALO-AI Quickstarts | Code, n8n and Copilot Studio - PALO Framework">
+    <script type="application/ld+json" id="palo-seo-graph">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://paloframework.org/PALO_Community.html#creator",
+      "name": "Fabrizio Degni",
+      "url": "https://paloframework.org/PALO_Community.html#creator",
+      "description": "Creator and maintainer of PALO Framework, its AI governance methodology, software and documentation.",
+      "sameAs": [
+        "https://www.linkedin.com/in/fdegni/"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://paloframework.org/#framework",
+      "name": "PALO Framework",
+      "alternateName": "Principled AI Lifecycle Orchestration",
+      "url": "https://paloframework.org/",
+      "creator": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "description": "An open-source AI governance framework connecting lifecycle decisions, risk and impact assessment, controls, indicators and reviewable evidence.",
+      "sameAs": [
+        "https://github.com/sev7enITA/PALOframework"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://paloframework.org/#website",
+      "url": "https://paloframework.org/",
+      "name": "PALO Framework",
+      "alternateName": "PALO",
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "inLanguage": [
+        "en",
+        "it"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://paloframework.org/PALO_AIQuickstarts.html#webpage",
+      "url": "https://paloframework.org/PALO_AIQuickstarts.html",
+      "name": "PALO-AI Quickstarts | Code, n8n and Copilot Studio",
+      "description": "Evidence-disciplined PALO-AI v2.7 quickstarts for code-first developers, data-assurance integrations, n8n builders and MCP prototypers.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://paloframework.org/#website"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "dateModified": "2026-09-23",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://paloframework.org/assets/seo/palo-governance.png"
+      }
+    }
+  ]
+}
+    </script>
+<link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+<link rel="stylesheet" href="/assets/visual-system/quickstarts-visual/visual.css?v=20261219">
+</head>
+  <body class="palo-v21" data-palo-visual="tool">
+    <a class="palo-skip-link" href="#main-content">Skip to main content</a>
+    <header class="palo-site-header">
+      <div class="palo-shell palo-header-inner">
+        <a class="palo-brand" href="./"
+          ><img src="assets/logo.webp" alt="PALO" />PALO FRAMEWORK</a
+        ><button
+          class="palo-menu-toggle"
+          type="button"
+          data-palo-menu-toggle
+          aria-expanded="false"
+          aria-controls="palo-primary-nav"
+          aria-label="Open navigation"
+        >
+          <span data-palo-icon="menu" aria-hidden="true"></span>
+        </button>
+        <nav
+          class="palo-nav"
+          id="palo-primary-nav"
+          aria-label="Primary navigation"
+        >
+          <a href="designs/theory-to-practice-infographic/#onboarding">Start</a
+          ><a href="PALO_AIGovernance.html" aria-current="page"
+            >Agentic Governance</a
+          ><a href="governance-hub/">Governance Hub</a
+          ><a href="./#guided-journeys">Tools</a
+          ><a href="PALO_DocumentationLibrary.html">Documentation</a
+          ><a href="PALO_AIProductionReadiness.html">Readiness</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" class="palo-main">
+      <section class="quickstarts-visual-hero palo-shell" aria-labelledby="quickstarts-title">
+        <h1 class="pvr-title" id="quickstarts-title">PALO-AI Quickstarts</h1>
+        <figure class="quickstarts-visual-art">
+          <img src="/assets/visual-system/quickstarts-visual/choose-a-route.webp" width="1120" height="747" alt="" fetchpriority="high">
+        </figure>
+        <div class="quickstarts-visual-copy">
+          <p>Start with one isolated, reversible action in code, n8n or Copilot Studio.</p>
+          <div class="palo-actions quickstarts-visual-actions">
+            <a class="palo-btn quickstarts-visual-primary" href="#routes">Choose your route</a>
+            <a class="quickstarts-visual-secondary" href="PALO_AIWhy.html">Why PALO-AI?</a>
+          </div>
+        </div>
+      </section>
+      <section class="palo-section quickstarts-visual-routes" id="routes">
+        <div class="palo-shell">
+          <h2>Choose a quickstart</h2>
+          <div class="palo-ai-route-grid">
+            <article class="palo-ai-route-card">
+              <span class="quickstarts-route-icon" data-palo-icon="code" aria-hidden="true"></span>
+              <h3>Code-first developer</h3>
+              <p>
+                Validate contracts, policy and the isolated reference runtime.
+              </p>
+              <a href="#code-first">Open code quickstart <span data-palo-icon="arrow-right" aria-hidden="true"></span></a>
+            </article>
+            <article class="palo-ai-route-card">
+              <span class="quickstarts-route-icon" data-palo-icon="palette" aria-hidden="true"></span>
+              <h3>n8n / no-code builder</h3>
+              <p>
+                Install package 0.2 on a disposable self-hosted canvas and
+                import the safe demo.
+              </p>
+              <a href="#n8n">Open n8n quickstart <span data-palo-icon="arrow-right" aria-hidden="true"></span></a>
+            </article>
+            <article class="palo-ai-route-card">
+              <span class="quickstarts-route-icon" data-palo-icon="handshake" aria-hidden="true"></span>
+              <h3>Copilot Studio / MCP</h3>
+              <p>
+                Expose only a narrow, authenticated preview toolset to the
+                agent.
+              </p>
+              <a href="#copilot">Open MCP quickstart <span data-palo-icon="arrow-right" aria-hidden="true"></span></a>
+            </article>
+          </div>
+          <nav class="palo-ai-quick-tabs" aria-label="Quickstart sections">
+            <a href="#code-first">Code-first</a><a href="#n8n">n8n / no-code</a
+            ><a href="#copilot">Copilot Studio / MCP</a
+            ><a href="#compare">Compare routes</a>
+          </nav>
+        </div>
+      </section>
+      <section class="palo-shell pvr-feature quickstarts-visual-proof" aria-labelledby="quickstarts-proof-title">
+        <div class="pvr-feature__body">
+          <h2 id="quickstarts-proof-title">What each route proves</h2>
+          <p>Verify this sequence before expanding tools, credentials or authority.</p>
+          <ol class="quickstarts-proof-sequence">
+            <li>Explicit Action Claim</li>
+            <li>Bound execution path</li>
+            <li>Observed and verified effect</li>
+          </ol>
+          <div class="pvr-feature__links">
+            <a href="#compare">Compare quickstarts</a>
+            <a href="#swarms">Shared authority in swarms</a>
+            <a href="#ans">Agent identity and governed actions</a>
+          </div>
+        </div>
+      </section>
+    <aside class="palo-ai-status-rail" aria-label="PALO-AI assurance status">
+      <div class="palo-shell">
+        <span>v2.7 Developer Preview</span
+        ><a href="PALO_AgenticCapabilityMatrix.html">Capability Matrix</a
+        ><a href="PALO_AIProductionReadiness.html">Production Readiness</a
+        ><a href="PALO_VerificationNote.html">Release record</a
+        ><a href="security-policy.html">Security boundary</a>
+      </div>
+    </aside>
+      <section class="palo-ai-quickstart" id="code-first">
+        <div class="palo-shell palo-ai-quick-grid">
+          <div>
+            <p class="palo-eyebrow">01 / Code-first</p>
+            <h2>Validate the contracts and isolated runtime</h2>
+            <p>
+              <strong>Prerequisites:</strong> Node.js/npm, a local checkout and
+              a supported shell.
+            </p>
+            <div class="palo-ai-boundary-card">
+              <strong>What this proves</strong>
+              <p>
+                Schemas, Rego tests and the reference agentic validation suite
+                pass in your checkout.
+              </p>
+              <strong>What it does not prove</strong>
+              <p>
+                Production workload identity, connector isolation, HA, KMS
+                custody or independent assurance.
+              </p>
+            </div>
+          </div>
+          <div>
+            <ol class="palo-ai-stepper">
+              <li>
+                <strong>Install exactly from the lockfile.</strong>
+                <div class="palo-ai-command">
+                  <code>npm ci</code
+                  ><button class="palo-ai-copy" type="button" data-copy-command>
+                    Copy
+                  </button>
+                </div>
+              </li>
+              <li>
+                <strong>Install the pinned local OPA tool.</strong>
+                <div class="palo-ai-command">
+                  <code>npm run opa:install</code
+                  ><button class="palo-ai-copy" type="button" data-copy-command>
+                    Copy
+                  </button>
+                </div>
+              </li>
+              <li>
+                <strong>Validate the agentic contracts and policies.</strong>
+                <div class="palo-ai-command">
+                  <code>npm run validate:agentic</code
+                  ><button class="palo-ai-copy" type="button" data-copy-command>
+                    Copy
+                  </button>
+                </div>
+              </li>
+            </ol>
+            <p>
+              <strong>Expected result:</strong> schema, registry, policy and
+              full-cycle reference checks complete without failures.
+            </p>
+            <div class="palo-actions">
+              <a class="palo-btn" href="packages/palo-mcp-server/README.html"
+                >MCP server reference</a
+              ><a
+                class="palo-btn palo-btn-secondary"
+                href="docs/palo-ai-governance-integration-guide.html"
+                >Integration guide</a
+              ><a
+                class="palo-btn palo-btn-secondary"
+                href="PALO_AgenticCapabilityMatrix.html"
+                >Inspect evidence</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="palo-ai-quickstart" id="swarms"><div class="palo-shell"><p class="palo-eyebrow">Unreleased source snapshot</p><h2>Evaluate shared authority across a swarm</h2><p>Inspect the four multi-process scenarios, shared budgets and the distinction between a cancellation request and a verified stop. This snapshot is separate from the published server and ANS bridge.</p><div class="palo-actions"><a class="palo-btn" href="docs/palo-swarm-distributed-execution.html">Inspect the swarm implementation</a><a class="palo-btn palo-btn-secondary" href="docs/palo-status-2026-09-17.html">Check version boundaries</a></div></div></section>
+      <section class="palo-ai-quickstart" id="ans">
+        <div class="palo-shell">
+          <p class="palo-eyebrow">ANS / experimental SDK integration</p>
+          <h2>Connect agent identity to governed actions</h2>
+          <p>Run eight offline scenarios with signed identity evidence, separate enterprise delegation and outcome verification. Requires Node.js 22 or 24 and Go 1.27.1. Hosted GoDaddy interoperability and production qualification remain open.</p>
+          <div class="palo-actions"><a class="palo-btn" href="docs/palo-ai-ans-integration.html">Run the ANS demo</a><a class="palo-btn palo-btn-secondary" href="PALO_AIProductionReadiness.html">Review qualification gaps</a></div>
+        </div>
+      </section>
+      <section class="palo-ai-quickstart" id="n8n">
+        <div class="palo-shell palo-ai-quick-grid">
+          <div>
+            <p class="palo-eyebrow">02 / n8n and visual builders</p>
+            <h2>Sideload package 0.2 on a disposable canvas</h2>
+            <p>
+              <strong>Prerequisites:</strong> a disposable self-hosted n8n
+              instance, Docker or an isolated host, and no production
+              credentials.
+            </p>
+            <div class="palo-ai-boundary-card">
+              <strong>What this proves</strong>
+              <p>
+                The package builds, verifies and can represent the governed
+                decision and full-cycle action paths.
+              </p>
+              <strong>What it does not prove</strong>
+              <p>
+                n8n verification, npm provenance, a production connector or
+                unavoidable interception of alternate credentials.
+              </p>
+            </div>
+          </div>
+          <div>
+            <ol class="palo-ai-stepper">
+              <li>
+                <strong>Build and verify the package.</strong>
+                <div class="palo-ai-command">
+                  <code
+                    >cd packages/n8n-nodes-palo-ai &amp;&amp; npm ci &amp;&amp;
+                    npm run verify &amp;&amp; npm pack</code
+                  ><button class="palo-ai-copy" type="button" data-copy-command>
+                    Copy
+                  </button>
+                </div>
+              </li>
+              <li>
+                <strong>Sideload the generated tarball.</strong>
+                <p>
+                  Install it only in your disposable self-hosted environment,
+                  then restart n8n.
+                </p>
+              </li>
+              <li>
+                <strong>Create the preview credential.</strong>
+                <p>
+                  For the local Docker demo use gateway
+                  <code>http://host.docker.internal:8787</code> and the
+                  repository's explicitly demo-only token.
+                </p>
+              </li>
+              <li>
+                <strong>Import the safe workflow.</strong>
+                <div class="palo-ai-command">
+                  <code
+                    >examples/n8n-demo/PALO-AI-full-cycle-assurance-demo.json</code
+                  ><button class="palo-ai-copy" type="button" data-copy-command>
+                    Copy
+                  </button>
+                </div>
+                <p>
+                  <a
+                    href="examples/n8n-demo/PALO-AI-full-cycle-assurance-demo.json"
+                    download
+                    >Download the safe n8n demo JSON</a
+                  >
+                </p>
+              </li>
+              <li>
+                <strong>Compare the nodes.</strong>
+                <p>
+                  <em>PALO Governance</em> is an advisory decision gate.
+                  <em>PALO Governed Action</em> represents the protected
+                  execution and verification path. Direct equivalent credentials
+                  remain a bypass and must be removed for real enforcement.
+                </p>
+              </li>
+            </ol>
+            <p>
+              <strong>Expected result:</strong> visible Verified, Review
+              Required, Denied and Execution Failed routes using synthetic data.
+            </p>
+            <div class="palo-actions">
+              <a class="palo-btn" href="packages/n8n-nodes-palo-ai/README.html"
+                >n8n package reference</a
+              ><a
+                class="palo-btn palo-btn-secondary"
+                href="docs/palo-ai-full-cycle-assurance.html"
+                >Hands-on assurance guide</a
+              ><a
+                class="palo-btn palo-btn-secondary"
+                href="docs/palo-ai-n8n-governance-control-plane.html"
+                >Architecture boundary</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="palo-ai-quickstart" id="copilot">
+        <div class="palo-shell palo-ai-quick-grid">
+          <div>
+            <p class="palo-eyebrow">03 / Copilot Studio and MCP</p>
+            <h2>Connect a deliberately narrow MCP toolset</h2>
+            <p>
+              <strong>Prerequisites:</strong> an isolated PALO remote MCP
+              preview, HTTPS, a preview credential and permission to configure
+              tools in Copilot Studio.
+            </p>
+            <div class="palo-ai-boundary-card">
+              <strong>What this proves</strong>
+              <p>
+                Copilot Studio can discover and call selected PALO MCP tools
+                over authenticated Streamable HTTP.
+              </p>
+              <strong>What it does not prove</strong>
+              <p>
+                Universal interception, a live-qualified tenant or removal of
+                direct equivalent actions.
+              </p>
+            </div>
+          </div>
+          <div>
+            <ol class="palo-ai-stepper">
+              <li>
+                <strong>Start from one reversible action.</strong>
+                <p>
+                  Define its resource, allowed operation, accountable reviewer
+                  and expected effect.
+                </p>
+              </li>
+              <li>
+                <strong>Expose only the required PALO tools.</strong>
+                <p>
+                  Connect the dedicated Reader and verify its fixed six-tool
+                  catalog; do not publish the operational governance surface to
+                  the agent.
+                </p>
+              </li>
+              <li>
+                <strong>Use the Reader production identity boundary.</strong>
+                <p>
+                  Copilot Studio's wizard supports API key and OAuth 2.0. Use a
+                  short-lived OIDC access token with the exact Reader audience
+                  and two Reader scopes. Static bearer/API-key mode is limited
+                  to isolated local evaluation and is rejected by the production
+                  Reader.
+                </p>
+              </li>
+              <li>
+                <strong>Add the existing MCP server in Copilot Studio.</strong>
+                <p>
+                  Follow Microsoft's Streamable HTTP MCP onboarding flow. Use
+                  Reader for six read-only tools, or the separately authorized
+                  ten-tool Curator only for editorial workflows, then inspect
+                  every imported tool.
+                </p>
+              </li>
+              <li>
+                <strong>Remove direct equivalent actions.</strong>
+                <p>
+                  If the agent can still call the operational system directly,
+                  PALO is advisory rather than an enforcement boundary.
+                </p>
+              </li>
+            </ol>
+            <p>
+              <strong>Expected result:</strong> the agent sees exactly six
+              canonical read-only Reader tools. The code is a production
+              candidate; the actual tenant remains pending until IdP, proxy and
+              host qualification pass. Curator and operational actions retain
+              their separate preview boundaries.
+            </p>
+            <div class="palo-actions">
+              <a
+                class="palo-btn"
+                href="docs/palo-knowledge-copilot-integrations.html"
+                >Knowledge Copilot integration matrix</a
+              ><a
+                class="palo-btn palo-btn-secondary"
+                href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent"
+                >Microsoft MCP onboarding</a
+              ><a
+                class="palo-btn palo-btn-secondary"
+                href="docs/palo-knowledge-reader-production.html"
+                >Reader production gates</a
+              >
+              <a
+                class="palo-btn palo-btn-secondary"
+                href="docs/palo-mcp-host-qualification.html"
+                >Host qualification procedure</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="palo-section" id="compare">
+        <div class="palo-shell">
+          <p class="palo-eyebrow">Choose deliberately</p>
+          <h2>Quickstart comparison</h2>
+          <div class="palo-table-wrap">
+            <table class="palo-table">
+              <thead>
+                <tr>
+                  <th>Route</th>
+                  <th>First proof</th>
+                  <th>Main bypass to remove</th>
+                  <th>Next destination</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>Code-first</th>
+                  <td>Contracts and reference tests pass</td>
+                  <td>Direct SDK/tool credential</td>
+                  <td>
+                    <a href="governance-hub/?role=technical&amp;view=setup"
+                      >Eight-step wizard</a
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th>n8n</th>
+                  <td>Four full-cycle branches are visible</td>
+                  <td>Alternate credential or direct node</td>
+                  <td>
+                    <a href="docs/palo-ai-full-cycle-assurance.html">Hands-on assurance guide</a>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Copilot / MCP</th>
+                  <td>Narrow tool discovery and call</td>
+                  <td>Direct equivalent agent action</td>
+                  <td>
+                    <a href="docs/palo-ai-governance-integration-guide.html"
+                      >Integration guide</a
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="palo-actions">
+            <a class="palo-btn" href="examples/hands-on-demo/README.html"
+              >Run the terminal demo</a
+            ><a
+              class="palo-btn palo-btn-secondary"
+              href="governance-hub/"
+              >Open Governance Hub</a
+            ><a
+              class="palo-btn palo-btn-secondary"
+              href="PALO_AgenticCapabilityMatrix.html"
+              >Capability Matrix</a
+            ><a
+              class="palo-btn palo-btn-secondary"
+              href="PALO_AIProductionReadiness.html"
+              >Production Readiness</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="palo-footer" data-palo-authorship-container="true">
+<p class="palo-authorship-footer" data-palo-authorship="footer">PALO Framework: conceived, created and maintained by <a href="PALO_Community.html#creator">Fabrizio Degni</a>.</p>
+
+      <div class="palo-shell">
+        <p>
+          PALO-AI v2.7 Developer Preview | Evaluate with isolated data and
+          reversible tools.
+        </p>
+        <div class="palo-footer-links">
+          <a href="PALO_AIWhy.html">Why PALO-AI</a
+          ><a href="PALO_AIGovernance.html">Overview</a
+          ><a href="PALO_DocumentationLibrary.html">Documentation</a
+          ><a href="security-policy.html">Security</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

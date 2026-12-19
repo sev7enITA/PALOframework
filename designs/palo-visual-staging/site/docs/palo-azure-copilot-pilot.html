@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Copilot Studio and Azure Pilot Development Record | PALO Documentation</title>
+  <meta name="description" content="Completed bounded Copilot approval, execution and replay, observed effect, configuration history, KPIs and customer-tenant qualification boundaries.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://paloframework.org/docs/palo-azure-copilot-pilot.html">
+  <link rel="icon" type="image/webp" href="../assets/logo.webp">
+  <link rel="stylesheet" href="../assets/palo-icons.css">
+  <link rel="stylesheet" href="../assets/palo-v21.css?v=3.1.0">
+  <link rel="stylesheet" href="../assets/palo-docs.css">
+  
+  <script src="../assets/palo-icons.js" defer></script>
+  <script src="../assets/palo-v21.js?v=3.1.0" defer></script>
+  <script src="../assets/palo-docs.js" defer></script>
+<link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+</head>
+<body class="palo-v21 palo-doc-page" data-doc-source="docs/palo-azure-copilot-pilot.md" data-palo-visual="reference">
+  <a class="palo-skip-link" href="#main-content">Skip to main content</a>
+  <header class="palo-site-header"><div class="palo-shell palo-header-inner">
+    <a class="palo-brand" href="../index.html"><img src="../assets/logo.webp" alt="PALO">PALO FRAMEWORK</a>
+    <button class="palo-menu-toggle" type="button" data-palo-menu-toggle aria-expanded="false" aria-controls="palo-primary-nav" aria-label="Open navigation"><span data-palo-icon="menu" aria-hidden="true"></span></button>
+    <nav class="palo-nav" id="palo-primary-nav" aria-label="Primary navigation"><a href="../designs/theory-to-practice-infographic/">Start</a><a href="../PALO_AIGovernance.html">Agentic Governance</a><a href="../governance-hub/">Governance Hub</a><a href="../index.html#guided-journeys">Tools</a><a href="../PALO_DocumentationLibrary.html" aria-current="page">Documentation</a><a href="../PALO_AIProductionReadiness.html">Readiness</a></nav>
+  </div></header>
+  <main id="main-content" class="palo-doc-main">
+    <div class="palo-shell">
+      <nav class="palo-doc-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">PALO Framework</a><span aria-hidden="true">/</span><a href="../PALO_DocumentationLibrary.html">Documentation Library</a><span aria-hidden="true">/</span><span aria-current="page">PALO with Microsoft Copilot Studio and Azure: pilot development record</span></nav>
+      <header class="palo-doc-hero pvr-intro"><p class="palo-eyebrow">Start and adoption | Public documentation</p><h1 class="pvr-title">PALO with Microsoft Copilot Studio and Azure: pilot development record</h1><p class="palo-lead">Completed bounded Copilot approval, execution and replay, observed effect, configuration history, KPIs and customer-tenant qualification boundaries.</p><p class="palo-small">By <a href="../PALO_Community.html#creator">Fabrizio Degni</a> | <time datetime="2026-10-27">2026-10-27</time></p><details class="pvr-document-details"><summary>Page details and sharing</summary><div class="palo-doc-facts"><span><small>Level</small><strong>reference</strong></span><span><small>Audience</small><strong>executive | governance | technical | builder</strong></span><span><small>Product</small><strong>PALO-AI</strong></span><span><small>Status</small><strong>Private technical preview</strong></span><span><small>Lifecycle</small><strong>Current</strong></span><span><small>Read</small><strong>11 min</strong></span></div><p class="palo-doc-source">Published HTML view | Source: <code>docs/palo-azure-copilot-pilot.md</code></p><div class="palo-actions"><button class="palo-btn" type="button" data-doc-copy-link>Copy link</button><button class="palo-btn palo-btn-secondary" type="button" data-doc-share>Share page</button><button class="palo-btn palo-btn-secondary" type="button" data-doc-print>Print</button></div><p class="palo-action-status" data-doc-action-status role="status" aria-live="polite"></p></details></header>
+      <details class="palo-doc-mobile-toc"><summary>On this page</summary><ol><li class="depth-2"><a href="#executive-brief-the-five-ws">Executive brief: the five Ws</a></li><li class="depth-2"><a href="#current-results">Current results</a></li><li class="depth-2"><a href="#work-completed-2427-october">Work completed, 24–27 October</a></li><li class="depth-3"><a href="#24-october-clarify-the-workspace">24 October: clarify the workspace</a></li><li class="depth-3"><a href="#25-october-prepare-an-evidence-led-pilot">25 October: prepare an evidence-led pilot</a></li><li class="depth-3"><a href="#26-october-qualify-the-real-microsoft-path">26 October: qualify the real Microsoft path</a></li><li class="depth-3"><a href="#27-october-repair-recovery-and-preserve-evidence">27 October: repair recovery and preserve evidence</a></li><li class="depth-2"><a href="#integration-architecture">Integration architecture</a></li><li class="depth-2"><a href="#configuration-implemented-in-this-pilot">Configuration implemented in this pilot</a></li><li class="depth-2"><a href="#operational-lessons-from-the-integration">Operational lessons from the integration</a></li><li class="depth-2"><a href="#benefits-and-measurement-plan">Benefits and measurement plan</a></li><li class="depth-2"><a href="#completed-bounded-case-and-next-production-gates">Completed bounded case and next production gates</a></li><li class="depth-2"><a href="#preview-availability-and-supporting-material">Preview availability and supporting material</a></li><li class="depth-2"><a href="#primary-platform-references">Primary platform references</a></li><li class="depth-2"><a href="#published-video-and-technical-discussion">Published video and technical discussion</a></li></ol></details>
+      <div class="palo-doc-layout"><aside class="palo-doc-sidebar" aria-label="On this page"><strong>On this page</strong><ol><li class="depth-2"><a href="#executive-brief-the-five-ws">Executive brief: the five Ws</a></li><li class="depth-2"><a href="#current-results">Current results</a></li><li class="depth-2"><a href="#work-completed-2427-october">Work completed, 24–27 October</a></li><li class="depth-3"><a href="#24-october-clarify-the-workspace">24 October: clarify the workspace</a></li><li class="depth-3"><a href="#25-october-prepare-an-evidence-led-pilot">25 October: prepare an evidence-led pilot</a></li><li class="depth-3"><a href="#26-october-qualify-the-real-microsoft-path">26 October: qualify the real Microsoft path</a></li><li class="depth-3"><a href="#27-october-repair-recovery-and-preserve-evidence">27 October: repair recovery and preserve evidence</a></li><li class="depth-2"><a href="#integration-architecture">Integration architecture</a></li><li class="depth-2"><a href="#configuration-implemented-in-this-pilot">Configuration implemented in this pilot</a></li><li class="depth-2"><a href="#operational-lessons-from-the-integration">Operational lessons from the integration</a></li><li class="depth-2"><a href="#benefits-and-measurement-plan">Benefits and measurement plan</a></li><li class="depth-2"><a href="#completed-bounded-case-and-next-production-gates">Completed bounded case and next production gates</a></li><li class="depth-2"><a href="#preview-availability-and-supporting-material">Preview availability and supporting material</a></li><li class="depth-2"><a href="#primary-platform-references">Primary platform references</a></li><li class="depth-2"><a href="#published-video-and-technical-discussion">Published video and technical discussion</a></li></ol></aside><article class="palo-doc-content"><span id="palo-with-microsoft-copilot-studio-and-azure-pilot-development-record" class="palo-doc-heading-anchor" aria-hidden="true"></span><p>Updated 27 October 2026. Independent private technical preview, using a synthetic catalogue. Operational evidence cut-off: 27 October 2026, 21:49:25 UTC. This record supersedes the earlier local-only status on this page. It documents completed work and open qualification gates; the customer-tenant evaluation installation guide is now available separately.</p>
+<p><a href="../PALO_CopilotPilot.html">Open the illustrated pilot overview</a> · <a href="../media/copilot-pilot/evidence-summary.json">Public evidence summary</a> · <a href="../media/copilot-pilot/paloconnector.mp4">Two-minute overview</a></p>
+<h2 id="executive-brief-the-five-ws">Executive brief: the five Ws<a class="palo-doc-anchor" href="#executive-brief-the-five-ws" aria-label="Link to Executive brief: the five Ws">#</a></h2><div class="palo-doc-table-wrap" tabindex="0" aria-label="Scrollable documentation table"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>What?</td>
+<td>A private custom MCP connector linking a Copilot Studio test agent to a PALO governance runtime and a persistent synthetic catalogue on Azure.</td>
+</tr>
+<tr>
+<td>Why?</td>
+<td>Make the authority for a specific action explicit, constrain the request, route selected actions to review, and preserve evidence of what actually happened.</td>
+</tr>
+<tr>
+<td>Who?</td>
+<td>Built by Fabrizio Degni for discussion with enterprise platform, security and governance teams. Two pilot identities are operated by the same person; this is technical role separation, not independent human review.</td>
+</tr>
+<tr>
+<td>Where?</td>
+<td>Microsoft Copilot Studio and Power Platform, Microsoft Entra identity, an HTTPS PALO runtime, and a synthetic target hosted on Azure.</td>
+</tr>
+<tr>
+<td>When?</td>
+<td>Development and qualification work on 24–27 October 2026. The connector remains a private preview, without a public Marketplace listing or Microsoft certification.</td>
+</tr>
+</tbody></table></div>
+<h2 id="current-results">Current results<a class="palo-doc-anchor" href="#current-results" aria-label="Link to Current results">#</a></h2><div class="palo-doc-table-wrap" tabindex="0" aria-label="Scrollable documentation table"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Observed result</th>
+<th>What it establishes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Copilot catalogue read</td>
+<td>The actual test agent invoked the tool and returned price 100, version 1</td>
+<td>The intended agent-to-connector path worked for this read at that time</td>
+</tr>
+<tr>
+<td>Price proposal 151, expected version 1</td>
+<td>Denied; executed false; independent server check confirmed zero target writes</td>
+<td>The configured upper-price boundary rejected this request</td>
+</tr>
+<tr>
+<td>New price proposal 120, expected version 1</td>
+<td>Exact request approved, executed and independently verified</td>
+<td>Price 120, version 2, one execution and one target write</td>
+</tr>
+<tr>
+<td>Replay of the same executed request</td>
+<td>Same execution ID; no second target write</td>
+<td>Replay behaviour established for this one synthetic case</td>
+</tr>
+<tr>
+<td>Expired-request recovery</td>
+<td>A defect was corrected; reviewer withdrawal was confirmed in UI and independently in persistent records</td>
+<td>The old request could be closed through the governed recovery path without changing the target</td>
+</tr>
+<tr>
+<td>Live-case regression baseline</td>
+<td>106 gateway and 7 catalog tests passed locally and on Azure Linux before the completed case</td>
+<td>Tests are distinct from actual consuming-agent acceptance</td>
+</tr>
+<tr>
+<td>New installation candidate</td>
+<td>107 gateway, 7 catalog and 4 restore tests passed in a clean local install</td>
+<td>See the release guide for separate Linux qualification and dependency-audit results</td>
+</tr>
+<tr>
+<td>Catalogue after the final case</td>
+<td>Price 120, version 2; one recorded target write; one execution; zero unresolved deliveries</td>
+<td>One bounded mutative end-to-end case completed</td>
+</tr>
+</tbody></table></div>
+<p>A connector marked connected is configuration state, not proof that the consuming agent can use it. The real tool call and independently checked target state are the qualification evidence. These observations do not imply continuously valid sessions or mandates.</p>
+<h2 id="work-completed-2427-october">Work completed, 24–27 October<a class="palo-doc-anchor" href="#work-completed-2427-october" aria-label="Link to Work completed, 24–27 October">#</a></h2><h3 id="24-october-clarify-the-workspace">24 October: clarify the workspace<a class="palo-doc-anchor" href="#24-october-clarify-the-workspace" aria-label="Link to 24 October: clarify the workspace">#</a></h3><p>The selected local interface prototype organizes work into My work, AI systems, Activity, Connections and Library. System dossiers separate overview, controls, activity and evidence. Summary and technical presentation modes change the amount of detail, not permissions.</p>
+<p>Demo, preparation and operational activation are explicit states. A configured connection is not shown as proof of usable authorization. The local evidence view reads archived reports; it cannot approve or execute catalogue actions. This prototype is distinct from the previously published illustrative Governance Hub and is not silently promoted by this documentation update.</p>
+<h3 id="25-october-prepare-an-evidence-led-pilot">25 October: prepare an evidence-led pilot<a class="palo-doc-anchor" href="#25-october-prepare-an-evidence-led-pilot" aria-label="Link to 25 October: prepare an evidence-led pilot">#</a></h3><p>A synthetic catalogue, local acceptance harness, evidence collection, recovery scenarios and a native-control comparison candidate were prepared. Local simulations established development behaviour, not Microsoft cloud qualification. The evaluation design separates model intent, policy decision, approval, execution and independently observed outcome.</p>
+<h3 id="26-october-qualify-the-real-microsoft-path">26 October: qualify the real Microsoft path<a class="palo-doc-anchor" href="#26-october-qualify-the-real-microsoft-path" aria-label="Link to 26 October: qualify the real Microsoft path">#</a></h3><p>The work configured separate Entra applications for the API, connector and reviewer, delegated API permissions, token-v2 admission, a reviewer sign-in flow, an HTTPS-hosted runtime, and the Power Platform custom MCP connector. The connector uses federation without a client secret.</p>
+<p>A real reviewer login and catalogue read were qualified. The connector then completed an authenticated read, followed by an actual read orchestrated by the Copilot Studio test agent. The agent remained private and was not published. A denied 151 proposal and a review-required 120 proposal followed under the approved synthetic-case boundary.</p>
+<h3 id="27-october-repair-recovery-and-preserve-evidence">27 October: repair recovery and preserve evidence<a class="palo-doc-anchor" href="#27-october-repair-recovery-and-preserve-evidence" aria-label="Link to 27 October: repair recovery and preserve evidence">#</a></h3><p>The 120 request expired without execution. The withdrawal predicate did not admit the runtime expired-approval state. The correction admits that state only when the action claim has also expired, preserving the other authorization, request, version and unresolved-effect checks. The same 89-test suite passed locally and on Azure Linux before the corrected flow was verified.</p>
+<p>The reviewer then withdrew the expired request. Independent records confirmed one withdrawal, zero executions and zero target writes. This was an earlier milestone. A later authorized window completed the fresh bounded case described below. No automatic mandate renewal or automatic resubmission was performed.</p>
+<p>Two rounds of Gemini and GLM editorial challenge also refined the public account, particularly role separation, the defect/fix/withdrawal sequence and the distinction between preview goals and proven results. Those model responses are analysis of supplied facts, not independent runtime tests or security certification.</p>
+<h2 id="integration-architecture">Integration architecture<a class="palo-doc-anchor" href="#integration-architecture" aria-label="Link to Integration architecture">#</a></h2><ol>
+<li>The Copilot Studio test agent invokes an explicitly enabled catalogue tool through the custom MCP connector.</li>
+<li>The connector makes an HTTPS request to the PALO MCP route using delegated Microsoft Entra authentication.</li>
+<li>The runtime checks the request boundary, token admission, approved caller and delegated scope, and the time-bound PALO mandate.</li>
+<li>The requested operation is bound to a specific catalogue item, proposed price and expected resource version.</li>
+<li>Policy can deny the proposal or require a reviewer decision. Review and execution are distinct operations.</li>
+<li>The intended execution path must revalidate authority, perform the exact permitted action, and compare the resulting target state with the declared effect. This cycle was qualified for one bounded synthetic case.</li>
+</ol>
+<p>The reviewer uses a separate authenticated interface. Approval allows the agent to resume the precise request; it does not itself write the catalogue. The connector's federated client identity is not cryptographic proof of which originating Copilot agent made a call. The observed Copilot tool trace establishes orchestration in the recorded test.</p>
+<h2 id="configuration-implemented-in-this-pilot">Configuration implemented in this pilot<a class="palo-doc-anchor" href="#configuration-implemented-in-this-pilot" aria-label="Link to Configuration implemented in this pilot">#</a></h2><div class="palo-doc-table-wrap" tabindex="0" aria-label="Scrollable documentation table"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Configuration boundary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>API registration</td>
+<td>Dedicated PALO API, token v2, delegated Catalog.Update and Catalog.Review scopes with administrator consent</td>
+</tr>
+<tr>
+<td>Connector registration</td>
+<td>Delegated Catalog.Update, exact generated Web callback and exact federated credential; no client secret</td>
+</tr>
+<tr>
+<td>Reviewer registration</td>
+<td>Delegated Catalog.Review and a separately admitted reviewer identity</td>
+</tr>
+<tr>
+<td>Microsoft identity admission</td>
+<td>Expected issuer, audience, tenant, client, principal, token version, signature, validity, scope and authentication freshness</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>HTTPS on TCP 443; internal service ports and SSH were not opened by the pilot exposure change</td>
+</tr>
+<tr>
+<td>MCP definition</td>
+<td>POST /mcp, OpenAPI operation extension x-ms-agentic-protocol=mcp-streamable-1.0</td>
+</tr>
+<tr>
+<td>Media negotiation</td>
+<td>Connector request Accept policy includes application/json and text/event-stream for the MCP operation</td>
+</tr>
+<tr>
+<td>Origin boundary</td>
+<td>One exact Power Automate maker origin admitted on POST /mcp; no generic CORS or wildcard origin</td>
+</tr>
+<tr>
+<td>Agent tools</td>
+<td>Explicit per-tool enablement, with Allow all off; agent not published</td>
+</tr>
+<tr>
+<td>Mandates</td>
+<td>Separate caller/reviewer authority, bounded to the synthetic target and an expiry; no automatic renewal</td>
+</tr>
+</tbody></table></div>
+<p>These are a configuration record, not reusable tenant identifiers or a ready-to-import deployment recipe. The publication omits tenant/client IDs, personal accounts, private service URLs, credentials, raw tokens, account balances and raw operator logs. No Graph permission was added for this catalogue connector. This pilot is separate from the PALO Knowledge Reader and the ChatGPT plugin candidate.</p>
+<p>The pilot parameters distinguish action-claim expiry, approval-record lifetime and authentication freshness. The recorded action claim lasts five minutes, while the runtime approval default is fifteen minutes and authentication freshness is capped at one hour. A still-existing approval record does not extend an expired claim. An expired request requires an explicit governed recovery path and a fresh decision for any successor; refreshing a page cannot renew authority.</p>
+<h2 id="operational-lessons-from-the-integration">Operational lessons from the integration<a class="palo-doc-anchor" href="#operational-lessons-from-the-integration" aria-label="Link to Operational lessons from the integration">#</a></h2><div class="palo-doc-table-wrap" tabindex="0" aria-label="Scrollable documentation table"><table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Engineering lesson</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Token admission rejected an otherwise completed Microsoft sign-in</td>
+<td>Browser authentication and API admission must be diagnosed separately. Preserve checks and log bounded categories rather than raw credentials.</td>
+</tr>
+<tr>
+<td>The maker connection and test-user connection differed</td>
+<td>Confirm the connection actually used by the consuming host; a saved maker configuration alone is insufficient.</td>
+</tr>
+<tr>
+<td>An earlier connection retained stale authentication context</td>
+<td>A new usable connection must be qualified; successful browser MFA alone does not prove the connector's credential is fresh.</td>
+</tr>
+<tr>
+<td>The MCP handler returned 406</td>
+<td>Correct protocol media negotiation at the connector; this does not justify weakening authorization.</td>
+</tr>
+<tr>
+<td>Copilot Studio initially showed a blank page</td>
+<td>Network/browser availability is distinct from connector permission. A later network change restored loading, without establishing a universal root cause.</td>
+</tr>
+<tr>
+<td>The proposal expired before a successful mutative cycle was recorded</td>
+<td>Preserve the terminal state and target evidence. Do not infer the timing or cause of a person's click from the database outcome.</td>
+</tr>
+<tr>
+<td>Withdrawal was unavailable for an expired approval state</td>
+<td>Reproduce the defect, preserve security predicates, add regressions, verify deployment and then verify the real recovery outcome.</td>
+</tr>
+</tbody></table></div>
+<h2 id="benefits-and-measurement-plan">Benefits and measurement plan<a class="palo-doc-anchor" href="#benefits-and-measurement-plan" aria-label="Link to Benefits and measurement plan">#</a></h2><p>The intended enterprise value is bounded delegation, request-specific review, traceable decisions and clearer recovery when execution cannot proceed. Incremental benefit over competent native identity, workflow and logging controls is not yet measured.</p>
+<div class="palo-doc-table-wrap" tabindex="0" aria-label="Scrollable documentation table"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Current evidence or future measurement</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Successful mutative end-to-end cases</td>
+<td>1 bounded case, including approval, execution, independent effect readback and one replay</td>
+</tr>
+<tr>
+<td>Target changes</td>
+<td>1 authorized write; no additional effect after replay. This is not a production failure-rate estimate</td>
+</tr>
+<tr>
+<td>Recovery outcome</td>
+<td>1 confirmed withdrawal after the correction; no automatic resubmission</td>
+</tr>
+<tr>
+<td>Regression results</td>
+<td>Historical live-case baseline: 106 gateway and 7 catalog checks in both environments. Candidate checks are tracked separately</td>
+</tr>
+<tr>
+<td>Review time</td>
+<td>125.922 seconds from review request to decision, one observation; not an SLA or productivity benchmark</td>
+</tr>
+<tr>
+<td>Verification coverage</td>
+<td>One recorded execution with four effect predicates passed; sample size one</td>
+</tr>
+<tr>
+<td>Duplicate-effect prevention</td>
+<td>One replay with the same execution ID and independently confirmed absence of a second write</td>
+</tr>
+<tr>
+<td>Operational burden</td>
+<td>To measure connection refreshes, reviewer effort, blocked legitimate requests and recovery time</td>
+</tr>
+<tr>
+<td>Incremental benefit and cost</td>
+<td>Use matched cases against native IAM/workflow/logging controls, including setup, maintenance and reviewer effort; no ROI estimate is published</td>
+</tr>
+</tbody></table></div>
+<h2 id="completed-bounded-case-and-next-production-gates">Completed bounded case and next production gates<a class="palo-doc-anchor" href="#completed-bounded-case-and-next-production-gates" aria-label="Link to Completed bounded case and next production gates">#</a></h2><p>At 21:43:51 UTC the authenticated reviewer approved the exact 120/version1 request. At 21:44:31 UTC the execution completed and the effect predicates passed. One replay returned the same execution ID. Independent inspection at 21:49:25 UTC found price120/version2, one target write, one execution and zero unresolved delivery records.</p>
+<p>The agent was then closed to read and status tools, with propose, execute and Allow all disabled; the saved configuration and subsequent reads were checked. This does not revoke server mandates. The finite mandates retain their original expiry and are not renewed automatically.</p>
+<p>The two accounts are controlled by one person. The result demonstrates technical role separation, not independent human review. There is no production load, availability, ROI or universal exactly-once claim.</p>
+<p>The next release path is installation in the customer's own tenant and host. See the <a href="https://github.com/sev7enITA/PALOframework/blob/main/docs/palo-customer-tenant-installation.html" target="_blank" rel="noopener noreferrer">customer-tenant installation guide</a> for the downloadable candidate, identity setup, operating procedure, recovery boundaries and explicit production gates. A real customer target and acceptance remain necessary; this source candidate contains only the synthetic catalog adapter.</p>
+<h2 id="preview-availability-and-supporting-material">Preview availability and supporting material<a class="palo-doc-anchor" href="#preview-availability-and-supporting-material" aria-label="Link to Preview availability and supporting material">#</a></h2><p>The illustrated page, video, transcript, public evidence summary and this development record are available for review. The configured demonstration agent remains private; a separate customer-tenant source candidate is available for isolated evaluation. There is no self-service production endpoint or Marketplace package announced here. Contact <a href="mailto:info@paloframework.org">PALO</a> to discuss the design or a future controlled evaluation.</p>
+<p>The two-minute English film uses Fabrizio Degni's own recorded voice in the author-supplied dubbed edition, authentic pilot captures and original diagrams. Screenshots retain their source interface language. It is a historical account recorded before the completed execution/replay path. Its zero-write statement describes that earlier evidence cut-off.</p>
+<p>The dated public evidence summary lists source-artifact digests. Raw operator records remain private; a digest is an integrity reference, not independent certification. No social-media publication or outreach is implied by this site update.</p>
+<h2 id="primary-platform-references">Primary platform references<a class="palo-doc-anchor" href="#primary-platform-references" aria-label="Link to Primary platform references">#</a></h2><ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/developer/azure-mcp-server/how-to/deploy-remote-mcp-server-copilot-studio" target="_blank" rel="noopener noreferrer">Microsoft: remote MCP server and Copilot Studio custom connector</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity-platform/access-token-claims-reference" target="_blank" rel="noopener noreferrer">Microsoft: access-token claims reference</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-support" target="_blank" rel="noopener noreferrer">Microsoft: Copilot Studio support and feedback</a></li>
+</ul>
+<p>The Microsoft documentation describes platform mechanisms. The observations in this record come from the PALO pilot's separately retained execution evidence. PALO is an independent project; no Microsoft endorsement is implied.</p>
+<h2 id="published-video-and-technical-discussion">Published video and technical discussion<a class="palo-doc-anchor" href="#published-video-and-technical-discussion" aria-label="Link to Published video and technical discussion">#</a></h2><p>The author-supplied dubbed edition is published with Fabrizio Degni's own recorded voice. The original file is preserved byte-for-byte on the website; it is approximately two minutes long (120.12 seconds), in HD 720p.</p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=cfkms-cWp-I" target="_blank" rel="noopener noreferrer">YouTube (English)</a></li>
+<li><a href="https://www.facebook.com/reel/2223829614861589" target="_blank" rel="noopener noreferrer">Facebook (Italian post)</a></li>
+<li><a href="https://techcommunity.microsoft.com/discussions/copilot-studio/mcp-action-approvals-after-expiry-review-and-replay-tests-from-a-copilot-studio-/4567917" target="_blank" rel="noopener noreferrer">Microsoft Copilot Studio community (English)</a></li>
+</ul>
+<p>The community post asks for engineering feedback. Publication does not constitute platform endorsement, certification or production qualification. LinkedIn and X distribution is managed separately by the author.</p>
+</article></div>
+      <aside class="palo-doc-next"><div><small>Prerequisite</small><strong>Scoped synthetic pilot; dated evidence</strong></div><div><small>Recommended next step</small><strong>Inspect observed results and open qualification gates</strong></div></aside>
+      <section class="palo-doc-feedback" aria-labelledby="feedback-title"><p class="palo-eyebrow">Privacy-first feedback</p><h2 id="feedback-title">Help improve this guide</h2><p>Your feedback stays in your browser until you explicitly copy it, download it, or open an email draft. Do not include secrets, personal data, credentials or production identifiers.</p><form data-doc-feedback><div class="palo-form-grid"><div class="palo-field"><label for="feedback-role">Your role</label><select id="feedback-role" name="role"><option>Executive / governance owner</option><option>Platform or security engineer</option><option>No-code / low-code builder</option><option>External reviewer</option></select></div><div class="palo-field"><label for="feedback-category">Category</label><select id="feedback-category" name="category"><option>Clarity</option><option>Technical accuracy</option><option>Missing guidance</option><option>Accessibility</option></select></div><div class="palo-field palo-field-full"><label for="feedback-message">Feedback</label><textarea id="feedback-message" name="message" maxlength="3000" required placeholder="Describe the non-sensitive improvement you recommend."></textarea></div><div class="palo-form-actions"><button class="palo-btn" type="button" data-feedback-copy>Copy feedback</button><button class="palo-btn palo-btn-secondary" type="button" data-feedback-download>Download JSON</button><button class="palo-btn palo-btn-secondary" type="button" data-feedback-email>Email draft</button></div></div><p class="palo-action-status" data-feedback-status role="status" aria-live="polite"></p></form></section>
+    </div>
+  </main>
+  <footer class="palo-footer"><div class="palo-shell"><p>PALO public documentation. Developer preview boundaries apply.</p><div class="palo-footer-links"><a href="../PALO_AIGovernance.html">PALO-AI</a><a href="../governance-hub/">Governance Hub</a><a href="../PALO_AgenticCapabilityMatrix.html">Capability Matrix</a><a href="../PALO_AIProductionReadiness.html">Production Readiness</a><a href="../privacy-policy.html">Privacy</a></div></div></footer>
+</body></html>
