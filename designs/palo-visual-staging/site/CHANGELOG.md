@@ -1,5 +1,10 @@
 # Changelog
 
+## PALO-AI Quickstarts and AI FinOps (staging)
+
+- Added distinct cover illustrations and direct links to the Quickstarts routes and local FinOps workspace.
+- Verified onboarding and demo resources, synthetic FinOps records, billing, Local Learning and workspace exports.
+
 ## FRIA and Assessment Comparison (19 December 2026)
 
 - Added distinct cover illustrations and direct links to the FRIA assessment and the Comparison Tool upload area.

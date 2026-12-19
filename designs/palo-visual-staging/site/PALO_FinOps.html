@@ -148,6 +148,7 @@
     <link rel="stylesheet" href="assets/palo-authorship.css" data-palo-authorship-style="true">
 <link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
 <link rel="stylesheet" href="/assets/visual-system/editorial.css?v=20261218">
+<link rel="stylesheet" href="/assets/visual-system/finops-visual/visual.css?v=20261219">
 </head>
 <body data-pvr-editorial="finops" class="palo-v21 palo-finops-page" data-palo-visual="tool">
   <a class="palo-skip-link" href="#main-content">Skip to main content</a>
@@ -159,13 +160,31 @@
     </div>
   </header>
   <main id="main-content">
-    <div class="fo-intro palo-shell">
+    <div class="fo-intro finops-intro palo-shell">
       <nav class="fo-breadcrumb" aria-label="Breadcrumb"><a href="index.html">PALO Framework</a><span aria-hidden="true">/</span><span aria-current="page">AI FinOps</span></nav>
-      <div class="fo-title-row"><div><p class="fo-eyebrow">Cost accountability / version 1.3</p><h1 class="pvr-title">AI FinOps<span>.</span></h1><p class="fo-lead">Account for every AI attempt. Reconcile spending, compare model transitions and evaluate when local-learning investment could pay back at acceptable quality and latency.</p></div><div class="fo-local"><span class="fo-local-dot" aria-hidden="true"></span><strong>Local workspace</strong><span>Your browser. Your records.<br>No provider connection.</span></div></div>
+      <section class="finops-visual-hero" aria-labelledby="finops-title">
+        <h1 class="pvr-title" id="finops-title">AI FinOps</h1>
+        <figure class="finops-visual-art">
+          <img src="/assets/visual-system/finops-visual/metered-ai-spend.webp" width="1120" height="747" alt="" fetchpriority="high">
+        </figure>
+        <div class="finops-visual-copy">
+          <p>Reconcile what AI tasks cost. Compare model routes and the cost of investing in local learning.</p>
+          <div class="finops-visual-actions">
+            <a class="finops-primary" href="#workspace-title">Open the local workspace</a>
+            <a href="#local-learning">Local learning</a>
+          </div>
+          <p class="finops-boundary">Runs in your browser. No provider connection.</p>
+        </div>
+      </section>
     </div>
-    <div class="palo-shell"><p class="fo-help"><strong>New in 1.3:</strong> <a href="#local-learning">Local learning</a> compares three frozen configurations offline. <a href="docs/palo-finops-local-learning-research.html">Research, evidence limits and reproducibility</a> | <a href="docs/palo-finops.html#who-uses-the-module">End users, IT, administrators and finance</a>.</p></div>
-    <div class="palo-shell"><p class="fo-help"><a href="finops/star/"><strong>Open the STAR diagnostic</strong></a> to review a live workflow across technical, business and executive teams. <a href="finops/the-price-of-ai/">Read the article</a>.</p></div>
-    <div class="palo-shell pvr-editorial-finops"><ol class="pvr-editorial-flow" aria-label="AI FinOps workflow"><li><div><strong>Budget and rates</strong><span>Define what you expect to spend.</span></div></li><li><div><strong>Attempts and costs</strong><span>Follow work through reservation and reconciliation.</span></div></li><li><div><strong>Cost per accepted result</strong><span>Compare routes on outcomes that meet the threshold.</span></div></li></ol><a href="#workspace-title">Open the local workspace</a></div><div class="fo-workspace palo-shell">
+    <div class="palo-shell">
+      <ol class="pvr-editorial-flow" aria-label="AI FinOps workflow">
+        <li><div><strong>Budget and rates</strong><span>Define what you expect to spend.</span></div></li>
+        <li><div><strong>Attempts and costs</strong><span>Follow work through reservation and reconciliation.</span></div></li>
+        <li><div><strong>Cost per accepted result</strong><span>Compare routes on outcomes that meet the threshold.</span></div></li>
+      </ol>
+    </div>
+    <div class="fo-workspace palo-shell">
       <div class="fo-workspace-heading"><div><h2 id="workspace-title">Untitled FinOps</h2><span id="source-badge" class="fo-badge">Empty workspace</span></div><span id="draft-state" class="fo-draft-state">Not saved locally</span></div>
       <div class="fo-toolbar" aria-label="Workspace actions">
         <div><button type="button" class="fo-button primary" id="load-example">Load synthetic example</button><label class="fo-button fo-file">Import JSON<input type="file" id="import-file" accept="application/json,.json" aria-label="Import workspace JSON"></label><button type="button" class="fo-button" id="new-workspace">New workspace</button></div>
@@ -300,6 +319,13 @@
         <div class="fo-section-heading fo-rates-heading"><h3>Rate cards &amp; provenance</h3><a href="schemas/palo-finops-workspace.schema.json">JSON schema ↗</a></div><p class="fo-help">Rate cards remain bound to their version IDs in the event journal. To add a new version for an existing route, export JSON, add a rate card with a new ID and import the validated snapshot.</p><div id="rate-cards"></div>
       </section>
       <div class="fo-case-context"><span class="fo-small-label">Case File connection</span><p id="case-file-context">Checking the local Case File...</p><p id="case-file-status" role="status"></p><a href="governance-hub/">Open Governance Hub ↗</a></div>
+    </div>
+    <div class="palo-shell finops-resources">
+      <details class="fo-details">
+        <summary>Research and role guides</summary>
+        <p class="fo-help">Local learning in 1.3 compares three frozen configurations offline. <a href="docs/palo-finops-local-learning-research.html">Research, evidence limits and reproducibility</a> | <a href="docs/palo-finops.html#who-uses-the-module">End users, IT, administrators and finance</a>.</p>
+        <p class="fo-help"><a href="finops/star/">Open the STAR diagnostic</a> to review a live workflow across technical, business and executive teams. <a href="finops/the-price-of-ai/">Read the article</a>.</p>
+      </details>
     </div>
   </main>
   <footer class="palo-footer" data-palo-authorship-container="true">
