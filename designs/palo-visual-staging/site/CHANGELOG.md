@@ -1,6 +1,6 @@
 # Changelog
 
-## Decision Models and PALO Toolbox (staging)
+## Decision Models and PALO Toolbox (19 December 2026)
 
 - Added distinct cover illustrations and direct links to the Decision Models infographic and Toolbox catalogue.
 - Verified search and inventory resources, the Toolbox navigation, lifecycle, privacy and store links.
