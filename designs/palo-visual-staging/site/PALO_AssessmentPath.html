@@ -158,6 +158,7 @@
 }
     </script>
 <link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+<link rel="stylesheet" href="/assets/visual-system/assessment-path-visual/assessment-path.css?v=1">
 </head>
 <body class="palo-v21" data-palo-visual="tool">
     <a class="palo-skip-link" href="#main-content">Skip to main content</a>
@@ -180,17 +181,24 @@
     <main id="main-content" class="palo-main">
     <!-- PALO_DISCOVERY_BREADCRUMB_START --><nav class="palo-discovery-breadcrumb" aria-label="Breadcrumb"><a href="./">PALO Framework</a><span aria-hidden="true">/</span><span aria-current="page">AI governance assessment</span></nav><!-- PALO_DISCOVERY_BREADCRUMB_END -->
 
-        <section class="palo-hero">
-            <div class="palo-shell">
-                <p class="palo-eyebrow">PALO Evidence Pack | v3 starter experience</p>
-                <h1 class="pvr-title">From one AI use case to reviewable evidence.</h1>
-                <p>In less than ten minutes, turn one AI use case into a traceable evidence dossier that another person can review. This is a routing and evidence aid, not certification or a substitute for legal, technical, or independent assurance.</p>
-                <p class="palo-evidence-problem"><strong>Allowed is not verified.</strong></p>
-                <div class="palo-actions">
-                    <button class="palo-btn" type="button" id="load-gold-case"><span data-palo-icon="clipboard" aria-hidden="true"></span>Run the preloaded case</button>
-                    <a class="palo-evidence-quiet-link" href="#assessment-form">Use my own case</a>
+        <section class="palo-hero assessment-visual-hero">
+            <div class="palo-shell assessment-visual-grid">
+                <div class="assessment-visual-heading">
+                    <p class="palo-eyebrow">PALO Evidence Pack | v3 starter experience</p>
+                    <h1 class="pvr-title">From one AI use case to reviewable evidence.</h1>
                 </div>
-                <p class="palo-evidence-trust"><span data-palo-icon="shield" aria-hidden="true"></span>Free browser tool. JavaScript required. No account. No answer is sent. Export is voluntary.</p>
+                <figure class="assessment-visual-art">
+                    <img src="/assets/visual-system/assessment-path-visual/evidence-gates.webp" width="1120" height="747" alt="" fetchpriority="high" decoding="async">
+                </figure>
+                <div class="assessment-visual-copy">
+                    <p>In less than ten minutes, turn one AI use case into a traceable evidence dossier that another person can review. This is a routing and evidence aid, not certification or a substitute for legal, technical, or independent assurance.</p>
+                    <p class="palo-evidence-problem"><strong>Allowed is not verified.</strong></p>
+                    <div class="palo-actions">
+                        <button class="palo-btn" type="button" id="load-gold-case"><span data-palo-icon="clipboard" aria-hidden="true"></span>Run the preloaded case</button>
+                        <a class="palo-evidence-quiet-link" href="#assessment-form">Use my own case</a>
+                    </div>
+                    <p class="palo-evidence-trust"><span data-palo-icon="shield" aria-hidden="true"></span>Free browser tool. JavaScript required. No account. No answer is sent. Export is voluntary.</p>
+                </div>
             </div>
         </section>
 
@@ -199,12 +207,12 @@
                 <p class="palo-status"><span data-palo-icon="check" aria-hidden="true"></span>Local-first assessment</p>
                 <h2>Five linked governance gates</h2>
                 <p class="palo-lead">The path is a routing and evidence aid. It does not certify compliance or replace a legal, technical, or fundamental-rights review.</p>
-                <div class="palo-flow" aria-label="PALO Evidence Pack stages">
-                    <article class="palo-step"><span class="palo-step-number">01</span><h3>Risk Tiering</h3><p>Describe the system and its intended use.</p></article>
-                    <article class="palo-step"><span class="palo-step-number">02</span><h3>Contextual FRIA</h3><p>Route fundamental-rights questions when the context calls for them.</p></article>
-                    <article class="palo-step"><span class="palo-step-number">03</span><h3>Controls</h3><p>Identify oversight, transparency, data, and incident controls.</p></article>
-                    <article class="palo-step"><span class="palo-step-number">04</span><h3>KPI and KRI</h3><p>Turn the governance intent into measurable follow-up.</p></article>
-                    <article class="palo-step"><span class="palo-step-number">05</span><h3>Evidence bundle</h3><p>Export the route, readiness, sources, and disclaimer.</p></article>
+                <div class="palo-flow assessment-visual-gates" aria-label="PALO Evidence Pack stages">
+                    <article class="palo-step"><div class="assessment-gate-marker"><span class="assessment-gate-icon" data-palo-icon="scale" aria-hidden="true"></span><span class="palo-step-number">01</span></div><h3>Risk Tiering</h3><p>Describe the system and its intended use.</p></article>
+                    <article class="palo-step"><div class="assessment-gate-marker"><span class="assessment-gate-icon" data-palo-icon="users" aria-hidden="true"></span><span class="palo-step-number">02</span></div><h3>Contextual FRIA</h3><p>Route fundamental-rights questions when the context calls for them.</p></article>
+                    <article class="palo-step"><div class="assessment-gate-marker"><span class="assessment-gate-icon" data-palo-icon="shield" aria-hidden="true"></span><span class="palo-step-number">03</span></div><h3>Controls</h3><p>Identify oversight, transparency, data, and incident controls.</p></article>
+                    <article class="palo-step"><div class="assessment-gate-marker"><span class="assessment-gate-icon" data-palo-icon="chart" aria-hidden="true"></span><span class="palo-step-number">04</span></div><h3>KPI and KRI</h3><p>Turn the governance intent into measurable follow-up.</p></article>
+                    <article class="palo-step"><div class="assessment-gate-marker"><span class="assessment-gate-icon" data-palo-icon="folder" aria-hidden="true"></span><span class="palo-step-number">05</span></div><h3>Evidence bundle</h3><p>Export the route, readiness, sources, and disclaimer.</p></article>
                 </div>
                 <p class="palo-small"><a href="/PALO_PlatformMap.html?phase=assess#navigation-map">Compare assessment tools and evidence in the PALO Atlas</a>.</p>
                 <p class="palo-small"><a href="PALO_AIMaturity.html">Continue with the Two-Lens AI Maturity Assessment</a> to compare deployment capability with current governance evidence. Keep the four governance pillars and evidence gaps visible, then attach a draft snapshot to this Case File.</p>

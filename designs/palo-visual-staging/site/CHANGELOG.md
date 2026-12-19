@@ -1,5 +1,10 @@
 # Changelog
 
+## Assessment Path and Production Readiness in staging
+
+- Added separate covers for the five-gate assessment workflow and release review.
+- Kept the synthetic invoice replay, local evidence exports and readiness filters available from the updated pages.
+
 ## PALO Guide and AI Maturity (19 December 2026)
 
 - Added distinct cover illustrations and direct links to the local routing and assessment workflows.
