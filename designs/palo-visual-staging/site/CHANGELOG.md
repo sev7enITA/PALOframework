@@ -1,6 +1,6 @@
 # Changelog
 
-## Why PALO-AI and Agentic Governance Modality (staging)
+## Why PALO-AI and Agentic Governance Modality (19 December 2026)
 
 - Added distinct cover illustrations and direct links to the assurance comparison and delegated-action simulator.
 - Verified all three comparison states, local simulation, JSON and Markdown exports and public references in staging.
