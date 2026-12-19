@@ -1,6 +1,6 @@
 # Changelog
 
-## FRIA and Assessment Comparison (staging)
+## FRIA and Assessment Comparison (19 December 2026)
 
 - Added distinct cover illustrations and direct links to the FRIA assessment and the Comparison Tool upload area.
 - Verified FRIA with the published fictional example and checked the comparison and Markdown export of two synthetic Canvas versions.
