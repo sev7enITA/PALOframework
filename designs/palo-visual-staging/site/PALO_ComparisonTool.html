@@ -523,6 +523,7 @@
     </script>
 
 <link rel="stylesheet" href="/assets/visual-system/runtime.css?v=20261218">
+<link rel="stylesheet" href="/assets/visual-system/comparison-visual/visual.css?v=20261219">
 </head>
 
 <body data-runtime-visual="comparison">
@@ -533,37 +534,35 @@
         onblur="this.style.left='-9999px'; this.style.width='1px'; this.style.height='1px';">Skip to main content</a>
 
     <div class="container">
-        <nav class="header" role="navigation" aria-label="Page navigation">
-            <a href="./" style="display: flex; align-items: center;">
-                <img src="assets/logo.webp" alt="PALO Logo">
-            </a>
-            <div>
-                <h1 id="main-content" tabindex="-1"><span data-palo-icon=chart class=palo-icon-inline></span>PALO Assessment Comparison Tool</h1>
-                <p>Upload and compare multiple PALO assessments to track progress and identify remediation priorities
-                </p>
-            </div>
-            <a href="./" class="nav-link" aria-label="Return to homepage">&larr; Home</a>
-            <a href="PALO_ModelCanvasAI.html" class="nav-link" aria-label="Go to Model Canvas">&larr; Back to Canvas</a>
+        <nav class="comparison-visual-nav" aria-label="Page navigation">
+            <a href="./" class="comparison-visual-brand"><img src="assets/logo.webp" alt="PALO Logo"></a>
+            <a href="./" class="nav-link" aria-label="Return to homepage">Home</a>
+            <a href="PALO_ModelCanvasAI.html" class="nav-link" aria-label="Go to Model Canvas">Back to Canvas</a>
         </nav>
 
-        <main role="main">
-<p class="palo-tool-intro">Compare two or more JSON assessments exported from PALO Model Canvas. Use the same scope and scoring assumptions to interpret changes. <a href="#comparison-method">Read the comparison method</a>.</p>
-
-            
-<nav class="runtime-flow " aria-label="Compare like for like"><div class="runtime-flow-body"><p>Compare like for like</p><ol><li><a href="#comparison-method"><strong>Prepare the exports</strong><span>Use the same scope and scoring assumptions.</span></a></li><li><a href="#uploadArea"><strong>Upload assessments</strong><span>Pick at least two Model Canvas JSON files.</span></a></li><li><div class="runtime-flow-static"><strong>Review the change</strong><span>Check the summary and suggested remediations after comparing.</span></div></li></ol></div></nav>
-<div class="upload-section">
-                <h2><span data-palo-icon=folder class=palo-icon-inline></span>Upload Assessments</h2>
-                <p style="margin-bottom: var(--space-16); color: var(--color-text-secondary); font-size: 14px;">
-                    Upload 2 or more JSON files exported from the PALO Model Canvas to compare assessments over time.
-                </p>
-                <div class="upload-area" id="uploadArea">
-                    <div class="upload-icon" data-palo-icon=upload></div>
-                    <p><strong>Drop JSON files here</strong> or click to browse</p>
-                    <p style="font-size: 12px; color: var(--color-text-secondary); margin-top: 8px;">
-                        Supports multiple files for trend analysis
-                    </p>
-                    <input type="file" id="fileInput" accept=".json" multiple>
+        <header class="header comparison-visual-hero">
+            <h1 id="main-content" tabindex="-1">PALO Assessment Comparison</h1>
+            <figure class="comparison-visual-art">
+                <img src="/assets/visual-system/comparison-visual/assessment-revisions.webp" width="1120" height="747" alt="" fetchpriority="high">
+            </figure>
+            <div class="comparison-visual-copy">
+                <p>Compare Model Canvas assessments to see what changed and where to follow up.</p>
+                <div class="comparison-visual-actions">
+                    <a class="comparison-visual-primary" href="#uploadArea">Upload assessments</a>
+                    <a href="#comparison-method">Read the comparison method</a>
                 </div>
+            </div>
+        </header>
+
+        <main role="main">
+            <div class="upload-section">
+                <h2><span data-palo-icon=folder class=palo-icon-inline></span>Upload Assessments</h2>
+                <button class="upload-area" type="button" id="uploadArea" aria-describedby="upload-requirements">
+                    <span class="upload-icon" data-palo-icon="upload" aria-hidden="true"></span>
+                    <strong>Browse or drop JSON files</strong>
+                    <span class="comparison-upload-hint" id="upload-requirements">Choose at least two PALO Model Canvas exports.</span>
+                </button>
+                <input type="file" id="fileInput" accept=".json" multiple hidden>
                 <div class="uploaded-files" id="uploadedFiles"></div>
                 <div style="margin-top: var(--space-16); display: flex; gap: var(--space-12);">
                     <button class="btn btn-primary" id="analyzeBtn" disabled onclick="analyzeAssessments()">
@@ -621,6 +620,7 @@
                     <!-- Populated by JS -->
                 </div>
             </div>
+            <nav class="runtime-flow " aria-label="Compare like for like"><div class="runtime-flow-body"><p>Compare like for like</p><ol><li><a href="#comparison-method"><strong>Prepare the exports</strong><span>Use the same scope and scoring assumptions.</span></a></li><li><a href="#uploadArea"><strong>Upload assessments</strong><span>Pick at least two Model Canvas JSON files.</span></a></li><li><div class="runtime-flow-static"><strong>Review the change</strong><span>Check the summary and suggested remediations after comparing.</span></div></li></ol></div></nav>
     <section class="palo-tool-context" id="comparison-method" aria-labelledby="comparison-method-title"><h2 id="comparison-method-title">Compare AI assessments with their context intact</h2>
 <p>This tool compares PALO Model Canvas assessment exports. It helps reviewers identify changes across versions or comparable cases and decide where follow-up is needed. It does not compare external AI governance frameworks or establish that one system is compliant.</p>
 <h3>Make the comparison meaningful</h3><ol><li>Choose exports with a documented use case, assessment date and accountable owner.</li><li>Check that scope, scoring conventions and evidence quality are comparable.</li><li>Inspect differences and trace them back to changed controls, evidence or assumptions.</li><li>Record the resulting actions and owners in your governance review.</li></ol>

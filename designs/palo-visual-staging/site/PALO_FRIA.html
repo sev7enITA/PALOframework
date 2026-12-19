@@ -645,6 +645,7 @@
     </script>
 
 <link rel="stylesheet" href="/assets/visual-system/runtime.css?v=20261218">
+<link rel="stylesheet" href="/assets/visual-system/fria-visual/visual.css?v=20261219">
 </head>
 
 <body data-runtime-visual="fria">
@@ -655,8 +656,7 @@
 
     <div class="container">
         <!-- Navigation Bar -->
-        <nav role="navigation" aria-label="Main navigation"
-            style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--color-background); border-radius: var(--radius-base); margin-bottom: 16px; border: 1px solid var(--color-border);">
+        <nav class="fria-site-nav" role="navigation" aria-label="Main navigation">
             <a href="./"
                 style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--color-text);"
                 aria-label="Go to PALO Framework homepage">
@@ -672,9 +672,26 @@
         </nav>
 
         <!-- Header -->
-        <header class="header" role="banner">
-            <img src="assets/logo.webp" alt="" aria-hidden="true">
-            <h1 id="page-title" tabindex="-1"><span data-palo-icon=shield class=palo-icon-inline></span>FRIA - Fundamental Rights Impact Assessment</h1>
+        <header class="header fria-visual-hero" role="banner">
+            <h1 id="page-title" tabindex="-1">Fundamental Rights Impact Assessment</h1>
+            <figure class="fria-visual-art">
+                <img src="/assets/visual-system/fria-visual/human-impact-review.webp" width="1120" height="747"
+                    alt="Three people discuss an open evidence notebook at a round table" fetchpriority="high">
+            </figure>
+            <div class="fria-visual-copy">
+                <p>Identify who may be affected, what could happen and what evidence a reviewer needs.</p>
+                <nav aria-label="FRIA shortcuts" class="fria-visual-actions">
+                    <a class="fria-visual-primary" href="#progressSteps">Start assessment</a>
+                    <a href="#fria-evidence-guide">Read the method</a>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content">
+    <!-- PALO_DISCOVERY_BREADCRUMB_START --><nav class="palo-discovery-breadcrumb" aria-label="Breadcrumb"><a href="./">PALO Framework</a><span aria-hidden="true">/</span><span aria-current="page">Fundamental rights impact assessment</span></nav><!-- PALO_DISCOVERY_BREADCRUMB_END -->
+
+        <div class="fria-form-tools">
+            <p>Draft in your browser. Export a copy to resume later.</p>
             <div class="header-actions" role="group" aria-label="Assessment actions">
                 <button class="btn btn-secondary" onclick="downloadTemplate()" aria-label="Download blank template">
                     Template</button>
@@ -685,87 +702,11 @@
                 <button class="btn btn-primary" onclick="exportData()" aria-label="Export current assessment">
                     Export</button>
             </div>
-        </header>
-
-        <main id="main-content">
-    <!-- PALO_DISCOVERY_BREADCRUMB_START --><nav class="palo-discovery-breadcrumb" aria-label="Breadcrumb"><a href="./">PALO Framework</a><span aria-hidden="true">/</span><span aria-current="page">Fundamental rights impact assessment</span></nav><!-- PALO_DISCOVERY_BREADCRUMB_END -->
-
-<p class="palo-tool-intro">Free browser tool; JavaScript required. Use PALO FRIA to organize evidence about how an AI use case may affect fundamental rights. Record the deployment context, affected people, mitigation and review decisions. <a href="#fria-evidence-guide">See what a useful assessment record contains</a>.</p>
-
-        
-<nav class="runtime-flow runtime-flow--illustrated" aria-label="Build an assessment record"><img src="/assets/visual-system/review.webp" width="640" height="426" alt="" decoding="async" loading="lazy"><div class="runtime-flow-body"><p>Build an assessment record</p><ol><li><a href="#progressSteps"><strong>Record the context</strong><span>Identify the deployment, affected groups and oversight.</span></a></li><li><a href="#fria-worked-title"><strong>Review impact and mitigation</strong><span>Work through the fictional assessment for an example.</span></a></li><li><a href="#fria-evidence-guide"><strong>Document the decision</strong><span>Check what evidence and unresolved questions to retain.</span></a></li></ol></div></nav>
-<!-- Introduction Section -->
-        <div class="main-content" style="margin-bottom: 24px; padding: 24px;">
-            <div style="display: flex; justify-content: space-between; align-items: start; cursor: pointer;"
-                onclick="toggleIntro()">
-                <div>
-                    <h2 style="font-size: 20px; margin-bottom: 8px; color: var(--color-primary);"><span data-palo-icon=book class=palo-icon-inline></span>What is FRIA and
-                        How to Use This Tool</h2>
-                    <p style="color: var(--color-text-secondary); font-size: 14px; margin: 0;">Click to expand the guide
-                    </p>
-                </div>
-                <span id="introToggle" style="font-size: 24px; color: var(--color-primary);">Collapse</span>
-            </div>
-            <div id="introContent" style="display: block; margin-top: 20px;">
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
-                    <div>
-                        <h3 style="font-size: 16px; margin-bottom: 12px; color: var(--color-text);"><span data-palo-icon=shield class=palo-icon-inline></span>What is FRIA?
-                        </h3>
-                        <p style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: 12px;">
-                            A <strong>Fundamental Rights Impact Assessment (FRIA)</strong> is an Article 27 assessment
-                            for certain deployers of high-risk AI systems under Article 6(2). It helps identify how an
-                            AI system may affect the fundamental rights protected by the EU Charter in its specific
-                            deployment context.
-                        </p>
-                        <div class="tip-box" style="margin: 12px 0;">
-                            <strong>Who must conduct FRIA?</strong><br>
-                            - Public authorities deploying in-scope high-risk AI<br>
-                            - Private entities providing public services<br>
-                            - Deployers of in-scope creditworthiness and life or health insurance risk systems<br>
-                            - Other organizations using this tool voluntarily as a readiness assessment
-                        </div>
-                    </div>
-                    <div>
-                        <h3 style="font-size: 16px; margin-bottom: 12px; color: var(--color-text);"><span data-palo-icon=clipboard class=palo-icon-inline></span>How to Use This
-                            Tool</h3>
-                        <ol style="font-size: 14px; color: var(--color-text-secondary); padding-left: 20px;">
-                            <li style="margin-bottom: 8px;"><strong>Step 1 - Context:</strong> Enter AI system details
-                                and classification</li>
-                            <li style="margin-bottom: 8px;"><strong>Step 2 - Checklist:</strong> Answer governance and
-                                compliance questions</li>
-                            <li style="margin-bottom: 8px;"><strong>Step 3 - Scenarios:</strong> Identify potential
-                                negative impact scenarios</li>
-                            <li style="margin-bottom: 8px;"><strong>Step 4 - Assessment:</strong> Rate severity and
-                                likelihood of each impact</li>
-                            <li style="margin-bottom: 8px;"><strong>Step 5 - Mitigation:</strong> Document risk
-                                mitigation measures</li>
-                            <li style="margin-bottom: 8px;"><strong>Step 6 - Decision:</strong> Make deployment decision
-                                and generate report</li>
-                        </ol>
-                    </div>
-                </div>
-                <div
-                    style="margin-top: 16px; padding: 16px; background: rgba(245, 158, 11, 0.1); border-radius: 8px; border-left: 4px solid var(--color-warning);">
-                    <strong style="color: var(--color-warning);"><span data-palo-icon=warning class=palo-icon-inline></span>Important:</strong>
-                    <span style="color: var(--color-text-secondary); font-size: 14px;">
-                        This tool processes all data locally in your browser. No information is sent to any server.
-                        Use the <strong>Export</strong> button to save your progress and <strong>Import</strong> to
-                        resume later.
-                    </span>
-                </div>
-                <div class="tip-box" style="margin-top: 16px;">
-                    <strong><span data-palo-icon=warning class=palo-icon-inline></span>Regulatory status, reviewed 11 July 2026:</strong>
-                    The European Commission currently indicates that Annex III high-risk rules apply from 2 December
-                    2027 and product-embedded high-risk rules from 2 August 2028. This tool is a governance-support
-                    and pre-screening resource, not legal advice or a compliance certification.
-                    <a href="https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-high-risk-systems" target="_blank" rel="noopener noreferrer">Review the current Commission guidance</a>.
-                </div>
-            </div>
         </div>
 
         <!-- Progress -->
         <div class="progress-container">
-            <div class="progress-steps" id="progressSteps">
+            <div class="progress-steps" id="progressSteps" tabindex="-1">
                 <div class="progress-step active" onclick="goToStep(1)">
                     <div class="step-number">1</div>
                     <div class="step-label">Context</div>
@@ -931,6 +872,82 @@
                 <span id="stepIndicator">Step 1 of 6</span>
                 <button class="btn btn-primary" id="nextBtn" onclick="nextStep()">Next -></button>
             </div>
+        </div>
+
+        <div class="fria-method-material">
+<p class="palo-tool-intro">Free browser tool; JavaScript required. Use PALO FRIA to organize evidence about how an AI use case may affect fundamental rights. Record the deployment context, affected people, mitigation and review decisions. <a href="#fria-evidence-guide">See what a useful assessment record contains</a>.</p>
+
+
+<nav class="runtime-flow" aria-label="Build an assessment record"><div class="runtime-flow-body"><p>Build an assessment record</p><ol><li><a href="#progressSteps"><strong>Record the context</strong><span>Identify the deployment, affected groups and oversight.</span></a></li><li><a href="#fria-worked-title"><strong>Review impact and mitigation</strong><span>Work through the fictional assessment for an example.</span></a></li><li><a href="#fria-evidence-guide"><strong>Document the decision</strong><span>Check what evidence and unresolved questions to retain.</span></a></li></ol></div></nav>
+<!-- Introduction Section -->
+        <div class="main-content" style="margin-bottom: 24px; padding: 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: start; cursor: pointer;"
+                onclick="toggleIntro()">
+                <div>
+                    <h2 style="font-size: 20px; margin-bottom: 8px; color: var(--color-primary);"><span data-palo-icon=book class=palo-icon-inline></span>What is FRIA and
+                        How to Use This Tool</h2>
+                    <p style="color: var(--color-text-secondary); font-size: 14px; margin: 0;">Click to expand the guide
+                    </p>
+                </div>
+                <span id="introToggle" style="font-size: 24px; color: var(--color-primary);">Collapse</span>
+            </div>
+            <div id="introContent" style="display: block; margin-top: 20px;">
+                <div class="fria-guide-grid">
+                    <div>
+                        <h3 style="font-size: 16px; margin-bottom: 12px; color: var(--color-text);"><span data-palo-icon=shield class=palo-icon-inline></span>What is FRIA?
+                        </h3>
+                        <p style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: 12px;">
+                            A <strong>Fundamental Rights Impact Assessment (FRIA)</strong> is an Article 27 assessment
+                            for certain deployers of high-risk AI systems under Article 6(2). It helps identify how an
+                            AI system may affect the fundamental rights protected by the EU Charter in its specific
+                            deployment context.
+                        </p>
+                        <div class="tip-box" style="margin: 12px 0;">
+                            <strong>Who must conduct FRIA?</strong><br>
+                            - Public authorities deploying in-scope high-risk AI<br>
+                            - Private entities providing public services<br>
+                            - Deployers of in-scope creditworthiness and life or health insurance risk systems<br>
+                            - Other organizations using this tool voluntarily as a readiness assessment
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 16px; margin-bottom: 12px; color: var(--color-text);"><span data-palo-icon=clipboard class=palo-icon-inline></span>How to Use This
+                            Tool</h3>
+                        <ol style="font-size: 14px; color: var(--color-text-secondary); padding-left: 20px;">
+                            <li style="margin-bottom: 8px;"><strong>Step 1 - Context:</strong> Enter AI system details
+                                and classification</li>
+                            <li style="margin-bottom: 8px;"><strong>Step 2 - Checklist:</strong> Answer governance and
+                                compliance questions</li>
+                            <li style="margin-bottom: 8px;"><strong>Step 3 - Scenarios:</strong> Identify potential
+                                negative impact scenarios</li>
+                            <li style="margin-bottom: 8px;"><strong>Step 4 - Assessment:</strong> Rate severity and
+                                likelihood of each impact</li>
+                            <li style="margin-bottom: 8px;"><strong>Step 5 - Mitigation:</strong> Document risk
+                                mitigation measures</li>
+                            <li style="margin-bottom: 8px;"><strong>Step 6 - Decision:</strong> Make deployment decision
+                                and generate report</li>
+                        </ol>
+                    </div>
+                </div>
+                <div
+                    style="margin-top: 16px; padding: 16px; background: rgba(245, 158, 11, 0.1); border-radius: 8px; border-left: 4px solid var(--color-warning);">
+                    <strong style="color: var(--color-warning);"><span data-palo-icon=warning class=palo-icon-inline></span>Important:</strong>
+                    <span style="color: var(--color-text-secondary); font-size: 14px;">
+                        This tool processes all data locally in your browser. No information is sent to any server.
+                        Use the <strong>Export</strong> button to save your progress and <strong>Import</strong> to
+                        resume later.
+                    </span>
+                </div>
+                <div class="tip-box" style="margin-top: 16px;">
+                    <strong><span data-palo-icon=warning class=palo-icon-inline></span>Regulatory status, reviewed 11 July 2026:</strong>
+                    The European Commission currently indicates that Annex III high-risk rules apply from 2 December
+                    2027 and product-embedded high-risk rules from 2 August 2028. This tool is a governance-support
+                    and pre-screening resource, not legal advice or a compliance certification.
+                    <a href="https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-high-risk-systems" target="_blank" rel="noopener noreferrer">Review the current Commission guidance</a>.
+                </div>
+            </div>
+        </div>
+
         </div>
 
         <section class="palo-tool-context" id="fria-evidence-guide" aria-labelledby="fria-evidence-title"><h2 id="fria-evidence-title">Build a reviewable fundamental-rights impact record</h2>

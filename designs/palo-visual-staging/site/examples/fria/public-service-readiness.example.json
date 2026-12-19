@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "type": "FRIA Assessment",
+  "context": {
+    "systemName": "Fictional public-service triage assistant - educational example",
+    "deployerOrg": "Example public-service team (fictional)",
+    "systemDescription": "Synthetic readiness exercise: an assistant proposes the routing of service requests. It cannot reject an application, determine eligibility or contact an applicant. A trained human reviews every proposed route. No real people, services or deployment results are represented. Legal classification and Article 27 applicability remain for responsible review.",
+    "riskClass": "",
+    "useContext": "public",
+    "assessmentDate": "2026-09-25",
+    "assessorName": "Example governance reviewer (fictional role)"
+  },
+  "checklist": {"q1":"partial","q2":"yes","q3":"na","q4":"partial","q5":"no","q6":"na","q7":"no","q8":"yes","q9":"partial","q10":"partial","q11":"partial","q12":"yes","q13":"partial","q14":"partial","q15":"na"},
+  "scenarios": [
+    {"id":1,"impact":"An incorrect route delays a request and disadvantages people whose language or access needs are poorly represented.","driver":"Incomplete evaluation cases and a reviewer who relies on the suggestion without inspecting the original request.","groups":"Fictional applicants with different languages and accessibility needs; no real group measurements are available.","rights":["nondiscrimination","remedy"]}
+  ],
+  "assessments": {
+    "assess_s0_nondiscrimination_interference":"medium",
+    "assess_s0_nondiscrimination_likelihood":"medium",
+    "assess_s0_nondiscrimination_gravity":"high",
+    "assess_s0_nondiscrimination_reversibility":"medium",
+    "assess_s0_remedy_interference":"medium",
+    "assess_s0_remedy_likelihood":"medium",
+    "assess_s0_remedy_gravity":"high",
+    "assess_s0_remedy_reversibility":"medium"
+  },
+  "mitigations": {
+    "mitigation_s0_current":"Exercise boundary: synthetic requests only; no eligibility decision, external message or production connection. Human review is a proposed control, not an independently verified deployment result.",
+    "mitigation_s0_additional":"Before any deployment, the service owner must validate representative cases, accessible review and challenge routes, reviewer training, correction timelines and monitoring. Evidence missing: subgroup evaluation and tested redress. Review after each material model or process change."
+  },
+  "decision": {
+    "confidenceLevel":"low",
+    "deploymentDecision":"halt",
+    "decisionRationale":"Do not deploy this fictional design. Continue only the isolated educational exercise while legal scope, evaluation and oversight evidence remain unresolved. The ratings above are illustrative judgments, not measured probabilities, legal conclusions or PALO authorization."
+  }
+}

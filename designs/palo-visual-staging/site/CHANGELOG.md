@@ -1,5 +1,10 @@
 # Changelog
 
+## FRIA and Assessment Comparison (staging)
+
+- Added distinct cover illustrations and direct links to the FRIA assessment and the Comparison Tool upload area.
+- Verified FRIA with the published fictional example and checked the comparison and Markdown export of two synthetic Canvas versions.
+
 ## Risk Tiering and AI Business Model Canvas (19 December 2026)
 
 - Added dedicated illustrations and direct links to the screening calculator and the Canvas workspace.
