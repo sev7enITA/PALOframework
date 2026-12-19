@@ -602,6 +602,7 @@
     </script>
 <link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
 <link rel="stylesheet" href="/assets/visual-system/editorial.css?v=20261218">
+<link rel="stylesheet" href="/assets/visual-system/human-agency-map-visual/visual.css?v=20261219">
 </head>
 
 <body data-pvr-editorial="human-agency" data-palo-visual="orientation">
@@ -612,8 +613,8 @@
             <a href="./"><img src="assets/logo.webp" alt="PALO Logo"></a>
             <span class="nav-title"><span data-palo-icon=brain class=palo-icon-inline></span>Human Agency Risk Map</span>
             <div class="nav-links">
-                <a href="PALO_HumanAgencyRiskMap_IT.html" class="nav-link"
-                    style="background: #E11D48; color: white;">Italiano</a>
+                <a href="PALO_HumanAgencyRiskMap_IT.html" class="nav-link human-agency-language"
+                    lang="it" hreflang="it">Italiano</a>
                 <a href="./" class="nav-link"><span data-palo-icon=home class=palo-icon-inline></span>Home</a>
                 <a href="PALO_Observatories.html" class="nav-link"><span data-palo-icon=eye class=palo-icon-inline></span>Observatories</a>
                 <a href="PALO_FRIA.html" class="nav-link"><span data-palo-icon=shield class=palo-icon-inline></span>FRIA</a>
@@ -622,22 +623,31 @@
         </nav>
 
         <main id="main-content" role="main">
-            <section class="hero"><div class="pvr-editorial-split"><div>
-                <div class="hero-badge pvr-intro"><i class="fa-solid fa-eye"></i> January 2026 Observatory</div>
-                <h1 class="pvr-title">18 Things Humans Will <span>Stop Doing</span> Themselves</h1>
-                <p>AI experts have identified critical activities that humans are increasingly delegating to artificial
-                    intelligence. This observatory tracks the impact on human agency and provides PALO-aligned
-                    mitigation strategies.</p>
-            <a class="pvr-editorial-action" href="#cardsGrid">Explore the 18 cases</a></div><div class="pvr-editorial-image" aria-hidden="true"><img src="/assets/visual-system/editorial-human-agency.webp" alt="" width="720" height="606" decoding="async" fetchpriority="high"></div></div></section>
+            <section class="hero human-agency-map-hero" aria-labelledby="agency-title">
+                <div class="human-agency-map-heading">
+                    <p class="human-agency-map-date">January 2026 Observatory</p>
+                    <h1 class="pvr-title" id="agency-title">18 Things Humans Will <span>Stop Doing</span> Themselves</h1>
+                </div>
+                <img class="human-agency-map-art" src="/assets/visual-system/human-agency-map-visual/retain-human-control.webp"
+                    alt="A hand holds an amber selector where two mint paths diverge."
+                    width="1120" height="747" decoding="async" fetchpriority="high">
+                <div class="human-agency-map-intro">
+                    <p>AI experts have identified critical activities that humans are increasingly delegating to artificial
+                        intelligence. This observatory tracks the impact on human agency and provides PALO-aligned
+                        mitigation strategies.</p>
+                    <div class="human-agency-map-links">
+                        <a class="pvr-editorial-action" href="#agency-categories">Explore the 18 cases</a>
+                        <a class="human-agency-map-tools" href="#agency-tools">PALO tools</a>
+                    </div>
+                </div>
+            </section>
 
-            <div class="intro-quote">
-                <p>"The greatest risk is not that AI will become too intelligent, but that we will become too dependent.
-                    Human agency must be preserved through conscious design and continuous vigilance."</p>
+            <div class="human-agency-map-category-heading" id="agency-categories" tabindex="-1">
+                <h2 class="section-title" id="agency-category-title"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Impact Categories</h2>
+                <a href="#cardsGrid">Skip to cases</a>
             </div>
 
-            <h2 class="section-title"><i class="fa-solid fa-layer-group"></i> Impact Categories</h2>
-
-            <div class="category-tabs" role="tablist">
+            <div class="category-tabs" role="tablist" aria-labelledby="agency-category-title">
                 <button class="tab active" data-category="all" role="tab" aria-selected="true">All (18)</button>
                 <button class="tab" data-category="cognitive" role="tab" aria-selected="false"><span data-palo-icon=brain class=palo-icon-inline></span>Cognitive (5)</button>
                 <button class="tab" data-category="behavioral" role="tab" aria-selected="false"><span data-palo-icon=target class=palo-icon-inline></span>Behavioral
@@ -647,9 +657,9 @@
                     (4)</button>
             </div>
 
-            <div class="cards-grid" id="cardsGrid"></div>
+            <div class="cards-grid" id="cardsGrid" tabindex="-1"></div>
 
-            <section class="palo-cta">
+            <section class="palo-cta" id="agency-tools" tabindex="-1">
                 <h2>Protect Human Agency with PALO</h2>
                 <p>Use PALO Framework tools to assess AI systems for human oversight requirements and ensure responsible
                     deployment.</p>
@@ -661,6 +671,19 @@
                             class="fa-solid fa-palette"></i> Model Canvas</a>
                 </div>
             </section>
+
+            <details class="human-agency-map-background">
+                <summary>Original observatory illustration and note</summary>
+                <div class="human-agency-map-archive">
+                    <img src="/assets/visual-system/editorial-human-agency.webp"
+                        alt="Human Agency: Protecting Our Will in a Digital World"
+                        width="720" height="606" loading="lazy" decoding="async">
+                    <blockquote class="intro-quote">
+                        <p>"The greatest risk is not that AI will become too intelligent, but that we will become too dependent.
+                            Human agency must be preserved through conscious design and continuous vigilance."</p>
+                    </blockquote>
+                </div>
+            </details>
         </main>
 
         <footer class="footer" role="contentinfo" data-palo-authorship-container="true">

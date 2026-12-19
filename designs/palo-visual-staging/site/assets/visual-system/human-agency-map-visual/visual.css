@@ -1,0 +1,213 @@
+body[data-pvr-editorial="human-agency"] .human-agency-language {
+  color: #fff;
+  background: #185c68;
+}
+
+body[data-pvr-editorial="human-agency"] .nav-title {
+  color: #10283e;
+}
+
+body[data-pvr-editorial="human-agency"] .nav-title .palo-icon-inline {
+  color: #185c68;
+}
+
+[data-pvr-editorial="human-agency"] .hero.human-agency-map-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "heading art" "intro art";
+  align-items: center;
+  gap: .75rem clamp(1.25rem, 3.8vw, 3rem);
+  padding: clamp(1rem, 3.5vw, 2.75rem);
+  margin-bottom: clamp(1.2rem, 3.5vw, 2.4rem);
+  text-align: start;
+}
+
+.human-agency-map-heading {
+  grid-area: heading;
+  align-self: end;
+}
+
+[data-pvr-editorial="human-agency"] .hero .human-agency-map-date {
+  margin: 0 0 .32rem;
+  color: #f3cf83;
+  font-size: .79rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.human-agency-map-hero h1 {
+  margin: 0;
+  font-size: clamp(1.68rem, 3.7vw, 3.25rem);
+}
+
+.human-agency-map-art {
+  grid-area: art;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border: 1px solid #356075;
+  border-radius: 9px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.human-agency-map-intro {
+  grid-area: intro;
+  align-self: start;
+}
+
+[data-pvr-editorial="human-agency"] .hero .human-agency-map-intro p {
+  max-width: 46ch;
+  margin: 0 0 .75rem;
+  font-size: clamp(.86rem, 1.35vw, 1.05rem);
+  line-height: 1.48;
+}
+
+.human-agency-map-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .85rem;
+  font-size: .85rem;
+}
+
+.human-agency-map-tools,
+.human-agency-map-category-heading a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #d3eee7;
+  text-underline-offset: .18em;
+}
+
+.human-agency-map-links a:focus-visible,
+.human-agency-map-category-heading a:focus-visible,
+.category-tabs .tab:focus-visible,
+.human-agency-map-background summary:focus-visible {
+  outline-color: #f3cf83;
+}
+
+.human-agency-map-category-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1rem;
+  margin-block-end: .5rem;
+}
+
+.human-agency-map-category-heading .section-title {
+  min-height: 44px;
+  margin: 0;
+  font-size: clamp(1.18rem, 2.6vw, 1.75rem);
+}
+
+.human-agency-map-category-heading .section-title i {
+  color: #efc767;
+}
+
+.category-tabs .tab:not(.active) {
+  opacity: 1;
+}
+
+.category-tabs .tab.active {
+  border-color: #efc767;
+  transform: none;
+}
+
+.human-agency-map-category-heading a {
+  font-size: .85rem;
+}
+
+#agency-categories,
+#cardsGrid,
+#agency-tools {
+  scroll-margin-block-start: 1rem;
+}
+
+.human-agency-map-background {
+  margin-block: 0 1.4rem;
+  padding-inline: .85rem;
+  color: #e0eeed;
+  border-block: 1px solid #42737f;
+}
+
+.human-agency-map-background summary {
+  min-height: 44px;
+  padding-block: .7rem;
+  cursor: pointer;
+  color: #d3eee7;
+}
+
+.human-agency-map-archive {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding-block: .45rem .95rem;
+}
+
+.human-agency-map-archive img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.human-agency-map-archive .intro-quote {
+  margin: 0;
+  border-color: #efc767;
+}
+
+@media (max-width: 768px) {
+  body[data-pvr-editorial="human-agency"] .container {
+    padding: .75rem;
+  }
+
+  body[data-pvr-editorial="human-agency"] .nav {
+    gap: .7rem;
+    padding: .42rem .75rem;
+    margin-bottom: .7rem;
+  }
+
+  body[data-pvr-editorial="human-agency"] .nav img {
+    display: block;
+    height: 34px;
+  }
+
+  body[data-pvr-editorial="human-agency"] .nav-title {
+    font-size: .83rem;
+    line-height: 1.25;
+  }
+
+  body[data-pvr-editorial="human-agency"] .nav-links {
+    display: flex;
+  }
+
+  body[data-pvr-editorial="human-agency"] .nav-links a:not(.human-agency-language) {
+    display: none;
+  }
+}
+
+@media (max-width: 660px) {
+  [data-pvr-editorial="human-agency"] .hero.human-agency-map-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "art" "intro";
+    gap: .55rem;
+    padding: .8rem;
+  }
+
+  .human-agency-map-art {
+    aspect-ratio: 2 / 1;
+    height: auto;
+    max-height: 14rem;
+  }
+
+  .human-agency-map-archive {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .human-agency-map-archive img {
+    max-width: 15rem;
+  }
+}
