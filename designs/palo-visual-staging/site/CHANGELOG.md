@@ -1,6 +1,6 @@
 # Changelog
 
-## European agentic governance proposal and Governance Data Catalog (staging)
+## European agentic governance proposal and Governance Data Catalog (19 December 2026)
 
 - Illustrated PALO's independent European agentic governance proposal and added direct access to the 12-control crosswalk and review toolkit. Tested the local JSON round trip and CSV test plan on a synthetic case.
 - Illustrated the Governance Data Catalog and added shortcuts that identify four resource types. Verified the previews, worked example, data downloads and FinOps package checksum.
