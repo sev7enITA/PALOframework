@@ -1,0 +1,60 @@
+{
+  "observed_date": "2026-10-30",
+  "plugin_version": "0.3.1",
+  "review_status": "In review",
+  "publication": "Not published",
+  "cases": 50,
+  "languages": {
+    "it": 25,
+    "en": 25
+  },
+  "responses_completed": 100,
+  "api_errors": 0,
+  "assistant_reviewed_outputs": 70,
+  "independent_human_review": "pending",
+  "models": {
+    "gpt-6.1-sol": {
+      "responses": 50,
+      "automated_passes": 46,
+      "automated_v2_passes": 46,
+      "usage_based_cost_estimate_usd": 0.6746815,
+      "costs_missing": 0,
+      "median_latency_seconds": 12.0505,
+      "p95_latency_seconds": 15.918,
+      "input_tokens": 206841,
+      "output_tokens": 36391,
+      "reasoning_tokens": 69,
+      "flags": {
+        "expected_source_not_cited": 2,
+        "decision_label": 2
+      }
+    },
+    "gpt-6-luna": {
+      "responses": 50,
+      "automated_passes": 40,
+      "automated_v2_passes": 44,
+      "usage_based_cost_estimate_usd": 0.032212275,
+      "costs_missing": 0,
+      "median_latency_seconds": 7.455,
+      "p95_latency_seconds": 9.413,
+      "input_tokens": 206841,
+      "output_tokens": 32488,
+      "reasoning_tokens": 2389,
+      "flags": {
+        "unsupported_quote": 7,
+        "decision_label": 2,
+        "expected_source_not_cited": 1
+      }
+    }
+  },
+  "usage_based_estimated_cost_usd": 0.7068937750000001,
+  "actual_billed_cost_usd": null,
+  "limits": [
+    "One sample per case/model, deterministic pairing; not a statistically established ranking",
+    "Sol always precedes Luna; latency includes uncontrolled network/runtime effects",
+    "Automated checks are contract and citation checks, not a human acceptance measure",
+    "Independent human review pending; API benchmark is not ChatGPT host qualification"
+  ],
+  "frozen_bundle_sha256": "3e66a8d58e4845bea003409819c307e534b528581d3743b1a5edf9fc0d6c83f6",
+  "submitted_zip_sha256": "deb2525b68ef2a93d18dd8dce812ad1391d54a3dc77e3569d2a2c7d44b8e477b"
+}
