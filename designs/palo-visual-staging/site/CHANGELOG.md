@@ -1,5 +1,10 @@
 # Changelog
 
+## European agentic governance proposal and Governance Data Catalog (staging)
+
+- Illustrated PALO's independent European agentic governance proposal and added direct access to the 12-control crosswalk and review toolkit. Tested the local JSON round trip and CSV test plan on a synthetic case.
+- Illustrated the Governance Data Catalog and added shortcuts that identify four resource types. Verified the previews, worked example, data downloads and FinOps package checksum.
+
 ## Regulatory Watch and 2026 Tech Trends Observatory (19 December 2026)
 
 - Added a dedicated Regulatory Watch illustration and shortcuts to the timeline and evidence teams can keep. Verified the six dated watch points, the source review and the four PALO tools. Added Publications Office copies for the two EUR-Lex documents.

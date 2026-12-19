@@ -189,26 +189,30 @@
     </script>
 <link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
 <link rel="stylesheet" href="/assets/visual-system/evidence-paths.css?v=2">
+<link rel="stylesheet" href="/assets/visual-system/data-catalog-visual/visual.css?v=1">
 </head>
-<body data-palo-visual="orientation">
+<body data-palo-visual="orientation" class="data-catalog-visual-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header><nav aria-label="Main navigation"><a href="./">PALO Framework</a><a href="PALO_DocumentationLibrary.html">Documentation</a><a href="PALO_KPIGenerator.html">KPI Generator</a><a href="PALO_OWASPGenAI2026.html">OWASP crosswalk</a></nav></header>
   <main id="main-content" class="palo-catalog">
     <!-- PALO_DISCOVERY_BREADCRUMB_START --><nav class="palo-discovery-breadcrumb" aria-label="Breadcrumb"><a href="./">PALO Framework</a><span aria-hidden="true">/</span><span aria-current="page">Governance datasets and registers</span></nav><!-- PALO_DISCOVERY_BREADCRUMB_END -->
 
-    <header class="ev-visual-hero ev-visual-hero--catalog">
+    <header class="ev-visual-hero ev-visual-hero--catalog data-catalog-visual-hero">
       <h1 class="pvr-title">Governance Data Catalog</h1>
-      <figure class="ev-hero-art"><img src="/assets/visual-system/evidence-art/dataset-library.webp" width="1120" height="747" alt="Four distinct trays represent indicator data, security mappings, maturity questions and synthetic experiment reports." fetchpriority="high" decoding="async"></figure>
+      <figure class="ev-hero-art">
+        <img src="/assets/visual-system/data-catalog-visual/versioned-data-archive.webp" width="1120" height="747"
+          alt="Translucent index cards in a rack, with an amber marker identifying one edition." fetchpriority="high" decoding="async">
+      </figure>
       <div class="ev-hero-copy">
-      <p>Download the structured definitions behind PALO's indicators and security crosswalk. Each resource includes its scope, version, provenance, reuse terms and practical limits.</p>
+        <p>Explore versioned indicators, control mappings, assessment questions and synthetic experiments. Check sources and reuse terms before applying them.</p>
         <a class="ev-hero-action" href="#governance-resources">Preview the four resources <span aria-hidden="true">↓</span></a>
       </div>
     </header>
-    <nav class="ev-catalog-nav" aria-label="Choose a governance resource">
-      <a href="#kpi-kri-registry">Define indicators</a>
-      <a href="#owasp-crosswalk">Map security controls</a>
-      <a href="#ai-maturity-catalog">Assess maturity</a>
-      <a href="#finops-learning-data">Replay a FinOps comparison</a>
+    <nav class="ev-catalog-nav data-catalog-visual-nav" aria-label="Choose a governance resource">
+      <a href="#kpi-kri-registry"><strong>Define indicators</strong><span>JSON registry · worked CSV</span></a>
+      <a href="#owasp-crosswalk"><strong>Map security controls</strong><span>OWASP GenAI crosswalk · JSON</span></a>
+      <a href="#ai-maturity-catalog"><strong>Assess maturity</strong><span>Question catalog · JSON</span></a>
+      <a href="#finops-learning-data"><strong>Replay a FinOps comparison</strong><span>Synthetic experiments · ZIP</span></a>
     </nav>
     <div class="ev-catalog-grid" id="governance-resources">
     <section id="kpi-kri-registry" aria-labelledby="kpi-title">
