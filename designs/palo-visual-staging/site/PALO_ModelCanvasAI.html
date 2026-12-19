@@ -1001,6 +1001,7 @@
     </script>
 
 <link rel="stylesheet" href="/assets/visual-system/runtime.css?v=20261218">
+<link rel="stylesheet" href="/assets/visual-system/model-canvas-visual/visual.css?v=20261219">
 </head>
 
 <body data-runtime-visual="canvas">
@@ -1010,8 +1011,8 @@
 
     <div class="container-main">
         <!-- Navigation Bar -->
-        <nav role="navigation" aria-label="Main navigation"
-            style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--color-surface); border-radius: var(--radius-base); margin-bottom: 16px; border: 1px solid var(--color-border);">
+        <nav class="canvas-visual-nav" role="navigation" aria-label="Main navigation"
+            style="display: flex; align-items: center; justify-content: space-between; background: var(--color-surface); border-radius: var(--radius-base); margin-bottom: 16px; border: 1px solid var(--color-border);">
             <a href="./"
                 style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--color-text);"
                 aria-label="Go to PALO Framework homepage">
@@ -1032,22 +1033,25 @@
             </div>
         </nav>
 
-        <header class="header" style="display: flex; align-items: center; gap: 16px;" role="banner">
-            <img src="assets/logo.webp" alt="" style="height: 48px; width: auto;" aria-hidden="true">
-            <div style="flex: 1;">
-                <h1 id="page-title" tabindex="-1">PALO AI Business Model Canvas</h1>
-                <p>Comprehensive evaluation framework for responsible AI use cases aligned with PALO principles</p>
-            </div>
-            <div class="mode-toggle" id="modeToggle" role="group" aria-label="Select mode">
-                <button class="active" data-mode="expert" onclick="setMode('expert')" aria-pressed="true">Expert
-                    Mode</button>
-                <button data-mode="wizard" onclick="setMode('wizard')" aria-pressed="false">Wizard Mode</button>
+        <header class="header canvas-visual-hero" role="banner">
+            <h1 id="page-title" tabindex="-1">PALO AI Business Model Canvas</h1>
+            <figure class="canvas-visual-art">
+                <img src="/assets/visual-system/model-canvas-visual/arrange-the-canvas.webp" width="1120" height="747"
+                    alt="A hand arranges people, data, oversight and evidence tiles on a planning canvas" fetchpriority="high">
+            </figure>
+            <div class="canvas-visual-copy">
+                <p>Map an AI use case, from business purpose and data to oversight and evidence.</p>
+                <a class="canvas-visual-primary" href="#modeToggle">Open the canvas</a>
             </div>
         </header>
 
         <main id="main-content">
+            <div class="mode-toggle" id="modeToggle" role="group" aria-label="Select mode" tabindex="-1">
+                <button class="active" data-mode="expert" onclick="setMode('expert')" aria-pressed="true">Expert
+                    Mode</button>
+                <button data-mode="wizard" onclick="setMode('wizard')" aria-pressed="false">Wizard Mode</button>
+            </div>
 
-        
 <nav class="runtime-flow " aria-label="Work through one use case"><div class="runtime-flow-body"><p>Work through one use case</p><ol><li><a href="#modeToggle"><strong>Choose a mode</strong><span>Use the guided wizard or work directly in Expert Mode.</span></a></li><li><a href="#phaseSelector"><strong>Set the phase</strong><span>Review the case with the relevant lifecycle phase selected.</span></a></li><li><a href="/PALO_ComparisonTool.html"><strong>Compare versions</strong><span>Open the comparison tool after exporting your assessments.</span></a></li></ol></div></nav>
 <div class="controls">
             <div>
@@ -1338,7 +1342,7 @@
 
         <!-- EXPERT MODE (existing content) -->
         <div id="expertContainer" class="expert-container">
-            <div style="display: grid; grid-template-columns: 1fr 320px; gap: var(--space-24);">
+            <div class="canvas-workspace-grid">
                 <!-- Main Canvas Area -->
                 <div>
                     <!-- Context Section -->

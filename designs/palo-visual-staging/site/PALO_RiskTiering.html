@@ -610,6 +610,7 @@
     </script>
 
 <link rel="stylesheet" href="/assets/visual-system/runtime.css?v=20261218">
+<link rel="stylesheet" href="/assets/visual-system/risk-tiering-visual/visual.css?v=20261219">
 </head>
 
 <body data-runtime-visual="risk">
@@ -630,21 +631,27 @@
         </nav>
 
         <!-- Header -->
-        <header class="header" role="banner">
-            <h1 id="main-content" tabindex="-1"><span data-palo-icon=scale class=palo-icon-inline></span>AI Risk Tiering Calculator</h1>
-            <p>Generate an initial risk-screening hypothesis under the EU AI Act and PALO Framework Section 3.3.
-                The result is not a legal classification and must be reviewed against actor roles, conditions, exceptions and current official sources.</p>
+        <header class="header risk-visual-hero" role="banner">
+            <h1 id="main-content" tabindex="-1">AI Risk Tiering Calculator</h1>
+            <figure class="risk-visual-art">
+                <img src="/assets/visual-system/risk-tiering-visual/screening-paths.webp" width="1120" height="747" alt="" fetchpriority="high">
+            </figure>
+            <div class="risk-visual-copy">
+                <p>Screen one AI use case by sector, function and autonomy.</p>
+                <nav class="risk-visual-actions" aria-label="Screening shortcuts">
+                    <a class="risk-visual-primary" href="#risk-calculator">Start screening</a>
+                    <a href="#risk-screening-guide">Read the method</a>
+                </nav>
+                <p class="risk-visual-boundary">Preliminary result for accountable review.</p>
+            </div>
         </header>
 
         <!-- Wizard -->
         <main class="wizard" role="main">
     <!-- PALO_DISCOVERY_BREADCRUMB_START --><nav class="palo-discovery-breadcrumb" aria-label="Breadcrumb"><a href="./">PALO Framework</a><span aria-hidden="true">/</span><span aria-current="page">AI risk screening</span></nav><!-- PALO_DISCOVERY_BREADCRUMB_END -->
 
-<p class="palo-tool-intro">Free browser tool; JavaScript required. Use this EU AI Act screening tool to explore a preliminary route for one AI use case. Have the intended use, operating sector and level of autonomy ready. <a href="#risk-screening-guide">Read the method and limitations</a>.</p>
-            
-<nav class="runtime-flow " aria-label="Interpret the screening result"><div class="runtime-flow-body"><p>Interpret the screening result</p><ol><li><div class="runtime-flow-static"><strong>Define one use case</strong><span>Choose the sector, AI function and degree of autonomy.</span></div></li><li><a href="#risk-screening-guide"><strong>Check the assumptions</strong><span>Review the method and the worked recruitment example.</span></a></li><li><a href="/PALO_AssessmentPath.html"><strong>Keep a review record</strong><span>Carry the open questions into the Assessment Path.</span></a></li></ol></div></nav>
 <!-- Progress Bar -->
-            <div class="progress-bar" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="4">
+            <div class="progress-bar" id="risk-calculator" tabindex="-1" aria-label="Screening progress" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="4">
                 <div class="progress-step active" data-step="1">Step 1: Sector</div>
                 <div class="progress-step" data-step="2">Step 2: AI Function</div>
                 <div class="progress-step" data-step="3">Step 3: Autonomy</div>
@@ -786,9 +793,14 @@
                 <button class="btn btn-secondary" id="prevBtn" onclick="previousStep()" disabled>&larr; Previous</button>
                 <button class="btn btn-primary" id="nextBtn" onclick="nextStep()" disabled>Next -></button>
             </div>
+        <div class="risk-visual-support">
+            <p class="palo-tool-intro">Free browser tool; JavaScript required. Use this EU AI Act screening tool to explore a preliminary route for one AI use case. Have the intended use, operating sector and level of autonomy ready. <a href="#risk-screening-guide">Read the method and limitations</a>.</p>
+            <nav class="runtime-flow " aria-label="Interpret the screening result"><div class="runtime-flow-body"><p>Interpret the screening result</p><ol><li><div class="runtime-flow-static"><strong>Define one use case</strong><span>Choose the sector, AI function and degree of autonomy.</span></div></li><li><a href="#risk-screening-guide"><strong>Check the assumptions</strong><span>Review the method and the worked recruitment example.</span></a></li><li><a href="/PALO_AssessmentPath.html"><strong>Keep a review record</strong><span>Carry the open questions into the Assessment Path.</span></a></li></ol></div></nav>
+        </div>
         <section class="palo-tool-context" id="risk-screening-guide" aria-labelledby="risk-screening-title">
 <h2 id="risk-screening-title">How to use the AI risk screening result</h2>
 <p>This calculator helps governance, product and risk teams structure an initial screening conversation. It produces a hypothesis based on the answers supplied, together with issues that need further review. A short questionnaire cannot establish the legal classification of a deployed system.</p>
+<p>This screening follows PALO Framework Section 3.3. Review the hypothesis against actor roles, conditions, exceptions and current official sources.</p>
 <h3>Prepare one defined use case</h3><ol><li>Describe the intended use and the people whose access, opportunities or rights could be affected.</li><li>Select the operating sector, AI function and degree of autonomy in the wizard.</li><li>Review the result against the actual actor role, deployment context, exceptions and current primary sources.</li><li>Carry the assumptions and open questions into the Assessment Path, then link the relevant controls and evidence.</li></ol>
 <h3>Example: recruitment support</h3><p>For an assistant that summarizes applications, distinguish administrative support from a system that filters, ranks or materially influences candidate decisions. Document what the system actually does and who can override it before relying on a risk route. This is an illustrative review question, not a classification of every recruitment tool.</p>
 <details><summary>Does a low screening result mean the system is approved?</summary><p>No. Data protection, fundamental rights, security, contractual duties and sector-specific requirements may still require review. Record uncertainty and obtain accountable review before consequential deployment.</p></details>

@@ -1,5 +1,10 @@
 # Changelog
 
+## Risk Tiering and AI Business Model Canvas (staging)
+
+- Added dedicated illustrations and direct links to the screening calculator and the Canvas workspace.
+- Verified the Risk Tiering result and Markdown export, plus Canvas mode switching, JSON and Markdown exports and JSON import with synthetic records.
+
 ## KPI Generator and Documentation Library (19 December 2026)
 
 - Added distinct cover illustrations and direct links to the KPI form, Library search and Atlas.
