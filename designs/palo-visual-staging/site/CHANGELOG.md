@@ -1,6 +1,6 @@
 # Changelog
 
-## KPI Generator and Documentation Library (staging)
+## KPI Generator and Documentation Library (19 December 2026)
 
 - Added distinct cover illustrations and direct links to the KPI form, Library search and Atlas.
 - Tested KPI generation and CSV and Markdown exports. Verified Library search and evidence filters on mobile.
