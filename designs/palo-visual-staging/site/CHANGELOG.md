@@ -1,6 +1,6 @@
 # Changelog
 
-## Human Agency Risk Map and PALO Observatories (staging)
+## Human Agency Risk Map and PALO Observatories (19 December 2026)
 
 - Added an illustration of human oversight and direct links to the Risk Map's 18 cases and PALO tools. Verified category filters, expandable mitigations and the Italian edition.
 - Illustrated the four research lenses in Observatories and presented its review method as a four-step workflow. Verified the lens routes, evidence disclosures, implementation sources and the Atlas link.
