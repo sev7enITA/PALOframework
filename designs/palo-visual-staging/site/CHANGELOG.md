@@ -1,6 +1,6 @@
 # Changelog
 
-## BlueprintBench overview and Corpus (staging)
+## BlueprintBench overview and Corpus (19 December 2026)
 
 - Added an overview illustration and direct routes to the three benchmark tracks, the method and specification generation. Verified the study-counts JSON and navigation.
 - Added a Corpus illustration and shortcuts to the three-text, six-process, real-document and adapter sections. Verified that the source metadata can be expanded on mobile.
