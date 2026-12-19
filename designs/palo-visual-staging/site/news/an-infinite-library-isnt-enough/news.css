@@ -33,6 +33,8 @@ h1 { margin: 0; font-size: clamp(2.15rem, 5vw, 4.65rem); line-height: 1.03; lett
 .walkthrough figcaption { display: flex; gap: .2rem .65rem; flex-wrap: wrap; color: #d6e5ec; font-size: .89rem; margin-top: .5rem; }
 .story { max-width: 760px; padding-block: clamp(1.4rem, 3vw, 2.45rem); }
 .story p { margin: .7rem 0; }
+.changes { display: grid; gap: .75rem; margin-block: 1rem 0; padding-inline-start: 1.3rem; }
+.changes li::marker { color: #0c5865; }
 h2 { line-height: 1.13; font-size: clamp(1.55rem, 3vw, 2.2rem); letter-spacing: -.025em; margin: .25rem 0 1rem; }
 .routes { padding-bottom: clamp(1.7rem, 4vw, 3.4rem); scroll-margin-top: 1rem; }
 .route-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: .75rem; list-style: none; padding: 0; margin: 0; }
@@ -45,7 +47,6 @@ h2 { line-height: 1.13; font-size: clamp(1.55rem, 3vw, 2.2rem); letter-spacing: 
 .follow-through { background: #e8f2f3; border-top: 1px solid #c1d9df; }
 .deep-links { display: flex; flex-wrap: wrap; gap: .4rem .75rem; margin-block: 1rem; }
 .deep-links a { background: #fff; border: 1px solid #a6c4ca; border-radius: .45rem; padding: .6rem .75rem; min-height: 44px; }
-.closing { padding-top: .75rem; font-weight: 650; }
 @media (max-width: 780px) {
   .intro-inner { grid-template-columns: 1fr; }
   .walkthrough { order: 1; }
