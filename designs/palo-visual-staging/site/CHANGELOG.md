@@ -1,6 +1,6 @@
 # Changelog
 
-## Context Engineering and Behind PALO (staging)
+## Context Engineering and Behind PALO (19 December 2026)
 
 - Added distinct cover illustrations and direct links to the three-graph model and PALO team.
 - Verified the article sources, film and caption links, and the original portraits, profile anchors and collaboration paths.
