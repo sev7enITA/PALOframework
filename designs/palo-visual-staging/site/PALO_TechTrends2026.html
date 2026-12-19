@@ -113,44 +113,6 @@
             background: var(--color-primary);
             color: white;
         }
-
-        .hero {
-            text-align: center;
-            padding: 48px 24px;
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(33, 128, 141, 0.15) 100%);
-            border-radius: 24px;
-            margin-bottom: 32px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--color-accent);
-            color: white;
-            padding: 8px 20px;
-            border-radius: 50px;
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 20px;
-        }
-
-        .hero h1 {
-            font-size: clamp(28px, 4vw, 48px);
-            font-weight: 800;
-            color: white;
-            margin-bottom: 16px;
-        }
-
-        .hero p {
-            font-size: 16px;
-            color: #94A3B8;
-            max-width: 700px;
-            margin: 0 auto;
-            line-height: 1.7;
-        }
-
         .section-title {
             color: white;
             font-size: 24px;
@@ -482,9 +444,6 @@
                 grid-template-columns: 1fr;
             }
 
-            .hero {
-                padding: 32px 16px;
-            }
         }
 
         /* PALO Analysis Section Styles */
@@ -537,42 +496,12 @@
             gap: 4px;
             overflow-x: auto;
         }
-
-        .heatmap-row {
-            display: grid;
-            grid-template-columns: 100px repeat(7, 1fr);
-            gap: 4px;
-            min-width: 700px;
-        }
-
-        .heatmap-row.header {
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .heatmap-label {
-            color: white;
-            font-size: 12px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            padding: 8px;
-        }
-
         .heatmap-cell {
             padding: 10px 6px;
             text-align: center;
             border-radius: 6px;
             font-size: 12px;
         }
-
-        .heatmap-cell.header {
-            color: #94A3B8;
-            background: transparent;
-        }
-
         .heatmap-cell.high {
             background: rgba(34, 197, 94, 0.3);
             color: #4ade80;
@@ -928,11 +857,6 @@
         }
 
         @media (max-width: 768px) {
-            .heatmap-row {
-                min-width: 600px;
-                grid-template-columns: 80px repeat(7, 1fr);
-            }
-
             .score-display {
                 flex-direction: column;
                 gap: 24px;
@@ -1034,9 +958,10 @@
     </script>
 <link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
 <link rel="stylesheet" href="/assets/visual-system/observatory-editorial.css?v=1">
+<link rel="stylesheet" href="/assets/visual-system/tech-trends-visual/visual.css?v=1">
 </head>
 
-<body data-palo-visual="orientation">
+<body data-palo-visual="orientation" data-pvr-editorial="tech-trends">
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <div class="container">
         <nav class="nav" role="navigation" aria-label="Main navigation">
@@ -1050,23 +975,26 @@
             </div>
         </nav>
         <main id="main-content" role="main">
-            <section class="hero">
-                <div class="hero-badge pvr-intro"><i class="fa-solid fa-chart-line"></i> January 2026</div>
-                <h1 class="pvr-title"><span data-palo-icon=chart class=palo-icon-inline></span>2026 Tech Trends Observatory</h1>
-                <p>Comprehensive analysis of technology predictions from 7 leading consulting firms, with PALO
-                    governance impact assessments for each trend area.</p>
+            <section class="tech-trends-hero" aria-labelledby="trends-title">
+                <div class="tech-trends-heading">
+                    <p class="tech-trends-date">January 2026</p>
+                    <h1 class="pvr-title" id="trends-title">2026 Tech Trends Observatory</h1>
+                </div>
+                <img class="tech-trends-art" src="/assets/visual-system/tech-trends-visual/under-the-iceberg.webp"
+                    alt="Below an iceberg’s visible tip, mint paths converge on a point of amber light."
+                    width="1120" height="747" decoding="async" fetchpriority="high">
+                <div class="tech-trends-intro">
+                    <p>Compare seven consulting outlooks and explore the governance implications PALO identifies in each.</p>
+                    <nav class="tech-trends-actions" aria-label="Tech Trends reading route">
+                        <a class="tech-trends-primary" href="#select-firm">Explore the seven outlooks</a>
+                        <a href="#cross-firm-themes">Shared themes</a>
+                        <a href="#heatmap">Coverage matrix</a>
+                    </nav>
+                </div>
             </section>
 
-
-<nav class="obs-path obs-path--trends" aria-label="Tech Trends reading route">
-  <ol>
-      <li><a href="#select-firm"><span class="obs-path-icon" data-palo-icon="building" aria-hidden="true"></span><span><strong>Inspect firm predictions</strong><small>Switch across seven consulting outlooks and PALO impact assessments.</small></span><span class="obs-path-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#cross-firm-themes"><span class="obs-path-icon" data-palo-icon="users" aria-hidden="true"></span><span><strong>Compare shared themes</strong><small>See where outlooks converge across AI, trust, workforce, and ROI.</small></span><span class="obs-path-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#heatmap"><span class="obs-path-icon" data-palo-icon="chart" aria-hidden="true"></span><span><strong>Examine coverage matrix</strong><small>Compare which themes each firm covers and how strongly.</small></span><span class="obs-path-arrow" aria-hidden="true">↓</span></a></li>
-  </ol>
-</nav>
-            <h2 class="section-title obs-path-target" id="select-firm"><i class="fa-solid fa-building"></i> Select Firm</h2>
-            <div class="firm-tabs" role="tablist">
+            <h2 class="section-title obs-path-target" id="select-firm" tabindex="-1"><i class="fa-solid fa-building"></i> Select Firm</h2>
+            <div class="firm-tabs" role="tablist" aria-labelledby="select-firm">
                 <button class="firm-tab active" data-firm="mckinsey" role="tab" aria-selected="true">McKinsey</button>
                 <button class="firm-tab" data-firm="bcg" role="tab" aria-selected="false">BCG</button>
                 <button class="firm-tab" data-firm="accenture" role="tab" aria-selected="false">Accenture</button>
@@ -1078,7 +1006,7 @@
 
             <div id="firmContents"></div>
 
-            <section class="cross-themes obs-path-target" id="cross-firm-themes">
+            <section class="cross-themes obs-path-target" id="cross-firm-themes" tabindex="-1">
                 <h3><i class="fa-solid fa-diagram-project"></i> Cross-Firm Shared Themes</h3>
                 <div class="theme-cards">
                     <div class="theme-card">
@@ -1118,89 +1046,96 @@
 
                 <!-- Correlation Heatmap -->
                 <div class="heatmap-container">
-                    <h4><i class="fa-solid fa-chart-simple"></i> Theme Coverage Matrix</h4>
+                    <h4 id="heatmap-title"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> Theme Coverage Matrix</h4>
                     <p class="chart-desc">How each firm covers key 2026 themes (darker = stronger focus)</p>
-                    <div class="heatmap obs-path-target" id="heatmap">
-                        <div class="heatmap-row header">
-                            <div class="heatmap-label"></div>
-                            <div class="heatmap-cell header">Agentic AI</div>
-                            <div class="heatmap-cell header">Cybersec</div>
-                            <div class="heatmap-cell header">Workforce</div>
-                            <div class="heatmap-cell header">Geopolitics</div>
-                            <div class="heatmap-cell header">Sustainability</div>
-                            <div class="heatmap-cell header">Ethics</div>
-                            <div class="heatmap-cell header">Human Agency</div>
-                        </div>
-                        <div class="heatmap-row">
-                            <div class="heatmap-label">McKinsey</div>
-                            <div class="heatmap-cell high" title="High">High</div>
-                            <div class="heatmap-cell medium" title="Medium">Medium</div>
-                            <div class="heatmap-cell medium" title="Medium">Medium</div>
-                            <div class="heatmap-cell low" title="Low">Low</div>
-                            <div class="heatmap-cell high" title="High">High</div>
-                            <div class="heatmap-cell low" title="Low">Low</div>
-                            <div class="heatmap-cell low" title="Low">Low</div>
-                        </div>
-                        <div class="heatmap-row">
-                            <div class="heatmap-label">BCG</div>
-                            <div class="heatmap-cell medium" title="Medium">Medium</div>
-                            <div class="heatmap-cell medium" title="Medium">Medium</div>
-                            <div class="heatmap-cell medium" title="Medium">Medium</div>
-                            <div class="heatmap-cell high" title="High">High</div>
-                            <div class="heatmap-cell medium" title="Medium">Medium</div>
-                            <div class="heatmap-cell low" title="Low">Low</div>
-                            <div class="heatmap-cell none" title="None">None</div>
-                        </div>
-                        <div class="heatmap-row">
-                            <div class="heatmap-label">Accenture</div>
-                            <div class="heatmap-cell high" title="High">High</div>
-                            <div class="heatmap-cell low" title="Low">Low</div>
-                            <div class="heatmap-cell medium" title="Medium">Medium</div>
-                            <div class="heatmap-cell high" title="High">High</div>
-                            <div class="heatmap-cell medium" title="Medium">Medium</div>
-                            <div class="heatmap-cell none" title="None">None</div>
-                            <div class="heatmap-cell low" title="Low">Low</div>
-                        </div>
-                        <div class="heatmap-row">
-                            <div class="heatmap-label">PwC</div>
-                            <div class="heatmap-cell high" title="High">High</div>
-                            <div class="heatmap-cell low" title="Low">Low</div>
-                            <div class="heatmap-cell high" title="High">High</div>
-                            <div class="heatmap-cell none" title="None">None</div>
-                            <div class="heatmap-cell medium" title="Medium">Medium</div>
-                            <div class="heatmap-cell high" title="High">High</div>
-                            <div class="heatmap-cell medium" title="Medium">Medium</div>
-                        </div>
-                        <div class="heatmap-row">
-                            <div class="heatmap-label">EY</div>
-                            <div class="heatmap-cell medium" title="Medium">Medium</div>
-                            <div class="heatmap-cell low" title="Low">Low</div>
-                            <div class="heatmap-cell high" title="High">High</div>
-                            <div class="heatmap-cell medium" title="Medium">Medium</div>
-                            <div class="heatmap-cell medium" title="Medium">Medium</div>
-                            <div class="heatmap-cell low" title="Low">Low</div>
-                            <div class="heatmap-cell high" title="High">High</div>
-                        </div>
-                        <div class="heatmap-row">
-                            <div class="heatmap-label">KPMG</div>
-                            <div class="heatmap-cell high" title="High">High</div>
-                            <div class="heatmap-cell high" title="High">High</div>
-                            <div class="heatmap-cell high" title="High">High</div>
-                            <div class="heatmap-cell medium" title="Medium">Medium</div>
-                            <div class="heatmap-cell low" title="Low">Low</div>
-                            <div class="heatmap-cell low" title="Low">Low</div>
-                            <div class="heatmap-cell medium" title="Medium">Medium</div>
-                        </div>
-                        <div class="heatmap-row">
-                            <div class="heatmap-label">Gartner</div>
-                            <div class="heatmap-cell high" title="High">High</div>
-                            <div class="heatmap-cell high" title="High">High</div>
-                            <div class="heatmap-cell medium" title="Medium">Medium</div>
-                            <div class="heatmap-cell high" title="High">High</div>
-                            <div class="heatmap-cell low" title="Low">Low</div>
-                            <div class="heatmap-cell low" title="Low">Low</div>
-                            <div class="heatmap-cell medium" title="Medium">Medium</div>
-                        </div>
+                    <p class="tech-trends-scroll-hint">Scroll the matrix horizontally to compare all seven themes.</p>
+                    <div class="heatmap obs-path-target" id="heatmap" tabindex="0" role="region" aria-labelledby="heatmap-title">
+                        <table class="tech-trends-matrix" aria-labelledby="heatmap-title">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Firm</th>
+                                    <th scope="col">Agentic AI</th>
+                                    <th scope="col">Cybersec</th>
+                                    <th scope="col">Workforce</th>
+                                    <th scope="col">Geopolitics</th>
+                                    <th scope="col">Sustainability</th>
+                                    <th scope="col">Ethics</th>
+                                    <th scope="col">Human Agency</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">McKinsey</th>
+                                    <td class="heatmap-cell high" title="High">High</td>
+                                    <td class="heatmap-cell medium" title="Medium">Medium</td>
+                                    <td class="heatmap-cell medium" title="Medium">Medium</td>
+                                    <td class="heatmap-cell low" title="Low">Low</td>
+                                    <td class="heatmap-cell high" title="High">High</td>
+                                    <td class="heatmap-cell low" title="Low">Low</td>
+                                    <td class="heatmap-cell low" title="Low">Low</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">BCG</th>
+                                    <td class="heatmap-cell medium" title="Medium">Medium</td>
+                                    <td class="heatmap-cell medium" title="Medium">Medium</td>
+                                    <td class="heatmap-cell medium" title="Medium">Medium</td>
+                                    <td class="heatmap-cell high" title="High">High</td>
+                                    <td class="heatmap-cell medium" title="Medium">Medium</td>
+                                    <td class="heatmap-cell low" title="Low">Low</td>
+                                    <td class="heatmap-cell none" title="None">None</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Accenture</th>
+                                    <td class="heatmap-cell high" title="High">High</td>
+                                    <td class="heatmap-cell low" title="Low">Low</td>
+                                    <td class="heatmap-cell medium" title="Medium">Medium</td>
+                                    <td class="heatmap-cell high" title="High">High</td>
+                                    <td class="heatmap-cell medium" title="Medium">Medium</td>
+                                    <td class="heatmap-cell none" title="None">None</td>
+                                    <td class="heatmap-cell low" title="Low">Low</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">PwC</th>
+                                    <td class="heatmap-cell high" title="High">High</td>
+                                    <td class="heatmap-cell low" title="Low">Low</td>
+                                    <td class="heatmap-cell high" title="High">High</td>
+                                    <td class="heatmap-cell none" title="None">None</td>
+                                    <td class="heatmap-cell medium" title="Medium">Medium</td>
+                                    <td class="heatmap-cell high" title="High">High</td>
+                                    <td class="heatmap-cell medium" title="Medium">Medium</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">EY</th>
+                                    <td class="heatmap-cell medium" title="Medium">Medium</td>
+                                    <td class="heatmap-cell low" title="Low">Low</td>
+                                    <td class="heatmap-cell high" title="High">High</td>
+                                    <td class="heatmap-cell medium" title="Medium">Medium</td>
+                                    <td class="heatmap-cell medium" title="Medium">Medium</td>
+                                    <td class="heatmap-cell low" title="Low">Low</td>
+                                    <td class="heatmap-cell high" title="High">High</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">KPMG</th>
+                                    <td class="heatmap-cell high" title="High">High</td>
+                                    <td class="heatmap-cell high" title="High">High</td>
+                                    <td class="heatmap-cell high" title="High">High</td>
+                                    <td class="heatmap-cell medium" title="Medium">Medium</td>
+                                    <td class="heatmap-cell low" title="Low">Low</td>
+                                    <td class="heatmap-cell low" title="Low">Low</td>
+                                    <td class="heatmap-cell medium" title="Medium">Medium</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Gartner</th>
+                                    <td class="heatmap-cell high" title="High">High</td>
+                                    <td class="heatmap-cell high" title="High">High</td>
+                                    <td class="heatmap-cell medium" title="Medium">Medium</td>
+                                    <td class="heatmap-cell high" title="High">High</td>
+                                    <td class="heatmap-cell low" title="Low">Low</td>
+                                    <td class="heatmap-cell low" title="Low">Low</td>
+                                    <td class="heatmap-cell medium" title="Medium">Medium</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                     <div class="heatmap-legend">
                         <span><span class="legend-dot high"></span> High focus</span>
@@ -1390,26 +1325,33 @@
             <div class="sources">
                 <h4>Sources</h4>
                 <p>
-                    <strong>McKinsey:</strong> Technology Trends Outlook 2025 (July 2025) - <a
-                        href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-top-trends-in-tech"
-                        target="_blank" rel="noopener">View Report</a><br>
+                    <strong>McKinsey:</strong> Technology Trends Outlook 2025 (July 2025) -
+                    <a href="https://www.mckinsey.com/TechTrends" target="_blank" rel="noopener">2025 report archive</a> ·
+                    <a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-top-trends-in-tech"
+                        target="_blank" rel="noopener">Latest outlook</a><br>
                     <strong>BCG:</strong> The Geopolitical Forces Shaping Business in 2026 (Dec 11, 2025) - <a
                         href="https://www.bcg.com/publications/2025/geopolitical-forces-shaping-business-in-2026"
                         target="_blank" rel="noopener">View Report</a><br>
                     <strong>Accenture:</strong> Year-End Macro Brief: 2026 Outlook & Top 10 Macro Trends (Dec 16, 2025)
                     - <a href="https://www.accenture.com/content/dam/accenture/final/accenture-com/document-4/Accenture-Strategy-Macro-Foresight-Brief-2026-Top-10-Trends.pdf"
                         target="_blank" rel="noopener">View PDF Report</a><br>
-                    <strong>PwC:</strong> 2026 AI Business Predictions (late 2025) - <a
-                        href="https://www.pwc.com/us/en/tech-effect/ai-analytics/ai-predictions.html" target="_blank"
-                        rel="noopener">View Report</a><br>
+                    <strong>PwC:</strong> 2026 AI Business Predictions (late 2025) -
+                    <a href="https://www.pwc.com/gx/en/1/issues/tech-data-ai/ai-predictions.html"
+                        target="_blank" rel="noopener">2026 report</a> ·
+                    <a href="https://www.pwc.com/us/en/tech-effect/ai-analytics/ai-predictions.html"
+                        target="_blank" rel="noopener">US predictions page</a><br>
                     <strong>EY:</strong> Megatrends 2026 and Beyond: Futures Reimagined (Nov 2025) - <a
                         href="https://www.ey.com/en_gl/megatrends" target="_blank" rel="noopener">View Report</a><br>
-                    <strong>KPMG:</strong> 2025 Global CEO Outlook (Oct 2025) - <a
-                        href="https://kpmg.com/xx/en/our-insights/value-creation/global-ceo-outlook-survey.html"
-                        target="_blank" rel="noopener">View Report</a><br>
+                    <strong>KPMG:</strong> 2025 Global CEO Outlook (Oct 2025) -
+                    <a href="https://assets.kpmg.com/content/dam/kpmgsites/lv/pdf/2025/ceo-outlook-2025.pdf.coredownload.pdf"
+                        target="_blank" rel="noopener">2025 report (PDF)</a> ·
+                    <a href="https://kpmg.com/xx/en/our-insights/value-creation/global-ceo-outlook-survey.html"
+                        target="_blank" rel="noopener">Latest outlook</a><br>
                     <strong>Gartner:</strong> Top 10 Strategic Technology Trends for 2026 (Oct 20, 2025) - <a
                         href="https://www.gartner.com/en/articles/top-technology-trends-2026" target="_blank"
-                        rel="noopener">View Report</a>
+                        rel="noopener">View Report</a> ·
+                    <a href="https://www.gartner.com/en/newsroom/press-releases/2025-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2026"
+                        target="_blank" rel="noopener">October 2025 announcement</a>
                 </p>
             </div>
         </main>
