@@ -1,6 +1,6 @@
 # Changelog
 
-## RAG, BlueprintBench and Data Catalog in staging
+## RAG, BlueprintBench and Data Catalog (19 December 2026)
 
 - Added a worked supplier-policy change in the RAG report, with the evidence needed to retest and reopen the decision.
 - Added a four-step method diagram in BlueprintBench, with independent validation marked as pending.
