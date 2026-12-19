@@ -1,9 +1,10 @@
 # Changelog
 
-## Guide Workbench entry and recommendations (staging)
+## Visual Guide and Workbench (staging)
 
-- Made the direct Workbench entry easier to start from mobile. The first required fields are visible earlier, with optional product details and local saving in a disclosure.
-- Added a synthetic sample that preserves personal answers and device storage. On an explicit run, the recommendation and first phase move into view. Verified validation, route handoff, save, restore and reset.
+- Added a compact route map, a two-step Workbench and a six-phase flow showing the artifact produced at each step.
+- Kept the suggested phase, expected evidence and tool handoff up front. Moved route rationale, integration setup and research detail into expandable sections.
+- Kept the synthetic example separate from user inputs and local storage. The existing guide links, forms and routing rules remain available.
 
 ## European agentic governance proposal and Governance Data Catalog (19 December 2026)
 

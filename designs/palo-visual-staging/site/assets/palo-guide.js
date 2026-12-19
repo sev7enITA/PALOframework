@@ -23,6 +23,12 @@
     var exampleButton = document.getElementById("palo-guide-example");
     var exampleNote = document.getElementById("palo-guide-example-note");
     var resultHeading = document.getElementById("guide-result-title");
+    var steps = Array.from(form.querySelectorAll("[data-guide-step]"));
+    var nextButton = document.getElementById("palo-guide-next");
+    var backButton = document.getElementById("palo-guide-back");
+    var progress = document.querySelector("[data-guide-progress]");
+    var resultPanel = resultHeading?.closest(".palo-guide-result");
+    var submitButton = form.querySelector("[type='submit']");
 
     var LABELS = {
         role: {
@@ -295,6 +301,38 @@
         loadingState.hidden = name !== "loading";
         errorState.hidden = name !== "error";
         populatedState.hidden = name !== "populated";
+        if (resultPanel) resultPanel.dataset.guideState = name;
+    }
+
+    function showStep(index, focus) {
+        steps.forEach(function (step, position) {
+            step.hidden = position !== index;
+            if (position === index) progress.children[position].setAttribute("aria-current", "step");
+            else progress.children[position].removeAttribute("aria-current");
+        });
+        nextButton.hidden = index !== 0;
+        backButton.hidden = index === 0;
+        submitButton.hidden = index === 0;
+        if (focus) {
+            steps[index].querySelector("select").focus({ preventScroll: true });
+            document.getElementById("guide-input-title").scrollIntoView({ block: "start" });
+        }
+    }
+
+    function openFragment() {
+        if (!location.hash) return;
+        var target = document.getElementById(location.hash.slice(1));
+        if (!target) return;
+        var parent = target.parentElement;
+        while (parent) {
+            if (parent.tagName === "DETAILS") parent.open = true;
+            parent = parent.parentElement;
+        }
+        var index = steps.indexOf(target.closest("[data-guide-step]"));
+        if (index >= 0) {
+            showStep(index);
+            target.scrollIntoView({ block: "start" });
+        }
     }
 
     function renderRoute(input, result) {
@@ -408,14 +446,42 @@
 
     form.addEventListener("submit", function (event) {
         event.preventDefault();
-        if (!form.checkValidity()) {
+        var invalidField = Array.from(form.elements).find(function (field) {
+            return field.willValidate && !field.validity.valid;
+        });
+        if (invalidField) {
             showState("error");
             status.textContent = "Complete the five required signals before generating a route.";
-            form.reportValidity();
+            var index = steps.indexOf(invalidField.closest("[data-guide-step]"));
+            if (index >= 0) showStep(index);
+            invalidField.reportValidity();
             return;
         }
         run(valuesFromForm(), { focus: true });
     });
+
+    if (steps.length) {
+        form.noValidate = true;
+        progress.hidden = false;
+        showStep(0);
+        nextButton.addEventListener("click", function () {
+            var invalid = Array.from(steps[0].querySelectorAll("select")).find(function (field) {
+                return !field.validity.valid;
+            });
+            if (invalid) {
+                invalid.reportValidity();
+                return;
+            }
+            showStep(1, true);
+        });
+        backButton.addEventListener("click", function () { showStep(0, true); });
+        document.querySelector(".palo-guide-back-to-inputs").addEventListener("click", function (event) {
+            event.preventDefault();
+            showStep(0, true);
+        });
+    }
+    window.addEventListener("hashchange", openFragment);
+    openFragment();
 
     if (exampleButton) {
         exampleButton.hidden = false;
@@ -456,7 +522,8 @@
         showState("empty");
         status.textContent = "Answers and any saved device-local route were cleared.";
         document.documentElement.removeAttribute("data-palo-guide-route");
-        form.elements.role.focus();
+        if (steps.length) showStep(0, true);
+        else form.elements.role.focus();
     });
 
     document.querySelectorAll("[data-copy-target]").forEach(function (button) {

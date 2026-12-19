@@ -1,29 +1,27 @@
 .palo-guide-page .palo-guide-hero {
-    padding-block: clamp(24px, 4vw, 56px) clamp(28px, 4.5vw, 64px);
+    padding-block: clamp(18px, 3vw, 42px) 20px;
 }
 
 [data-palo-visual] .palo-guide-visual.pvr-intro {
-    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
-    grid-template-areas:
-        "title art"
-        "copy art"
-        "trace trace";
-    grid-template-rows: auto 1fr auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+    grid-template-areas: "title art" "copy art";
+    grid-template-rows: auto 1fr;
     align-items: start;
-    gap: clamp(12px, 2.2vw, 26px) clamp(20px, 4vw, 56px);
+    gap: 8px clamp(18px, 4vw, 54px);
 }
 
 .guide-visual-title { grid-area: title; min-width: 0; align-self: end; }
 .guide-visual-copy { grid-area: copy; min-width: 0; }
 
 .palo-guide-visual .guide-visual-title h1 {
-    font-size: clamp(2.2rem, 5vw, 4.8rem);
+    font-size: clamp(1.9rem, 5vw, 4.2rem);
     line-height: 1.04;
     text-wrap: balance;
 }
 
-.guide-visual-title .palo-eyebrow { margin-bottom: .45rem; }
-.guide-visual-copy .palo-guide-hero-lead { margin-top: 0; }
+.guide-visual-title .palo-eyebrow { margin-bottom: .35rem; }
+.guide-visual-copy .palo-guide-hero-lead { margin: 0; }
 
 .guide-visual-art {
     grid-area: art;
@@ -39,117 +37,81 @@
 .guide-visual-art img {
     display: block;
     width: 100%;
+    aspect-ratio: 2.45;
     height: auto;
+    object-fit: cover;
 }
 
-.palo-guide-visual .guide-visual-trace {
-    grid-area: trace;
-    max-width: none;
-    padding: .8rem;
-    border: 1px solid #b7cfd5;
-    border-radius: 9px;
-    box-shadow: none;
-    background: #f0f7f5;
-}
-
-.guide-visual-trace ol {
+.guide-flow-map {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: .55rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 16px;
 }
 
-.guide-visual-trace li {
-    position: relative;
-    grid-template-columns: 2rem minmax(0, 1fr);
+.guide-flow-map a {
+    display: flex;
     align-items: center;
-    gap: .65rem;
-    padding: .65rem;
-    border: 1px solid #b7cfd5;
-    border-radius: 6px;
-    background: var(--palo-white);
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 5px;
+    border: 1px solid #b9d1da;
+    border-radius: 7px;
+    background: #eff7f7;
+    color: #134a49;
+    font-weight: 750;
+    line-height: 1.2;
+    text-align: center;
 }
 
-.guide-visual-trace li strong { display: block; font-size: .86rem; }
-.guide-visual-trace li span { color: #155761; }
-
-.guide-visual-trace .guide-visual-icon {
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 6px;
-    background: #d3eee7;
+.guide-flow-map a.guide-flow-map-primary {
+    background: #b6eedb;
+    border-color: #8bc6b6;
 }
 
-.guide-visual-trace li:nth-child(2) .guide-visual-icon {
-    color: #274c71;
-    background: #deebf8;
+.guide-flow-map a:focus-visible,
+.palo-guide-step-action:focus-visible,
+.palo-guide-quiet-action:focus-visible,
+.palo-guide-example-button:focus-visible,
+.palo-guide-disclosure summary:focus-visible {
+    outline: 3px solid #c68325;
+    outline-offset: 3px;
 }
 
-.guide-visual-trace li:nth-child(3) .guide-visual-icon {
-    color: #664613;
-    background: #f6e8c1;
-}
-
-@media (min-width: 741px) {
-    .guide-visual-trace li:not(:last-child)::after {
-        position: absolute;
-        z-index: 1;
-        top: 50%;
-        right: -.62rem;
-        width: .68rem;
-        height: 2px;
-        background: #67929b;
-        content: "";
-    }
-}
-
-@media (max-width: 740px) {
-    [data-palo-visual] .palo-guide-visual.pvr-intro {
-        grid-template-columns: 1fr;
-        grid-template-areas: "title" "art" "copy" "trace";
-        grid-template-rows: auto;
-        gap: 1rem;
-    }
-
-    .guide-visual-trace ol { grid-template-columns: 1fr; }
-    .guide-visual-trace li { border-top-color: #b7cfd5; }
-}
-
-.palo-guide-page .palo-guide-workbench-section {
-    padding-block: clamp(24px, 4vw, 56px);
+.palo-guide-page .palo-guide-section {
+    padding-block: clamp(19px, 4vw, 48px);
     scroll-margin-top: 0;
 }
 
 .palo-guide-workbench-intro {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
-    gap: 12px 24px;
-    margin-bottom: 16px;
+    gap: 6px 16px;
+    margin-bottom: 12px;
 }
 
-.palo-guide-workbench-copy {
-    max-width: 43rem;
-}
-
-.palo-guide-workbench-copy h2 {
+.palo-guide-workbench-copy h2,
+.palo-guide-section .guide-flow-heading h2 {
     margin: 0;
-    font-size: clamp(1.7rem, 3.6vw, 2.85rem);
-    line-height: 1.1;
+    font-size: clamp(1.5rem, 3.6vw, 2.7rem);
+    line-height: 1.12;
     letter-spacing: -.025em;
 }
 
-.palo-guide-workbench-copy p {
-    margin: 6px 0 0;
+.palo-guide-workbench-copy p,
+.palo-guide-section .guide-flow-heading p {
+    margin: 5px 0 0;
     color: var(--palo-ink-soft);
-    line-height: 1.45;
+    line-height: 1.4;
 }
 
 .palo-guide-workbench-intro .palo-guide-example-button {
     min-height: 44px;
-    padding: 8px 14px;
+    padding: 7px 12px;
     border: 1px solid #91b9b1;
     border-radius: 6px;
     background: #e6f4f0;
@@ -164,15 +126,22 @@
     color: #103f40;
 }
 
+.palo-guide-workbench [hidden],
 .palo-guide-workbench-intro .palo-guide-example-button[hidden] {
     display: none;
+}
+
+.palo-guide-workbench {
+    border-radius: 10px;
+    box-shadow: none;
+    overflow: clip;
 }
 
 .palo-guide-workbench .palo-guide-rail-head,
 .palo-guide-workbench .palo-guide-result-head {
     min-height: 0;
     align-items: center;
-    padding-block: 12px;
+    padding-block: 9px;
 }
 
 .palo-guide-workbench .palo-guide-rail-head strong,
@@ -180,13 +149,54 @@
     margin: 0;
 }
 
-.palo-guide-workbench .palo-guide-field {
-    padding-block: 10px;
+.palo-guide-progress {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-.palo-guide-workbench .palo-guide-field label {
-    margin-bottom: 5px;
+.palo-guide-progress li {
+    padding: 3px 6px;
+    border-radius: 4px;
+    color: #d3efea;
+    font-size: .73rem;
+    line-height: 1.35;
+    white-space: nowrap;
 }
+
+.palo-guide-progress [aria-current="step"] {
+    background: #b6eedb;
+    color: #102c37;
+    font-weight: 800;
+}
+
+.palo-guide-workbench .palo-guide-form {
+    display: block;
+    padding-block: 0 12px;
+}
+
+.palo-guide-step {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.palo-guide-step legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.palo-guide-workbench .palo-guide-field { padding-block: 8px; }
+.palo-guide-workbench .palo-guide-field label { margin-bottom: 3px; }
 
 .palo-guide-workbench .palo-guide-field select,
 .palo-guide-workbench .palo-guide-field input[type="text"] {
@@ -194,59 +204,283 @@
     font-size: 1rem;
 }
 
-.palo-guide-form-options {
-    grid-column: 1 / -1;
-    margin-top: 8px;
-}
+.palo-guide-form-options { margin-top: 3px; }
 
 .palo-guide-form-options summary {
     min-height: 44px;
-    padding: 11px 0;
+    padding: 9px 0;
     color: var(--palo-teal-dark);
     font-weight: 700;
     cursor: pointer;
 }
 
-.palo-guide-form-options .palo-guide-save {
-    margin-top: 4px;
+.palo-guide-form-options .palo-guide-save { margin-top: 4px; }
+
+.palo-guide-workbench .palo-guide-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 13px;
+    margin-top: 8px;
 }
 
-.palo-guide-workbench .palo-guide-state {
-    margin-block: clamp(22px, 4vw, 54px);
+.palo-guide-workbench .palo-guide-step-action {
+    display: flex;
+    flex: 1 1 100%;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 44px;
+    padding: 7px 11px;
+    border: 1px solid #1a5861;
+    border-radius: 5px;
+    background: #164b57;
+    color: #fff;
+    font: inherit;
+    font-weight: 750;
+    text-align: left;
+    cursor: pointer;
+}
+
+.palo-guide-workbench .palo-guide-step-action[hidden] { display: none; }
+
+.palo-guide-quiet-action {
+    min-height: 44px;
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    color: #185360;
+    font: inherit;
+    font-size: .83rem;
+    text-decoration: underline;
+    text-underline-offset: .15em;
+    cursor: pointer;
+}
+
+.palo-guide-privacy-line {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    color: var(--palo-muted);
+    font-size: .79rem;
 }
 
 #guide-role,
+#guide-input-title,
 #guide-result-title {
     scroll-margin-top: 0;
 }
 
+.palo-guide-workbench .palo-guide-state { margin: 18px auto; }
+
+.palo-guide-result-preview ol {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.palo-guide-result-preview li {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 9px;
+    border: 1px solid #add5cd;
+    border-radius: 5px;
+    background: #f0faf7;
+    color: #164b57;
+    font-size: .86rem;
+    font-weight: 750;
+}
+
+.palo-guide-result-preview li + li::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+    transform: rotate(45deg);
+}
+
 .palo-guide-example-note {
-    margin: 0 0 14px;
-    padding: 10px 12px;
+    margin: 0 0 10px;
+    padding: 8px 10px;
     border-inline-start: 3px solid #a36913;
     background: #fff6dd;
     color: #473415;
 }
 
+.palo-guide-workbench .palo-guide-result {
+    padding-bottom: 12px;
+}
+
+.palo-guide-workbench .palo-guide-populated {
+    padding-block: 12px;
+}
+
+.palo-guide-workbench .palo-guide-route li {
+    gap: 4px 9px;
+    padding: 6px 8px;
+}
+
+.palo-guide-workbench .palo-guide-result-block,
+.palo-guide-workbench .palo-guide-result-split {
+    margin-top: 11px;
+}
+
+.palo-guide-workbench .palo-guide-because { margin: 0; }
+
 .palo-guide-back-to-inputs {
     display: inline-flex;
     min-height: 44px;
     align-items: center;
-    margin-top: 12px;
+    margin-top: 4px;
     font-weight: 700;
 }
 
+.palo-guide-section .guide-flow-heading { margin-bottom: 14px; }
+
+.palo-guide-disclosure {
+    margin: 8px 0 0;
+    border: 1px solid #b8cbd6;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--palo-ink);
+}
+
+.palo-guide-disclosure summary {
+    min-height: 44px;
+    padding: 9px 11px;
+    color: #134a58;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.palo-guide-disclosure > :not(summary) { margin-inline: 11px; }
+.palo-guide-disclosure > :last-child { margin-bottom: 11px; }
+.palo-guide-disclosure > p { line-height: 1.55; }
+
+.guide-phase-notes {
+    display: grid;
+    gap: 6px;
+    padding-left: 1.5rem;
+}
+
+.palo-guide-reasoning .guide-phase-map {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+}
+
+.palo-guide-reasoning .guide-phase-map li {
+    position: relative;
+    min-height: 0;
+    padding: 8px 9px;
+    border: 1px solid #a5c9c4;
+    border-block-start: 3px solid #257b73;
+    border-radius: 5px;
+    background: #f0faf7;
+    color: #133b4d;
+}
+
+.palo-guide-reasoning .guide-phase-map li:nth-child(3n) {
+    border-block-start-color: #a76b24;
+    background: #fff8e6;
+}
+
+.palo-guide-reasoning .guide-phase-map span { color: #286562; }
+.palo-guide-reasoning .guide-phase-map strong { margin: 3px 0; font-size: 1rem; }
+.palo-guide-reasoning .guide-phase-map small { margin: 0; color: #304c59; line-height: 1.3; }
+
+.guide-atlas-link { margin: 9px 0; }
+.guide-atlas-link a { font-weight: 750; }
+
+.palo-guide-integration .palo-guide-architecture { margin-bottom: 11px; padding: 10px; }
+.palo-guide-integration .palo-guide-architecture-main { gap: 8px; }
+.palo-guide-integration .palo-guide-architecture-main article { min-height: 0; padding: 9px; }
+.palo-guide-integration .palo-guide-architecture-main strong { margin: 3px 0; font-size: 1rem; }
+.palo-guide-integration .palo-guide-architecture-main small { margin-top: 3px; }
+.palo-guide-integration .palo-guide-architecture-protected { margin-top: 8px; padding: 8px; }
+.palo-guide-integration .palo-guide-architecture-protected > div { gap: 6px; margin-block: 4px; }
+.palo-guide-integration .palo-guide-architecture-protected > small { line-height: 1.4; }
+
+.palo-guide-handoff-section .palo-guide-handoff-ledger {
+    grid-template-columns: repeat(5, minmax(0,1fr));
+    gap: 7px;
+}
+
+.palo-guide-handoff-section .palo-guide-handoff-ledger a {
+    min-height: 0;
+    padding: 9px;
+    border-radius: 6px;
+}
+
+.palo-guide-handoff-section .palo-guide-handoff-ledger strong { margin: 4px 0 0; padding: 0; }
+.palo-guide-handoff-section .palo-guide-handoff-ledger small { margin-top: 4px; }
+
+.guide-finops-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+}
+
+.guide-finops-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+}
+
+@media (min-width: 701px) {
+    .palo-guide-reasoning .guide-phase-map li:not(:last-child)::after {
+        position: absolute;
+        z-index: 1;
+        top: 50%;
+        right: -9px;
+        width: 8px;
+        height: 2px;
+        background: #50a292;
+        content: "";
+    }
+}
+
+@media (max-width: 900px) {
+    .palo-guide-handoff-section .palo-guide-handoff-ledger { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .palo-guide-workbench .palo-guide-result[data-guide-state="empty"] { display: none; }
+    .palo-guide-workbench .palo-guide-input-rail { border-bottom: 0; }
+    .palo-guide-workbench .palo-guide-result { border-top: 1px solid #bcccdc; }
+}
+
 @media (max-width: 700px) {
-    .palo-guide-workbench-copy p {
-        font-size: .92rem;
+    [data-palo-visual] .palo-guide-visual.pvr-intro {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas: "title" "art" "copy";
     }
 
-    .palo-guide-workbench .palo-guide-form {
-        padding-block: 2px 18px;
+    .guide-visual-art img { aspect-ratio: 2.9; }
+    .guide-flow-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .palo-guide-workbench-copy p { font-size: .9rem; }
+    .palo-guide-workbench .palo-guide-result-head { flex-wrap: wrap; gap: 4px; }
+    .palo-guide-reasoning .guide-phase-map { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .palo-guide-reasoning .guide-phase-map li:nth-child(odd)::after {
+        position: absolute;
+        z-index: 1;
+        top: calc(50% - 3px);
+        right: -7px;
+        width: 5px;
+        height: 5px;
+        border-top: 1px solid #338477;
+        border-right: 1px solid #338477;
+        transform: rotate(45deg);
+        content: "";
     }
-
-    .palo-guide-workbench .palo-guide-result-head {
-        flex-wrap: wrap;
-        gap: 6px;
-    }
+    .palo-guide-integration .palo-guide-architecture-main { gap: 3px; }
+    .palo-guide-integration .palo-guide-architecture-main > i { place-self: center; }
+    .palo-guide-handoff-section .palo-guide-handoff-ledger { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .palo-guide-handoff-section .palo-guide-handoff-ledger span { font-size: .65rem; }
+    .palo-guide-handoff-section .palo-guide-handoff-ledger small { font-size: .8rem; }
 }
