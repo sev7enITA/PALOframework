@@ -2,7 +2,7 @@
 
 ## Regulatory Watch and 2026 Tech Trends Observatory (staging)
 
-- Added a dedicated Regulatory Watch illustration and shortcuts to the timeline and evidence teams can keep. Verified the six dated watch points, the source review and the four PALO tools.
+- Added a dedicated Regulatory Watch illustration and shortcuts to the timeline and evidence teams can keep. Verified the six dated watch points, the source review and the four PALO tools. Added Publications Office copies for the two EUR-Lex documents.
 - Added a dedicated Tech Trends illustration and shortcuts to the seven outlooks, shared themes and coverage matrix. The matrix scrolls on mobile and keeps firm names visible. Added links to the editions cited.
 
 ## Human Agency Risk Map and PALO Observatories (19 December 2026)
