@@ -1,6 +1,6 @@
 # Changelog
 
-## Document Workbench and PALO Reader in IBM Bob (staging)
+## Document Workbench and PALO Reader in IBM Bob (19 December 2026)
 
 - Added distinct cover illustrations and direct links to the local document workflow and Reader setup.
 - Verified Workbench screenshots, benchmarks and captioned film, and the Reader setup, examples and PDF download.
