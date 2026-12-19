@@ -1,5 +1,10 @@
 # Changelog
 
+## KPI Generator and Documentation Library (staging)
+
+- Added distinct cover illustrations and direct links to the KPI form, Library search and Atlas.
+- Tested KPI generation and CSV and Markdown exports. Verified Library search and evidence filters on mobile.
+
 ## Assessment Path and Production Readiness (19 December 2026)
 
 - Added separate covers for the five-gate assessment workflow and release review.

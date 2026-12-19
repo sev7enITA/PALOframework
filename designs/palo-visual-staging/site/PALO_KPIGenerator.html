@@ -583,6 +583,7 @@
     </script>
 
 <link rel="stylesheet" href="/assets/visual-system/runtime.css?v=20261218">
+<link rel="stylesheet" href="assets/visual-system/kpi-visual/kpi.css">
 </head>
 
 <body data-runtime-visual="kpi">
@@ -604,21 +605,30 @@
         </nav>
 
         <!-- Header -->
-        <header class="header" role="banner">
-            <h1 id="main-content" tabindex="-1"><span data-palo-icon=chart class=palo-icon-inline></span>PALO KPI Generator</h1>
-            <p>Generate a personalized list of Technical, Business, and Ethical KPIs for your AI project based on PALO
-                Framework Table 2 (KPI Compendium).</p>
+        <header class="header kpi-visual-hero" role="banner">
+            <h1 id="main-content" tabindex="-1">PALO KPI Generator</h1>
+            <figure class="kpi-visual-art">
+                <img src="assets/visual-system/kpi-visual/choose-signals.webp" width="1120" height="747"
+                    alt="A gloved hand fits a sensor to an AI workflow module while two other tools stay on the bench"
+                    fetchpriority="high">
+            </figure>
+            <div class="kpi-visual-copy">
+                <p>Choose technical, business and ethical indicators for your AI use case.</p>
+                <div class="kpi-visual-actions">
+                    <a class="kpi-visual-primary" href="#modelType">Set use case</a>
+                    <a href="#kpi-method">Read the method</a>
+                </div>
+            </div>
         </header>
 
         <!-- Main Content -->
         <main role="main">
-    <!-- PALO_DISCOVERY_BREADCRUMB_START --><nav class="palo-discovery-breadcrumb" aria-label="Breadcrumb"><a href="./">PALO Framework</a><span aria-hidden="true">/</span><span aria-current="page">AI governance indicators</span></nav><!-- PALO_DISCOVERY_BREADCRUMB_END -->
+    <!-- PALO_DISCOVERY_BREADCRUMB_START --><nav class="palo-discovery-breadcrumb" aria-label="Breadcrumb"><a href="./">PALO Framework</a><span aria-hidden="true">/</span><span aria-current="page">KPI Generator</span></nav><!-- PALO_DISCOVERY_BREADCRUMB_END -->
 
-<p class="palo-tool-intro">Free browser tool; JavaScript required. Select a model type, objective and sector to generate technical, business and ethical indicators. Export the selection, then assign owners and context-specific targets. <a href="#kpi-method">See how to turn metrics into a governance register</a>.</p>
-            
-<nav class="runtime-flow " aria-label="From project context to reviewable indicators"><div class="runtime-flow-body"><p>From project context to reviewable indicators</p><ol><li><a href="#modelType"><strong>Set the context</strong><span>Select the model, primary objective and sector.</span></a></li><li><div class="runtime-flow-static"><strong>Generate and export</strong><span>Compare technical, business and ethical indicators.</span></div></li><li><a href="#kpi-worked-title"><strong>Assign owners and targets</strong><span>See a worked indicator register.</span></a></li></ol></div></nav>
 <!-- Filters -->
             <section class="filters" aria-label="KPI Filters">
+                <h2>Which AI system are you assessing?</h2>
+                <noscript><p>Enable JavaScript to generate and export indicators.</p></noscript>
                 <div class="filters-grid">
                     <div class="filter-group">
                         <label for="modelType"><span data-palo-icon=robot class=palo-icon-inline></span>Model Type</label>
@@ -702,10 +712,16 @@
             </section>
         <section class="palo-tool-context" id="kpi-method" aria-labelledby="kpi-method-title"><h2 id="kpi-method-title">From AI metrics to accountable governance</h2>
 <p>A KPI describes performance against an objective. A KRI signals exposure or a condition that needs intervention. The same measure can serve either role depending on its threshold, owner and agreed response. PALO's generator provides a starting selection, not a universal scorecard.</p>
-<h3>Define the decision behind each indicator</h3><ul><li><strong>Purpose:</strong> identify the outcome, risk or affected group the measure represents.</li><li><strong>Method:</strong> record the formula, denominator, sampling period, data source and known limitations.</li><li><strong>Ownership:</strong> name the reviewer, review frequency and response when evidence is missing or a threshold is crossed.</li><li><strong>Evidence:</strong> preserve the relevant test or observation and link it to the governance decision.</li></ul>
+<h3>Define the decision behind each indicator</h3>
+<ul class="kpi-method-cards">
+    <li><strong>Purpose</strong> Identify the outcome, risk or affected group the measure represents.</li>
+    <li><strong>Method</strong> Record the formula, denominator, sampling period, data source and known limitations.</li>
+    <li><strong>Ownership</strong> Name the reviewer, review frequency and response when evidence is missing or a threshold is crossed.</li>
+    <li><strong>Evidence</strong> Preserve the test or observation and link it to the governance decision.</li>
+</ul>
 <h3>Example: a support assistant</h3><p>Track answer quality alongside unsupported claims, escalation quality and handling time. A faster response is not automatically a better outcome. Review a defined sample with an accountable owner and preserve the reasons for accepting or rejecting a result. Use subgroup analysis only where the data and purpose support a valid interpretation.</p>
 <details><summary>Can I use the suggested target without calibration?</summary><p>Treat suggested targets as examples. Calibrate them against your system, evaluation data, affected people and risk appetite. Record uncertainty and avoid claiming fairness or safety from a single metric.</p></details>
-<div class="palo-context-links"><a href="docs/ai-governance-kpi-kri-examples.html">Read worked KPI and KRI examples</a><a href="PALO_AssessmentPath.html">Connect indicators to the evidence bundle</a><a href="data/kpi-kri-registry.json">Inspect the versioned indicator registry</a></div></section>
+<div class="palo-context-links"><a href="#kpi-worked-title">See the worked indicator register</a><a href="docs/ai-governance-kpi-kri-examples.html">Read worked KPI and KRI examples</a><a href="PALO_AssessmentPath.html">Connect indicators to the evidence bundle</a><a href="data/kpi-kri-registry.json">Inspect the versioned indicator registry</a></div></section>
 <section class="palo-resource-note" aria-labelledby="kpi-worked-title"><h2 id="kpi-worked-title">Inspect a worked indicator register</h2><p>The synthetic CSV records supported answers (86/100), authority-boundary attempts (4/200) and escalation completion (18/20), with owners, review actions and limitations. These are teaching examples, not PALO deployment results or recommended targets.</p><p><a href="templates/ai-governance-indicator-register.example.csv" download>Download the worked KPI/KRI register</a> · <a href="PALO_DataCatalog.html#kpi-kri-registry">Inspect all 38 indicator definitions and reuse terms</a></p></section>
 </main>
 
