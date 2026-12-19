@@ -4,6 +4,7 @@
 
 - Added dedicated illustrations and direct links to the screening calculator and the Canvas workspace.
 - Verified the Risk Tiering result and Markdown export, plus Canvas mode switching, JSON and Markdown exports and JSON import with synthetic records.
+- Fixed score refresh in Expert Mode so JSON and Markdown exports use the current assessment.
 
 ## KPI Generator and Documentation Library (19 December 2026)
 

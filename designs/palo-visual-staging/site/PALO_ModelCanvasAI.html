@@ -2195,7 +2195,7 @@
                     data[el.id] = el.value;
                 }
             });
-            // Data is kept in memory only, not persisted to localStorage
+            calculateRiskAssessment();
         }
 
         // Populate form from data
@@ -3204,13 +3204,6 @@
                 recPanel.style.display = 'none';
             }
         }
-
-        // Hook into existing auto-save to update risk assessment
-        const originalSaveData = saveData;
-        saveData = function () {
-            originalSaveData();
-            calculateRiskAssessment();
-        };
 
         // ===== WIZARD MODE FUNCTIONS =====
         let currentWizardStep = 1;
