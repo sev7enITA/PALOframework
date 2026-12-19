@@ -115,3 +115,138 @@
     .guide-visual-trace ol { grid-template-columns: 1fr; }
     .guide-visual-trace li { border-top-color: #b7cfd5; }
 }
+
+.palo-guide-page .palo-guide-workbench-section {
+    padding-block: clamp(24px, 4vw, 56px);
+    scroll-margin-top: 0;
+}
+
+.palo-guide-workbench-intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 16px;
+}
+
+.palo-guide-workbench-copy {
+    max-width: 43rem;
+}
+
+.palo-guide-workbench-copy h2 {
+    margin: 0;
+    font-size: clamp(1.7rem, 3.6vw, 2.85rem);
+    line-height: 1.1;
+    letter-spacing: -.025em;
+}
+
+.palo-guide-workbench-copy p {
+    margin: 6px 0 0;
+    color: var(--palo-ink-soft);
+    line-height: 1.45;
+}
+
+.palo-guide-workbench-intro .palo-guide-example-button {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid #91b9b1;
+    border-radius: 6px;
+    background: #e6f4f0;
+    color: #134a49;
+    font: inherit;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.palo-guide-workbench-intro .palo-guide-example-button:hover {
+    background: #cdebe3;
+    color: #103f40;
+}
+
+.palo-guide-workbench-intro .palo-guide-example-button[hidden] {
+    display: none;
+}
+
+.palo-guide-workbench .palo-guide-rail-head,
+.palo-guide-workbench .palo-guide-result-head {
+    min-height: 0;
+    align-items: center;
+    padding-block: 12px;
+}
+
+.palo-guide-workbench .palo-guide-rail-head strong,
+.palo-guide-workbench .palo-guide-result-head h3 {
+    margin: 0;
+}
+
+.palo-guide-workbench .palo-guide-field {
+    padding-block: 10px;
+}
+
+.palo-guide-workbench .palo-guide-field label {
+    margin-bottom: 5px;
+}
+
+.palo-guide-workbench .palo-guide-field select,
+.palo-guide-workbench .palo-guide-field input[type="text"] {
+    min-height: 44px;
+    font-size: 1rem;
+}
+
+.palo-guide-form-options {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+}
+
+.palo-guide-form-options summary {
+    min-height: 44px;
+    padding: 11px 0;
+    color: var(--palo-teal-dark);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.palo-guide-form-options .palo-guide-save {
+    margin-top: 4px;
+}
+
+.palo-guide-workbench .palo-guide-state {
+    margin-block: clamp(22px, 4vw, 54px);
+}
+
+#guide-role,
+#guide-result-title {
+    scroll-margin-top: 0;
+}
+
+.palo-guide-example-note {
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border-inline-start: 3px solid #a36913;
+    background: #fff6dd;
+    color: #473415;
+}
+
+.palo-guide-back-to-inputs {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    margin-top: 12px;
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    .palo-guide-workbench-copy p {
+        font-size: .92rem;
+    }
+
+    .palo-guide-workbench .palo-guide-form {
+        padding-block: 2px 18px;
+    }
+
+    .palo-guide-workbench .palo-guide-result-head {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+}

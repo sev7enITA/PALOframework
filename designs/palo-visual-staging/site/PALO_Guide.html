@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="assets/palo-guide.css?v=3.1.0-913e530bc195fc9d">
     <script src="assets/palo-icons.js?v=3.1.0-c07be8daa6f1971f"></script>
     <script src="assets/palo-v21.js?v=3.1.0-46dec1ba310fa4e3"></script>
-    <script src="assets/palo-guide.js?v=finops-1.3.0" defer></script>
+    <script src="assets/palo-guide.js?v=guide-workbench-2" defer></script>
     <link rel="stylesheet" href="assets/palo-authorship.css?v=3.1.0-5d2afd7a8195555d" data-palo-authorship-style="true">
     <meta name="description" content="Find a practical AI governance route for your role and use case, from risk classification and impact assessment to controls, indicators and evidence.">
     <meta name="author" content="Fabrizio Degni">
@@ -103,7 +103,7 @@
 }
     </script>
 <link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
-<link rel="stylesheet" href="/assets/visual-system/guide-visual/guide.css?v=1">
+<link rel="stylesheet" href="/assets/visual-system/guide-visual/guide.css?v=2">
 </head>
 <body class="palo-v21 palo-guide-page" data-palo-visual="tool">
     <a class="palo-skip-link" href="#main-content">Skip to main content</a>
@@ -168,21 +168,22 @@
 <nav class="pvr-guide pvr-tool-guide" aria-label="What the guide gives you"><p class="pvr-guide__title">What the guide gives you</p><ul class="pvr-guide__grid"><li><a href="#guide-workbench">Describe the case<small>Set the purpose and context</small></a></li><li><a href="#reasoning">See the rule behind the route<small>Inspect how the decision was reached</small></a></li><li><a href="#integrate">Plan an integration<small>Find the appropriate technical boundary</small></a></li></ul></nav>
 <section class="palo-guide-section palo-guide-workbench-section" id="guide-workbench" aria-labelledby="workbench-title">
             <div class="palo-shell">
-                <header class="palo-guide-section-head">
-                    <p class="palo-eyebrow">Guided workbench</p>
-                    <h2 id="workbench-title">Turn six signals into a traceable route.</h2>
-                    <p>Change an answer and run the route again. The rules are local and deterministic, so the same inputs produce the same recommendation.</p>
+                <header class="palo-guide-workbench-intro">
+                    <div class="palo-guide-workbench-copy">
+                        <h2 id="workbench-title">Find your governance route</h2>
+                        <p>Answer five questions to see where to start, what evidence to collect and which PALO tools to open. The guide runs in your browser.</p>
+                    </div>
+                    <button class="palo-guide-example-button" id="palo-guide-example" type="button" hidden>Try a sample route</button>
                 </header>
 
                 <div class="palo-guide-workbench">
                     <aside class="palo-guide-input-rail" aria-labelledby="guide-input-title">
                         <div class="palo-guide-rail-head">
-                            <span>Input signals</span>
                             <strong id="guide-input-title">Your situation</strong>
                         </div>
                         <form id="palo-guide-form" class="palo-guide-form">
                             <div class="palo-guide-field">
-                                <label for="guide-role"><span>01</span>Role or audience</label>
+                                <label for="guide-role">Role or audience</label>
                                 <select id="guide-role" name="role" required>
                                     <option value="">Choose a role</option>
                                     <option value="accountable-owner">Accountable owner or executive</option>
@@ -194,7 +195,7 @@
                                 </select>
                             </div>
                             <div class="palo-guide-field">
-                                <label for="guide-objective"><span>02</span>Immediate objective</label>
+                                <label for="guide-objective">Immediate objective</label>
                                 <select id="guide-objective" name="objective" required>
                                     <option value="">Choose an objective</option>
                                     <option value="orient">Understand where to start</option>
@@ -208,7 +209,7 @@
                                 </select>
                             </div>
                             <div class="palo-guide-field">
-                                <label for="guide-system"><span>03</span>System type</label>
+                                <label for="guide-system">System type</label>
                                 <select id="guide-system" name="systemType" required>
                                     <option value="">Choose a system type</option>
                                     <option value="predictive">Predictive or scoring model</option>
@@ -220,7 +221,7 @@
                                 </select>
                             </div>
                             <div class="palo-guide-field">
-                                <label for="guide-tools"><span>04</span>Can it act or use tools?</label>
+                                <label for="guide-tools">Can it act or use tools?</label>
                                 <select id="guide-tools" name="canAct" required>
                                     <option value="">Choose one</option>
                                     <option value="no">No, it only returns information</option>
@@ -230,7 +231,7 @@
                                 </select>
                             </div>
                             <div class="palo-guide-field">
-                                <label for="guide-impact"><span>05</span>Impact or uncertainty</label>
+                                <label for="guide-impact">Impact or uncertainty</label>
                                 <select id="guide-impact" name="impact" required>
                                     <option value="">Choose a level</option>
                                     <option value="low">Low and readily reversible</option>
@@ -239,16 +240,19 @@
                                     <option value="unknown">Material uncertainty remains</option>
                                 </select>
                             </div>
-                            <div class="palo-guide-field">
-                                <label for="guide-product"><span>06</span>Target product or surface <small>optional</small></label>
-                                <input id="guide-product" name="product" type="text" maxlength="100" autocomplete="off" placeholder="For example: internal portal, n8n, MCP client">
-                            </div>
-                            <label class="palo-guide-save" for="guide-save-local">
-                                <input id="guide-save-local" name="saveLocal" type="checkbox">
-                                <span><strong>Remember on this device</strong><small>Optional. Stores only these answers in local browser storage.</small></span>
-                            </label>
+                            <details class="palo-guide-form-options">
+                                <summary>Optional product details and local saving</summary>
+                                <div class="palo-guide-field">
+                                    <label for="guide-product">Target product or surface <small>optional</small></label>
+                                    <input id="guide-product" name="product" type="text" maxlength="100" autocomplete="off" placeholder="For example: internal portal, n8n, MCP client">
+                                </div>
+                                <label class="palo-guide-save" for="guide-save-local">
+                                    <input id="guide-save-local" name="saveLocal" type="checkbox">
+                                    <span><strong>Remember on this device</strong><small>Stores only these answers in local browser storage.</small></span>
+                                </label>
+                            </details>
                             <div class="palo-guide-form-actions">
-                                <button class="palo-btn" type="submit"><span data-palo-icon="target" aria-hidden="true"></span>Infer accountable route</button>
+                                <button class="palo-btn" type="submit"><span data-palo-icon="target" aria-hidden="true"></span>Show my route</button>
                                 <button class="palo-btn palo-btn-muted" id="palo-guide-reset" type="button">Reset and remove saved answers</button>
                             </div>
                         </form>
@@ -257,17 +261,15 @@
                     <section class="palo-guide-result" aria-labelledby="guide-result-title">
                         <div class="palo-guide-result-head">
                             <div>
-                                <span>Route output</span>
-                                <h3 id="guide-result-title">Recommendation</h3>
+                                <h3 id="guide-result-title" tabindex="-1">Recommended route</h3>
                             </div>
                             <span class="palo-guide-local-badge">Local inference</span>
                         </div>
                         <p class="palo-guide-live-status" id="palo-guide-status" role="status" aria-live="polite">Ready for your inputs.</p>
 
                         <div class="palo-guide-state" id="palo-guide-empty">
-                            <span class="palo-guide-state-index">01-06</span>
-                            <h4>Start with the situation, not a module name.</h4>
-                            <p>The route will show a starting phase, two to four PALO steps, expected evidence and an MCP integration class.</p>
+                            <h4>What you’ll get</h4>
+                            <p>A starting phase, two to four PALO steps, expected evidence and a suggested MCP integration class.</p>
                         </div>
                         <div class="palo-guide-state" id="palo-guide-loading" hidden>
                             <span class="palo-guide-state-index">Working</span>
@@ -281,6 +283,7 @@
                         </div>
 
                         <div class="palo-guide-populated" id="palo-guide-populated" hidden>
+                            <p class="palo-guide-example-note" id="palo-guide-example-note" hidden><strong>Synthetic example.</strong> An invoice assistant sends cases to a human reviewer. Your form answers and saved data stay as they were.</p>
                             <div class="palo-guide-decision-strip">
                                 <div>
                                     <span>Start at</span>
@@ -313,6 +316,7 @@
                                 <h4>Recommended handoff</h4>
                                 <div class="palo-guide-handoffs" id="palo-guide-handoffs"></div>
                             </div>
+                            <a class="palo-guide-back-to-inputs" href="#guide-role">Back to your answers</a>
                         </div>
                     </section>
                 </div>

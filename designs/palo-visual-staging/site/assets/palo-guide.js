@@ -20,6 +20,9 @@
     var resetButton = document.getElementById("palo-guide-reset");
     var saveLocal = document.getElementById("guide-save-local");
     var copyStatus = document.getElementById("palo-guide-copy-status");
+    var exampleButton = document.getElementById("palo-guide-example");
+    var exampleNote = document.getElementById("palo-guide-example-note");
+    var resultHeading = document.getElementById("guide-result-title");
 
     var LABELS = {
         role: {
@@ -343,26 +346,36 @@
     }
 
     function save(input) {
-        if (!saveLocal.checked) {
-            localStorage.removeItem(STORAGE_KEY);
-            return;
-        }
         try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(input));
+            if (saveLocal.checked) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(input));
+            } else {
+                localStorage.removeItem(STORAGE_KEY);
+            }
         } catch {
             saveLocal.checked = false;
             status.textContent = "Route ready. Device storage was unavailable, so answers remain only in this tab.";
         }
     }
 
-    function run(input, options) {
+    function run(input, options = {}) {
         showState("loading");
         status.textContent = "Applying deterministic PALO routing rules locally.";
         window.requestAnimationFrame(function () {
             try {
                 var result = infer(input);
                 renderRoute(input, result);
-                if (!options || options.save !== false) save(input);
+                if (exampleNote) exampleNote.hidden = !options.example;
+                if (options.example) {
+                    status.textContent = "Sample route ready. " + result.route.length + " steps based on synthetic inputs.";
+                } else if (options.restored) {
+                    status.textContent = "Saved device-local answers restored. Run again after making any change.";
+                }
+                if (options.save !== false) save(input);
+                if (options.focus && resultHeading) {
+                    resultHeading.focus({ preventScroll: true });
+                    resultHeading.scrollIntoView({ block: "start" });
+                }
             } catch {
                 showState("error");
                 status.textContent = "The route could not be generated. Review the required inputs.";
@@ -386,8 +399,7 @@
             });
             saveLocal.checked = true;
             if (form.checkValidity()) {
-                run(valuesFromForm(), { save: false });
-                status.textContent = "Saved device-local answers restored. Run again after making any change.";
+                run(valuesFromForm(), { save: false, restored: true });
             }
         } catch {
             localStorage.removeItem(STORAGE_KEY);
@@ -402,8 +414,22 @@
             form.reportValidity();
             return;
         }
-        run(valuesFromForm());
+        run(valuesFromForm(), { focus: true });
     });
+
+    if (exampleButton) {
+        exampleButton.hidden = false;
+        exampleButton.addEventListener("click", function () {
+            run({
+                role: "product",
+                objective: "govern-actions",
+                systemType: "agentic",
+                canAct: "bounded",
+                impact: "moderate",
+                product: ""
+            }, { example: true, save: false, focus: true });
+        });
+    }
 
     form.addEventListener("invalid", function () {
         showState("error");

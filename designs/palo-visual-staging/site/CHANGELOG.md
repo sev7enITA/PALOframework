@@ -1,5 +1,10 @@
 # Changelog
 
+## Guide Workbench entry and recommendations (staging)
+
+- Made the direct Workbench entry easier to start from mobile. The first required fields are visible earlier, with optional product details and local saving in a disclosure.
+- Added a synthetic sample that preserves personal answers and device storage. On an explicit run, the recommendation and first phase move into view. Verified validation, route handoff, save, restore and reset.
+
 ## European agentic governance proposal and Governance Data Catalog (19 December 2026)
 
 - Illustrated PALO's independent European agentic governance proposal and added direct access to the 12-control crosswalk and review toolkit. Tested the local JSON round trip and CSV test plan on a synthetic case.
