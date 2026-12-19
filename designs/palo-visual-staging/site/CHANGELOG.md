@@ -1,6 +1,6 @@
 # Changelog
 
-## PALO-AI Quickstarts and AI FinOps (staging)
+## PALO-AI Quickstarts and AI FinOps (19 December 2026)
 
 - Added distinct cover illustrations and direct links to the Quickstarts routes and local FinOps workspace.
 - Verified onboarding and demo resources, synthetic FinOps records, billing, Local Learning and workspace exports.
