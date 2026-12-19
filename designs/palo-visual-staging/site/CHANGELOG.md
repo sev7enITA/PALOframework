@@ -1,6 +1,6 @@
 # Changelog
 
-## Risk Tiering and AI Business Model Canvas (staging)
+## Risk Tiering and AI Business Model Canvas (19 December 2026)
 
 - Added dedicated illustrations and direct links to the screening calculator and the Canvas workspace.
 - Verified the Risk Tiering result and Markdown export, plus Canvas mode switching, JSON and Markdown exports and JSON import with synthetic records.
