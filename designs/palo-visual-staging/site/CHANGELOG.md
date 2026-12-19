@@ -1,5 +1,10 @@
 # Changelog
 
+## Context Engineering and Behind PALO (staging)
+
+- Added distinct cover illustrations and direct links to the three-graph model and PALO team.
+- Verified the article sources, film and caption links, and the original portraits, profile anchors and collaboration paths.
+
 ## PALO Governance for ChatGPT and Recognition (19 December 2026)
 
 - Added distinct cover illustrations and direct links to the plugin evidence and Recognition ledger.
