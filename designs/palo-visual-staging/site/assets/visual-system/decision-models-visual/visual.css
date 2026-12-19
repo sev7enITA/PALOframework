@@ -1,0 +1,105 @@
+.decision-models-visual .decision-models-visual-hero {
+  display: grid;
+  grid-template-areas: "title art" "copy art";
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-rows: 1fr 1fr;
+  align-items: end;
+  gap: .75rem clamp(1.25rem, 3.5vw, 3rem);
+  margin: clamp(.75rem, 2vw, 1.5rem) 0 0;
+  padding: clamp(.7rem, 3vw, 2.25rem);
+  border: 0;
+  border-bottom: 4px solid #efc767;
+  border-radius: 12px;
+  background: #10283e;
+}
+
+.decision-models-visual-heading { grid-area: title; min-width: 0; }
+
+.decision-models-visual .decision-models-visual-heading h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.62rem, 4vw, 3.65rem);
+  line-height: 1.08;
+}
+
+.decision-models-visual-heading .eyebrow {
+  margin: 0 0 .28rem;
+  color: #ffda8c;
+  font-size: .73rem;
+  line-height: 1.4;
+}
+
+.decision-models-visual-art {
+  grid-area: art;
+  align-self: center;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #41627b;
+  border-radius: 9px;
+}
+
+.decision-models-visual-art img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+}
+
+.decision-models-visual-copy { grid-area: copy; align-self: start; }
+
+.decision-models-visual .decision-models-visual-copy .lead {
+  margin: 0;
+  color: #e6f4f3;
+  font-size: clamp(.94rem, 1.6vw, 1.13rem);
+  line-height: 1.38;
+}
+
+.decision-models-visual-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem .75rem;
+  margin-top: .48rem;
+}
+
+.decision-models-visual .decision-models-visual-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #b6eedb;
+  font-size: .88rem;
+  font-weight: 750;
+}
+
+.decision-models-visual .decision-models-visual-actions .decision-models-visual-primary {
+  padding: .36rem .68rem;
+  border-radius: 6px;
+  background: #b6eedb;
+  color: #10283e;
+  text-decoration: none;
+}
+
+.decision-models-visual .decision-models-visual-primary:hover { background: #e2fbf2; }
+.decision-models-visual-actions a:focus-visible { outline: 3px solid #efc767; outline-offset: 3px; }
+
+.decision-models-visual-note { max-width: 77ch; margin-block: 1.15rem; }
+.decision-models-visual-note p { margin: 0 0 .45rem; }
+.decision-models-visual-note .hero-links { margin: .6rem 0; gap: .5rem 1rem; }
+.decision-models-visual-note .boundary { margin: .65rem 0 0; }
+
+@media (max-width: 720px) {
+  .decision-models-visual .decision-models-visual-hero {
+    grid-template-areas: "title" "art" "copy";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: .55rem;
+  }
+
+  .decision-models-visual > header { gap: .38rem .9rem; padding: .62rem .9rem; }
+  .decision-models-visual > header .brand { gap: .53rem; font-size: .87rem; }
+  .decision-models-visual > header .brand img { width: 34px; height: 34px; }
+  .decision-models-visual > header nav { gap: .25rem .75rem; }
+  .decision-models-visual > header nav a { display: inline-flex; align-items: center; min-height: 28px; font-size: .79rem; }
+  .decision-models-visual > main { padding-inline: .82rem; }
+}

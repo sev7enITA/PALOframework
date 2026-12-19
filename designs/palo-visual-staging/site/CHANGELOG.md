@@ -1,5 +1,10 @@
 # Changelog
 
+## Decision Models and PALO Toolbox (staging)
+
+- Added distinct cover illustrations and direct links to the Decision Models infographic and Toolbox catalogue.
+- Verified search and inventory resources, the Toolbox navigation, lifecycle, privacy and store links.
+
 ## Context Engineering and Behind PALO (19 December 2026)
 
 - Added distinct cover illustrations and direct links to the three-graph model and PALO team.

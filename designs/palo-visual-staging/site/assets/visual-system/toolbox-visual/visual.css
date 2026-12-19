@@ -1,0 +1,114 @@
+.toolbox-visual-hero {
+  display: grid;
+  grid-template-areas: "heading art" "copy art";
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  gap: .75rem clamp(1.25rem, 3.5vw, 3rem);
+  margin-block: clamp(.8rem, 2.5vw, 2rem) 0;
+  padding: clamp(.75rem, 3vw, 2.5rem);
+  background: var(--pvr-navy);
+  border-bottom: 4px solid var(--pvr-amber);
+  border-radius: var(--pvr-radius);
+}
+
+.toolbox-visual-heading {
+  grid-area: heading;
+  min-width: 0;
+}
+
+.toolbox-visual-heading .palo-eyebrow {
+  margin: 0 0 .4rem;
+  color: #f9d689;
+}
+
+.toolbox-visual-heading h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.62rem, 4.65vw, 4.25rem);
+  line-height: 1.07;
+}
+
+.toolbox-visual-art {
+  grid-area: art;
+  align-self: center;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #41627b;
+  border-radius: 9px;
+}
+
+.toolbox-visual-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.toolbox-visual-copy {
+  grid-area: copy;
+  align-self: start;
+  min-width: 0;
+}
+
+.toolbox-visual-copy p {
+  max-width: 42ch;
+  margin: 0 0 .6rem;
+  color: #e6f4f3;
+  font-size: clamp(.93rem, 1.55vw, 1.13rem);
+  line-height: 1.4;
+}
+
+.toolbox-visual-actions {
+  gap: .15rem .85rem;
+  margin: 0;
+}
+
+.toolbox-visual-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  gap: .35rem;
+  font-size: .9rem;
+  font-weight: 750;
+}
+
+.toolbox-visual-actions .toolbox-visual-primary {
+  padding: .5rem .75rem;
+  color: #10283e;
+  background: #b6eedb;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.toolbox-visual-actions .toolbox-visual-primary:hover { background: #e2fbf2; }
+
+.toolbox-visual-actions .toolbox-visual-secondary {
+  color: #b6eedb;
+  text-decoration: underline;
+}
+
+.toolbox-visual-actions a:focus-visible { outline-color: var(--pvr-amber); }
+
+.toolbox-visual-availability .palo-app-availability { margin: .8rem 0 0; }
+
+.toolbox-visual-summary {
+  margin-block: clamp(1rem, 2vw, 1.75rem);
+}
+
+.toolbox-visual-details dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.25rem;
+}
+
+@media (max-width: 720px) {
+  .toolbox-visual-hero {
+    grid-template-areas: "heading" "art" "copy";
+    grid-template-columns: minmax(0, 1fr);
+    gap: .55rem;
+  }
+
+  .toolbox-visual-details dl { grid-template-columns: minmax(0, 1fr); }
+}
