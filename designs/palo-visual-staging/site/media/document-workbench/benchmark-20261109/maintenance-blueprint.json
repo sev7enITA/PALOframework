@@ -1,0 +1,170 @@
+{
+  "format": "palo-workbench-reviewed-blueprint",
+  "version": "0.1.0",
+  "status": "reviewed-draft-not-production-authorized",
+  "claims": [
+    {
+      "id": "c209",
+      "kind": "entity",
+      "name": "aircraft",
+      "entity": "",
+      "target": "",
+      "datatype": "",
+      "cardinality": "",
+      "sensitivity": "unknown",
+      "description": "Aircraft for which the handbook describes weight-and-balance reports and changes following repairs or equipment installation."
+    },
+    {
+      "id": "c210",
+      "kind": "attribute",
+      "name": "weight",
+      "entity": "aircraft",
+      "target": "",
+      "datatype": "unknown",
+      "cardinality": "",
+      "sensitivity": "unknown",
+      "description": "Aircraft weight is documented through the weight-and-balance reporting process described in the handbook."
+    },
+    {
+      "id": "c211",
+      "kind": "rule",
+      "name": "weight and balance report",
+      "entity": "",
+      "target": "",
+      "datatype": "",
+      "cardinality": "",
+      "sensitivity": "unknown",
+      "description": "The handbook states that loss of an aircraft weight-and-balance report requires a new report following weighing."
+    },
+    {
+      "id": "c217",
+      "kind": "entity",
+      "name": "Platform Scale",
+      "entity": "",
+      "target": "",
+      "datatype": "",
+      "cardinality": "",
+      "sensitivity": "unknown",
+      "description": "A weighing device with electronic load cells and a display for measured weight."
+    },
+    {
+      "id": "c230",
+      "kind": "attribute",
+      "name": "CG range",
+      "entity": "aircraft",
+      "target": "",
+      "datatype": "unknown",
+      "cardinality": "",
+      "sensitivity": "unknown",
+      "description": "Forward and aft centre-of-gravity limits; the cited aircraft example varies with weight and landing-gear configuration."
+    },
+    {
+      "id": "c710",
+      "kind": "entity",
+      "name": "weight and balance revision record",
+      "entity": "",
+      "target": "",
+      "datatype": "",
+      "cardinality": "",
+      "sensitivity": "unknown",
+      "description": "A record of weight-and-balance revisions, identified by date and aircraft make, model and serial number, and signed by the reviser with certificate details."
+    },
+    {
+      "id": "c737",
+      "kind": "term",
+      "name": "Center of gravity (CG)",
+      "entity": "",
+      "target": "",
+      "datatype": "",
+      "cardinality": "",
+      "sensitivity": "unknown",
+      "description": "The source defines centre of gravity as the point at which an aircraft would balance if suspended, or its mass centre."
+    },
+    {
+      "id": "c738",
+      "kind": "term",
+      "name": "CG arm",
+      "entity": "",
+      "target": "",
+      "datatype": "",
+      "cardinality": "",
+      "sensitivity": "unknown",
+      "description": "The source defines CG arm as the arm obtained by dividing the sum of individual aircraft moments by total weight."
+    },
+    {
+      "id": "c741",
+      "kind": "term",
+      "name": "Maximum landing weight",
+      "entity": "",
+      "target": "",
+      "datatype": "",
+      "cardinality": "",
+      "sensitivity": "unknown",
+      "description": "The source defines maximum landing weight as the maximum weight approved for landing touchdown."
+    },
+    {
+      "id": "c744",
+      "kind": "term",
+      "name": "Maximum takeoff weight",
+      "entity": "",
+      "target": "",
+      "datatype": "",
+      "cardinality": "",
+      "sensitivity": "unknown",
+      "description": "The source defines maximum takeoff weight as the maximum weight approved at the start of the takeoff run."
+    }
+  ],
+  "governance": {
+    "reference_snapshot": "8c79804ae5846ea89e1d2db9caf262a923c7e0d2a92d9160dbd1490006e31c39",
+    "source_snapshot": "d0a0cc2b359ebddd09d9a03245e603fa344d0a0866fb7732b9cf11f06e1074f6",
+    "runtime_identity": {
+      "package_sha256": "0acc973f6c00d2ba52464084092964d0ec44dee83539cabf63ba3e36bac465fb",
+      "server_sha256": "32467b9909b213251b9ffb9a609e86100b22065a13b15125298309dc21159464"
+    },
+    "inference_mode": "local",
+    "model": "hf.co/LiquidAI/LFM3-1.7B-GGUF:Q4_K_M",
+    "framework": "PALO lifecycle references applied; no lifecycle gate approval issued",
+    "palo_am": "Bounded document extractor; no execution or deployment authority",
+    "palo_ai": "Local application boundary checks; no separate production runtime integration",
+    "scope": "Reviewer-selected development input. Revalidate generated code and business process before real use.",
+    "data_handling": "Source text, quotes, source filenames and raw row values are not serialized as separate fields. Selected descriptions can still disclose confidential business logic.",
+    "extraction_coverage": {
+      "source_units": 2055,
+      "represented_units": 2055,
+      "units_without_candidate_citations": 1650,
+      "processed_fragments": 3631,
+      "completed_batches": 189,
+      "recovered_requests": 0,
+      "candidate_cap_batches": 187,
+      "scope": "All prepared text fragments processed. Candidate selection is bounded and not exhaustive; omitted concepts and visual semantics require source review.",
+      "preparation": "Repeated worksheet formula patterns use one representative; all original cells remain in the private workspace."
+    },
+    "unresolved_uncertainty_count": 34,
+    "extraction_warning_count": 66,
+    "source_pages_excluded_after_review": 7,
+    "pages_with_uninterpreted_visual_structure": 633,
+    "pages_with_uninterpreted_annotations": 41,
+    "visual_scope": "Text extraction does not interpret figures, spatial relationships or diagram arrows. Unresolved low-text pages, including low-text annotated pages, have individual review gates; other visual limitations require source comparison and extraction-limit acknowledgement.",
+    "assistant_claim_dispositions": 748,
+    "assistant_page_dispositions": 7,
+    "source_review_digest": "ae7ede6b01fbb0f3ee56cfabad03373a6cd1e9af706c11c283149ee78518b053",
+    "coding_constraints": [
+      "Use synthetic data for prototypes",
+      "Do not add real records or credentials",
+      "Implement explicit authorization, input validation and logging appropriate to the application",
+      "Obtain enterprise approval before deployment or connection to production data"
+    ]
+  },
+  "reviewed_preview_digest": "29be3f4f9ed5a190024610baf903622e3da7e453b0d36190ff23bad12f629d16",
+  "review": {
+    "reviewer": "Codex assistant evidence audit; not human or domain approval",
+    "destination": "Local evaluation only; no deployment or production data",
+    "purpose": "Historical-source weight-and-balance document-register and glossary prototype. Excludes flight calculations, airworthiness determinations, current regulatory advice, operational procedures and production deployment.",
+    "reviewed_at": "2026-11-09T14:20:19.616885+00:00",
+    "reviewer_type": "automated_assistant_audit",
+    "identity_assurance": "automated assistant audit, not human or domain approval",
+    "confidentiality_acknowledged": true,
+    "extraction_limits_acknowledged": true
+  },
+  "digest": "4dc5945ff0a246287c359801a70fab8a6fb9eb309089ae293b245862f210b8a6"
+}

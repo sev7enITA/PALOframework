@@ -1,0 +1,51 @@
+{
+  "version": "0.2.0",
+  "status": "apple-notarized-desktop-preview",
+  "platform": "macOS26+arm64",
+  "minimum_ram_gb": 16,
+  "first_model_download_bytes": 4683087332,
+  "notarization": {
+    "application": {
+      "message": "Processing complete",
+      "status": "Accepted",
+      "id": "a28b7893-d12c-49a6-8c70-78c96560624e"
+    },
+    "disk_image": {
+      "status": "Accepted",
+      "message": "Processing complete",
+      "id": "bb8b5c73-4ad8-4e0e-8037-195212ba01db"
+    },
+    "app_ticket_stapled": true,
+    "dmg_ticket_stapled": true,
+    "gatekeeper_app": "accepted",
+    "gatekeeper_dmg": "accepted"
+  },
+  "qualification_limits": [
+    "macOS27.2/64GB tested; macOS26 and16GB not executed",
+    "Separate clean Mac and unexpected network-loss recovery remain unqualified",
+    "Controlled pilot, not enterprise compliance certification"
+  ],
+  "files": [
+    {
+      "file": "PALO-Workbench-0.2.0-macOS-arm64-preview.dmg",
+      "bytes": 53350429,
+      "sha256": "46034bb84016fef0cdd81d80550d8a0f964c281c1cd9c1331394d619486eea6b"
+    },
+    {
+      "file": "PALO-Workbench-0.2.0-source.zip",
+      "bytes": 162019,
+      "sha256": "bbf347e1ed7f85c78064e1ef67ee53bd482fbbf39a6eaeb67268a2d0eef17e98"
+    }
+  ],
+  "scope": "Controlled pilot; download and model reviews are not certification. Read pilot-review.md for current launch qualifications.",
+  "launch_checks": {
+    "date": "2026-11-08",
+    "python_tests": 39,
+    "onboarding_dom_scenarios": 8,
+    "review_export_dom_regression": "passed",
+    "frozen_backend_empty_model_directory_full_download": "passed",
+    "explicit_cancel_at_percent": 5,
+    "retry_hash_verification_and_inference_probe": "passed",
+    "scope": "Existing qualification Mac; not a clean-machine or minimum-spec test"
+  }
+}
