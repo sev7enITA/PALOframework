@@ -1,0 +1,127 @@
+.chatgpt-plugin-hero {
+  display: grid;
+  grid-template-areas: "title art" "entry art";
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  gap: .75rem clamp(1.3rem, 3.5vw, 3rem);
+  margin-block-start: clamp(.55rem, 2.5vw, 2rem);
+  padding: clamp(.75rem, 3vw, 2.55rem);
+  background: var(--pvr-navy);
+  border-bottom: 4px solid var(--pvr-amber);
+  border-radius: var(--pvr-radius);
+}
+
+.chatgpt-plugin-heading { grid-area: title; min-width: 0; }
+
+.chatgpt-plugin-heading .pvr-title {
+  color: #fff;
+  font-size: clamp(1.61rem, 4.65vw, 4rem);
+  line-height: 1.06;
+  margin: 0;
+}
+
+.chatgpt-plugin-heading .eyebrow {
+  margin: 0 0 .36rem;
+  color: #ffda8c;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.chatgpt-plugin-art {
+  grid-area: art;
+  align-self: center;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #41627b;
+  border-radius: 9px;
+}
+
+.chatgpt-plugin-art img { display: block; width: 100%; height: auto; border: 0; }
+
+.chatgpt-plugin-entry { grid-area: entry; align-self: start; }
+
+.chatgpt-plugin-entry p {
+  max-width: 29rem;
+  margin: 0 0 .55rem;
+  color: #e6f4f3;
+  font-size: clamp(.94rem, 1.6vw, 1.17rem);
+  line-height: 1.42;
+}
+
+.chatgpt-plugin-primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .36rem .7rem;
+  border-radius: 6px;
+  background: #b6eedb;
+  color: #10283e;
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.chatgpt-plugin-primary:hover { background: #e2fbf2; }
+.chatgpt-plugin-primary:focus-visible { outline: 3px solid var(--pvr-amber); outline-offset: 3px; }
+
+.chatgpt-plugin-context {
+  margin-block: .9rem;
+  padding: .85rem 1rem;
+  border: 1px solid #ccdedc;
+  border-radius: 9px;
+  background: #eef6f5;
+  color: #10283e;
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+.chatgpt-plugin-context p { margin: 0 0 .45rem; }
+.chatgpt-plugin-context .status { margin-top: .65rem; border-left-color: var(--pvr-teal); }
+.chatgpt-plugin-context .actions { margin-top: .7rem; gap: .5rem; }
+.chatgpt-plugin-context .button { padding: .5rem .65rem; border-radius: 6px; font-size: .9rem; }
+
+@media (max-width: 800px) {
+  .chatgpt-plugin-header .wrap {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .15rem;
+    padding-block: .25rem;
+  }
+
+  .chatgpt-plugin-header .brand { gap: .4rem; }
+  .chatgpt-plugin-header .brand img { width: 32px; height: 32px; }
+
+  .chatgpt-plugin-header nav {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .1rem .7rem;
+    font-size: .75rem;
+  }
+
+  .chatgpt-plugin-header nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 720px) {
+  .chatgpt-plugin-hero {
+    grid-template-areas: "title" "art" "entry";
+    grid-template-columns: minmax(0, 1fr);
+    gap: .53rem;
+  }
+
+  .chatgpt-plugin-intro { padding-inline: .7rem; }
+}
+
+@media print {
+  .chatgpt-plugin-hero { background: #fff; }
+  .chatgpt-plugin-heading .pvr-title,
+  .chatgpt-plugin-heading .eyebrow,
+  .chatgpt-plugin-entry p { color: #10283e; }
+  .chatgpt-plugin-primary { display: none; }
+}

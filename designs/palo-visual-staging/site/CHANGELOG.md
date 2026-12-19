@@ -1,5 +1,10 @@
 # Changelog
 
+## PALO Governance for ChatGPT and Recognition (staging)
+
+- Added distinct cover illustrations and direct links to the plugin evidence and Recognition ledger.
+- Verified original plugin records and media, and the Recognition citation, BibTeX and reference links.
+
 ## Document Workbench and PALO Reader in IBM Bob (19 December 2026)
 
 - Added distinct cover illustrations and direct links to the local document workflow and Reader setup.
