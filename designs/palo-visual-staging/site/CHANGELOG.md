@@ -1,6 +1,6 @@
 # Changelog
 
-## Visual Guide and Workbench (staging)
+## Visual Guide and Workbench (19 December 2026)
 
 - Added a compact route map, a two-step Workbench and a six-phase flow showing the artifact produced at each step.
 - Kept the suggested phase, expected evidence and tool handoff up front. Moved route rationale, integration setup and research detail into expandable sections.
