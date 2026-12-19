@@ -1,6 +1,6 @@
 # Changelog
 
-## PALO Guide and AI Maturity in staging
+## PALO Guide and AI Maturity (19 December 2026)
 
 - Added distinct cover illustrations and direct links to the local routing and assessment workflows.
 - Added a shortcut to Two-Lens AI Maturity in the Resource finder.
