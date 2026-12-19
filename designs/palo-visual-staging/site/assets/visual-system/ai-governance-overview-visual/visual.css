@@ -1,0 +1,111 @@
+.ai-overview-hero {
+  display: grid;
+  grid-template-areas: "title art" "copy art";
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  gap: .75rem clamp(1.25rem, 3.5vw, 3rem);
+  margin-block: clamp(.8rem, 2.5vw, 2rem) 0;
+  padding: clamp(.7rem, 3vw, 2.5rem);
+  background: var(--pvr-navy);
+  border-bottom: 4px solid var(--pvr-amber);
+  border-radius: var(--pvr-radius);
+}
+
+.ai-overview-heading { grid-area: title; min-width: 0; }
+
+.palo-v21 .ai-overview-heading h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.7rem, 4.65vw, 4rem);
+  line-height: 1.06;
+}
+
+.palo-v21 .ai-overview-heading p {
+  margin: 0 0 .36rem;
+  color: #ffda8c;
+  font-size: .79rem;
+  font-weight: 750;
+}
+
+.ai-overview-art {
+  grid-area: art;
+  align-self: center;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #41627b;
+  border-radius: 9px;
+}
+
+.ai-overview-art img { display: block; width: 100%; height: auto; }
+
+.ai-overview-copy { grid-area: copy; align-self: start; }
+
+.palo-v21 .ai-overview-copy p {
+  max-width: 31rem;
+  margin: 0;
+  color: #e6f4f3;
+  font-size: clamp(.94rem, 1.6vw, 1.16rem);
+  line-height: 1.4;
+}
+
+.ai-overview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .8rem;
+  margin-top: .55rem;
+}
+
+.palo-v21 .ai-overview-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #b6eedb;
+  font-size: .9rem;
+  font-weight: 770;
+  text-underline-offset: .15em;
+}
+
+.palo-v21 .ai-overview-actions .ai-overview-primary {
+  padding: .45rem .7rem;
+  border-radius: 6px;
+  background: #b6eedb;
+  color: #10283e;
+  text-decoration: none;
+}
+
+.palo-v21 .ai-overview-actions .ai-overview-primary:hover { background: #e2fbf2; }
+
+.ai-overview-hero a:focus-visible { outline: 3px solid #efc767; outline-offset: 3px; }
+
+.ai-overview-context { margin-block: .9rem 1rem; }
+.ai-overview-context .palo-discovery-breadcrumb { width: 100%; margin: 0 0 .7rem; }
+.ai-overview-context .palo-ai-boundary { margin: 0; }
+.ai-overview-context .ai-overview-entry { margin-block: .65rem; }
+.ai-overview-context .palo-ai-hero-lead { margin-block: .75rem; font-size: 1rem; }
+
+.ai-overview-disclosures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: .5rem;
+}
+
+.ai-overview-disclosures details { margin: 0; }
+
+.palo-v21 .ai-overview-control {
+  padding-block: clamp(1.25rem, 4vw, 3rem);
+  scroll-margin-block-start: 4.75rem;
+}
+.ai-overview-control .palo-ai-control-plane { max-width: 860px; }
+.ai-overview-control h2 { margin-block-end: 1rem; }
+
+@media (max-width: 720px) {
+  .ai-overview-hero {
+    grid-template-areas: "title" "art" "copy";
+    grid-template-columns: minmax(0, 1fr);
+    gap: .55rem;
+  }
+  .ai-overview-disclosures { grid-template-columns: minmax(0, 1fr); }
+}

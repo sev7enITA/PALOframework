@@ -124,6 +124,7 @@
     </script>
 <link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
 <link rel="stylesheet" href="/assets/visual-system/editorial.css?v=20261218">
+<link rel="stylesheet" href="/assets/visual-system/ai-governance-overview-visual/visual.css?v=20261219">
 </head>
 <body data-pvr-editorial="runtime" class="palo-v21" data-palo-visual="orientation">
     <a class="palo-skip-link" href="#main-content">Skip to main content</a>
@@ -144,29 +145,73 @@
         </div>
     </header>
 
-    <aside class="palo-ai-status-rail" aria-label="PALO-AI assurance status"><div class="palo-shell"><details><summary><span>v2.7 Developer Preview</span><span class="pvr-release-evidence">Release evidence</span></summary><div class="pvr-release-links"><a href="PALO_AgenticCapabilityMatrix.html">Capability Matrix</a><a href="PALO_AIProductionReadiness.html">Production Readiness</a><a href="PALO_VerificationNote.html">Release record</a><a href="security-policy.html">Security boundary</a></div></details></div></aside>
-
     <main id="main-content" class="palo-main palo-ai-main">
-    <!-- PALO_DISCOVERY_BREADCRUMB_START --><nav class="palo-discovery-breadcrumb" aria-label="Breadcrumb"><a href="./">PALO Framework</a><span aria-hidden="true">/</span><span aria-current="page">PALO-AI governance</span></nav><!-- PALO_DISCOVERY_BREADCRUMB_END -->
+        <section class="palo-shell ai-overview-hero" aria-labelledby="ai-overview-title">
+            <div class="ai-overview-heading">
+                <p>PALO-AI v2.7 Developer Preview</p>
+                <h1 class="pvr-title" id="ai-overview-title">PALO-AI Governance</h1>
+            </div>
+            <figure class="ai-overview-art">
+                <img src="/assets/visual-system/ai-governance-overview-visual/from-request-to-evidence.webp" width="1120" height="747" alt="" fetchpriority="high">
+            </figure>
+            <div class="ai-overview-copy">
+                <p>Follow an agent action from its request and approval to its verified effect.</p>
+                <div class="ai-overview-actions">
+                    <a class="ai-overview-primary" href="#control-path">See the control path</a>
+                    <a href="PALO_AIWhy.html">Why PALO-AI?</a>
+                </div>
+            </div>
+        </section>
 
-        <section class="palo-ai-hero">
-            <div class="palo-shell palo-ai-hero-grid pvr-intro">
-                <div>
-                    <p class="palo-eyebrow">Governance before, during and after execution</p>
-                    <h1 class="pvr-title">Make agent authority and its real-world effect verifiable.</h1><p class="palo-ai-hero-lead">Follow a proposed action from policy approval to a verified effect.</p><details class="pvr-editorial-disclosure"><summary>Scope and component lineage</summary><nav class="palo-ai-parent-lineage" aria-label="PALO component lineage"><a href="./">PALO Framework</a><span aria-hidden="true">/</span><a href="PALO_AgenticGovernance.html">PALO-AM methodology</a><span aria-hidden="true">/</span><strong>PALO-AI enforcement</strong></nav><div class="palo-ai-status-line" aria-label="Release status">
+        <div class="palo-shell ai-overview-context">
+            <!-- PALO_DISCOVERY_BREADCRUMB_START --><nav class="palo-discovery-breadcrumb" aria-label="Breadcrumb"><a href="./">PALO Framework</a><span aria-hidden="true">/</span><span aria-current="page">PALO-AI governance</span></nav><!-- PALO_DISCOVERY_BREADCRUMB_END -->
+            <p class="palo-ai-boundary"><strong>Current boundary:</strong> this release is for interoperability evaluation with isolated data and non-consequential tools. It is not a production authorization service, certification, or independently assessed security boundary.</p>
+            <div class="palo-actions ai-overview-entry">
+                <a class="palo-btn" href="governance-hub/">Open the guided workspace</a>
+                <a class="palo-btn palo-btn-secondary" href="PALO_AIQuickstarts.html">Choose a quickstart</a>
+            </div>
+            <div class="ai-overview-disclosures">
+                <details class="pvr-editorial-disclosure">
+                    <summary>Scope and component lineage</summary>
+                    <nav class="palo-ai-parent-lineage" aria-label="PALO component lineage">
+                        <a href="./">PALO Framework</a><span aria-hidden="true">/</span>
+                        <a href="PALO_AgenticGovernance.html">PALO-AM methodology</a><span aria-hidden="true">/</span>
+                        <strong>PALO-AI enforcement</strong>
+                    </nav>
+                    <div class="palo-ai-status-line" aria-label="Release status">
                         <span class="palo-ai-chip palo-ai-chip-preview">v2.7 data-assurance developer preview</span>
                         <span class="palo-ai-chip">Internet-reachable evaluation endpoints</span>
-                    </div><p class="palo-ai-hero-lead">PALO-AI is the technical control-plane component of the PALO Framework. It operationalizes selected PALO-AM controls for n8n and agentic automation platforms by binding explicit authority and policy to a one-time execution capability, a trusted receipt and verification that the action produced the declared effect.</p></details>
-                    <p class="palo-ai-boundary"><strong>Current boundary:</strong> this release is for interoperability evaluation with isolated data and non-consequential tools. It is not a production authorization service, certification, or independently assessed security boundary.</p>
+                    </div>
+                    <p class="palo-ai-hero-lead">PALO-AI is the technical control-plane component of the PALO Framework. It operationalizes selected PALO-AM controls for n8n and agentic automation platforms by binding explicit authority and policy to a one-time execution capability, a trusted receipt and verification that the action produced the declared effect.</p>
+                </details>
+                <details class="pvr-editorial-disclosure">
+                    <summary>Implementation and assurance guides</summary>
                     <div class="palo-actions">
-                        <a class="palo-btn" href="PALO_AIWhy.html">Why PALO-AI?</a>
-                        <a class="palo-btn" href="governance-hub/">Open the guided workspace</a>
-                        <a class="palo-btn palo-btn-secondary" href="PALO_AIQuickstarts.html">Choose a quickstart</a><details class="pvr-editorial-disclosure"><summary>Implementation and assurance guides</summary><div class="palo-actions">
                         <a class="palo-btn palo-btn-secondary" href="#choose-path">Choose your path</a>
                         <a class="palo-btn palo-btn-secondary" href="docs/palo-ai-governance-integration-guide.html">Read the integration guide</a>
-                        <a class="palo-btn palo-btn-secondary" href="docs/palo-ai-full-cycle-assurance.html">Explore full-cycle assurance</a></div></details>
+                        <a class="palo-btn palo-btn-secondary" href="docs/palo-ai-full-cycle-assurance.html">Explore full-cycle assurance</a>
                     </div>
-                </div>
+                </details>
+            </div>
+        </div>
+
+        <aside class="palo-ai-status-rail" aria-label="PALO-AI assurance status">
+            <div class="palo-shell">
+                <details>
+                    <summary><span>v2.7 Developer Preview</span><span class="pvr-release-evidence">Release evidence</span></summary>
+                    <div class="pvr-release-links">
+                        <a href="PALO_AgenticCapabilityMatrix.html">Capability Matrix</a>
+                        <a href="PALO_AIProductionReadiness.html">Production Readiness</a>
+                        <a href="PALO_VerificationNote.html">Release record</a>
+                        <a href="security-policy.html">Security boundary</a>
+                    </div>
+                </details>
+            </div>
+        </aside>
+
+        <section class="palo-section ai-overview-control" id="control-path" aria-labelledby="ai-overview-control-title">
+            <div class="palo-shell">
+                <h2 id="ai-overview-control-title">From a proposed action to a verified effect</h2>
                 <figure class="palo-ai-control-plane" aria-labelledby="control-plane-caption">
                     <div class="palo-ai-proposal"><span>Agent / workflow</span><strong>Action proposal</strong></div>
                     <div class="palo-ai-arrow" aria-hidden="true">to</div>
