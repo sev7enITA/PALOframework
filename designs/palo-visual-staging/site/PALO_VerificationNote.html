@@ -10,10 +10,6 @@
   <link rel="stylesheet" href="assets/palo-docs.css?v=3.1.0-ddd04330b05868ab">
   <style>
     .palo-verification-page { background: #fff; }
-    .palo-verification-page .palo-compact-hero { background: linear-gradient(90deg, #f5f8fa 0, #f5f8fa 72%, #eef6f6 72%, #eef6f6 100%); }
-    .palo-verification-page .palo-compact-hero .palo-shell { position: relative; }
-    .palo-verification-page .palo-compact-hero .palo-shell::before { position: absolute; top: 0; right: 0; width: 5px; height: 100%; content: ""; background: var(--palo-gold); }
-    .palo-verification-page .palo-compact-hero > .palo-shell > p:not(.palo-eyebrow) { max-width: 880px; }
     .palo-record-nav { margin-top: 0; padding: 0; background: var(--palo-white); border-top: 1px solid var(--palo-line); border-bottom: 1px solid var(--palo-line); }
     .palo-record-nav ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
     .palo-record-nav li { min-width: 0; border-right: 1px solid var(--palo-line); }
@@ -81,8 +77,6 @@
       .palo-reproduction { grid-template-columns: 1fr; }
     }
     @media (max-width: 720px) {
-      .palo-verification-page .palo-compact-hero { background: var(--palo-surface); }
-      .palo-verification-page .palo-compact-hero .palo-shell::before { display: none; }
       .palo-record-nav ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .palo-record-nav li, .palo-record-nav li:nth-child(4) { border-right: 1px solid var(--palo-line); border-bottom: 1px solid var(--palo-line); }
       .palo-record-nav li:nth-child(even) { border-right: 0; }
@@ -110,7 +104,6 @@
     }
     @media print {
       .palo-record-nav { display: none; }
-      .palo-verification-page .palo-compact-hero { background: #fff; }
       .palo-table-wrap { overflow: visible; }
       .palo-ledger-wrap .palo-table, .palo-maturity-wrap .palo-table { min-width: 0; font-size: 8pt; }
       .palo-record-section { break-inside: avoid; }
@@ -211,6 +204,7 @@
 }
     </script>
 <link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+<link rel="stylesheet" href="/assets/visual-system/verification-note-visual/visual.css?v=20261219">
 </head>
 <body class="palo-v21 palo-verification-page" data-palo-visual="reference">
   <a class="palo-skip-link" href="#main-content">Skip to main content</a>
@@ -230,31 +224,36 @@
     </div>
   </header>
 
-  <aside class="palo-ai-status-rail" aria-label="PALO-AI assurance status">
-    <div class="palo-shell">
-      <span>v2.7 Developer Preview</span>
-      <a href="PALO_AgenticCapabilityMatrix.html">Capability Matrix</a>
-      <a href="PALO_AIProductionReadiness.html">Production Readiness</a>
-      <a href="security-policy.html">Security boundary</a>
-      <a href="PALO_VerificationNote.html" aria-current="page">Release record</a>
-    </div>
-  </aside>
-
   <main id="main-content" class="palo-main">
-    <section class="palo-hero palo-compact-hero pvr-intro">
-      <div class="palo-shell">
-        <p class="palo-eyebrow">Historical release record | 25 August 2026</p>
-        <h1 class="pvr-title">PALO 3.1 and PALO-AI 2.7 release verification record</h1><p class="palo-note"><strong>Historical evidence:</strong> the counts, dependency scans, commits and checks below were recorded on 25 August. They are not a fresh audit. See the <a href="docs/palo-status-2026-09-17.html">17 September 2026 assessment</a> for the published ANS bridge and separate swarm snapshot.</p>
-        <p>This page records the source revision, automated validation results, published artifacts and maturity limits at that observation date for the PALO 3.1 and PALO-AI 2.7 public baseline dated 25 August 2026.</p>
-        <div class="palo-note"><strong>Scope:</strong> This record reports repository artifacts and automated checks. It is not an independent security assessment, certification, legal determination, compliance conclusion or production authorization.</div>
-        <div class="palo-actions">
-          <a class="palo-btn" href="https://github.com/sev7enITA/PALOframework/actions/runs/32828014857">GitHub Actions run 32828014857</a>
-          <a class="palo-btn palo-btn-secondary" href="https://github.com/sev7enITA/PALOframework/pull/29">Pull request #29</a>
-          <a class="palo-btn palo-btn-secondary" href="release-manifest.json">Release manifest</a>
-          <a class="palo-btn palo-btn-secondary" href="PALO_AIProductionReadiness.html">Production readiness</a>
+    <section class="palo-shell verification-visual-hero" aria-labelledby="verification-title">
+      <div class="verification-visual-heading">
+        <p>Historical release record · 25 August 2026</p>
+        <h1 class="pvr-title" id="verification-title">Release verification record</h1>
+      </div>
+      <figure class="verification-visual-art">
+        <img src="/assets/visual-system/verification-note-visual/release-evidence-trail.webp" width="1120" height="747" alt="" fetchpriority="high">
+      </figure>
+      <div class="verification-visual-copy">
+        <p>Source, checks and artifacts for PALO 3.1 and PALO-AI 2.7.</p>
+        <div class="verification-visual-actions">
+          <a class="verification-primary" href="#automated-results">Inspect results</a>
+          <a href="#maturity">Maturity limits</a>
         </div>
       </div>
     </section>
+
+    <div class="palo-shell verification-record-context">
+      <div class="verification-record-notes">
+        <p class="palo-note"><strong>Historical evidence:</strong> the counts, dependency scans, commits and checks below were recorded on 25 August. They are not a fresh audit. See the <a href="docs/palo-status-2026-09-17.html">17 September 2026 assessment</a> for the published ANS bridge and separate swarm snapshot.</p>
+        <p class="palo-note"><strong>Scope:</strong> This record reports repository artifacts and automated checks. It is not an independent security assessment, certification, legal determination, compliance conclusion or production authorization.</p>
+      </div>
+      <nav class="verification-source-actions" aria-label="Release evidence">
+        <a href="https://github.com/sev7enITA/PALOframework/actions/runs/32828014857">GitHub Actions run 32828014857</a>
+        <a href="https://github.com/sev7enITA/PALOframework/pull/29">Pull request #29</a>
+        <a href="release-manifest.json">Release manifest</a>
+        <a href="PALO_AIProductionReadiness.html">Production readiness</a>
+      </nav>
+    </div>
 
     <nav class="palo-record-nav" aria-label="Release record sections">
       <ol class="palo-shell">
@@ -519,7 +518,16 @@ npm run p0</code></pre>
     </section>
   <section id="semantic-publication-2026-10-12" class="palo-section"><div class="palo-shell"><h2>Semantic deep dive editorial release — 12 October 2026</h2><p>Two dedicated sections and the 65-schema catalogue explain taxonomy, ontologies and dictionaries for agentic governance. This editorial release does not change the production status of the runtime or the draft status of the stack extension.</p><p><a href="docs/palo-agentic-taxonomy-and-dictionaries.html">Taxonomy and dictionaries</a> · <a href="docs/palo-agentic-ontologies.html">Ontologies</a> · <a href="data/semantic-publication-2026-10-12.json">Artifact inventory</a> · <a href="data/semantic-publication-2026-10-12-receipt.json">Deployment receipt and target</a></p></div></section>
 <section id="source-review-2026-10-12" class="palo-section"><div class="palo-shell"><h2>Six-source review — 12 October 2026</h2><p>The six overdue sources received a scoped substantive review, with prior entries preserved and fresh deadlines recorded. Two existing control packs received clarifications. The original semantic snapshot, ontology and runtime maturity remain separately identified.</p><p><a href="docs/source-review-2026-10-12.html">Findings and scope</a> · <a href="data/source-review-2026-10-12.json">Review evidence</a> · <a href="data/semantic-publication-2026-10-12-receipt.json">Publication receipt</a></p></div></section>
-</main>
+    <aside class="palo-ai-status-rail" aria-label="PALO-AI assurance status">
+      <div class="palo-shell">
+        <span>v2.7 Developer Preview</span>
+        <a href="PALO_AgenticCapabilityMatrix.html">Capability Matrix</a>
+        <a href="PALO_AIProductionReadiness.html">Production Readiness</a>
+        <a href="security-policy.html">Security boundary</a>
+        <a href="PALO_VerificationNote.html" aria-current="page">Release record</a>
+      </div>
+    </aside>
+  </main>
 
   <footer class="palo-footer" data-palo-authorship-container="true">
 <p class="palo-authorship-footer" data-palo-authorship="footer">PALO Framework: conceived, created and maintained by <a href="PALO_Community.html#creator">Fabrizio Degni</a>.</p>

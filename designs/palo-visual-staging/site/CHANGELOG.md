@@ -1,5 +1,10 @@
 # Changelog
 
+## Agentic Capability Matrix and Release Verification Record (staging)
+
+- Added distinct cover illustrations and direct links to capability evidence, automated results and maturity limits.
+- Verified search, status filters and the existing evidence links across mobile and desktop.
+
 ## PALO-AI Quickstarts and AI FinOps (19 December 2026)
 
 - Added distinct cover illustrations and direct links to the Quickstarts routes and local FinOps workspace.

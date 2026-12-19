@@ -1,0 +1,154 @@
+.capability-matrix-hero {
+  display: grid;
+  grid-template-areas: "title art" "copy art";
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  gap: .75rem clamp(1.25rem, 3.5vw, 3rem);
+  margin-block-start: clamp(.8rem, 2.5vw, 2rem);
+  padding: clamp(.7rem, 3vw, 2.5rem);
+  color: #e6f4f3;
+  background: var(--pvr-navy);
+  border-bottom: 4px solid var(--pvr-amber);
+  border-radius: var(--pvr-radius);
+}
+
+.capability-matrix-heading { grid-area: title; }
+
+.palo-matrix-page .capability-matrix-heading h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.75rem, 4.65vw, 4rem);
+  line-height: 1.05;
+  text-wrap: initial;
+}
+
+.palo-matrix-page .capability-matrix-version {
+  margin: 0 0 .4rem;
+  color: #ffda8c;
+  font-size: .75rem;
+  font-weight: 750;
+}
+
+.capability-matrix-art {
+  grid-area: art;
+  align-self: center;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #41627b;
+  border-radius: 9px;
+}
+
+.capability-matrix-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.capability-matrix-copy {
+  grid-area: copy;
+  align-self: start;
+}
+
+.palo-matrix-page .capability-matrix-copy p {
+  max-width: 33rem;
+  margin: 0;
+  color: #e6f4f3;
+  font-size: clamp(.94rem, 1.6vw, 1.16rem);
+  line-height: 1.42;
+}
+
+.capability-matrix-actions.palo-actions {
+  align-items: center;
+  gap: .25rem .75rem;
+  margin-top: .55rem;
+}
+
+.capability-matrix-actions .capability-matrix-primary {
+  min-height: 44px;
+  padding: .5rem .75rem;
+  border-color: #b6eedb;
+  background: #b6eedb;
+  color: #10283e !important;
+  font-size: .9rem;
+}
+
+.capability-matrix-actions .capability-matrix-primary:hover { background: #e2fbf2; }
+
+.capability-matrix-actions .capability-matrix-scope-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #b6eedb;
+  font-size: .9rem;
+  font-weight: 750;
+  text-underline-offset: .15em;
+}
+
+.capability-matrix-hero a:focus-visible {
+  outline: 3px solid #efc767;
+  outline-offset: 3px;
+}
+
+.palo-matrix-page .capability-matrix-body { padding-block-start: clamp(1.15rem, 3.5vw, 2.6rem); }
+
+.capability-matrix-body .palo-matrix-tools {
+  gap: .75rem;
+  margin: .75rem 0;
+  padding: clamp(.65rem, 2vw, 1.1rem);
+  border-radius: 9px;
+}
+
+.capability-matrix-body .palo-filter { min-height: 44px; border-radius: 6px; }
+
+.capability-matrix-body .palo-matrix-metrics { border-radius: 9px; }
+
+.capability-matrix-body .palo-matrix-metrics article { padding: .65rem .75rem; }
+
+.capability-matrix-body .palo-matrix-metrics span {
+  margin-top: .35rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.capability-matrix-scope {
+  margin-block: .85rem;
+  padding: .6rem .75rem;
+  border: 1px solid #dfcfaa;
+  border-left: 4px solid #c78a19;
+  border-radius: 8px;
+  background: #fbf5e6;
+  color: #25364a;
+}
+
+.capability-matrix-scope p { margin-block: .2rem .4rem; }
+
+.capability-matrix-scope summary {
+  display: list-item;
+  width: fit-content;
+  min-height: 44px;
+  padding-block: .55rem;
+  cursor: pointer;
+  font-weight: 750;
+}
+
+.capability-matrix-scope .palo-actions { margin-block: .75rem; }
+
+.capability-matrix-scope .palo-ai-status-rail { border-radius: 7px; }
+
+.capability-matrix-body :is(#matrix-search, #matrix-scope) { scroll-margin-block-start: 4.75rem; }
+
+@media (max-width: 720px) {
+  .capability-matrix-hero {
+    grid-template-areas: "title" "art" "copy";
+    grid-template-columns: minmax(0, 1fr);
+    gap: .55rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .capability-matrix-body .palo-matrix-tools { grid-template-columns: minmax(0, 1fr); }
+  .capability-matrix-body .palo-matrix-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .capability-matrix-body .palo-matrix-metrics article:nth-child(n+3) { border-bottom: 0; }
+}
