@@ -1,5 +1,10 @@
 # Changelog
 
+## PALO Guide and AI Maturity in staging
+
+- Added distinct cover illustrations and direct links to the local routing and assessment workflows.
+- Added a shortcut to Two-Lens AI Maturity in the Resource finder.
+
 ## RAG, BlueprintBench and Data Catalog (19 December 2026)
 
 - Added a worked supplier-policy change in the RAG report, with the evidence needed to retest and reopen the decision.
