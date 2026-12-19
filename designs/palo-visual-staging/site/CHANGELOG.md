@@ -1,6 +1,6 @@
 # Changelog
 
-## PALO Governance for ChatGPT and Recognition (staging)
+## PALO Governance for ChatGPT and Recognition (19 December 2026)
 
 - Added distinct cover illustrations and direct links to the plugin evidence and Recognition ledger.
 - Verified original plugin records and media, and the Recognition citation, BibTeX and reference links.
