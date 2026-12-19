@@ -1,5 +1,10 @@
 # Changelog
 
+## BlueprintBench overview and Corpus (staging)
+
+- Added an overview illustration and direct routes to the three benchmark tracks, the method and specification generation. Verified the study-counts JSON and navigation.
+- Added a Corpus illustration and shortcuts to the three-text, six-process, real-document and adapter sections. Verified that the source metadata can be expanded on mobile.
+
 ## Visual Guide and Workbench (19 December 2026)
 
 - Added a compact route map, a two-step Workbench and a six-phase flow showing the artifact produced at each step.

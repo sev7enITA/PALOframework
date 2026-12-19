@@ -1,0 +1,151 @@
+[data-palo-visual] .blueprint-overview-hero.pvr-intro {
+  display: grid;
+  grid-template-areas:
+    "heading art"
+    "copy art";
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  align-content: center;
+  gap: 16px 32px;
+  margin: 20px 0;
+  padding: clamp(18px, 3vw, 40px);
+  border: 1px solid #31516a;
+  border-bottom: 4px solid #f1bd61;
+  border-radius: 12px;
+  background: #10293d;
+}
+
+.blueprint-overview-heading {
+  grid-area: heading;
+  align-self: end;
+}
+
+.blueprint-overview-heading .bench-kicker {
+  margin: 0 0 6px;
+  color: #b6eedb !important;
+}
+
+.blueprint-overview-heading h1 {
+  margin: 0;
+  color: #f5fbff;
+  font-size: clamp(32px, 4.2vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.blueprint-overview-art {
+  grid-area: art;
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #36566d;
+  border-radius: 8px;
+}
+
+.blueprint-overview-copy {
+  grid-area: copy;
+  align-self: start;
+}
+
+.blueprint-overview-copy p.bench-lead {
+  margin: 0 0 9px;
+  font-size: clamp(15px, 1.65vw, 22px);
+  line-height: 1.43;
+}
+
+.blueprint-overview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  align-items: center;
+}
+
+.blueprint-overview-actions a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: #b6eedb;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.blueprint-overview-actions a.blueprint-overview-primary {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #b6eedb;
+  color: #10293d;
+  text-decoration: none;
+}
+
+.blueprint-overview-actions a:focus-visible {
+  outline: 2px solid #f1bd61;
+  outline-offset: 3px;
+}
+
+.blueprint-overview-actions a.blueprint-overview-primary:hover {
+  background: #d3f8ec;
+}
+
+.blueprint-overview-context {
+  max-width: 82ch;
+}
+
+@media (max-width: 760px) {
+  [data-palo-visual] .blueprint-overview-hero.pvr-intro {
+    grid-template-areas: "heading" "art" "copy";
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin: 12px 0;
+    padding: 12px;
+  }
+
+  .blueprint-overview-actions a {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 520px) {
+  .bench-site-header > .bench-shell {
+    gap: 3px;
+    padding: 7px 0;
+  }
+
+  .bench-site-header .bench-brand {
+    gap: 8px;
+  }
+
+  .bench-site-header .bench-brand img {
+    width: auto;
+    height: 32px;
+  }
+
+  .bench-site-header nav {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px 8px;
+  }
+
+  .bench-site-header nav a {
+    display: flex;
+    min-height: 36px;
+    align-items: center;
+    padding: 3px 0;
+    line-height: 1.24;
+  }
+
+  .blueprint-overview-heading .bench-kicker {
+    font-size: 10px !important;
+    letter-spacing: 0.1em;
+  }
+
+  .blueprint-overview-actions {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .blueprint-overview-actions a.blueprint-overview-primary {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
