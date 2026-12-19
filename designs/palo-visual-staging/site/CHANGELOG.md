@@ -1,6 +1,6 @@
 # Changelog
 
-## PALO-AI Governance and Copilot Pilot (staging)
+## PALO-AI Governance and Copilot Pilot (19 December 2026)
 
 - Added distinct cover illustrations and direct links to the control path and synthetic pilot evidence.
 - Verified the release links, original case evidence, historical video and captions in staging.
