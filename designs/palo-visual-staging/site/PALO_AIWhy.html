@@ -102,6 +102,7 @@
 }
     </script>
 <link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+<link rel="stylesheet" href="/assets/visual-system/why-palo-visual/visual.css?v=20261219">
 </head>
   <body class="palo-v21" data-palo-visual="orientation">
     <a class="palo-skip-link" href="#main-content">Skip to main content</a>
@@ -134,93 +135,31 @@
         </nav>
       </div>
     </header>
-    <aside class="palo-ai-status-rail" aria-label="PALO-AI assurance status">
-      <div class="palo-shell">
-        <span>v2.7 Developer Preview</span
-        ><a href="PALO_AgenticCapabilityMatrix.html">Capability Matrix</a
-        ><a href="PALO_AIProductionReadiness.html">Production Readiness</a
-        ><a href="PALO_VerificationNote.html">Release record</a
-        ><a href="security-policy.html">Security boundary</a>
-      </div>
-    </aside>
     <main id="main-content" class="palo-main">
-      <section class="palo-ai-public-hero">
-        <div class="palo-shell palo-ai-public-hero-grid pvr-intro">
-          <div>
-            <p class="palo-eyebrow">Why PALO-AI</p>
-            <h1 class="pvr-title">An agent can be authorized - and still be wrong.</h1>
-            <p class="palo-lead">
-              PALO-AI extends governance beyond permission. It binds declared
-              authority, policy and human oversight to protected execution, a
-              trusted receipt and verification of the effect that actually
-              occurred.
-            </p>
-            <p class="palo-ai-boundary">
-              <strong>Developer Preview:</strong> use isolated data and
-              reversible, non-consequential tools. This is not a production
-              authorization service or certified security boundary.
-            </p>
-            <div class="palo-actions">
-              <a class="palo-btn" href="#comparison">Run the comparison</a
-              ><a
-                class="palo-btn palo-btn-secondary"
-                href="PALO_AIQuickstarts.html"
-                >Choose a quickstart</a
-              >
-            </div>
-          </div>
-          <aside
-            class="palo-ai-assurance-track"
-            aria-label="Full-cycle assurance track"
-          >
-            <p>The assurance track</p>
-            <ol>
-              <li><span>01</span>Tool access is not authority</li>
-              <li><span>02</span>Permission is not correctness</li>
-              <li><span>03</span>Verified outcome or held incident</li>
-            </ol>
-          </aside>
+      <section class="palo-shell why-visual-hero" aria-labelledby="why-visual-title">
+        <div class="why-visual-heading">
+          <p>Why PALO-AI</p>
+          <h1 class="pvr-title" id="why-visual-title">An authorized action can still be wrong</h1>
         </div>
-      </section>
-      <section class="palo-section">
-        <div class="palo-shell">
-          <p class="palo-eyebrow">The technical difference</p>
-          <h2>Logging an action is not the same as governing it.</h2>
-          <div class="palo-ai-three-way">
-            <article>
-              <small>Without PALO</small>
-              <h3>Direct path</h3>
-              <p>
-                An agent calls an operational tool with a reusable credential. A
-                successful API response can be mistaken for a correct business
-                outcome.
-              </p>
-            </article>
-            <article>
-              <small>With PALO</small>
-              <h3>Governed path</h3>
-              <p>
-                The exact claim, authority, approval, capability, receipt and
-                observed outcome become one reviewable chain.
-              </p>
-            </article>
-            <article>
-              <small>Authorized but wrong</small>
-              <h3>Assurance path</h3>
-              <p>
-                When authoritative post-state contradicts the declared effect,
-                the resource is held and an incident is opened.
-              </p>
-            </article>
-          </div>
-          <div class="palo-note">
-            <strong>Enforcement condition:</strong> a policy decision is
-            authoritative only when direct privileged paths are removed and the
-            protected connector cannot be reached around the governed path.
+        <figure class="why-visual-art">
+          <img src="/assets/visual-system/why-palo-visual/verify-the-effect.webp" width="1120" height="747" alt="A work order reaches a completion indicator. A magnifier reveals a parcel outside its marked destination." fetchpriority="high">
+        </figure>
+        <div class="why-visual-copy">
+          <p>Compare what an AI agent recorded with the effect it actually had.</p>
+          <div class="why-visual-actions">
+            <a class="why-visual-primary" href="#comparison">Run the comparison</a>
+            <a href="PALO_AIQuickstarts.html">Choose a quickstart</a>
           </div>
         </div>
       </section>
-      <section class="palo-section" id="comparison">
+      <div class="palo-shell why-preview">
+        <p class="palo-ai-boundary">
+          <strong>Developer Preview:</strong> use isolated data and
+          reversible, non-consequential tools. This is not a production
+          authorization service or certified security boundary.
+        </p>
+      </div>
+      <section class="palo-section" id="comparison" tabindex="-1">
         <div class="palo-shell">
           <p class="palo-eyebrow">Browser-local, synthetic comparison</p>
           <h2>See the same action through three assurance states</h2>
@@ -308,8 +247,72 @@
       </section>
       <section class="palo-section">
         <div class="palo-shell">
+          <p class="palo-eyebrow">The technical difference</p>
+          <h2>Logging an action is not the same as governing it.</h2>
+          <p class="palo-lead">
+            PALO-AI extends governance beyond permission. It binds declared
+            authority, policy and human oversight to protected execution, a
+            trusted receipt and verification of the effect that actually
+            occurred.
+          </p>
+          <div class="palo-ai-three-way">
+            <article>
+              <small>Without PALO</small>
+              <h3>Direct path</h3>
+              <p>
+                An agent calls an operational tool with a reusable credential. A
+                successful API response can be mistaken for a correct business
+                outcome.
+              </p>
+            </article>
+            <article>
+              <small>With PALO</small>
+              <h3>Governed path</h3>
+              <p>
+                The exact claim, authority, approval, capability, receipt and
+                observed outcome become one reviewable chain.
+              </p>
+            </article>
+            <article>
+              <small>Authorized but wrong</small>
+              <h3>Assurance path</h3>
+              <p>
+                When authoritative post-state contradicts the declared effect,
+                the resource is held and an incident is opened.
+              </p>
+            </article>
+          </div>
+          <aside
+            class="why-assurance-track"
+            aria-label="Full-cycle assurance track"
+          >
+            <p>The assurance track</p>
+            <ol>
+              <li>Tool access is not authority</li>
+              <li>Permission is not correctness</li>
+              <li>Verified outcome or held incident</li>
+            </ol>
+          </aside>
+          <div class="palo-note">
+            <strong>Enforcement condition:</strong> a policy decision is
+            authoritative only when direct privileged paths are removed and the
+            protected connector cannot be reached around the governed path.
+          </div>
+        </div>
+      </section>
+      <aside class="palo-ai-status-rail" aria-label="PALO-AI assurance status">
+        <div class="palo-shell">
+          <span>v2.7 Developer Preview</span
+          ><a href="PALO_AgenticCapabilityMatrix.html">Capability Matrix</a
+          ><a href="PALO_AIProductionReadiness.html">Production Readiness</a
+          ><a href="PALO_VerificationNote.html">Release record</a
+          ><a href="security-policy.html">Security boundary</a>
+        </div>
+      </aside>
+      <section class="palo-section">
+        <div class="palo-shell">
           <p class="palo-eyebrow">What PALO changes</p>
-          <h2>Five governance questions become one evidence chain</h2>
+          <h2>Six governance questions become one evidence chain</h2>
           <div class="palo-ai-proof-grid">
             <article>
               <h3>Authority</h3>
