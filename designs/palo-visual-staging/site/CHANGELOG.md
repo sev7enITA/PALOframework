@@ -1,5 +1,10 @@
 # Changelog
 
+## Illustrated invoice-agent case (20 December 2026)
+
+- The staging preview of the worked invoice-agent case adds a dedicated illustration, a three-step decision and evidence overview, and a six-phase workflow. The evidence checklist and JSON field reference open on demand.
+- [Open the case](docs/ai-governance-evidence-worked-example.html) or download its source Case File from the page. The underlying synthetic case and existing deep links are preserved.
+
 ## BlueprintBench overview and Corpus (19 December 2026)
 
 - Added an overview illustration and direct routes to the three benchmark tracks, the method and specification generation. Verified the study-counts JSON and navigation.
