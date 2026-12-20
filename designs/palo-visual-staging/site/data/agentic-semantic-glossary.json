@@ -1,0 +1,76 @@
+{
+  "format": "palo-agentic-editorial-glossary",
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-10-12",
+  "status": "documented-design",
+  "authorityBoundary": "Editorial definitions and a historical teaching correspondence. These do not amend the core ontology, the canonical indicator registry, executable policy, legal classification or production admission.",
+  "concepts": [
+    {
+      "conceptId": "palo-am:cascading-error-containment-rate",
+      "preferredLabel": "Cascading Error Containment Rate",
+      "abbreviation": "CECR",
+      "definition": "Contained cascade events divided by total cascade events.",
+      "scope": "Historical PALO-AM narrative indicator; not an independently added canonical registry entry.",
+      "source": "PALO_AgenticGovernance.html#kpis"
+    },
+    {
+      "conceptId": "palo-am:simulator-control-effectiveness-coverage",
+      "preferredLabel": "Control effectiveness and coverage",
+      "deprecatedAmbiguousAlias": "CECR",
+      "definition": "A simulator recommendation to measure control effectiveness and coverage; no complete numerical protocol is defined by that label alone.",
+      "scope": "Separate from cascading error containment.",
+      "source": "assets/palo-am-simulator.js"
+    },
+    {
+      "conceptId": "palo-am:redesign-required",
+      "preferredLabel": "Redesign required",
+      "deprecatedDisplayLabel": "PROHIBITED",
+      "definition": "Routing outcome for high autonomy combined with critical action; reduce authority, redesign the workflow or use human-operated execution.",
+      "scope": "PALO design outcome, not an EU AI Act prohibited-practice finding.",
+      "source": "PALO_AgenticGovernance.html#matrix"
+    }
+  ],
+  "historicalCorrespondence": {
+    "version": "1.0.0",
+    "type": "explanatory-many-to-many",
+    "canonicalRegistry": "data/lifecycle-core.json",
+    "rows": [
+      {
+        "historicalActivity": 1,
+        "canonicalPhases": [
+          "Frame",
+          "Classify"
+        ]
+      },
+      {
+        "historicalActivity": 2,
+        "canonicalPhases": [
+          "Classify",
+          "Assess",
+          "Control"
+        ]
+      },
+      {
+        "historicalActivity": 3,
+        "canonicalPhases": [
+          "Control",
+          "Measure"
+        ]
+      },
+      {
+        "historicalActivity": 4,
+        "canonicalPhases": [
+          "Measure",
+          "Prove"
+        ]
+      },
+      {
+        "historicalActivity": 5,
+        "canonicalPhases": [
+          "Prove"
+        ],
+        "note": "Also informs the next lifecycle iteration."
+      }
+    ]
+  }
+}

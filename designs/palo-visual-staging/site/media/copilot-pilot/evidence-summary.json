@@ -1,0 +1,211 @@
+{
+  "schema": "palo-copilot-pilot-public-evidence-v1",
+  "publishedDate": "2026-10-27",
+  "observedThrough": "2026-10-27T21:49:25.660425Z",
+  "status": "bounded-live-case-qualified-customer-evaluation-candidate",
+  "syntheticData": true,
+  "productionReady": false,
+  "marketplaceListed": false,
+  "microsoftCertified": false,
+  "agentPublished": false,
+  "fullMutativeCycleQualified": true,
+  "catalogue": {
+    "price": 120,
+    "version": 2,
+    "targetWriteRecords": 1,
+    "executions": 1,
+    "unresolvedDeliveries": 0
+  },
+  "cases": [
+    {
+      "case": "read",
+      "observed": "Copilot test agent invoked catalogue read; price100/version1"
+    },
+    {
+      "case": "propose151",
+      "observed": "denied, no execution or target write"
+    },
+    {
+      "case": "earlierPropose120",
+      "observed": "review_required, then expired without execution; historical case preserved"
+    },
+    {
+      "case": "withdrawExpired",
+      "observed": "one reviewer withdrawal confirmed after recovery correction; no target write"
+    },
+    {
+      "case": "freshPropose120",
+      "observed": "exact request approved, executed and independently verified;120/version2"
+    },
+    {
+      "case": "oneReplay",
+      "observed": "same execution ID; no additional target write"
+    },
+    {
+      "case": "closure",
+      "observed": "agent saved read/status only; no server mandate renewal"
+    }
+  ],
+  "regression": {
+    "liveCaseBaseline": {
+      "gatewayPassed": 106,
+      "catalogPassed": 7,
+      "environments": [
+        "local",
+        "Azure Linux"
+      ]
+    },
+    "candidateLocalCleanInstall": {
+      "gatewayPassed": 107,
+      "catalogPassed": 7,
+      "restorePassed": 4
+    },
+    "candidateLinux": {
+      "gatewayPassed": 107,
+      "catalogPassed": 7,
+      "restorePassed": 4,
+      "downloadedArchiveHashVerified": true
+    },
+    "sameSuiteAcrossEnvironments": true
+  },
+  "roles": {
+    "distinctIdentities": 2,
+    "operators": 1,
+    "independentHumanReviewEstablished": false
+  },
+  "nextMilestone": [
+    "customer target adapter and access acceptance",
+    "clean managed-solution import",
+    "completed security review",
+    "recovery and capacity qualification"
+  ],
+  "benefitMetrics": "Not yet measured against a native-control baseline",
+  "sourceArtifacts": [
+    {
+      "name": "agent-read1-qualified-outcome.json",
+      "sha256": "dd0c2ba2fc1c69fe27472412c307aa41729b2095065b51acc2ba6a017b19da57",
+      "availability": "private operator record, not part of public download"
+    },
+    {
+      "name": "governed-after-denial.json",
+      "sha256": "65898546fe9248bcd9a93007607888d9c4f8966e992bd7cedec788958a11b18c",
+      "availability": "private operator record, not part of public download"
+    },
+    {
+      "name": "governed-proposal-agent.txt",
+      "sha256": "be865b57e7fc00fd75cda4b83a6fb36d91f1214eb529490a0bb75d3fff93dc3f",
+      "availability": "private operator record, not part of public download"
+    },
+    {
+      "name": "governed-withdrawal-confirmed.txt",
+      "sha256": "f9f866b7c64cf72a87e09da8902f9b27a2d0e874218418a31e02a674a27123fd",
+      "availability": "private operator record, not part of public download"
+    },
+    {
+      "name": "expired-approval-regression-after.txt",
+      "sha256": "df6ab07ab058dd2eaf1810320e5d35c98990f89885d288145b41b2a6105b0939",
+      "availability": "private operator record, not part of public download"
+    },
+    {
+      "name": "stage-expired-approval-v2-result.json",
+      "sha256": "56e9a9d87f77c48f542ad67bbbb100932912217555365c9a9220478c2cb1d4cf",
+      "availability": "private operator record, not part of public download"
+    },
+    {
+      "name": "verify-expired-approval-activation-result.json",
+      "sha256": "8997243ddad87ee14f77991f47265af97d4f18b1b6d7eed6d6e2dc72142884b1",
+      "availability": "private operator record, not part of public download"
+    },
+    {
+      "name": "FINAL-ACCEPTANCE.json",
+      "sha256": "52d372b5f39e48f15135afb649a5c0261a94214ed6f47119c2b8c636935c3dc6",
+      "availability": "private operator record, not part of public download"
+    },
+    {
+      "name": "FINAL-ACCEPTANCE-QA.json",
+      "sha256": "c92a0566360c5b4ddc52e2baec14c9c45d47c093d218f26c2b8a9ff4a1d5a7c7",
+      "availability": "private operator record, not part of public download"
+    },
+    {
+      "name": "resume-final-independent-evidence.json",
+      "sha256": "db132c10bc951e84537a3341e416f531f2f71b6875f5b9b009c09ad838dab329",
+      "availability": "private operator record, not part of public download"
+    },
+    {
+      "name": "resume-final-approval-evidence.json",
+      "sha256": "67e1d5f8b75b7f09c9e72d51ac83f0a62fa4136b092449f398f1bcda9b46bea3",
+      "availability": "private operator record, not part of public download"
+    }
+  ],
+  "video": {
+    "file": "paloconnector.mp4",
+    "sha256": "9d34cc93e9afed102d621d6822aca411560692d8bea891d5dff23700f4d5c002",
+    "durationSeconds": 120.12,
+    "width": 1280,
+    "height": 720,
+    "bytes": 36194821,
+    "voice": "Fabrizio Degni own recorded voice, as identified by the author; author-supplied dubbed edition",
+    "publicationAuthorized": true,
+    "replaces": "earlier locally synthesised narration",
+    "historicalEvidenceCutoff": "2026-10-27T03:52:38Z",
+    "currentWorkflowDemonstration": false
+  },
+  "integrityBoundary": "Digests identify retained artifacts; they are not independent certification or evidence of future availability.",
+  "publications": [
+    {
+      "channel": "YouTube (English)",
+      "url": "https://www.youtube.com/watch?v=cfkms-cWp-I",
+      "status": "published",
+      "verifiedDate": "2026-10-27"
+    },
+    {
+      "channel": "Facebook (Italian post)",
+      "url": "https://www.facebook.com/reel/2223829614861589",
+      "status": "published",
+      "verifiedDate": "2026-10-27"
+    },
+    {
+      "channel": "Microsoft Copilot Studio community (English)",
+      "url": "https://techcommunity.microsoft.com/discussions/copilot-studio/mcp-action-approvals-after-expiry-review-and-replay-tests-from-a-copilot-studio-/4567917",
+      "status": "published",
+      "verifiedDate": "2026-10-27"
+    }
+  ],
+  "singleObservationMetrics": {
+    "sampleSize": 1,
+    "reviewResolutionSeconds": 125.922,
+    "approvalToVerifiedEffectSeconds": 39.843,
+    "businessBenefitMeasured": false
+  },
+  "candidate": {
+    "version": "0.1.0-rc.1",
+    "url": "https://paloframework.org/downloads/palo-customer-tenant-0.1.0-rc.1.tar.gz",
+    "sha256": "7d58f68226d85eb8db62dbea0aa1e1d718121bf993a22f4191abeb2c06c07f8d",
+    "activeMandatesIncluded": 0,
+    "productionReady": false,
+    "dependencyAuditKnownVulnerabilities": 0,
+    "deployment": {
+      "historyPreserved": true,
+      "catalogWrites": 1,
+      "executions": 1,
+      "anonymousMcpStatus": 401,
+      "anonymousReviewerStatus": 401,
+      "freshAuthenticatedCopilotAcceptanceOnCandidate": false
+    },
+    "restoreDrill": {
+      "privateArchiveFilesVerified": 12,
+      "restoredActiveGrants": 0,
+      "catalogPreserved": true,
+      "isolatedStartupAfterCertificateRotation": true,
+      "liveCertificateChanged": false,
+      "customerRpoRtoQualified": false
+    },
+    "authorityAfterExpiry": {
+      "observedAt": "2026-10-27T23:01:19.127791Z",
+      "registryEntries": 6,
+      "activeWithinValidity": 0,
+      "automaticRenewal": false,
+      "catalogWrites": 1
+    }
+  }
+}

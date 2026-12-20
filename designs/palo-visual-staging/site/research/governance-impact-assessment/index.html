@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A green test still has a scope | PALO Framework</title>
+<meta name="description" content="A PALO staging trial used the same PolicyWatcher receipts for three TikTok release requests. See the decisions, the AI reviewer’s timings and the complete infographic.">
+<link rel="canonical" href="https://paloframework.org/research/governance-impact-assessment/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A green test still has a scope | PALO Framework">
+<meta property="og:description" content="A PALO staging trial used the same PolicyWatcher receipts for three TikTok release requests. See the decisions, the AI reviewer’s timings and the complete infographic.">
+<meta property="og:url" content="https://paloframework.org/research/governance-impact-assessment/">
+<meta property="og:image" content="https://paloframework.org/research/governance-impact-assessment/PALO-GIA-Infographic-EN.png">
+<meta property="og:image:alt" content="Complete PALO infographic on governance impact assessment and the TikTok staging trial">
+<link rel="alternate" type="application/rss+xml" title="PALO Framework News" href="../../feed.xml">
+<style>
+@font-face { font-family: Barlow; src: url(assets/barlow-semi-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: Source; src: url(assets/source-sans-3.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; background: #e6f4ff; color: #0a2749; font: 400 20px/1.49 Source, sans-serif; }
+a { color: #06598e; text-underline-offset: .15em; }
+a:focus-visible { outline: 3px solid #085aab; outline-offset: 4px; }
+main { max-width: 1032px; margin-inline: auto; padding: clamp(17px, 5vw, 48px); }
+article, figure { margin: 0; }
+article { padding: clamp(18px, 5vw, 46px); border: 1px solid #bdd9ed; border-radius: 22px; background: #fff; }
+h1, h2 { margin: 0; font: 800 clamp(30px, 6vw, 63px)/1.02 Barlow, sans-serif; text-wrap: balance; }
+h2 { margin: 0 0 8px; font-size: clamp(25px, 4vw, 42px); }
+p { margin: 0 0 .45em; overflow-wrap: anywhere; }
+.brand { display: flex; width: fit-content; gap: 8px; align-items: center; margin-bottom: 18px; font-weight: 800; text-decoration: none; }
+.brand img { width: 40px; height: 40px; border-radius: 6px; }
+.byline { margin: 9px 0 16px; color: #355779; }
+.actions { margin: 11px 0 18px; display: flex; flex-wrap: wrap; gap: 5px 16px; font-weight: 700; }
+figure { padding-top: 21px; margin-top: 21px; border-top: 1px solid #c9e0f0; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid #b2d3e8; border-radius: 12px; }
+figcaption { margin-top: 9px; font-size: .85em; }
+</style>
+<link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+</head>
+<body data-palo-visual="research">
+<main>
+<article>
+  <header>
+    <a class="brand" href="../../"><img src="assets/palo-logo.webp" width="40" height="40" alt="">PALO Framework</a>
+    <h1 class="pvr-title">A green test still has a scope</h1>
+    <p class="byline">Fabrizio Degni · <time datetime="2026-12-16">16 December 2026</time></p>
+  </header>
+<aside class="pvr-evidence"><nav class="pvr-guide " aria-label="What the staging review found"><p class="pvr-guide__title">What the staging review found</p><ul class="pvr-guide__grid"><li><span>EEA request ready for review<small>Evidence covered the EEA edition</small></span></li><li><span>Wider request held<small>The US edition lacked evidence</small></span></li><li><span>Earlier receipt held<small>The receipt covered a different revision</small></span></li></ul></nav><p>The six paired reviews used one AI reviewer and native PolicyWatcher receipts. Human review time and production impact remain open questions.</p></aside>
+
+  <p>PolicyWatcher’s layout check passed on both the European Economic Area (EEA) and US editions of TikTok’s terms. Its source check showed that the evidence covered the EEA edition. <strong>That distinction matters when a release request includes both.</strong></p>
+<p>We tested a <strong>Governance Impact Assessment (GIA)</strong> in PALO’s staging workflow using the same native PolicyWatcher receipts in both paths. <strong>Codex, an AI assistant, reviewed three requests in two rounds with the order reversed.</strong> The decisions and reasons matched each time. The EEA candidate was ready for release review. The wider request was held because it lacked evidence for the US edition. The third request was held because its receipt came from an earlier software revision.</p>
+<p>The browser recorded <strong>17.14 seconds with the native receipts alone and 16.67 seconds with GIA</strong> across the six paired reviews. GIA was <strong>0.52 seconds slower in one round and 0.99 seconds faster in the other</strong>. The aggregate difference was 0.47 seconds. The timing includes tool latency and comes from a single AI reviewer already familiar with the cases. A repeatable time saving and the effect on human reviewers remain open questions.</p>
+<p>What the GIA adds is a record the next reviewer can use. <strong>PolicyWatcher supplies the receipts. PALO’s change gate records which revision and sources they cover and why the request can proceed or needs to be held.</strong> OnToGraPh can relate the changed source or component to affected systems, policies and owners. The TikTok trial tested the handover from PolicyWatcher to PALO. Release approval remains with the accountable person.</p>
+<p>NIST’s AI Risk Management Framework asks “whether its development or deployment should proceed.” ISO/IEC 42001 concerns the AI management system, while ISO/IEC 42005 guides assessment of impacts on people and society. Singapore’s IMDA framework emphasises human accountability for agentic AI. Our GIA proposal applies those governance principles to the evidence behind a specific release. <a href="https://doi.org/10.6028/NIST.AI.100-1">NIST AI RMF, Manage 1.1</a> · <a href="https://www.iso.org/standard/42001">ISO/IEC 42001</a> · <a href="https://www.iso.org/standard/42005">ISO/IEC 42005</a> · <a href="https://www.mddi.gov.sg/newsroom/singapore-launches-new-model-ai-governance-framework-for-agentic-ai--/">IMDA framework</a></p>
+<p><strong>#AIGovernance #ReleaseGovernance #PolicyWatcher #PALOFramework</strong></p>
+
+  <figure id="infographic" aria-labelledby="infographic-title">
+    <h2 id="infographic-title">Governance Impact Assessment infographic</h2>
+    <p class="actions"><a href="infographic.html">Read the accessible infographic</a><a href="PALO-GIA-Infographic-EN.png" download>Download the complete PNG</a></p>
+    <picture>
+      <source media="(max-width: 520px)" srcset="PALO-GIA-Infographic-Mobile-EN.png">
+      <img src="PALO-GIA-Infographic-EN.png" width="2080" height="4508" alt="Complete PALO infographic covering release review, PolicyWatcher and OnToGraPh, both staging cases, the TikTok timing comparison and related frameworks." decoding="async">
+    </picture>
+    <figcaption>PALO Framework · Governance Impact Assessment · Staging evidence</figcaption>
+  </figure>
+</article>
+</main>
+</body>
+</html>

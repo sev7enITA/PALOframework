@@ -1,0 +1,58 @@
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #112b42;
+  background: #f5f8fa;
+  line-height: 1.55;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+a { color: #0c5865; text-underline-offset: .15em; }
+a:hover { text-decoration-thickness: .14em; }
+a:focus-visible, video:focus-visible { outline: 3px solid #ca851e; outline-offset: 4px; }
+.skip { position: absolute; left: 1rem; top: .5rem; transform: translateY(-150%); padding: .6rem 1rem; background: #fff; z-index: 10; }
+.skip:focus { transform: none; }
+.shell { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+.masthead { color: #e7f2f4; background: #0c253a; }
+.masthead a { color: inherit; }
+.masthead-inner { min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem 1.5rem; padding-block: .5rem; }
+.masthead nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.masthead nav a, footer .masthead-inner a { padding-block: .45rem; }
+.brand { display: inline-flex; gap: .65rem; align-items: center; text-decoration: none; font-weight: 750; }
+.brand img { display: block; border-radius: .4rem; background: #fff; }
+.intro { border-top: 3px solid #efbd66; background: #102b42; color: #f5fbfb; }
+.intro-inner { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: clamp(1.2rem, 3.8vw, 3.3rem); align-items: center; padding-block: clamp(1.4rem, 4vw, 3.4rem); }
+.eyebrow { color: #ffd681; text-transform: uppercase; letter-spacing: .095em; font-weight: 750; font-size: .79rem; margin: 0 0 .45rem; }
+h1 { margin: 0; font-size: clamp(2.15rem, 5vw, 4.65rem); line-height: 1.03; letter-spacing: -.048em; text-wrap: balance; }
+.lead { font-size: clamp(1rem, 1.6vw, 1.25rem); color: #e1eef4; margin: .85rem 0 .65rem; }
+.byline { color: #bdceda; font-size: .9rem; margin: .7rem 0 .95rem; }
+.byline a, .walkthrough a { color: #a9e3d5; }
+.primary { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: .55rem .95rem; border-radius: .45rem; background: #b6ecdb; color: #102f37; font-weight: 750; text-decoration: none; }
+.primary:hover { background: #d3f8ea; }
+.walkthrough { margin: 0; min-width: 0; }
+.walkthrough video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #071724; border: 1px solid #618194; border-radius: .8rem; }
+.walkthrough figcaption { display: flex; gap: .2rem .65rem; flex-wrap: wrap; color: #d6e5ec; font-size: .89rem; margin-top: .5rem; }
+.story { max-width: 760px; padding-block: clamp(1.4rem, 3vw, 2.45rem); }
+.story p { margin: .7rem 0; }
+.changes { display: grid; gap: .75rem; margin-block: 1rem 0; padding-inline-start: 1.3rem; }
+.changes li::marker { color: #0c5865; }
+h2 { line-height: 1.13; font-size: clamp(1.55rem, 3vw, 2.2rem); letter-spacing: -.025em; margin: .25rem 0 1rem; }
+.routes { padding-bottom: clamp(1.7rem, 4vw, 3.4rem); scroll-margin-top: 1rem; }
+.route-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: .75rem; list-style: none; padding: 0; margin: 0; }
+.route-grid a { display: block; height: 100%; min-width: 0; background: #fff; color: #14324b; border: 1px solid #afc8cf; border-radius: .65rem; overflow: hidden; text-decoration: none; }
+.route-grid a:hover { border-color: #227d82; }
+.route-grid img { display: block; width: 100%; height: auto; aspect-ratio: 1.95; object-fit: cover; background: #e2eff1; }
+.route-grid a > div { padding: .85rem; }
+.route-grid strong { display: block; text-decoration: underline; text-underline-offset: .14em; line-height: 1.3; }
+.route-grid span { display: block; margin-top: .4rem; color: #36556b; line-height: 1.4; font-size: .9rem; }
+.follow-through { background: #e8f2f3; border-top: 1px solid #c1d9df; }
+.deep-links { display: flex; flex-wrap: wrap; gap: .4rem .75rem; margin-block: 1rem; }
+.deep-links a { background: #fff; border: 1px solid #a6c4ca; border-radius: .45rem; padding: .6rem .75rem; min-height: 44px; }
+@media (max-width: 780px) {
+  .intro-inner { grid-template-columns: 1fr; }
+  .walkthrough { order: 1; }
+}
+@media (max-width: 500px) {
+  .route-grid a { display: grid; grid-template-columns: minmax(88px, .7fr) minmax(0, 1.3fr); align-items: center; }
+  .route-grid img { height: 100%; aspect-ratio: 1.14; }
+  .route-grid a > div { padding: .65rem; }
+}

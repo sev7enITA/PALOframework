@@ -1,0 +1,144 @@
+.recognition-visual-hero {
+  display: grid;
+  grid-template-areas: "title art" "copy art";
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  gap: .75rem clamp(1.25rem, 3.5vw, 3rem);
+  margin-block: clamp(.8rem, 2.5vw, 2rem) .8rem;
+  padding: clamp(.75rem, 3vw, 2.5rem);
+  background: #10283e;
+  border-bottom: 4px solid #eab969;
+  border-radius: 12px;
+}
+
+.recognition-visual-heading { grid-area: title; }
+
+.recognition-visual-heading .palo-recognition-eyebrow {
+  margin-bottom: .35rem;
+  color: #f3cb7c;
+}
+
+.palo-recognition-page .recognition-visual-hero h1 {
+  margin: 0;
+  color: #fff;
+  font-family: inherit;
+  font-size: clamp(1.68rem, 4.65vw, 4rem);
+  font-weight: 850;
+  line-height: 1.06;
+  letter-spacing: -.035em;
+}
+
+.recognition-visual-art {
+  grid-area: art;
+  align-self: center;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #41627b;
+  border-radius: 9px;
+}
+
+.recognition-visual-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.recognition-visual-copy {
+  grid-area: copy;
+  align-self: start;
+}
+
+.recognition-visual-copy .palo-recognition-hero-lead {
+  max-width: 49ch;
+  margin: 0 0 .45rem;
+  color: #e6f4f3;
+  font-size: clamp(.9rem, 1.4vw, 1.08rem);
+  line-height: 1.35;
+}
+
+.recognition-visual-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .2rem .8rem;
+}
+
+.palo-recognition-page .recognition-visual-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #b6eedb;
+  font-size: .9rem;
+  font-weight: 750;
+}
+
+.palo-recognition-page .recognition-visual-actions .recognition-visual-primary {
+  padding: .4rem .7rem;
+  color: #10283e;
+  background: #b6eedb;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.recognition-visual-actions .recognition-visual-primary:hover { background: #e2fbf2; }
+.recognition-visual-actions a:focus-visible { outline-color: #eab969; }
+
+.recognition-visual-notes { padding-block: .8rem 0; }
+
+.recognition-visual-notes .palo-authorship-byline {
+  margin: 0 0 .55rem;
+  color: var(--palo-recognition-ink);
+  font-size: .9rem;
+}
+
+.recognition-visual-context {
+  border: 1px solid #d5e0dc;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.recognition-visual-context summary {
+  display: list-item;
+  min-height: 44px;
+  padding: .625rem .85rem;
+  color: #10283e;
+  cursor: pointer;
+  font-weight: 750;
+}
+
+.recognition-visual-context-description {
+  margin: 0;
+  padding: .2rem .85rem .8rem;
+  color: var(--palo-recognition-ink);
+  font-size: .92rem;
+}
+
+.recognition-visual-context-body {
+  padding: .8rem 1rem 1rem;
+  background: #10283e;
+}
+
+.recognition-visual-context-body .palo-recognition-actions {
+  justify-content: center;
+  margin: 0 0 1rem;
+}
+
+.recognition-visual-context-body .palo-recognition-ledger-visual {
+  width: min(620px, 100%);
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+.recognition-visual-context-body .palo-recognition-markers { margin-top: 1rem; }
+
+.recognition-visual-context .runtime-flow { margin: .8rem; }
+
+@media (max-width: 720px) {
+  .recognition-visual-hero {
+    grid-template-areas: "title" "art" "copy";
+    grid-template-columns: minmax(0, 1fr);
+    gap: .55rem;
+  }
+}

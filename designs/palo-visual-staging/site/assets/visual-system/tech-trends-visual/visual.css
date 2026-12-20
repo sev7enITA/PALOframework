@@ -1,0 +1,179 @@
+.tech-trends-hero {
+    display: grid;
+    grid-template-areas: "heading art" "intro art";
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    grid-template-rows: 1fr 1fr;
+    column-gap: clamp(1.2rem, 3.2vw, 3rem);
+    row-gap: .6rem;
+    margin-block-end: clamp(1.5rem, 3vw, 2.5rem);
+    padding: clamp(.85rem, 3vw, 2.5rem);
+    text-align: start;
+    color: #e8f4f4;
+    background: #10283e;
+    border: 1px solid #41627b;
+    border-block-end: 4px solid #efc767;
+    border-radius: 12px;
+}
+
+.tech-trends-heading {
+    grid-area: heading;
+    align-self: end;
+    min-width: 0;
+}
+
+.tech-trends-date {
+    margin: 0 0 .4rem;
+    color: #f3cb73;
+    font-size: .83rem;
+    font-weight: 750;
+}
+
+body[data-pvr-editorial="tech-trends"] .tech-trends-hero h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(1.6rem, 4vw, 3.7rem);
+    line-height: 1.07;
+}
+
+.tech-trends-art {
+    display: block;
+    grid-area: art;
+    align-self: center;
+    width: 100%;
+    height: auto;
+    border: 1px solid #41627b;
+    border-radius: 8px;
+}
+
+.tech-trends-intro {
+    grid-area: intro;
+    align-self: start;
+    min-width: 0;
+}
+
+.tech-trends-intro p {
+    max-width: 40ch;
+    margin: 0 0 .55rem;
+    font-size: clamp(.88rem, 1.4vw, 1.05rem);
+    line-height: 1.42;
+}
+
+.tech-trends-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 1rem;
+    row-gap: 0;
+}
+
+.tech-trends-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #b6eedb;
+    font-size: .85rem;
+    font-weight: 700;
+    text-underline-offset: .15em;
+}
+
+.tech-trends-actions .tech-trends-primary {
+    justify-content: center;
+    padding: .5rem .75rem;
+    color: #122a3a;
+    background: #b6eedb;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.tech-trends-actions .tech-trends-primary:hover { background: #e0faf0; }
+
+.tech-trends-actions a:focus-visible,
+body[data-pvr-editorial="tech-trends"] .heatmap:focus-visible {
+    outline: 2px solid #efc767;
+    outline-offset: 3px;
+}
+
+body[data-pvr-editorial="tech-trends"] .firm-tab {
+    min-height: 44px;
+}
+
+body[data-pvr-editorial="tech-trends"] .firm-tab.active {
+    border-color: #efc767;
+}
+
+body[data-pvr-editorial="tech-trends"] .heatmap {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-color: #91b9c9 #142940;
+}
+
+.tech-trends-matrix {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: separate;
+    border-spacing: 3px;
+    color: #edf5fa;
+}
+
+.tech-trends-matrix th {
+    padding: .58rem .42rem;
+    color: #d7e9f2;
+    font-size: .75rem;
+    font-weight: 650;
+    line-height: 1.2;
+}
+
+.tech-trends-matrix th:first-child {
+    position: sticky;
+    left: 0;
+    min-width: 85px;
+    text-align: start;
+    background: #17283e;
+    border-inline-end: 1px solid #41627b;
+    border-radius: 4px;
+}
+
+.tech-trends-matrix .heatmap-cell.none { color: #c1ccda; }
+
+.tech-trends-scroll-hint { display: none; }
+
+@media (max-width: 880px) {
+    body[data-pvr-editorial="tech-trends"] .analysis-section,
+    body[data-pvr-editorial="tech-trends"] .heatmap-container {
+        padding: clamp(.7rem, 2.5vw, 1.3rem);
+    }
+
+    .tech-trends-scroll-hint {
+        display: block;
+        margin-block-end: .5rem;
+        color: #b7c9dc;
+        font-size: .78rem;
+    }
+}
+
+@media (max-width: 700px) {
+    body[data-pvr-editorial="tech-trends"] > .container { padding: .75rem; }
+    body[data-pvr-editorial="tech-trends"] .nav {
+        gap: .55rem;
+        margin-block-end: .75rem;
+        padding: .65rem .75rem;
+    }
+
+    body[data-pvr-editorial="tech-trends"] .nav-title {
+        min-width: 0;
+        font-size: .9rem;
+        line-height: 1.2;
+    }
+
+    .tech-trends-hero {
+        grid-template-areas: "heading" "art" "intro";
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+    }
+
+    .tech-trends-art {
+        width: 100%;
+        aspect-ratio: 5 / 3;
+        object-fit: cover;
+    }
+}

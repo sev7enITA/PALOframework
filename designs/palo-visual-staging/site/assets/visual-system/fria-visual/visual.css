@@ -1,0 +1,143 @@
+.fria-site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-base);
+    margin-bottom: 16px;
+}
+
+[data-runtime-visual="fria"] .header.fria-visual-hero {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    grid-template-areas: "title art" "copy art";
+    grid-template-rows: 1fr 1fr;
+    align-items: start;
+    gap: 12px clamp(16px, 3.4vw, 36px);
+    padding: clamp(14px, 3vw, 28px);
+    margin-bottom: 12px;
+    background: var(--runtime-navy);
+    border-bottom-color: var(--runtime-amber);
+}
+
+[data-runtime-visual="fria"] .header.fria-visual-hero h1 {
+    grid-area: title;
+    align-self: end;
+    margin: 0;
+    color: #fff;
+    font-size: clamp(1.65rem, 3.7vw, 2.85rem);
+    line-height: 1.08;
+    text-wrap: initial;
+}
+
+.fria-visual-art {
+    grid-area: art;
+    align-self: center;
+    overflow: hidden;
+    border: 1px solid #496675;
+    border-radius: 10px;
+    background: #091c2c;
+}
+
+.fria-visual-hero .fria-visual-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.fria-visual-copy { grid-area: copy; }
+
+[data-runtime-visual="fria"] .header .fria-visual-copy p {
+    margin: 0;
+    color: #e6f4f3;
+    line-height: 1.4;
+}
+
+.fria-visual-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px clamp(6px, 1.8vw, 18px);
+    margin-top: 10px;
+}
+
+.fria-visual-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    border-radius: 7px;
+    padding-inline: 8px;
+    color: #b6eedb;
+    font-size: .875rem;
+    font-weight: 700;
+    text-underline-offset: .2em;
+}
+
+.fria-visual-actions .fria-visual-primary {
+    padding-inline: 12px;
+    color: #10283e;
+    background: #b6eedb;
+    text-decoration: none;
+}
+
+.fria-visual-actions .fria-visual-primary:hover { background: #d3f8e9; }
+.fria-visual-hero :is(h1, a):focus-visible { outline: 3px solid #efc767; outline-offset: 3px; }
+
+.fria-form-tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 8px 14px;
+    margin-bottom: 14px;
+    border: 1px solid #c0d8d0;
+    background: #edf5f2;
+    border-radius: var(--radius-base);
+}
+
+.fria-form-tools p {
+    color: #143747;
+    font-size: .875rem;
+    line-height: 1.36;
+}
+
+.fria-form-tools .header-actions button { min-height: 44px; }
+#progressSteps { scroll-margin-top: 12px; }
+#progressSteps:focus-visible { outline-offset: 3px; }
+
+.fria-method-material { margin-top: 1.5rem; }
+
+.fria-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+@media (max-width: 640px) {
+    [data-runtime-visual="fria"] .header.fria-visual-hero {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "title" "art" "copy";
+        grid-template-rows: auto;
+        gap: 10px;
+    }
+
+    .fria-guide-grid { grid-template-columns: minmax(0, 1fr); }
+
+    [data-runtime-visual="fria"] .fria-site-nav {
+        gap: 4px 8px;
+        padding: 5px 8px;
+        margin-bottom: 10px;
+    }
+
+    .fria-site-nav .btn { padding: 6px; }
+}
+
+@media (max-width: 480px) {
+    [data-runtime-visual="fria"] .container { padding: 10px; }
+    [data-runtime-visual="fria"] .header.fria-visual-hero { padding: 11px; }
+    .fria-form-tools { padding-inline: 8px; }
+    .fria-form-tools .header-actions button { padding-inline: 10px; }
+    .fria-visual-actions { margin-top: 6px; }
+}

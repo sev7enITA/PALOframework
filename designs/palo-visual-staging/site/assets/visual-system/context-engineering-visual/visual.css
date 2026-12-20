@@ -1,0 +1,114 @@
+.context-engineering .context-visual-hero {
+  display: grid;
+  grid-template-areas: "title art" "copy art";
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  gap: .75rem clamp(1.25rem, 3.5vw, 3rem);
+  margin-block: clamp(.65rem, 2.5vw, 2rem) 0;
+  padding: clamp(.7rem, 3vw, 2.25rem);
+  border-bottom: 4px solid #efc767;
+  border-radius: 12px;
+  background: #10283e;
+}
+
+.context-visual-heading { grid-area: title; min-width: 0; }
+
+.context-engineering .context-visual-heading h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.54rem, 4vw, 3.65rem);
+  line-height: 1.08;
+}
+
+.context-engineering .context-visual-heading .eyebrow {
+  margin: 0 0 .28rem;
+  color: #ffda8c;
+  font-size: .73rem;
+  line-height: 1.4;
+}
+
+.context-visual-art {
+  grid-area: art;
+  align-self: center;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #41627b;
+  border-radius: 9px;
+}
+
+.context-visual-art img { display: block; width: 100%; height: auto; }
+
+.context-visual-copy { grid-area: copy; align-self: start; }
+
+.context-engineering .context-visual-copy p {
+  margin: 0;
+  color: #e6f4f3;
+  font-size: clamp(.94rem, 1.6vw, 1.13rem);
+  line-height: 1.35;
+}
+
+.context-visual-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem .75rem;
+  margin-top: .48rem;
+}
+
+.context-engineering .context-visual-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #b6eedb;
+  font-size: .88rem;
+  font-weight: 750;
+}
+
+.context-engineering .context-visual-actions .context-visual-primary {
+  padding: .36rem .68rem;
+  border-radius: 6px;
+  background: #b6eedb;
+  color: #10283e;
+  text-decoration: none;
+}
+
+.context-engineering .context-visual-actions .context-visual-primary:hover { background: #e2fbf2; }
+
+.context-visual-hero a:focus-visible { outline: 3px solid #efc767; outline-offset: 3px; }
+
+.context-visual-note {
+  max-width: 76ch;
+  margin-block: 1.2rem 0;
+}
+
+.context-engineering .context-visual-note .status { margin: 0 0 .4rem; }
+.context-engineering .context-visual-note .lead { margin: 0 0 .6rem; font-size: 1.02rem; }
+
+.context-engineering .context-visual-note + #model { padding-top: clamp(1.4rem, 4.5vw, 3.4rem); }
+
+.context-visual-film-still { display: inline-block; width: min(7rem, 42%); }
+.context-visual-film-still img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+}
+
+@media (max-width: 720px) {
+  .context-engineering .context-visual-hero {
+    grid-template-areas: "title" "art" "copy";
+    grid-template-columns: minmax(0, 1fr);
+    gap: .55rem;
+  }
+
+  .context-engineering > header {
+    gap: .46rem;
+    padding: .65rem 1rem;
+  }
+
+  .context-engineering > header .brand { gap: .55rem; font-size: .87rem; }
+  .context-engineering > header .brand img { width: 34px; height: 34px; }
+  .context-engineering > header nav { gap: .38rem .9rem; font-size: .81rem; }
+  .context-engineering > header nav a { display: inline-flex; align-items: center; min-height: 28px; }
+  .context-engineering > main { padding-inline: .82rem; }
+}

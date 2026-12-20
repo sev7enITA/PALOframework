@@ -1,0 +1,98 @@
+.community-page .community-visual-shell {
+    padding-block: clamp(.8rem, 2.5vw, 2rem) clamp(.8rem, 2vw, 1.5rem);
+}
+
+.community-visual-hero {
+    display: grid;
+    grid-template-areas: "title art" "copy art";
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    grid-template-rows: 1fr auto;
+    align-items: end;
+    gap: .75rem clamp(1.25rem, 3.5vw, 3rem);
+    padding: clamp(.75rem, 3vw, 2.5rem);
+    background: #10283e;
+    border-bottom: 4px solid #eab969;
+    border-radius: 12px;
+}
+
+.community-page .community-visual-hero .pvr-title {
+    grid-area: title;
+    margin: 0;
+    color: #fff;
+    font-family: inherit;
+    font-size: clamp(1.75rem, 4.65vw, 4rem);
+    font-weight: 850;
+    line-height: 1.06;
+    letter-spacing: -.035em;
+}
+
+.community-visual-hero .pvr-title em {
+    color: #b6eedb;
+    font-style: normal;
+}
+
+.community-visual-art {
+    grid-area: art;
+    align-self: center;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid #41627b;
+    border-radius: 9px;
+}
+
+.community-visual-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.community-visual-copy {
+    grid-area: copy;
+    align-self: start;
+}
+
+.community-visual-copy .community-intro {
+    max-width: 46ch;
+    margin: 0 0 .45rem;
+    color: #e6f4f3;
+    font-size: clamp(.9rem, 1.4vw, 1.08rem);
+    line-height: 1.35;
+}
+
+.community-visual-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .8rem;
+}
+
+.community-page .community-visual-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #b6eedb;
+    font-size: .9rem;
+    font-weight: 750;
+}
+
+.community-page .community-visual-actions .community-visual-primary {
+    padding: .4rem .7rem;
+    color: #10283e;
+    background: #b6eedb;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.community-page .community-visual-actions .community-visual-primary:hover { background: #e2fbf2; }
+.community-visual-actions a:focus-visible { outline-color: #eab969; }
+
+.community-page .community-visual-shell + .community-portrait-band { background: var(--community-paper); }
+
+@media (max-width: 720px) {
+    .community-visual-hero {
+        grid-template-areas: "title" "art" "copy";
+        grid-template-columns: minmax(0, 1fr);
+        gap: .55rem;
+    }
+}

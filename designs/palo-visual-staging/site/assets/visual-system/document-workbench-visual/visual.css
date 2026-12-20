@@ -1,0 +1,99 @@
+.workbench-visual-hero {
+  display: grid;
+  grid-template-areas:
+    "heading art"
+    "entry art";
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  gap: .75rem clamp(1.25rem, 3.5vw, 3rem);
+  margin-block: clamp(.65rem, 2.5vw, 2rem) 0;
+  padding: clamp(.75rem, 3vw, 2.5rem);
+  border-bottom: 4px solid var(--pvr-amber);
+  border-radius: var(--pvr-radius);
+  background: var(--pvr-navy);
+  color: #fff;
+}
+
+.workbench-visual-heading { grid-area: heading; }
+
+.workbench-visual-heading h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.65rem, 4.65vw, 4rem);
+  line-height: 1.06;
+}
+
+.workbench-visual-heading p {
+  margin: 0 0 .36rem;
+  color: #ffda8c;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.workbench-visual-art {
+  grid-area: art;
+  align-self: center;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #41627b;
+  border-radius: 9px;
+}
+
+.workbench-visual-art img { display: block; width: 100%; height: auto; }
+
+.workbench-visual-entry { grid-area: entry; align-self: start; }
+
+.workbench-visual-entry p {
+  max-width: 31rem;
+  margin: 0 0 .6rem;
+  color: #e6f4f3;
+  font-size: clamp(.94rem, 1.6vw, 1.16rem);
+  line-height: 1.4;
+}
+
+.workbench-visual-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .7rem;
+}
+
+.workbench-visual-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #b6eedb;
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.workbench-visual-actions .workbench-visual-primary {
+  padding: .45rem .7rem;
+  border-radius: 6px;
+  background: #b6eedb;
+  color: #10283e;
+  text-decoration: none;
+}
+
+.workbench-visual-primary:hover { background: #e2fbf2; }
+
+.workbench-visual-actions a:focus-visible {
+  outline: 3px solid var(--pvr-amber);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .workbench-visual-hero {
+    width: calc(100% - 1.4rem);
+    grid-template-areas: "heading" "art" "entry";
+    grid-template-columns: minmax(0, 1fr);
+    gap: .55rem;
+  }
+}
+
+@media print {
+  .workbench-visual-hero { background: #fff; }
+  .workbench-visual-heading h1, .workbench-visual-heading p, .workbench-visual-entry p { color: #10283e; }
+  .workbench-visual-actions { display: none; }
+}

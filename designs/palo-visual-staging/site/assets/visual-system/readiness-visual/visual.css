@@ -1,0 +1,95 @@
+.palo-readiness-page .readiness-visual-hero {
+  padding-block: clamp(24px, 4vw, 55px);
+}
+
+.readiness-visual-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-areas: "heading art" "copy art";
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: clamp(.85rem, 2vw, 1.5rem) clamp(1.2rem, 4vw, 3rem);
+}
+
+.readiness-visual-heading { grid-area: heading; min-width: 0; align-self: end; }
+.readiness-visual-copy { grid-area: copy; min-width: 0; }
+
+.palo-readiness-page .readiness-visual-heading h1 {
+  font-size: clamp(2.15rem, 5vw, 4.65rem);
+  line-height: 1.05;
+}
+
+.palo-readiness-page .readiness-visual-copy p { margin: 0 0 .85rem; }
+
+.readiness-visual-art {
+  grid-area: art;
+  align-self: center;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #6c8c9c;
+  border-radius: 12px;
+  background: #10283e;
+}
+
+.readiness-visual-art img { display: block; width: 100%; height: auto; }
+
+.readiness-visual-support {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-block: clamp(1.25rem, 3vw, 2.4rem);
+}
+
+.readiness-visual-context, .readiness-visual-shortcuts { min-width: 0; }
+.readiness-visual-context h2, .readiness-visual-shortcuts h2 { margin: 0 0 .7rem; font-size: clamp(1.15rem, 2vw, 1.55rem); }
+.readiness-visual-context p { margin: .65rem 0; }
+
+.readiness-visual-shortcuts {
+  align-self: start;
+  padding: clamp(.75rem, 2.25vw, 1.4rem);
+  border: 1px solid #bfd7d4;
+  border-radius: 10px;
+  background: #eef7f5;
+}
+
+.readiness-visual-shortcuts ul { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+
+.readiness-visual-shortcuts a {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .5rem .65rem;
+  border: 1px solid #bbd5d3;
+  border-radius: 6px;
+  background: #fff;
+  color: #155761;
+  font-weight: 720;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.readiness-visual-shortcuts a:hover { text-decoration: underline; }
+
+#readiness-checklist { scroll-margin-block-start: 1rem; }
+
+@media (max-width: 750px) {
+  .readiness-visual-layout, .readiness-visual-support { grid-template-columns: 1fr; }
+  .readiness-visual-layout {
+    grid-template-areas: "heading" "art" "copy";
+    grid-template-rows: auto;
+  }
+  .palo-readiness-page .readiness-visual-hero .palo-eyebrow { margin-bottom: .45rem; }
+}
+
+@media (max-width: 520px) {
+  .palo-readiness-page .palo-ai-status-rail .palo-shell {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .palo-readiness-page .palo-ai-status-rail a {
+    padding-inline: 5px;
+    overflow-wrap: anywhere;
+  }
+  .palo-readiness-page .palo-ai-status-rail a:last-child { grid-column: auto; }
+}

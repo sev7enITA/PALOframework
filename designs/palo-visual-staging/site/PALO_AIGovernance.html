@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Governance for n8n and MCP | PALO-AI</title>
+    <link rel="icon" type="image/webp" href="assets/logo.webp">
+    <link rel="stylesheet" href="assets/palo-icons.css?v=3.1.0-2140f91eb421cb89">
+    <link rel="stylesheet" href="assets/palo-v21.css?v=3.1.0-dffc45de998d7015">
+    <script src="assets/palo-icons.js?v=3.1.0-c07be8daa6f1971f"></script>
+    <script src="assets/palo-v21.js?v=3.1.0-46dec1ba310fa4e3"></script>
+    <link rel="stylesheet" href="assets/palo-authorship.css?v=3.1.0-5d2afd7a8195555d" data-palo-authorship-style="true">
+    <link rel="stylesheet" href="assets/palo-discovery.css?v=3.1.0-b2049a08c2e8bf59">
+    <meta name="description" content="Explore policy gates, human approval, governed execution and outcome evidence for AI agents with the PALO-AI developer preview.">
+    <meta name="author" content="Fabrizio Degni">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://paloframework.org/PALO_AIGovernance.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AI Agent Governance for n8n and MCP | PALO-AI">
+    <meta property="og:description" content="Explore policy gates, human approval, governed execution and outcome evidence for AI agents with the PALO-AI developer preview.">
+    <meta property="og:url" content="https://paloframework.org/PALO_AIGovernance.html">
+    <meta property="og:site_name" content="PALO Framework">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://paloframework.org/assets/seo/palo-agentic-governance.png">
+    <meta property="og:image:alt" content="AI Agent Governance for n8n and MCP | PALO-AI - PALO Framework">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI Agent Governance for n8n and MCP | PALO-AI">
+    <meta name="twitter:description" content="Explore policy gates, human approval, governed execution and outcome evidence for AI agents with the PALO-AI developer preview.">
+    <meta name="twitter:image" content="https://paloframework.org/assets/seo/palo-agentic-governance.png">
+    <meta name="twitter:image:alt" content="AI Agent Governance for n8n and MCP | PALO-AI - PALO Framework">
+    <script type="application/ld+json" id="palo-seo-graph">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://paloframework.org/PALO_Community.html#creator",
+      "name": "Fabrizio Degni",
+      "url": "https://paloframework.org/PALO_Community.html#creator",
+      "description": "Creator and maintainer of PALO Framework, its AI governance methodology, software and documentation.",
+      "sameAs": [
+        "https://www.linkedin.com/in/fdegni/"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://paloframework.org/#framework",
+      "name": "PALO Framework",
+      "alternateName": "Principled AI Lifecycle Orchestration",
+      "url": "https://paloframework.org/",
+      "creator": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "description": "An open-source AI governance framework connecting lifecycle decisions, risk and impact assessment, controls, indicators and reviewable evidence.",
+      "sameAs": [
+        "https://github.com/sev7enITA/PALOframework"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://paloframework.org/#website",
+      "url": "https://paloframework.org/",
+      "name": "PALO Framework",
+      "alternateName": "PALO",
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "inLanguage": [
+        "en",
+        "it"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://paloframework.org/PALO_AIGovernance.html#webpage",
+      "url": "https://paloframework.org/PALO_AIGovernance.html",
+      "name": "AI Agent Governance for n8n and MCP | PALO-AI",
+      "description": "Explore policy gates, human approval, governed execution and outcome evidence for AI agents with the PALO-AI developer preview.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://paloframework.org/#website"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "dateModified": "2026-10-23",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://paloframework.org/assets/seo/palo-agentic-governance.png"
+      },
+      "breadcrumb": {
+        "@id": "https://paloframework.org/PALO_AIGovernance.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paloframework.org/PALO_AIGovernance.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PALO Framework",
+          "item": "https://paloframework.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PALO-AI governance",
+          "item": "https://paloframework.org/PALO_AIGovernance.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+<link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+<link rel="stylesheet" href="/assets/visual-system/editorial.css?v=20261218">
+<link rel="stylesheet" href="/assets/visual-system/ai-governance-overview-visual/visual.css?v=20261219">
+</head>
+<body data-pvr-editorial="runtime" class="palo-v21" data-palo-visual="orientation">
+    <a class="palo-skip-link" href="#main-content">Skip to main content</a>
+    <header class="palo-site-header">
+        <div class="palo-shell palo-header-inner">
+            <a class="palo-brand" href="./"><img src="assets/logo.webp" alt="PALO">PALO FRAMEWORK</a>
+            <button class="palo-menu-toggle" type="button" data-palo-menu-toggle aria-expanded="false" aria-controls="palo-primary-nav" aria-label="Open navigation">
+                <span data-palo-icon="menu" aria-hidden="true"></span>
+            </button>
+            <nav class="palo-nav" id="palo-primary-nav" aria-label="Primary navigation">
+                <a href="designs/theory-to-practice-infographic/#onboarding">Start</a>
+                <a href="PALO_AIGovernance.html" aria-current="page">Agentic Governance</a>
+                <a href="governance-hub/">Governance Hub</a>
+                <a href="./#guided-journeys">Tools</a>
+                <a href="PALO_DocumentationLibrary.html">Documentation</a>
+                <a href="PALO_AIProductionReadiness.html">Readiness</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="palo-main palo-ai-main">
+        <section class="palo-shell ai-overview-hero" aria-labelledby="ai-overview-title">
+            <div class="ai-overview-heading">
+                <p>PALO-AI v2.7 Developer Preview</p>
+                <h1 class="pvr-title" id="ai-overview-title">PALO-AI Governance</h1>
+            </div>
+            <figure class="ai-overview-art">
+                <img src="/assets/visual-system/ai-governance-overview-visual/from-request-to-evidence.webp" width="1120" height="747" alt="" fetchpriority="high">
+            </figure>
+            <div class="ai-overview-copy">
+                <p>Follow an agent action from its request and approval to its verified effect.</p>
+                <div class="ai-overview-actions">
+                    <a class="ai-overview-primary" href="#control-path">See the control path</a>
+                    <a href="PALO_AIWhy.html">Why PALO-AI?</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="palo-shell ai-overview-context">
+            <!-- PALO_DISCOVERY_BREADCRUMB_START --><nav class="palo-discovery-breadcrumb" aria-label="Breadcrumb"><a href="./">PALO Framework</a><span aria-hidden="true">/</span><span aria-current="page">PALO-AI governance</span></nav><!-- PALO_DISCOVERY_BREADCRUMB_END -->
+            <p class="palo-ai-boundary"><strong>Current boundary:</strong> this release is for interoperability evaluation with isolated data and non-consequential tools. It is not a production authorization service, certification, or independently assessed security boundary.</p>
+            <div class="palo-actions ai-overview-entry">
+                <a class="palo-btn" href="governance-hub/">Open the guided workspace</a>
+                <a class="palo-btn palo-btn-secondary" href="PALO_AIQuickstarts.html">Choose a quickstart</a>
+            </div>
+            <div class="ai-overview-disclosures">
+                <details class="pvr-editorial-disclosure">
+                    <summary>Scope and component lineage</summary>
+                    <nav class="palo-ai-parent-lineage" aria-label="PALO component lineage">
+                        <a href="./">PALO Framework</a><span aria-hidden="true">/</span>
+                        <a href="PALO_AgenticGovernance.html">PALO-AM methodology</a><span aria-hidden="true">/</span>
+                        <strong>PALO-AI enforcement</strong>
+                    </nav>
+                    <div class="palo-ai-status-line" aria-label="Release status">
+                        <span class="palo-ai-chip palo-ai-chip-preview">v2.7 data-assurance developer preview</span>
+                        <span class="palo-ai-chip">Internet-reachable evaluation endpoints</span>
+                    </div>
+                    <p class="palo-ai-hero-lead">PALO-AI is the technical control-plane component of the PALO Framework. It operationalizes selected PALO-AM controls for n8n and agentic automation platforms by binding explicit authority and policy to a one-time execution capability, a trusted receipt and verification that the action produced the declared effect.</p>
+                </details>
+                <details class="pvr-editorial-disclosure">
+                    <summary>Implementation and assurance guides</summary>
+                    <div class="palo-actions">
+                        <a class="palo-btn palo-btn-secondary" href="#choose-path">Choose your path</a>
+                        <a class="palo-btn palo-btn-secondary" href="docs/palo-ai-governance-integration-guide.html">Read the integration guide</a>
+                        <a class="palo-btn palo-btn-secondary" href="docs/palo-ai-full-cycle-assurance.html">Explore full-cycle assurance</a>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <aside class="palo-ai-status-rail" aria-label="PALO-AI assurance status">
+            <div class="palo-shell">
+                <details>
+                    <summary><span>v2.7 Developer Preview</span><span class="pvr-release-evidence">Release evidence</span></summary>
+                    <div class="pvr-release-links">
+                        <a href="PALO_AgenticCapabilityMatrix.html">Capability Matrix</a>
+                        <a href="PALO_AIProductionReadiness.html">Production Readiness</a>
+                        <a href="PALO_VerificationNote.html">Release record</a>
+                        <a href="security-policy.html">Security boundary</a>
+                    </div>
+                </details>
+            </div>
+        </aside>
+
+        <section class="palo-section ai-overview-control" id="control-path" aria-labelledby="ai-overview-control-title">
+            <div class="palo-shell">
+                <h2 id="ai-overview-control-title">From a proposed action to a verified effect</h2>
+                <figure class="palo-ai-control-plane" aria-labelledby="control-plane-caption">
+                    <div class="palo-ai-proposal"><span>Agent / workflow</span><strong>Action proposal</strong></div>
+                    <div class="palo-ai-arrow" aria-hidden="true">to</div>
+                    <div class="palo-ai-core">
+                        <span class="palo-ai-core-label">PALO-AI control path</span>
+                        <ol>
+                            <li><span>01</span>Normalize claim</li>
+                            <li><span>02</span>Evaluate policy</li>
+                            <li><span>03</span>Approve if required</li>
+                            <li><span>04</span>Execute through capability</li>
+                            <li><span>05</span>Verify the effect</li>
+                        </ol>
+                    </div>
+                    <div class="palo-ai-arrow" aria-hidden="true">to</div>
+                    <div class="palo-ai-outcomes">
+                        <span class="is-allow">Verified</span>
+                        <span class="is-review">Review required</span>
+                        <span class="is-deny">Denied</span>
+                    </div>
+                    <figcaption id="control-plane-caption">A policy decision is only authoritative when protected execution cannot bypass the governed path.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="palo-section palo-ai-orientation" aria-labelledby="agentic-route-title">
+            <div class="palo-shell">
+                <p class="palo-eyebrow">One connected governance journey</p>
+                <h2 id="agentic-route-title">Method, runtime contract, role-based workspace and evidence boundary</h2>
+                <nav class="palo-route-ribbon" aria-label="PALO Agentic Governance route">
+                    <a href="PALO_AgenticGovernance.html"><small>Methodology</small><strong>PALO-AM v2.0</strong><span>Bound identity, authority, autonomy and oversight.</span></a><span class="palo-route-separator" aria-hidden="true">to</span>
+                    <a href="#lifecycle"><small>Runtime contract</small><strong>PALO-AI v2.7</strong><span>Govern data fitness, disclosure and authoritative effects.</span></a><span class="palo-route-separator" aria-hidden="true">to</span>
+                    <a href="governance-hub/"><small>Role-based prototype</small><strong>Governance Hub</strong><span>Executive and technical lenses over the same state.</span></a><span class="palo-route-separator" aria-hidden="true">to</span>
+                    <a href="PALO_AgenticCapabilityMatrix.html"><small>Evidence boundary</small><strong>Capability + Readiness</strong><span>Separate implemented evidence from production claims.</span></a>
+                </nav>
+                <p class="palo-note"><strong>Orientation:</strong> PALO-AM v2.0 remains the June 2026 methodology baseline. PALO-AI v2.7 is the August 2026 data-assurance runtime/contracts Developer Preview. Its production-admission check denies the bundled reference runtime. The Governance Hub uses illustrative/local data and is not a production console.</p>
+            </div>
+        </section>
+
+        <section class="palo-section" id="swarm-status"><div class="palo-shell"><p class="palo-note"><strong>17 September 2026:</strong> the experimental ANS bridge and the unreleased swarm snapshot have separate evidence. Shared budgets, dynamic membership and supported cancellation are demonstrated with one central authority. <a href="docs/palo-status-2026-09-17.html">Review current status and limits</a>.</p></div></section>
+        <section class="palo-section" id="choose-path">
+            <div class="palo-shell">
+                <p class="palo-eyebrow">Objective: govern agent actions</p>
+                <h2>Build mode refines the route. It does not replace accountability.</h2>
+                <p class="palo-lead">First choose your organizational role in the guided Start. Only then choose how you build. PALO-AI keeps the Action Claim, policy decision, approval and evidence vocabulary consistent across all three implementation modes.</p>
+                <div class="palo-ai-routes">
+                    <article class="palo-ai-route">
+                        <div class="palo-ai-route-number">01 / CODE</div>
+                        <h3>Code-first developer</h3>
+                        <p>Integrate JSON Schema, MCP, OPA/Rego, CI gates and a brokered executor into an application or agent runtime.</p>
+                        <dl>
+                            <div><dt>First move</dt><dd>Validate a canonical Action Claim and force one mock tool through the governed path.</dd></div>
+                            <div><dt>Use</dt><dd>SDK contracts, stdio or remote MCP, Rego tests, gateway adapter.</dd></div>
+                        </dl>
+                        <div class="palo-actions"><a class="palo-btn" href="designs/theory-to-practice-infographic/?intent=agentic&amp;mode=code#onboarding">Build my code-first route</a><a class="palo-btn palo-btn-secondary" href="docs/palo-ai-adoption-paths.html">Read the guide</a></div>
+                    </article>
+                    <article class="palo-ai-route">
+                        <div class="palo-ai-route-number">02 / VISUAL</div>
+                        <h3>No-code / low-code builder</h3>
+                        <p>Use the visual decision gate for comparison, then move the protected action into the PALO Governed Action node and verify its outcome.</p>
+                        <dl>
+                            <div><dt>First move</dt><dd>Run the synthetic catalog demo and compare verified, mismatched and inconclusive outcomes.</dd></div>
+                            <div><dt>Use</dt><dd>Local alpha node or native HTTP, Switch and Wait nodes.</dd></div>
+                        </dl>
+                        <div class="palo-actions"><a class="palo-btn" href="designs/theory-to-practice-infographic/?intent=agentic&amp;mode=visual#onboarding">Build my visual route</a><a class="palo-btn palo-btn-secondary" href="docs/palo-ai-adoption-paths.html">Read the guide</a></div>
+                    </article>
+                    <article class="palo-ai-route">
+                        <div class="palo-ai-route-number">03 / RAPID</div>
+                        <h3>Rapid prototyper</h3>
+                        <p>Connect Copilot Studio or a similar platform to a deliberately narrow set of PALO MCP tools, without writing policy code first.</p>
+                        <dl>
+                            <div><dt>First move</dt><dd>Select one authority profile, one reversible action and one accountable reviewer.</dd></div>
+                            <div><dt>Use</dt><dd>Streamable HTTP MCP, guided profiles and evidence review.</dd></div>
+                        </dl>
+                        <div class="palo-actions"><a class="palo-btn" href="designs/theory-to-practice-infographic/?intent=agentic&amp;mode=rapid#onboarding">Build my rapid route</a><a class="palo-btn palo-btn-secondary" href="docs/palo-ai-adoption-paths.html">Read the guide</a></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="palo-section palo-ai-hub-preview" id="governance-hub">
+            <div class="palo-shell palo-ai-hub-grid">
+                <div class="palo-ai-hub-copy">
+                    <p class="palo-eyebrow">New guided Governance Hub</p>
+                    <h2>One control plane. Two role lenses. No JSON required to start.</h2>
+                    <p class="palo-lead">The same governance state is translated into an executive cockpit and a technical workbench. Leaders see coverage, authority, verified outcomes and exceptions. Builders configure the exact agent, tool, resource, oversight and outcome verifier through an eight-step guided flow.</p>
+                    <ul class="palo-ai-hub-benefits">
+                        <li><strong>Executive lens</strong><span>Independent signals, portfolio exposure, decision queue and assurance reporting.</span></li>
+                        <li><strong>Technical lens</strong><span>Registry, policies, executions, approvals, incidents and integrations.</span></li>
+                        <li><strong>Progressive disclosure</strong><span>Plain language first; generated Action Claims, Effect Contracts and policy inputs remain inspectable.</span></li>
+                    </ul>
+                    <p class="palo-note"><strong>Prototype boundary:</strong> this browser interface uses realistic evaluation data. Production multi-user operation still requires an authenticated backend-for-frontend, tenant-aware roles, managed keys and independent security assurance.</p>
+                    <div class="palo-actions">
+                        <a class="palo-btn" href="governance-hub/">Launch the white workspace</a>
+                        <a class="palo-btn palo-btn-secondary" href="docs/palo-ai-governance-hub-user-guide.html">Read the user guide</a>
+                        <a class="palo-btn palo-btn-secondary" href="docs/palo-ai-governance-hub-product-spec.html">Review the product specification</a>
+                    </div>
+                </div>
+                <figure class="palo-ai-hub-figure">
+                    <img src="assets/palo-ai-governance-hub/guided-builder-reference.png" alt="PALO-AI white Governance Hub showing the guided Bound authority step and the resulting enforcement summary">
+                    <figcaption>Selected product direction: a guided governance builder that hides implementation complexity until the user asks for it.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="palo-section palo-ai-dark" id="lifecycle">
+            <div class="palo-shell">
+                <p class="palo-eyebrow">Portable governance lifecycle</p>
+                <h2>From intention to verifiable outcome</h2>
+<p class="palo-lead">How does an authority decision become reviewable evidence? <a href="docs/ai-governance-evidence-worked-example.html">Follow the invoice-agent evidence walkthrough</a> to separate permitted actions, expected effects and missing observations. The fictional case includes a source-record checklist; it is not a production execution.</p>
+                <ol class="palo-ai-lifecycle">
+                    <li><span>01</span><strong>Propose</strong><small>An identified agent or workflow requests an action.</small></li>
+                    <li><span>02</span><strong>Normalize</strong><small>Resource, operation, path, host, network intent and arguments become one Action Claim.</small></li>
+                    <li><span>03</span><strong>Evaluate</strong><small>Schema, registry and Rego policy fail closed on malformed or missing context.</small></li>
+                    <li><span>04</span><strong>Approve</strong><small>When required, a reviewer resolves the exact immutable claim.</small></li>
+                    <li><span>05</span><strong>Execute</strong><small>The protected credential or tool is reachable only through the governed path.</small></li>
+                    <li><span>06</span><strong>Receipt</strong><small>The trusted executor records what was actually attempted without accepting caller-supplied success claims.</small></li>
+                    <li><span>07</span><strong>Observe</strong><small>A separately registered verifier retrieves authoritative post-state.</small></li>
+                    <li><span>08</span><strong>Verify effect</strong><small>Expected and forbidden effects resolve to verified, mismatch or inconclusive.</small></li>
+                    <li><span>09</span><strong>Escalate</strong><small>Mismatch and uncertainty create a resource hold and a reviewable assurance incident.</small></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="palo-section" id="deployment">
+            <div class="palo-shell">
+                <p class="palo-eyebrow">Deployment choice</p>
+                <h2>Local remains possible. Cloud becomes a governed service boundary.</h2>
+                <p class="palo-lead">The contract stays portable; identity, keys, persistence, availability and network trust change by deployment mode.</p>
+                <p class="palo-table-scroll-hint"><span aria-hidden="true">two-way</span> Swipe horizontally to compare every deployment field.</p>
+                <div class="palo-table-wrap">
+                    <table class="palo-table palo-ai-deployment-table">
+                        <thead><tr><th>Mode</th><th>Best fit</th><th>Current availability</th><th>Trust boundary</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Local sidecar</th><td>Code-first development, self-hosted n8n and offline evaluation.</td><td><span class="palo-ai-chip is-implemented">Implemented preview</span></td><td>Keep OPA, registry, ledger and credentials on the trusted host or private container network.</td></tr>
+                            <tr><th scope="row">Hybrid</th><td>Local/private workflows calling a remote PALO decision service over HTTPS.</td><td><span class="palo-ai-chip is-prototype">Prototype</span></td><td>Workflow data crosses the organization boundary; minimize claims and retain protected execution locally.</td></tr>
+                            <tr><th scope="row">Managed cloud</th><td>Multi-team governance with central policies, approvals, evidence and operations.</td><td><span class="palo-ai-chip is-specified">Target architecture</span></td><td>Requires tenant isolation, workload identity, RBAC, KMS/HSM, HA and independent assurance.</td></tr>
+                            <tr><th scope="row">Private cloud / VPC</th><td>Regulated or enterprise environments needing organizational control and network isolation.</td><td><span class="palo-ai-chip is-specified">Target architecture</span></td><td>Customer-owned identity, network, keys, retention and operational controls integrate with the PALO service.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="palo-ai-endpoints">
+                    <div><span>HTTPS Gateway: developer preview</span><code>https://governance.paloframework.org/gateway</code></div>
+                    <div><span>Streamable HTTP MCP: developer preview</span><code>https://governance.paloframework.org/mcp</code></div>
+                </div>
+                <p class="palo-note"><strong>Internet-reachable does not mean production-ready.</strong> The current VPS adds HTTPS termination and network isolation, but not production workload identity, least-privilege RBAC, managed keys, high availability, distributed exactly-once semantics, attested execution or independent security review.</p>
+                <div class="palo-actions"><a class="palo-btn" href="docs/palo-ai-cloud-reference-architecture.html">Compare cloud architectures</a><a class="palo-btn palo-btn-secondary" href="docs/palo-ai-vps-deployment.html">Deploy the preview VPS stack</a></div>
+            </div>
+        </section>
+
+        <section class="palo-section" id="platforms">
+            <div class="palo-shell">
+                <p class="palo-eyebrow">Integration is not enforcement</p>
+                <h2>Platform capability matrix</h2>
+                <p class="palo-lead">A visible check helps people understand a decision. It becomes an authorization boundary only when the protected tool and credential cannot be reached around it.</p>
+                <p class="palo-table-scroll-hint"><span aria-hidden="true">two-way</span> Swipe horizontally to compare enforcement coverage.</p>
+                <div class="palo-table-wrap">
+                    <table class="palo-table palo-ai-platform-table">
+                        <thead><tr><th>Platform</th><th>Visual gate</th><th>Brokered execution</th><th>Runtime interception</th><th>Authoritative today?</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">n8n</th><td>Package 0.2 gate or MCP Knowledge Reader</td><td>Package 0.2 Governed Action prototype</td><td>Not implemented; alternate credentials or tool paths can bypass the node</td><td>No. MCP config validated; package unpublished and unverified</td></tr>
+                            <tr><th scope="row">Copilot Studio</th><td>Reader/Curator over Streamable HTTP</td><td>Target via narrow PALO operational tools</td><td>Platform-owned controls</td><td>No. Config validated; live tenant pending</td></tr>
+                            <tr><th scope="row">Dify</th><td>Native MCP Knowledge provider</td><td>Gateway example or Agent Strategy target</td><td>Plugin-owned target</td><td>No. Partial config; live build pending</td></tr>
+                            <tr><th scope="row">LangChain / LangGraph</th><td>Middleware decision feedback</td><td>Recommended adapter shape</td><td>Before-tool middleware / interrupt</td><td>No. Adapter not packaged</td></tr>
+                            <tr><th scope="row">Node-RED</th><td>Custom node or subflow target</td><td>Broker required</td><td>Self-hosted hook target</td><td>No. Specified pattern</td></tr>
+                            <tr><th scope="row">Make</th><td>HTTP or custom-app step</td><td>PALO-controlled API target</td><td>No universal interceptor</td><td>No. Direct actions must be removed</td></tr>
+                            <tr><th scope="row">Zapier</th><td>Private/public integration target</td><td>PALO-controlled action target</td><td>No universal interceptor</td><td>No. Direct actions must be removed</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="palo-note"><strong>Enforcement invariant:</strong> do not expose a direct privileged tool path beside its PALO-governed broker and then describe the flow as enforced.</p>
+                <p class="palo-note"><strong>Knowledge integrations:</strong> the dedicated canonical-only Reader is a production candidate with separate <a href="docs/palo-knowledge-reader-production.html">live acceptance gates</a>. Reader/Curator configurations for 11 MCP hosts are tracked in the <a href="docs/palo-knowledge-copilot-integrations.html">Knowledge Copilot matrix</a>; protocol or configuration validation is not live host qualification, and the Curator does not inherit Reader status.</p>
+            </div>
+        </section>
+
+        <section class="palo-section palo-ai-assurance" id="assurance">
+            <div class="palo-shell palo-ai-assurance-grid">
+                <div>
+                    <p class="palo-eyebrow">Assurance before scale</p>
+                    <h2>What is real, and what still blocks production</h2>
+                    <p>The developer preview includes canonical schemas, a trusted versioned registry, Rego v1 policy evaluation, replay controls, transactional local persistence, signed evidence and official-SDK MCP transports. These are evaluation primitives, not evidence of an independently assured production service.</p>
+                </div>
+                <div class="palo-ai-assurance-list">
+                    <h3>Required closure</h3>
+                    <ul>
+                        <li>OIDC or mTLS workload identity and least-privilege tenant RBAC</li>
+                        <li>KMS/HSM-backed signing, rotation and separation of duties</li>
+                        <li>Distributed durability for consumed one-time capabilities, workload identity, connector isolation and removal of alternate privileged execution paths</li>
+                        <li>Durable approval resume, HA state, outbox, recovery and external evidence anchoring</li>
+                        <li>Threat model, independent penetration test, cryptographic review and supply-chain assessment</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="palo-shell">
+                <div class="palo-actions"><a class="palo-btn" href="PALO_AIProductionReadiness.html">Open Production Readiness</a><a class="palo-btn palo-btn-secondary" href="docs/palo-ai-security-assurance-and-scale.html">Security and scale plan</a><a class="palo-btn palo-btn-secondary" href="PALO_AgenticCapabilityMatrix.html">Capability matrix</a><a class="palo-btn palo-btn-secondary" href="PALO_DocumentationLibrary.html">Documentation Library</a></div>
+            </div>
+        </section>
+
+        <section class="palo-section" id="preview-boundary">
+            <div class="palo-shell">
+                <p class="palo-eyebrow">Current publication boundary</p>
+                <h2>Precisely what this release claims</h2>
+                <div class="palo-ai-boundary-grid">
+                    <article><span class="palo-ai-chip is-prototype">Prototype</span><h3>n8n visual decision gate</h3><p>Locally installable alpha package with Allowed, Approval Required and Denied outputs. It does not execute the protected target.</p></article>
+                    <article><span class="palo-ai-chip is-prototype">Prototype</span><h3>Governed executor</h3><p>Package 0.2 binds an Effect Contract to a one-time capability, executes through a registered connector, records a signed receipt and verifies authoritative post-state. Alternate credentials or tool paths can still bypass this preview.</p></article>
+                    <article><span class="palo-ai-chip is-specified">Specified</span><h3>Secure approval resume</h3><p>Target flow binding authenticated reviewer authority, exact claim digest and one-time workflow continuation.</p></article>
+                    <article><span class="palo-ai-chip is-specified">Specified</span><h3>Workflow admission</h3><p>Target deployment gate that rejects flows containing bypass paths before activation.</p></article>
+                </div>
+                <p class="palo-note"><strong>Publication status:</strong> <code>n8n-nodes-palo-ai</code> is unpublished, unverified and not accepted by n8n. npm publication, catalog discovery, n8n verification and connector submission are deferred until real integration and security gates pass.</p>
+            </div>
+        </section>
+
+        <section class="palo-section palo-ai-invitation" id="participate">
+            <div class="palo-shell palo-ai-invitation-grid">
+                <div><p class="palo-eyebrow">Architecture preview</p><h2>Bring one safe workflow. Challenge the boundary.</h2></div>
+                <div><p>We are looking for n8n builders, platform integrators, policy authors and security reviewers willing to test a non-production workflow with mock or reversible actions. Do not share secrets, personal data or production credentials.</p><div class="palo-actions"><a class="palo-btn" href="docs/community/n8n-architecture-preview-post.html">Read the community discussion draft</a><a class="palo-btn palo-btn-secondary" href="docs/community/palo-ai-feedback-design-partner-form.html">Design-partner intake</a><a class="palo-btn palo-btn-secondary" href="docs/palo-ai-community-and-market-entry.html">Market-entry plan</a></div></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="palo-footer" data-palo-authorship-container="true">
+<p class="palo-authorship-footer" data-palo-authorship="footer">PALO Framework: conceived, created and maintained by <a href="PALO_Community.html#creator">Fabrizio Degni</a>.</p>
+
+        <div class="palo-shell">
+            <p>PALO-AI v2.7 is a developer preview published for isolated evaluation and interoperability feedback. It is denied for production by its own reference capability profile.</p>
+            <div class="palo-footer-links"><a href="PALO_DocumentationLibrary.html">Documentation</a><a href="PALO_AgenticGovernance.html">PALO-AM</a><a href="security-policy.html">Security policy</a><a href="privacy-policy.html">Privacy</a><a href="PALO_Community.html">Community</a></div>
+        </div>
+    </footer>
+</body>
+</html>

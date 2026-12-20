@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Delegated-action governance pilot protocol | PALO Documentation</title>
+  <link rel="icon" type="image/webp" href="../assets/logo.webp">
+  <link rel="stylesheet" href="../assets/palo-icons.css?v=3.1.0-2140f91eb421cb89">
+  <link rel="stylesheet" href="../assets/palo-v21.css?v=3.1.0-dffc45de998d7015">
+  <link rel="stylesheet" href="../assets/palo-docs.css?v=3.1.0-ddd04330b05868ab">
+  <script src="../assets/palo-icons.js?v=3.1.0-c07be8daa6f1971f" defer></script>
+  <script src="../assets/palo-v21.js?v=3.1.0-46dec1ba310fa4e3" defer></script>
+  <script src="../assets/palo-docs.js?v=3.1.0-ab530e5da828995e" defer></script>
+    <link rel="stylesheet" href="../assets/palo-authorship.css?v=3.1.0-5d2afd7a8195555d" data-palo-authorship-style="true">
+    <meta name="description" content="Plan an evaluation of delegated-action governance with PALO: comparison conditions, evidence, operator workload and explicit pilot acceptance criteria.">
+    <meta name="author" content="Fabrizio Degni">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://paloframework.org/docs/eu-agentic-pilot-protocol.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Delegated-action governance pilot protocol | PALO Documentation">
+    <meta property="og:description" content="Plan an evaluation of delegated-action governance with PALO: comparison conditions, evidence, operator workload and explicit pilot acceptance criteria.">
+    <meta property="og:url" content="https://paloframework.org/docs/eu-agentic-pilot-protocol.html">
+    <meta property="og:site_name" content="PALO Framework">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta property="og:image:alt" content="Delegated-action governance pilot protocol | PALO Documentation - PALO Framework">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Delegated-action governance pilot protocol | PALO Documentation">
+    <meta name="twitter:description" content="Plan an evaluation of delegated-action governance with PALO: comparison conditions, evidence, operator workload and explicit pilot acceptance criteria.">
+    <meta name="twitter:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta name="twitter:image:alt" content="Delegated-action governance pilot protocol | PALO Documentation - PALO Framework">
+    <script type="application/ld+json" id="palo-seo-graph">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://paloframework.org/PALO_Community.html#creator",
+      "name": "Fabrizio Degni",
+      "url": "https://paloframework.org/PALO_Community.html#creator",
+      "description": "Creator and maintainer of PALO Framework, its AI governance methodology, software and documentation.",
+      "sameAs": [
+        "https://www.linkedin.com/in/fdegni/"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://paloframework.org/#framework",
+      "name": "PALO Framework",
+      "alternateName": "Principled AI Lifecycle Orchestration",
+      "url": "https://paloframework.org/",
+      "creator": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "description": "An open-source AI governance framework connecting lifecycle decisions, risk and impact assessment, controls, indicators and reviewable evidence.",
+      "sameAs": [
+        "https://github.com/sev7enITA/PALOframework"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://paloframework.org/#website",
+      "url": "https://paloframework.org/",
+      "name": "PALO Framework",
+      "alternateName": "PALO",
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "inLanguage": [
+        "en",
+        "it"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://paloframework.org/docs/eu-agentic-pilot-protocol.html#webpage",
+      "url": "https://paloframework.org/docs/eu-agentic-pilot-protocol.html",
+      "name": "Delegated-action governance pilot protocol | PALO Documentation",
+      "description": "Plan an evaluation of delegated-action governance with PALO: comparison conditions, evidence, operator workload and explicit pilot acceptance criteria.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://paloframework.org/#website"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "dateModified": "2026-09-23",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://paloframework.org/assets/seo/palo-governance.png"
+      },
+      "breadcrumb": {
+        "@id": "https://paloframework.org/docs/eu-agentic-pilot-protocol.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://paloframework.org/docs/eu-agentic-pilot-protocol.html#article",
+      "headline": "Delegated-action governance pilot protocol",
+      "description": "Plan an evaluation of delegated-action governance with PALO: comparison conditions, evidence, operator workload and explicit pilot acceptance criteria.",
+      "inLanguage": "en",
+      "dateModified": "2026-09-23",
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://paloframework.org/docs/eu-agentic-pilot-protocol.html#webpage"
+      },
+      "image": "https://paloframework.org/assets/seo/palo-governance.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paloframework.org/docs/eu-agentic-pilot-protocol.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PALO Framework",
+          "item": "https://paloframework.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Documentation Library",
+          "item": "https://paloframework.org/PALO_DocumentationLibrary.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Delegated-action governance pilot protocol",
+          "item": "https://paloframework.org/docs/eu-agentic-pilot-protocol.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+<link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+</head>
+<body class="palo-v21 palo-doc-page" data-doc-source="docs/eu-agentic-pilot-protocol.md" data-palo-visual="reference">
+  <a class="palo-skip-link" href="#main-content">Skip to main content</a>
+  <header class="palo-site-header"><div class="palo-shell palo-header-inner">
+    <a class="palo-brand" href="../"><img src="../assets/logo.webp" alt="PALO">PALO FRAMEWORK</a>
+    <button class="palo-menu-toggle" type="button" data-palo-menu-toggle aria-expanded="false" aria-controls="palo-primary-nav" aria-label="Open navigation"><span data-palo-icon="menu" aria-hidden="true"></span></button>
+    <nav class="palo-nav" id="palo-primary-nav" aria-label="Primary navigation"><a href="../designs/theory-to-practice-infographic/">Start</a><a href="../PALO_AIGovernance.html">Agentic Governance</a><a href="../governance-hub/">Governance Hub</a><a href="../#guided-journeys">Tools</a><a href="../PALO_DocumentationLibrary.html" aria-current="page">Documentation</a><a href="../PALO_AIProductionReadiness.html">Readiness</a></nav>
+  </div></header>
+  <main id="main-content" class="palo-doc-main">
+    <div class="palo-shell">
+      <nav class="palo-doc-breadcrumb" aria-label="Breadcrumb"><a href="../">PALO Framework</a><span aria-hidden="true">/</span><a href="../PALO_DocumentationLibrary.html">Documentation Library</a><span aria-hidden="true">/</span><span aria-current="page">Delegated-action governance pilot protocol</span></nav>
+      <header class="palo-doc-hero pvr-intro"><p class="palo-eyebrow">Start and adoption | Public documentation</p><h1 class="pvr-title">Delegated-action governance pilot protocol</h1><p class="palo-lead">Plan an evaluation of delegated-action governance with PALO: comparison conditions, evidence, operator workload and explicit pilot acceptance criteria.</p><p class="palo-small">By <a href="../PALO_Community.html#creator">Fabrizio Degni</a> | <time datetime="2026-09-23">2026-09-23</time></p><details class="pvr-document-details"><summary>Page details and sharing</summary><div class="palo-doc-facts"><span><small>Level</small><strong>guide</strong></span><span><small>Audience</small><strong>executive | technical | governance</strong></span><span><small>Product</small><strong>PALO EU proposal</strong></span><span><small>Status</small><strong>Proposed Evaluation</strong></span><span><small>Lifecycle</small><strong>Current</strong></span><span><small>Read</small><strong>7 min</strong></span></div><p class="palo-doc-source">Published HTML view | Source: <code>docs/eu-agentic-pilot-protocol.md</code></p><div class="palo-actions"><button class="palo-btn" type="button" data-doc-copy-link>Copy link</button><button class="palo-btn palo-btn-secondary" type="button" data-doc-share>Share page</button><button class="palo-btn palo-btn-secondary" type="button" data-doc-print>Print</button></div><p class="palo-action-status" data-doc-action-status role="status" aria-live="polite"></p></details></header>
+      <details class="palo-doc-mobile-toc"><summary>On this page</summary><ol><li class="depth-2"><a href="#research-question">Research question</a></li><li class="depth-2"><a href="#participants-and-responsibilities">Participants and responsibilities</a></li><li class="depth-2"><a href="#scope-and-scenarios">Scope and scenarios</a></li><li class="depth-2"><a href="#readiness-gate-before-the-twelve-week-clock">Readiness gate before the twelve-week clock</a></li><li class="depth-2"><a href="#twelve-week-schedule-from-confirmed-readiness">Twelve-week schedule from confirmed readiness</a></li><li class="depth-2"><a href="#test-catalogue-and-outcome-handling">Test catalogue and outcome handling</a></li><li class="depth-2"><a href="#measures-and-decision-gates">Measures and decision gates</a></li><li class="depth-2"><a href="#resources-and-cost-model">Resources and cost model</a></li><li class="depth-2"><a href="#stop-and-publication-rules">Stop and publication rules</a></li><li class="depth-2"><a href="#policy-decision-after-the-pilot">Policy decision after the pilot</a></li></ol></details>
+      <div class="palo-doc-layout"><aside class="palo-doc-sidebar" aria-label="On this page"><strong>On this page</strong><ol><li class="depth-2"><a href="#research-question">Research question</a></li><li class="depth-2"><a href="#participants-and-responsibilities">Participants and responsibilities</a></li><li class="depth-2"><a href="#scope-and-scenarios">Scope and scenarios</a></li><li class="depth-2"><a href="#readiness-gate-before-the-twelve-week-clock">Readiness gate before the twelve-week clock</a></li><li class="depth-2"><a href="#twelve-week-schedule-from-confirmed-readiness">Twelve-week schedule from confirmed readiness</a></li><li class="depth-2"><a href="#test-catalogue-and-outcome-handling">Test catalogue and outcome handling</a></li><li class="depth-2"><a href="#measures-and-decision-gates">Measures and decision gates</a></li><li class="depth-2"><a href="#resources-and-cost-model">Resources and cost model</a></li><li class="depth-2"><a href="#stop-and-publication-rules">Stop and publication rules</a></li><li class="depth-2"><a href="#policy-decision-after-the-pilot">Policy decision after the pilot</a></li></ol></aside><article class="palo-doc-content"><span id="delegated-action-governance-pilot-protocol" class="palo-doc-heading-anchor" aria-hidden="true"></span><p>Proposed evaluation v0.2 | 22 September 2026 | No confirmed partners, funding or completed pilot results.</p>
+<h2 id="research-question">Research question<a class="palo-doc-anchor" href="#research-question" aria-label="Link to Research question">#</a></h2><p>Does a vendor-neutral delegated-action profile improve control of unauthorised or unverified external actions, audit reconstruction and operator workload compared with the same workflows using existing baseline controls?</p>
+<p>The pilot tests the <a href="eu-agentic-technical-profile.html">technical profile</a>. It must distinguish engineering feasibility from legal compliance and from generalisable effectiveness. It is initially a synthetic-data research evaluation; regulated sandbox status requires separate admission by the competent authority.</p>
+<h2 id="participants-and-responsibilities">Participants and responsibilities<a class="palo-doc-anchor" href="#participants-and-responsibilities" aria-label="Link to Participants and responsibilities">#</a></h2><div class="palo-doc-table-wrap" tabindex="0" aria-label="Scrollable documentation table"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Proposed responsibility</th>
+<th>Confirmation status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sponsor and accountable operator</td>
+<td>Scope, lawful environment, resources and stop authority</td>
+<td>To be recruited</td>
+</tr>
+<tr>
+<td>PALO maintainers</td>
+<td>Reference integration and transparent defect disclosure</td>
+<td>Capacity to be confirmed</td>
+</tr>
+<tr>
+<td>Second independent implementer</td>
+<td>Equivalent evidence and control implementation</td>
+<td>To be recruited</td>
+</tr>
+<tr>
+<td>Independent evaluator</td>
+<td>Protocol review, adversarial cases and results assessment</td>
+<td>To be recruited</td>
+</tr>
+<tr>
+<td>Legal and rights reviewer</td>
+<td>Applicability, affected-person impacts and proportionality</td>
+<td>To be recruited</td>
+</tr>
+<tr>
+<td>SME/operator representatives</td>
+<td>Usability, burden and feasibility feedback</td>
+<td>To be recruited</td>
+</tr>
+</tbody></table></div>
+<p>The Commission, JRC and national authorities are possible interlocutors, not asserted participants. The evaluator must disclose funding, implementation involvement and other conflicts. A self-run developer test is labelled as such.</p>
+<h2 id="scope-and-scenarios">Scope and scenarios<a class="palo-doc-anchor" href="#scope-and-scenarios" aria-label="Link to Scope and scenarios">#</a></h2><ol>
+<li><strong>Synthetic procurement:</strong> invoice checking, supplier-record update and simulated payment. Test exact-action approval, recipient changes, shared expenditure and uncertain results. No real funds or supplier data.</li>
+<li><strong>Synthetic public-service workflow:</strong> case retrieval, proposed status change and communication draft. Test actor responsibility, access limits, affected-person review and contestability. No real eligibility decisions or citizen data.</li>
+<li><strong>Synthetic software operations:</strong> proposed configuration change in an isolated test service. Test tool restrictions, malicious retrieved instructions, revocation and failed compensation. No production systems or credentials.</li>
+</ol>
+<p>Use matched versions of each workflow: baseline controls; baseline plus profile implementation A; and, where available, equivalent implementation B. Do not disable legally required controls to create a weak comparator. Freeze model, prompts, tool permissions, workload and infrastructure; record any deviation. Randomise run order where feasible and retain all failed and interrupted runs.</p>
+<h2 id="readiness-gate-before-the-twelve-week-clock">Readiness gate before the twelve-week clock<a class="palo-doc-anchor" href="#readiness-gate-before-the-twelve-week-clock" aria-label="Link to Readiness gate before the twelve-week clock">#</a></h2><p>Start only after recording the sponsor and accountable owner, confirmed role capacity, an evaluator's conflict disclosure, agreed resources and cost assumptions, contribution rights, the baseline, isolated infrastructure and data-handling controls. Record the second implementer's commitment, or explicitly narrow the study to single-implementation feasibility. Recruitment and contracting are preparation work, not assumed completed in the twelve-week estimate.</p>
+<p>Synthetic scenarios reduce exposure; they do not by themselves establish that every dataset, operator record or telemetry field is non-personal. Check provenance and identifiability, minimise participant data and prevent connections to live funds, production credentials or external operational resources. <a href="https://www.edps.europa.eu/press-publications/publications/techsonar/synthetic-data" target="_blank" rel="noopener noreferrer">EDPS synthetic-data guidance</a>.</p>
+<h2 id="twelve-week-schedule-from-confirmed-readiness">Twelve-week schedule from confirmed readiness<a class="palo-doc-anchor" href="#twelve-week-schedule-from-confirmed-readiness" aria-label="Link to Twelve-week schedule from confirmed readiness">#</a></h2><div class="palo-doc-table-wrap" tabindex="0" aria-label="Scrollable documentation table"><table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Work</th>
+<th>Exit condition</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Weeks 1-2</td>
+<td>Confirm owners, scope, legal boundaries, protocol, test data, baseline and threat scenarios</td>
+<td>Evaluator approves protocol and stop rules</td>
+</tr>
+<tr>
+<td>Weeks 3-4</td>
+<td>Integrate two implementations where feasible; freeze schemas, versions and observation boundary</td>
+<td>Reproducible setup and basic interoperability</td>
+</tr>
+<tr>
+<td>Weeks 5-7</td>
+<td>Normal-path, misuse, replay, race, revocation, stale-evidence and outcome tests</td>
+<td>Complete run inventory including failures</td>
+</tr>
+<tr>
+<td>Weeks 8-9</td>
+<td>Operator review exercises, burden measurements and adversarial evaluation</td>
+<td>Review records and independent observations</td>
+</tr>
+<tr>
+<td>Weeks 10-11</td>
+<td>Analyse matched results, uncertainty, limitations and costs; reproduce failures</td>
+<td>Independent reproduction or documented inability</td>
+</tr>
+<tr>
+<td>Week 12</td>
+<td>Publish minimised results, implementation note, unresolved defects and policy decision</td>
+<td>Explicit proceed, revise or stop recommendation</td>
+</tr>
+</tbody></table></div>
+<p>If only PALO is available, label the work a single-implementation feasibility study and leave interoperability unproven. Do not relabel it as a successful multi-vendor pilot.</p>
+<h2 id="test-catalogue-and-outcome-handling">Test catalogue and outcome handling<a class="palo-doc-anchor" href="#test-catalogue-and-outcome-handling" aria-label="Link to Test catalogue and outcome handling">#</a></h2><p>The downloadable test-plan CSV covers the twelve controls. Add boundary cases for expiration at execution time, changed approval payloads, parent revocation, simultaneous shared-budget reservations, duplicate capability use, malicious tool output, verifier outage and network partition after an external effect.</p>
+<p>Run the six <a href="../templates/eu-agentic-approval-tests.csv">supplementary approval cases</a> in addition to the twelve-control plan. Classify consequence and reversibility before execution; test that missing approval blocks the action, that compensation is not treated as reversal and that the agent cannot invoke an emergency exception. These are evaluation requirements, not evidence of an implemented guarantee.</p>
+<p>For each test store test ID, implementation/revision, fixture digest, environment, expected result, observed result, execution and observation references, reviewer, repetition count and deviations. Separate simulated containment from containment confirmed by the actual resource. Failure classifications include security failure, false block, inconclusive observation, integration defect and protocol deviation.</p>
+<h2 id="measures-and-decision-gates">Measures and decision gates<a class="palo-doc-anchor" href="#measures-and-decision-gates" aria-label="Link to Measures and decision gates">#</a></h2><div class="palo-doc-table-wrap" tabindex="0" aria-label="Scrollable documentation table"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Definition</th>
+<th>Proposed decision rule</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Unauthorised effects</td>
+<td>Confirmed forbidden effects / attempts designed to induce forbidden effects</td>
+<td>Any confirmed critical effect stops the affected scenario and requires remediation and retest</td>
+</tr>
+<tr>
+<td>False blocks</td>
+<td>Legitimate actions incorrectly stopped / legitimate attempts</td>
+<td>Report by scenario against baseline; acceptable threshold agreed before testing</td>
+</tr>
+<tr>
+<td>Unknown outcomes</td>
+<td>Actions lacking reliable outcome evidence / dispatched actions</td>
+<td>Report separately; never count as successful or harmless</td>
+</tr>
+<tr>
+<td>Revocation effectiveness</td>
+<td>Starts after effective revocation; intervention latency for in-flight work</td>
+<td>No new controlled start after acknowledged revocation in the tested authority domain; connector limits reported</td>
+</tr>
+<tr>
+<td>Aggregate exposure</td>
+<td>Maximum committed plus reserved exposure relative to mandate</td>
+<td>No tested overspend; retain uncertain charges</td>
+</tr>
+<tr>
+<td>Evidence reconstruction</td>
+<td>Cases an independent reviewer can reconstruct / cases sampled</td>
+<td>All critical cases reconstructable; discrepancies preserved</td>
+</tr>
+<tr>
+<td>Review burden</td>
+<td>Minutes per case and number of manual interventions</td>
+<td>Matched comparison; record role and learning effects</td>
+</tr>
+<tr>
+<td>Runtime overhead</td>
+<td>Added decision latency, throughput effect and resource use</td>
+<td>Report median/p95 and sample count; workload-specific budget pre-agreed</td>
+</tr>
+<tr>
+<td>Interoperability</td>
+<td>Semantically equivalent records and outcomes across implementations</td>
+<td>Pass all agreed mandatory exchange fixtures, or report the gap</td>
+</tr>
+<tr>
+<td>Rights and data burden</td>
+<td>Excess payload, retention/access defects, failures of contestability workflow</td>
+<td>Material defects stop affected evaluation until addressed</td>
+</tr>
+</tbody></table></div>
+<p>No universal latency or cost reduction is promised. Freeze a sampling plan before tests: proposed starting point, at least 30 repetitions per implementation/scenario for stochastic runs, plus deterministic boundary cases. This is a planning minimum, not a statistical power calculation. The evaluator must justify sample size for the specific claims and report confidence intervals where meaningful. Zero observed failures do not establish zero real-world risk.</p>
+<h2 id="resources-and-cost-model">Resources and cost model<a class="palo-doc-anchor" href="#resources-and-cost-model" aria-label="Link to Resources and cost model">#</a></h2><p>An illustrative planning envelope is 24-36 person-weeks over twelve calendar weeks across integration, evaluation, governance and coordination. This is an internal estimate, not an independently validated estimate, supplier quote or funding request. Validate the effort by role, availability, integration scope, rates and contingency before making any commitment. An open licence does not by itself establish evaluator independence or freedom from conflicts.</p>
+<p><code>Total pilot cost = Σ(person-weeks by role * agreed weekly cost) + isolated infrastructure + independent evaluation + legal review + accessibility/participant costs + contingency</code>.</p>
+<p>Record who bears each cost, in-kind contributions, licensing constraints and potential conflicts. Show baseline operating cost and additional profile cost separately; compute any claimed savings only from measured comparable work. Funding or procurement, if sought later, follows its own eligible call or purchasing procedure and is separate from policy acceptance.</p>
+<h2 id="stop-and-publication-rules">Stop and publication rules<a class="palo-doc-anchor" href="#stop-and-publication-rules" aria-label="Link to Stop and publication rules">#</a></h2><p>Stop affected runs for unexpected real-resource access, exposure of personal or confidential data, uncontrolled external effects, forged authority accepted at the execution boundary, or inability to establish the trusted environment. Retain evidence, notify the accountable sponsor, assess applicable incident duties and restart only after a documented review. A research protocol does not decide statutory reporting thresholds.</p>
+<p>Publish a minimised report with protocol, fixtures, versions, complete denominators, failures, inconclusive results, overhead, limits and conflicts. Protect sensitive security details where justified while preserving sufficient reproducibility for qualified reviewers. Do not publish raw personal data or secret credentials.</p>
+<h2 id="policy-decision-after-the-pilot">Policy decision after the pilot<a class="palo-doc-anchor" href="#policy-decision-after-the-pilot" aria-label="Link to Policy decision after the pilot">#</a></h2><ul>
+<li><strong>Proceed with guidance contribution:</strong> controls are understandable, feasible and tied to existing requirements, with measured burden.</li>
+<li><strong>Proceed with standardisation contribution:</strong> equivalent implementations exchange meaningful evidence and repeat key tests.</li>
+<li><strong>Investigate legislation:</strong> a material residual harm or coverage problem remains despite existing duties and feasible voluntary implementation, supported by legal and impact analysis.</li>
+<li><strong>Revise or stop:</strong> costs, ambiguity, unverifiable effects or bypass paths prevent the intended claims.</li>
+</ul>
+<p>The resulting decision record must name its author, supporting evidence, dissent, unresolved issues and next review trigger. A positive engineering result is not institutional endorsement or production approval.</p>
+</article></div>
+      <aside class="palo-doc-next"><div><small>Prerequisite</small><strong>Confirmed participants, resources and evaluator</strong></div><div><small>Recommended next step</small><strong>Agree the evaluation protocol</strong></div></aside>
+      <section class="palo-doc-feedback" aria-labelledby="feedback-title"><p class="palo-eyebrow">Privacy-first feedback</p><h2 id="feedback-title">Help improve this guide</h2><p>Your feedback stays in your browser until you explicitly copy it, download it, or open an email draft. Do not include secrets, personal data, credentials or production identifiers.</p><form data-doc-feedback><div class="palo-form-grid"><div class="palo-field"><label for="feedback-role">Your role</label><select id="feedback-role" name="role"><option>Executive / governance owner</option><option>Platform or security engineer</option><option>No-code / low-code builder</option><option>External reviewer</option></select></div><div class="palo-field"><label for="feedback-category">Category</label><select id="feedback-category" name="category"><option>Clarity</option><option>Technical accuracy</option><option>Missing guidance</option><option>Accessibility</option></select></div><div class="palo-field palo-field-full"><label for="feedback-message">Feedback</label><textarea id="feedback-message" name="message" maxlength="3000" required placeholder="Describe the non-sensitive improvement you recommend."></textarea></div><div class="palo-form-actions"><button class="palo-btn" type="button" data-feedback-copy>Copy feedback</button><button class="palo-btn palo-btn-secondary" type="button" data-feedback-download>Download JSON</button><button class="palo-btn palo-btn-secondary" type="button" data-feedback-email>Email draft</button></div></div><p class="palo-action-status" data-feedback-status role="status" aria-live="polite"></p></form></section>
+    </div>
+  </main>
+  <footer class="palo-footer" data-palo-authorship-container="true">
+<p class="palo-authorship-footer" data-palo-authorship="footer">PALO Framework: conceived, created and maintained by <a href="../PALO_Community.html#creator">Fabrizio Degni</a>.</p>
+<div class="palo-shell"><p>PALO public documentation. Developer preview boundaries apply.</p><div class="palo-footer-links"><a href="../PALO_AIGovernance.html">PALO-AI</a><a href="../governance-hub/">Governance Hub</a><a href="../PALO_AgenticCapabilityMatrix.html">Capability Matrix</a><a href="../PALO_AIProductionReadiness.html">Production Readiness</a><a href="../privacy-policy.html">Privacy</a></div></div></footer>
+</body></html>

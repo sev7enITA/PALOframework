@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Governance Lifecycle Guide | PALO Framework</title>
+    <link rel="icon" type="image/webp" href="assets/logo.webp">
+    <link rel="stylesheet" href="assets/palo-icons.css?v=3.1.0-2140f91eb421cb89">
+    <link rel="stylesheet" href="assets/palo-v21.css?v=3.1.0-dffc45de998d7015">
+    <link rel="stylesheet" href="assets/palo-guide.css?v=3.1.0-913e530bc195fc9d">
+    <script src="assets/palo-icons.js?v=3.1.0-c07be8daa6f1971f"></script>
+    <script src="assets/palo-v21.js?v=3.1.0-46dec1ba310fa4e3"></script>
+    <script src="assets/palo-guide.js?v=guide-flow-3" defer></script>
+    <link rel="stylesheet" href="assets/palo-authorship.css?v=3.1.0-5d2afd7a8195555d" data-palo-authorship-style="true">
+    <meta name="description" content="Find a practical AI governance route for your role and use case, from risk classification and impact assessment to controls, indicators and evidence.">
+    <meta name="author" content="Fabrizio Degni">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://paloframework.org/PALO_Guide.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AI Governance Lifecycle Guide | PALO Framework">
+    <meta property="og:description" content="Find a practical AI governance route for your role and use case, from risk classification and impact assessment to controls, indicators and evidence.">
+    <meta property="og:url" content="https://paloframework.org/PALO_Guide.html">
+    <meta property="og:site_name" content="PALO Framework">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta property="og:image:alt" content="AI Governance Lifecycle Guide | PALO Framework - PALO Framework">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI Governance Lifecycle Guide | PALO Framework">
+    <meta name="twitter:description" content="Find a practical AI governance route for your role and use case, from risk classification and impact assessment to controls, indicators and evidence.">
+    <meta name="twitter:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta name="twitter:image:alt" content="AI Governance Lifecycle Guide | PALO Framework - PALO Framework">
+    <script type="application/ld+json" id="palo-seo-graph">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://paloframework.org/PALO_Community.html#creator",
+      "name": "Fabrizio Degni",
+      "url": "https://paloframework.org/PALO_Community.html#creator",
+      "description": "Creator and maintainer of PALO Framework, its AI governance methodology, software and documentation.",
+      "sameAs": [
+        "https://www.linkedin.com/in/fdegni/"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://paloframework.org/#framework",
+      "name": "PALO Framework",
+      "alternateName": "Principled AI Lifecycle Orchestration",
+      "url": "https://paloframework.org/",
+      "creator": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "description": "An open-source AI governance framework connecting lifecycle decisions, risk and impact assessment, controls, indicators and reviewable evidence.",
+      "sameAs": [
+        "https://github.com/sev7enITA/PALOframework"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://paloframework.org/#website",
+      "url": "https://paloframework.org/",
+      "name": "PALO Framework",
+      "alternateName": "PALO",
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "inLanguage": [
+        "en",
+        "it"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://paloframework.org/PALO_Guide.html#webpage",
+      "url": "https://paloframework.org/PALO_Guide.html",
+      "name": "AI Governance Lifecycle Guide | PALO Framework",
+      "description": "Find a practical AI governance route for your role and use case, from risk classification and impact assessment to controls, indicators and evidence.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://paloframework.org/#website"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "dateModified": "2026-09-23",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://paloframework.org/assets/seo/palo-governance.png"
+      }
+    }
+  ]
+}
+    </script>
+<link rel="stylesheet" href="assets/visual-system/site.css?v=20261218-2">
+<link rel="stylesheet" href="assets/visual-system/guide-visual/guide.css?v=3">
+</head>
+<body class="palo-v21 palo-guide-page" data-palo-visual="tool">
+    <a class="palo-skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="palo-command-bar" id="navbar">
+        <div class="palo-command-inner">
+            <a class="palo-command-brand" href="./" aria-label="PALO Framework home">
+                <img src="assets/logo.webp" alt="PALO">
+                <span><strong>PALO</strong><small>Framework</small></span>
+            </a>
+            <div class="palo-command-context">
+                <span class="palo-command-kicker">Accountable route finder</span>
+                <span class="palo-command-release">v3.1.0</span>
+            </div>
+            <button class="palo-command-toggle" type="button" data-palo-menu-toggle aria-expanded="false" aria-controls="palo-guide-nav" aria-label="Open main navigation">
+                <span data-palo-icon="menu" aria-hidden="true"></span>
+            </button>
+            <nav class="palo-command-nav" id="palo-guide-nav" aria-label="Main navigation">
+                <a class="palo-command-link is-active" href="PALO_Guide.html" aria-current="page"><span data-palo-icon="target" aria-hidden="true"></span>Ask PALO</a>
+                <a class="palo-command-link" href="PALO_AssessmentPath.html"><span data-palo-icon="clipboard" aria-hidden="true"></span>Evidence Pack</a>
+                <a class="palo-command-link" href="governance-hub/"><span data-palo-icon="layers" aria-hidden="true"></span>Governance Hub</a>
+                <a class="palo-command-link" href="PALO_DocumentationLibrary.html"><span data-palo-icon="book" aria-hidden="true"></span>Documentation</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="palo-guide-hero" aria-labelledby="guide-title">
+            <div class="palo-shell palo-guide-hero-grid pvr-intro palo-guide-visual">
+                <div class="guide-visual-title">
+                    <p class="palo-eyebrow">PALO Guide</p>
+                    <h1 id="guide-title" class="pvr-title">Find your next governance step.</h1>
+                </div>
+                <figure class="guide-visual-art">
+                    <img src="assets/visual-system/guide-visual/review-route.webp" width="1120" height="747" alt="" fetchpriority="high" decoding="async">
+                </figure>
+                <div class="guide-visual-copy">
+                    <p class="palo-guide-hero-lead">Get a route, the evidence to prepare and a tool to open.</p>
+                </div>
+            </div>
+            <nav class="palo-shell guide-flow-map" aria-label="On this page">
+                <a class="guide-flow-map-primary" href="#guide-workbench"><span data-palo-icon="target" aria-hidden="true"></span>Start the guide</a>
+                <a href="#reasoning"><span data-palo-icon="layers" aria-hidden="true"></span>Six phases</a>
+                <a href="#integrate"><span data-palo-icon="settings" aria-hidden="true"></span>MCP integration</a>
+                <a href="#handoff"><span data-palo-icon="file" aria-hidden="true"></span>PALO tools</a>
+            </nav>
+        </section>
+
+        <section class="palo-guide-section palo-guide-workbench-section" id="guide-workbench" aria-labelledby="workbench-title">
+            <div class="palo-shell">
+                <header class="palo-guide-workbench-intro">
+                    <div class="palo-guide-workbench-copy">
+                        <h2 id="workbench-title">Find your route</h2>
+                        <p>Five answers, then your next step.</p>
+                    </div>
+                    <button class="palo-guide-example-button" id="palo-guide-example" type="button" hidden>Try a sample route</button>
+                </header>
+
+                <div class="palo-guide-workbench">
+                    <aside class="palo-guide-input-rail" aria-labelledby="guide-input-title">
+                        <div class="palo-guide-rail-head">
+                            <strong id="guide-input-title">Your situation</strong>
+                            <ol class="palo-guide-progress" data-guide-progress aria-label="Guide steps" hidden>
+                                <li aria-current="step">1 Context</li>
+                                <li>2 System</li>
+                            </ol>
+                        </div>
+                        <form id="palo-guide-form" class="palo-guide-form">
+                            <fieldset class="palo-guide-step" data-guide-step="context">
+                                <legend>Role and objective</legend>
+                                <div class="palo-guide-step-fields">
+                            <div class="palo-guide-field">
+                                <label for="guide-role">Role or audience</label>
+                                <select id="guide-role" name="role" required>
+                                    <option value="">Choose a role</option>
+                                    <option value="accountable-owner">Accountable owner or executive</option>
+                                    <option value="governance-risk">Governance, risk or compliance</option>
+                                    <option value="product">Product or service owner</option>
+                                    <option value="engineering">Engineering or platform</option>
+                                    <option value="assurance">Assurance or audit</option>
+                                    <option value="legal-rights">Legal or rights specialist</option>
+                                </select>
+                            </div>
+                            <div class="palo-guide-field">
+                                <label for="guide-objective">Immediate objective</label>
+                                <select id="guide-objective" name="objective" required>
+                                    <option value="">Choose an objective</option>
+                                    <option value="orient">Understand where to start</option>
+                                    <option value="classify">Classify a use case or risk route</option>
+                                    <option value="assess-impact">Assess impacts and oversight</option>
+                                    <option value="design-controls">Design owned controls</option>
+                                    <option value="measure-monitor">Measure risk, performance or drift</option>
+                                    <option value="prove-evidence">Prepare evidence for review</option>
+                                    <option value="govern-actions">Govern tools or delegated actions</option>
+                                    <option value="integrate-product">Integrate PALO into a product</option>
+                                </select>
+                            </div>
+                                </div>
+                            </fieldset>
+                            <fieldset class="palo-guide-step" data-guide-step="system">
+                                <legend>System and impact</legend>
+                                <div class="palo-guide-step-fields">
+                            <div class="palo-guide-field">
+                                <label for="guide-system">System type</label>
+                                <select id="guide-system" name="systemType" required>
+                                    <option value="">Choose a system type</option>
+                                    <option value="predictive">Predictive or scoring model</option>
+                                    <option value="generative">Generative assistant</option>
+                                    <option value="agentic">Agentic system</option>
+                                    <option value="automation">Workflow automation</option>
+                                    <option value="third-party">Embedded third-party AI</option>
+                                    <option value="unknown">Still being defined</option>
+                                </select>
+                            </div>
+                            <div class="palo-guide-field">
+                                <label for="guide-tools">Can it act or use tools?</label>
+                                <select id="guide-tools" name="canAct" required>
+                                    <option value="">Choose one</option>
+                                    <option value="no">No, it only returns information</option>
+                                    <option value="bounded">Yes, within a bounded workflow</option>
+                                    <option value="yes">Yes, it can affect products or systems</option>
+                                    <option value="unknown">Unknown or not yet decided</option>
+                                </select>
+                            </div>
+                            <div class="palo-guide-field">
+                                <label for="guide-impact">Impact or uncertainty</label>
+                                <select id="guide-impact" name="impact" required>
+                                    <option value="">Choose a level</option>
+                                    <option value="low">Low and readily reversible</option>
+                                    <option value="moderate">Moderate or context-dependent</option>
+                                    <option value="high">High, consequential or hard to reverse</option>
+                                    <option value="unknown">Material uncertainty remains</option>
+                                </select>
+                            </div>
+                                </div>
+                            <details class="palo-guide-form-options">
+                                <summary>Optional product details and local saving</summary>
+                                <div class="palo-guide-field">
+                                    <label for="guide-product">Target product or surface <small>optional</small></label>
+                                    <input id="guide-product" name="product" type="text" maxlength="100" autocomplete="off" placeholder="For example: internal portal, n8n, MCP client">
+                                </div>
+                                <label class="palo-guide-save" for="guide-save-local">
+                                    <input id="guide-save-local" name="saveLocal" type="checkbox">
+                                    <span><strong>Remember on this device</strong><small>Stores only these answers in local browser storage.</small></span>
+                                </label>
+                            </details>
+                            </fieldset>
+                            <div class="palo-guide-form-actions">
+                                <button class="palo-guide-step-action" id="palo-guide-next" type="button" hidden>Continue to system <span aria-hidden="true">→</span></button>
+                                <button class="palo-btn palo-guide-step-action" type="submit">Show my route <span aria-hidden="true">→</span></button>
+                                <button class="palo-guide-quiet-action" id="palo-guide-back" type="button" hidden>Back to context</button>
+                                <button class="palo-guide-quiet-action" id="palo-guide-reset" type="button">Reset answers</button>
+                            </div>
+                            <p class="palo-guide-privacy-line"><span data-palo-icon="shield" aria-hidden="true"></span>Answers stay in this browser.</p>
+                        </form>
+                    </aside>
+
+                    <section class="palo-guide-result" aria-labelledby="guide-result-title">
+                        <div class="palo-guide-result-head">
+                            <div>
+                                <h3 id="guide-result-title" tabindex="-1">Recommended route</h3>
+                            </div>
+                            <span class="palo-guide-local-badge">Local inference</span>
+                        </div>
+                        <p class="palo-guide-live-status" id="palo-guide-status" role="status" aria-live="polite">Ready for your inputs.</p>
+
+                        <div class="palo-guide-state palo-guide-result-preview" id="palo-guide-empty">
+                            <ol aria-label="What your route includes">
+                                <li><span data-palo-icon="target" aria-hidden="true"></span>Starting phase</li>
+                                <li><span data-palo-icon="file" aria-hidden="true"></span>Evidence to prepare</li>
+                                <li><span data-palo-icon="layers" aria-hidden="true"></span>Tools to open</li>
+                            </ol>
+                        </div>
+                        <div class="palo-guide-state" id="palo-guide-loading" hidden>
+                            <span class="palo-guide-state-index">Working</span>
+                            <h4>Applying the published routing rules.</h4>
+                            <p>Matching your inputs to PALO phases, evidence outputs and authority boundaries.</p>
+                        </div>
+                        <div class="palo-guide-state palo-guide-error" id="palo-guide-error" hidden>
+                            <span class="palo-guide-state-index">Check inputs</span>
+                            <h4>The route could not be generated.</h4>
+                            <p>Complete the five required signals and try again.</p>
+                        </div>
+
+                        <div class="palo-guide-populated" id="palo-guide-populated" hidden>
+                            <p class="palo-guide-example-note" id="palo-guide-example-note" hidden><strong>Synthetic example.</strong> An invoice assistant sends cases to a human reviewer. Your form answers and saved data stay as they were.</p>
+                            <div class="palo-guide-decision-strip">
+                                <div>
+                                    <span>Start at</span>
+                                    <strong id="palo-guide-start-phase">Frame</strong>
+                                </div>
+                                <div>
+                                    <span>MCP integration class</span>
+                                    <strong id="palo-guide-integration-class">Guidance-only</strong>
+                                </div>
+                            </div>
+                            <div class="palo-guide-result-block">
+                                <h4>Next accountable steps</h4>
+                                <ol class="palo-guide-route" id="palo-guide-route"></ol>
+                            </div>
+                            <div class="palo-guide-result-block">
+                                <h4>Open the next tool</h4>
+                                <div class="palo-guide-handoffs" id="palo-guide-handoffs"></div>
+                            </div>
+                            <details class="palo-guide-disclosure palo-guide-result-details">
+                                <summary>Why this route?</summary>
+                                <div class="palo-guide-because">
+                                    <span>Reason</span>
+                                    <p id="palo-guide-because"></p>
+                                </div>
+                            <div class="palo-guide-result-split">
+                                <div class="palo-guide-result-block">
+                                    <h4>Signals used</h4>
+                                    <ul class="palo-guide-signals" id="palo-guide-signals"></ul>
+                                </div>
+                                <div class="palo-guide-result-block palo-guide-boundary-block">
+                                    <h4>Authority boundary</h4>
+                                    <p id="palo-guide-boundary"></p>
+                                </div>
+                            </div>
+                            </details>
+                            <a class="palo-guide-back-to-inputs" href="#guide-role">Back to your answers</a>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <section class="palo-guide-section palo-guide-reasoning" id="reasoning" aria-labelledby="reasoning-title">
+            <div class="palo-shell">
+                <header class="palo-guide-section-head guide-flow-heading">
+                    <h2 id="reasoning-title">Six phases of PALO</h2>
+                </header>
+                <ol class="palo-guide-phase-line guide-phase-map" aria-label="PALO phases and their outputs">
+                    <li><span>01</span><strong>Frame</strong><small>Use-case brief</small></li>
+                    <li><span>02</span><strong>Classify</strong><small>Risk route</small></li>
+                    <li><span>03</span><strong>Assess</strong><small>Impact record</small></li>
+                    <li><span>04</span><strong>Control</strong><small>Control plan</small></li>
+                    <li><span>05</span><strong>Measure</strong><small>KPI/KRI register</small></li>
+                    <li><span>06</span><strong>Prove &amp; Review</strong><small>Evidence bundle</small></li>
+                </ol>
+                <p class="guide-atlas-link"><a href="PALO_PlatformMap.html#atlas-journey">Explore all six phases in the PALO Atlas <span aria-hidden="true">↗</span></a></p>
+                <details class="palo-guide-disclosure">
+                    <summary>What happens at each phase?</summary>
+                    <ol class="guide-phase-notes">
+                        <li><strong>Frame.</strong> Define purpose, scope, owners and affected people.</li>
+                        <li><strong>Classify.</strong> Establish the risk route and level of scrutiny.</li>
+                        <li><strong>Assess.</strong> Evaluate impacts, authority, autonomy and oversight.</li>
+                        <li><strong>Control.</strong> Assign owned, testable safeguards and gates.</li>
+                        <li><strong>Measure.</strong> Set indicators, thresholds, owners and cadence.</li>
+                        <li><strong>Prove &amp; Review.</strong> Assemble evidence and decide what must reopen.</li>
+                    </ol>
+                    <p>The guide recommends a starting phase. Applicability, legal decisions, compliance and deployment authorization require accountable review.</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="palo-guide-section palo-guide-integration" id="integrate" aria-labelledby="integrate-title">
+            <div class="palo-shell">
+                <header class="palo-guide-section-head guide-flow-heading">
+                    <h2 id="integrate-title">Connect PALO to a product</h2>
+                    <p>Use the Reader for guidance. Route protected actions through PALO-AI.</p>
+                </header>
+
+                <div class="palo-guide-architecture" aria-label="PALO product integration architecture">
+                    <div class="palo-guide-architecture-main">
+                        <article>
+                            <span>Product edge</span>
+                            <strong>Client, product or workflow</strong>
+                            <small>Authenticated by the product</small>
+                        </article>
+                        <i aria-hidden="true">&gt;</i>
+                        <article class="is-guide-tools">
+                            <span>PALO guide tools</span>
+                            <strong>Explain, infer, plan</strong>
+                            <small>Read-oriented governance guidance</small>
+                        </article>
+                        <i aria-hidden="true">&gt;</i>
+                        <article>
+                            <span>Released sources</span>
+                            <strong>Semantic, gate and control registries</strong>
+                            <small>Versioned definitions and boundaries</small>
+                        </article>
+                    </div>
+                    <div class="palo-guide-architecture-protected">
+                        <span>When actions need protection</span>
+                        <div><strong>Action claim</strong><i aria-hidden="true">&gt;</i><strong>PALO-AI governed path</strong><i aria-hidden="true">&gt;</i><strong>Protected executor and verified effect</strong></div>
+                        <small>The developer-preview runtime is not a production authorization boundary. Use isolated, non-consequential tools until readiness gaps are closed.</small>
+                    </div>
+                </div>
+
+                <details class="palo-guide-disclosure">
+                    <summary>Reader and Curator profiles, MCP tools and setup</summary>
+                    <p>The dedicated six-tool Knowledge Reader explains, plans, searches and retrieves only digest-bound canonical PALO records. Its stateless production candidate requires live deployment qualification. The restricted ten-tool Curator adds immutable draft and review operations under a separate boundary. Both profiles leave deployment authorization and protected execution to the accountable product boundary.</p>
+                <div class="palo-guide-tool-ledger" aria-label="PALO Guide MCP tools">
+                    <article><code>palo_explain_framework</code><p>Explain phases, artifacts, boundaries and released framework concepts.</p></article>
+                    <article><code>palo_infer_governance_route</code><p>Return a deterministic, reasoned route from declared context signals.</p></article>
+                    <article><code>palo_plan_product_integration</code><p>Recommend a bounded integration class, architecture and readiness cautions.</p></article>
+                </div>
+                <p class="palo-guide-agent-manual"><a href="docs/palo-guide-agent-and-mcp.html">Read the PALO Guide Agent and MCP integration manual</a> for the prompt contract, tool inputs, response boundaries and product-side implementation checklist.</p>
+
+                <div class="palo-guide-integration-caution">
+                    <strong>PALO Reader in IBM Bob</strong>
+                    <p>Connect the public read-only Reader to IBM Bob. Try six MCP tools, check their source records and download the setup guide.</p>
+                    <a href="PALO_IBMBob.html">Open the IBM Bob guide and support</a>
+                </div>
+
+                <div class="palo-guide-config-grid">
+                    <article class="palo-guide-config">
+                        <div class="palo-guide-config-head">
+                            <div><span>Local development</span><h3>MCP over stdio</h3></div>
+                            <button type="button" class="palo-guide-copy" data-copy-target="palo-stdio-config">Copy</button>
+                        </div>
+                        <pre id="palo-stdio-config"><code>{
+  "mcpServers": {
+    "palo": {
+      "command": "node",
+      "args": ["/path/to/PALO/packages/palo-mcp-server/index.js"]
+    }
+  }
+}</code></pre>
+                        <p>Use an absolute path and isolated development data. The reference package remains a Developer Preview.</p>
+                    </article>
+                    <article class="palo-guide-config">
+                        <div class="palo-guide-config-head">
+                            <div><span>Remote Reader</span><h3>Authenticated Streamable HTTP</h3></div>
+                            <button type="button" class="palo-guide-copy" data-copy-target="palo-http-config">Copy</button>
+                        </div>
+                        <pre id="palo-http-config"><code>{
+  "type": "streamable-http",
+  "url": "https://your-palo-host.example/mcp-guide",
+  "headers": {
+    "Authorization": "Bearer ${PALO_MCP_TOKEN}"
+  }
+}</code></pre>
+                        <p>The Reader exposes exactly six knowledge tools. Production mode accepts only short-lived OIDC access tokens for the exact resource audience and requires TLS, the fixed two-scope role, an explicit host allowlist and the canonical-only release.</p>
+                    </article>
+                </div>
+                <p class="palo-guide-copy-status" id="palo-guide-copy-status" role="status" aria-live="polite">Configuration examples are ready to copy.</p>
+                <div class="palo-guide-integration-caution">
+                    <strong>Eleven host paths, one qualification rule</strong>
+                    <p>Paired Reader and Curator configurations are available for Copilot Studio, Claude, ChatGPT/Codex, GitHub Copilot, VS Code, Cursor, Gemini, JetBrains, AWS AgentCore, n8n and Dify. Repository validation covers protocol and configuration; every tenant remains pending until a live authenticated test is recorded.</p>
+                    <a href="docs/palo-knowledge-copilot-integrations.html">Open the Knowledge Copilot integration matrix</a>
+                </div>
+                </details>
+                <details class="palo-guide-disclosure">
+                    <summary>Production readiness and qualification</summary>
+                <div class="palo-guide-integration-caution">
+                    <strong>Production boundary check</strong>
+                    <p>The Reader code is a production candidate for informational Q&amp;A; IdP, proxy, logging, monitoring, rollback and host checks remain deployment responsibilities. Curator and protected-action PALO-AI retain their separate non-production boundaries.</p>
+                    <a href="docs/palo-knowledge-reader-production.html">Review the Reader production profile</a>
+                </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="palo-guide-section palo-guide-handoff-section" id="handoff" aria-labelledby="handoff-title">
+            <div class="palo-shell">
+                <header class="palo-guide-section-head guide-flow-heading">
+                    <h2 id="handoff-title">Open a PALO tool</h2>
+                </header>
+                <div class="palo-guide-handoff-ledger">
+                    <a href="PALO_AssessmentPath.html"><span>Build evidence</span><strong>Evidence Pack</strong><small>Produce a local, reviewable evidence dossier.</small></a>
+                    <a href="PALO_AgenticGovernance.html#simulator"><span>Bound delegated action</span><strong>PALO-AM simulator</strong><small>Test action space, autonomy and reversibility.</small></a>
+                    <a href="governance-hub/"><span>Inspect the control plane</span><strong>Governance Hub</strong><small>Explore the developer-preview workflow and evidence model.</small></a>
+                    <a href="docs/palo-guide-agent-and-mcp.html"><span>Implement the guide agent</span><strong>Guide and MCP manual</strong><small>Use the deterministic prompt, tools and integration classes.</small></a>
+                    <a href="PALO_AIProductionReadiness.html"><span>Check the boundary</span><strong>Production readiness</strong><small>See remaining controls and current evidence status.</small></a>
+                </div>
+            </div>
+        </section>
+        <section class="palo-guide-section guide-finops" id="finops-local-learning" aria-labelledby="finops-learning-title">
+            <div class="palo-shell">
+                <header class="palo-guide-section-head guide-flow-heading">
+                    <h2 id="finops-learning-title">Compare local learning costs</h2>
+                </header>
+                <div class="guide-finops-links">
+                    <a href="PALO_FinOps.html#local-learning">Explore Local learning</a>
+                    <a href="docs/palo-finops-local-learning-research.html">Research and reproducibility</a>
+                    <a href="docs/palo-finops.html#who-uses-the-module">Find your role</a>
+                </div>
+                <details class="palo-guide-disclosure">
+                    <summary>Scope of the FinOps experiment</summary>
+                    <p>PALO FinOps 1.3 compares external-only, static hybrid and distilled hybrid workflows for the same task cohort across seven synthetic scenarios. Inspect training investment, accepted outcomes, latency, gates, conditional costs and replayable reports.</p>
+                    <p>The workspace supports offline comparison and evidence export. Model training, adaptive sidecar enforcement and measured production savings remain outside this release.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer class="palo-home-footer" role="contentinfo" data-palo-authorship-container="true">
+<p class="palo-authorship-footer" data-palo-authorship="footer">PALO Framework: conceived, created and maintained by <a href="PALO_Community.html#creator">Fabrizio Degni</a>.</p>
+
+        <div class="palo-home-footer-inner">
+            <div class="palo-home-footer-row">
+                <div class="palo-home-footer-brand"><img src="assets/logo.webp" alt="PALO"><span>PALO Framework</span></div>
+                <div class="palo-home-footer-links">
+                    <a href="PALO_AssessmentPath.html">Evidence Pack</a>
+                    <a href="PALO_DocumentationLibrary.html">Documentation</a>
+                    <a href="PALO_PlatformMap.html">PALO Atlas</a>
+                    <a href="privacy-policy.html">Privacy</a>
+                    <a href="security-policy.html">Security</a>
+                    <a href="accessibility.html">Accessibility</a>
+                </div>
+            </div>
+            <div class="palo-home-footer-legal">Copyright <span data-current-year>2026</span> Fabrizio Degni &amp; PALO Framework. All Rights Reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

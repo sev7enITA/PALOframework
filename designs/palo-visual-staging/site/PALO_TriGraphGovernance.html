@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tri-Graph Agentic Governance | PALO Framework</title><meta name="description" content="Explore PALO knowledge, context and procedural graphs: versioned semantics, guarded decisions, traceable evidence and a local reference rehearsal."><meta name="author" content="Fabrizio Degni"><link rel="canonical" href="https://paloframework.org/PALO_TriGraphGovernance.html"><link rel="icon" href="assets/logo.webp"><link rel="stylesheet" href="assets/palo-tri-graph.css"><link rel="stylesheet" href="assets/palo-trigraph-visual.css?v=20261218"><script type="module" src="assets/palo-tri-graph.js?v=0.1.0"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="tri-header">
+  <a class="brand" href="/index.html"><img src="assets/logo.webp" alt="" width="44" height="44">PALO Framework</a>
+  <nav aria-label="On this page">
+    <a href="#model">Three graphs</a>
+    <a href="#walkthrough">Worked case</a>
+    <a href="#rehearsal">Decision rehearsal</a>
+    <a href="#explorer">Semantic explorer</a>
+    <a href="#evidence">Evidence</a>
+  </nav>
+</header>
+<main id="main" class="tri-page" tabindex="-1">
+  <section class="tri-hero" aria-labelledby="tri-heading">
+    <div class="tri-intro">
+      <p class="tri-kicker">PALO · Agentic governance</p>
+      <h1 id="tri-heading">From evidence to a guarded decision.</h1>
+      <p class="tri-lead">The PALO Tri-Graph connects what the evidence supports, what applies to a case and which next step may be proposed.</p>
+      <div class="tri-actions">
+        <a class="tri-primary" href="#walkthrough">Follow the day-31 case</a>
+        <a href="/docs/palo-tri-graph-governance.html">Technical specification</a>
+      </div>
+      <p class="tri-status">Local reference preview 0.1 · PALO 3.1 semantic foundation</p>
+    </div>
+    <figure class="tri-figure" id="model" aria-labelledby="map-title">
+      <figcaption id="map-title">Three graphs, one decision record</figcaption>
+      <ol class="tri-map">
+        <li class="map-knowledge"><a href="#day31-knowledge"><span class="map-symbol" aria-hidden="true"></span><div><strong>Knowledge Graph</strong><span>What does the source support?</span></div></a></li>
+        <li class="map-context"><a href="#day31-context"><span class="map-symbol" aria-hidden="true"></span><div><strong>Context Graph</strong><span>Which rule applies here and now?</span></div></a></li>
+        <li class="map-procedure"><a href="#day31-procedure"><span class="map-symbol" aria-hidden="true"></span><div><strong>Procedural Graph</strong><span>Which next step can be proposed?</span></div></a></li>
+      </ol>
+      <div class="map-output"><strong>Decision receipt</strong><span>Sources, checks and an accountable next step.</span></div>
+    </figure>
+  </section>
+  <section class="tri-case" id="walkthrough" aria-labelledby="walkthrough-title">
+    <div class="tri-case-heading">
+      <div>
+        <p class="tri-kicker">Synthetic staging case</p>
+        <h2 id="walkthrough-title">Can an agent reopen a chat on day 31?</h2>
+      </div>
+      <div class="tri-retention" aria-label="Two retention periods">
+        <div><strong>90</strong><span>days<br>Supplier policy</span></div>
+        <div><strong>30</strong><span>days<br>Organisation’s rule</span></div>
+      </div>
+    </div>
+    <div class="tri-steps">
+      <details id="day31-knowledge" class="tri-step step-knowledge" name="day31" open>
+        <summary><span class="step-number">1</span><strong>Read the source</strong><small>Knowledge</small></summary>
+        <div><p>Record the supplier’s published change, its version, scope and effective date.</p><p><strong>Evidence to keep</strong> · The versioned policy change.</p></div>
+      </details>
+      <details id="day31-context" class="tri-step step-context" name="day31">
+        <summary><span class="step-number">2</span><strong>Apply the rule</strong><small>Context</small></summary>
+        <div><p>Check whether the change applies to this case. In the example, the organisation’s 30-day rule still governs access on day 31.</p><p><strong>Evidence to keep</strong> · The case scope and applicable rule.</p></div>
+      </details>
+      <details id="day31-procedure" class="tri-step step-procedure" name="day31">
+        <summary><span class="step-number">3</span><strong>Check the read</strong><small>Procedure</small></summary>
+        <div><p>Block the read under the 30-day rule and record the reason. The case stays pending human review.</p><p><strong>Evidence to keep</strong> · The test outcome and review status.</p></div>
+      </details>
+    </div>
+    <p class="tri-case-link"><a href="/academy/agent-memory/">Watch the Academy lesson and get the replay kit</a></p>
+  </section>
+  <section class="tri-visual" aria-labelledby="visual-title">
+    <a class="tri-poster" href="assets/palo-trigraph-workflow-poster.webp" aria-label="Open the full-size Tri-Graph infographic">
+      <img src="assets/palo-trigraph-workflow-preview.webp" alt="PALO infographic showing knowledge, context and procedure, guarded outcomes, evaluation and evidence" loading="lazy" width="420" height="746">
+    </a>
+    <div>
+      <h2 id="visual-title">See the complete workflow.</h2>
+      <p>Follow the graph inputs through evidence checks, guarded outcomes and the record a reviewer can inspect.</p>
+      <div class="tri-actions"><a class="tri-primary" href="assets/palo-trigraph-workflow-poster.webp">Open the infographic</a><a href="#rehearsal">Try the evaluator</a></div>
+    </div>
+  </section>
+  <section class="tri-reference" aria-labelledby="reference-title">
+    <h2 id="reference-title">Explore the technical reference</h2>
+    <details class="tri-drawer" id="rehearsal">
+      <summary><span><strong>Decision rehearsal</strong><small>Change a fixture and download the evaluator receipt.</small></span></summary>
+      <div class="tri-drawer-body"><p>All inputs are synthetic. The fixed evaluation time belongs to the fixture, not to a live deployment. This local evaluator never calls a target tool and never grants execution authority.</p><div class="controls"><label>Scenario <select id="scenario"><option value="baseline">Complete, current evidence</option><option value="stale">Context expired</option><option value="omission">Required dependency omitted</option><option value="revoked">Mandate revoked</option><option value="uncertain">Previous effect unknown</option><option value="resource">Resource version changed</option><option value="budget">Budget exhausted</option><option value="untrusted">High confidence, untrusted source</option><option value="reconcile">Reconcile an uncertain effect</option></select></label><button id="evaluate" type="button">Evaluate fixture</button><button id="download" type="button" disabled>Download receipt</button></div><div class="workflow" aria-label="Decision workflow"><span>Curated knowledge</span><b class="flow-arrow" aria-hidden="true"></b><span>Bound context</span><b class="flow-arrow" aria-hidden="true"></b><span>Guarded transition</span><b class="flow-arrow" aria-hidden="true"></b><span>Candidate / Hold / Deny</span></div><div id="decision" role="status" aria-live="polite">Loading the reference evaluator...</div><div class="table-scroll"><table><thead><tr><th>Rule</th><th>Check</th><th>Witness</th></tr></thead><tbody id="checks"></tbody></table></div><details><summary>Inspect the exact receipt</summary><pre id="receipt"></pre></details><p><a href="https://paloframework.org/examples/tri-graph/bundle.json">Synthetic input</a>  |  <a href="https://paloframework.org/examples/tri-graph/observations.json">Caller-owned observations fixture</a>  |  <a href="https://paloframework.org/packages/palo-tri-graph/evaluator.mjs">Evaluator source</a></p></div>
+    </details>
+    <details class="tri-drawer" id="explorer">
+      <summary><span><strong>Semantic explorer</strong><small>Find a concept, follow its relationships or open the field dictionary.</small></span></summary>
+      <div class="tri-drawer-body"><p>Concepts, relationships, definitions and field dictionaries load from the same versioned sources. Selecting a concept reveals its incoming and outgoing relationships and the existing PALO artifact it extends.</p><div class="controls"><label>Find a concept <input id="concept-search" type="search" placeholder="authority, context, effect..."></label><label>View <select id="pillar-filter"><option value="all">All three pillars and assurance</option><option value="knowledge">Knowledge Graph</option><option value="context">Context Graph</option><option value="procedure">Procedural Graph</option><option value="assurance">Cross-cutting assurance</option></select></label></div><p id="catalog-status" role="status">Loading the versioned catalogue...</p><div class="explorer-layout"><div id="concepts" class="concepts"></div><aside id="concept-detail" aria-live="polite"><h3>Select a concept</h3></aside></div><details id="dictionary"><summary>Inspect the generated field dictionary</summary><label>Filter fields <input id="field-search" type="search" placeholder="bindings, authority, approval..."></label><div class="table-scroll"><table><thead><tr><th>Field</th><th>Type</th><th>Allowed values</th><th>Semantic concept</th></tr></thead><tbody id="fields"></tbody></table></div></details><p><a href="https://paloframework.org/formal/palo-tri-graph.ttl">OWL ontology</a>  |  <a href="https://paloframework.org/formal/palo-tri-graph-taxonomy.ttl">SKOS taxonomy</a>  |  <a href="https://paloframework.org/formal/palo-tri-graph.shacl.ttl">SHACL constraints</a>  |  <a href="https://paloframework.org/semantic-catalogues/tri-graph/concepts.jsonld">JSON-LD concepts</a>  |  <a href="https://paloframework.org/semantic-catalogues/tri-graph/dictionary.json">Full dictionary</a></p></div>
+    </details>
+    <details class="tri-drawer" id="accountability">
+      <summary><span><strong>Corrections and accountability</strong><small>Trace which decision contexts need reassessment after a correction.</small></span></summary>
+      <div class="tri-drawer-body"><div class="risk-grid"><article><h3>Transparency</h3><p>Expose the data origin, selected and excluded inputs, release versions and capability boundary.</p></article><article><h3>Explainability</h3><p>Provide deterministic rule results and replay inputs. A receipt explains the policy evaluation; it does not expose hidden model reasoning or prove the real-world effect.</p></article><article><h3>Accountability</h3><p>Assign owners to curation, admission, execution and review. Preserve original decisions, record challenges and issue linked corrections.</p></article></div><h3>Correction workflow</h3><div class="workflow"><span>Assertion corrected</span><b class="flow-arrow" aria-hidden="true"></b><span>Reverse dependencies</span><b class="flow-arrow" aria-hidden="true"></b><span>Contexts to reassess</span><b class="flow-arrow" aria-hidden="true"></b><span>Accountable review</span></div><button id="impact" type="button">Trace the synthetic data-fit correction</button><pre id="impact-result" aria-live="polite"></pre><p>Production alerting, service-level targets, persistence and independent review remain implementation requirements.</p></div>
+    </details>
+    <details class="tri-drawer" id="model-details">
+      <summary><span><strong>How the graphs are represented</strong><small>Shared semantics, logical views and reference implementation.</small></span></summary>
+      <div class="tri-drawer-body"><p class="spine">Shared ontology and SKOS taxonomy  /  versioned dictionary  /  deterministic checks  /  decision receipt  /  reviewed change proposal</p><p>The graphs are logical views. A JSON snapshot and a state machine are sufficient for this reference implementation. A graph database is optional. Provenance and dependency queries are the reason to introduce graph structure.</p></div>
+    </details>
+    <details class="tri-drawer" id="risks">
+      <summary><span><strong>Failure patterns and controls</strong><small>Review stale context, authority and unknown effects.</small></span></summary>
+      <div class="tri-drawer-body"><div class="risk-grid"><article><span class="number">01</span><h3>Stale or incomplete context</h3><p>A relevant restriction is omitted, an approval expires or the resource changes after review.</p><p><strong>Control:</strong> mandatory dependency closure, explicit exclusions, validity intervals and external version bindings.</p></article><article><span class="number">02</span><h3>Authority inferred from text</h3><p>A plausible answer, a high confidence score or an external instruction is treated as permission.</p><p><strong>Control:</strong> separate evidence quality from authority. Evaluate curated guards and an exact mandate scope.</p></article><article><span class="number">03</span><h3>Uncertain effects and unsafe retries</h3><p>A timeout hides a completed write. Retrying can duplicate the effect; compensation may be impossible.</p><p><strong>Control:</strong> reconciliation before another write, a new mandate for recovery and explicit limits on reversibility.</p></article></div></div>
+    </details>
+    <details class="tri-drawer" id="evidence">
+      <summary><span><strong>Evidence and limits</strong><small>Inspect the validation report, release manifest and sources.</small></span></summary>
+      <div class="tri-drawer-body"><div class="table-scroll"><table><thead><tr><th>Layer</th><th>Available in this extension</th><th>Limit</th></tr></thead><tbody><tr><td>Semantic model</td><td>Versioned registry and generated OWL, SKOS, SHACL, JSON-LD and field dictionary</td><td>Does not establish truth, compliance or storage immutability</td></tr><tr><td>Reference evaluator</td><td>Deterministic candidate / hold / deny, dependency closure, time and scope checks, replay checks, local impact query</td><td>Caller observations are fixtures; no authentication or production adapter</td></tr><tr><td>External execution</td><td>Documented integration contract with existing PALO Action Claim and Effect Contract</td><td>Target-side compare-and-swap, revocation fences and effect observation require qualification</td></tr><tr><td>Learning and challenge</td><td>Explicit change and challenge concepts; local reassessment list</td><td>Human workflow, durable evidence retention and operating effectiveness untested</td></tr></tbody></table></div><p><a href="https://paloframework.org/docs/palo-tri-graph-validation.json">Validation record</a>  |  <a href="https://paloframework.org/data/tri-graph-release-manifest.json">Generated artifact manifest</a>  |  <a href="/docs/palo-tri-graph-review.html">Review findings and fixes</a>  |  <a href="https://github.com/sev7enITA/PALOframework">Source repository</a></p><h3>Research foundations</h3><ul><li><a href="https://www.w3.org/TR/prov-o/">W3C PROV-O</a> for provenance; <a href="https://www.w3.org/TR/skos-reference/">SKOS</a> for concepts and labels; <a href="https://www.w3.org/TR/shacl/">SHACL</a> for RDF constraints.</li><li><a href="https://www.openpolicyagent.org/docs/management-decision-logs">OPA decision logs</a> and <a href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph persistence</a> provide a competent baseline for comparison.</li><li>The supplied Rakesh Gohel infographic inspired the three-pillar framing. It is conceptual guidance, not a governance standard. PALO adds explicit authority, guarded transitions and effect evidence.</li></ul></div>
+    </details>
+    <details class="tri-drawer" id="context-engineering">
+      <summary><span><strong>Context engineering</strong><small>See how a policy change reaches an accountable review.</small></span></summary>
+      <div class="tri-drawer-body"><p>Follow a policy change from a case snapshot through role-specific handovers, approval and outcome verification.</p><p><a href="/PALO_ContextEngineering.html">Read the Context Engineering guide and watch the case</a></p></div>
+    </details>
+  </section>
+</main>
+<script src="assets/palo-trigraph-visual.js?v=20261218" defer></script>
+<footer><img src="assets/logo.webp" alt="PALO Framework" width="72" height="72"><p>Fabrizio Degni  |  PALO Framework<br><a href="/PALO_AgenticGovernance.html">Agentic governance</a>  |  <a href="/docs/palo-v3-semantic-foundation.html">PALO semantic foundation</a>  |  <a href="/PALO_AIGovernance.html">Governance Hub</a></p></footer></body></html>
+

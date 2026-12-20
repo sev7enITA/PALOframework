@@ -1,0 +1,70 @@
+.review-index .intro .shell { padding-block: clamp(1.3rem, 3.5vw, 2.5rem) }
+.review-index .intro h1 { margin-block: .2rem .55rem }
+.review-index .lead { max-width: 46ch }
+.review-content { padding-block: clamp(1rem, 3vw, 2.15rem) 2.5rem }
+.review-categories {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .75rem;
+  padding: 0;
+  list-style: none;
+}
+.review-categories li { display: grid; min-width: 0 }
+.review-categories .route-card { height: 100% }
+.review-categories .route-copy { display: grid; gap: .25rem; align-content: start; padding: .65rem .75rem .85rem }
+.review-categories .route-copy strong { font-size: clamp(1rem, 1.65vw, 1.28rem); line-height: 1.18 }
+.review-categories .route-copy span { color: var(--muted); font-size: .88rem; line-height: 1.35 }
+.review-inventory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .9rem;
+  margin-top: 1.5rem;
+  align-items: start;
+}
+.review-section { padding: .85rem; border: 1px solid var(--line); border-radius: 9px; background: #fff; scroll-margin-top: 1rem }
+.review-section h2 { font-size: clamp(1.23rem, 2vw, 1.5rem); margin-block: 0 .45rem }
+.review-section details { margin: 0; border-bottom: 0 }
+.review-list, .review-shortcuts { list-style: none; padding: 0 }
+.review-list li { border-top: 1px solid var(--line); padding-block: .2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0 .65rem }
+.review-list small { color: var(--muted); font-size: .76rem }
+.review-shortcuts { display: flex; flex-wrap: wrap; gap: 0 .75rem }
+.review-section li a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere }
+.review-resource-list {
+  display: grid;
+  gap: .55rem;
+  margin: .65rem 0;
+  padding: 0;
+  list-style: none;
+}
+.review-section .review-resource-card {
+  display: grid;
+  grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  gap: .7rem;
+  padding: .5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f7fbff;
+  text-decoration: none;
+}
+.review-resource-list a:hover strong { text-decoration: underline }
+.review-resource-list a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+.review-resource-list img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+  background: #e8f4fa;
+}
+.review-resource-list strong { display: block; line-height: 1.2 }
+.review-resource-list strong + span {
+  display: block;
+  margin-top: .2rem;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.35;
+}
+@media (max-width: 760px) {
+  .review-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem }
+  .review-inventory { grid-template-columns: 1fr }
+}

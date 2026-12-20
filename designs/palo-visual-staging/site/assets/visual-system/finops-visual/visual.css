@@ -1,0 +1,119 @@
+.palo-finops-page .fo-intro.finops-intro {
+  padding-block: 0.8rem 0.25rem;
+}
+
+.finops-intro .fo-breadcrumb {
+  margin-bottom: 0.7rem;
+}
+
+.finops-visual-hero {
+  display: grid;
+  grid-template-areas: "title art" "copy art";
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 0.7rem clamp(1.3rem, 3.5vw, 3.25rem);
+  margin: 0;
+  padding: clamp(0.9rem, 3.4vw, 2.8rem);
+  background: #10283e;
+  color: #fff;
+  border-radius: 12px;
+  border-bottom: 3px solid #e6a637;
+}
+
+.palo-finops-page .finops-visual-hero h1 {
+  grid-area: title;
+  align-self: end;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.15rem, 5vw, 4rem);
+  line-height: 1;
+}
+
+.finops-visual-art {
+  grid-area: art;
+  margin: 0;
+}
+
+.finops-visual-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #3b5f70;
+  border-radius: 9px;
+}
+
+.finops-visual-copy {
+  grid-area: copy;
+  align-self: start;
+}
+
+.palo-finops-page .finops-visual-copy p {
+  margin: 0;
+  max-width: 32rem;
+  color: #e6f4f3;
+  font-size: clamp(0.96rem, 1.6vw, 1.15rem);
+  line-height: 1.45;
+}
+
+.finops-visual-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  margin-block: 0.75rem 0.35rem;
+}
+
+.palo-finops-page .finops-visual-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #b6eedb;
+  font-weight: 750;
+}
+
+.palo-finops-page .finops-visual-actions a.finops-primary {
+  background: #b6eedb;
+  border-radius: 7px;
+  color: #10283e;
+  padding-inline: 0.75rem;
+  text-decoration: none;
+}
+
+.palo-finops-page .finops-visual-actions a.finops-primary:hover {
+  background: #d3f7ea;
+}
+
+.palo-finops-page .finops-visual-copy .finops-boundary {
+  color: #c3d9df;
+  font-size: 0.76rem;
+}
+
+.finops-resources {
+  padding-block: 0.25rem 1.25rem;
+}
+
+.finops-resources summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+#workspace-title {
+  scroll-margin-block-start: 4.5rem;
+}
+
+@media (max-width: 600px) {
+  .finops-visual-hero {
+    grid-template-areas: "title" "art" "copy";
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  #finops-learning .fo-toolbar label.fo-button {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  #finops-learning .fo-file-input {
+    max-width: 100%;
+  }
+}

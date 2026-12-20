@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Governing a RAG System with PALO, OnToGraPh and PolicyWatcher</title>
+  <link rel="icon" href="assets/logo.webp">
+  <link rel="stylesheet" href="assets/rag-governance/report.css">
+    <meta name="description" content="An English comparative report on RAG governance, covering lifecycle gates, evidence, KPI and KRI formulas and a proposed paired evaluation.">
+    <meta name="author" content="Fabrizio Degni">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://paloframework.org/PALO_RAGGovernanceReport.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Governing a RAG System with PALO, OnToGraPh and PolicyWatcher">
+    <meta property="og:description" content="An English comparative report on RAG governance, covering lifecycle gates, evidence, KPI and KRI formulas and a proposed paired evaluation.">
+    <meta property="og:url" content="https://paloframework.org/PALO_RAGGovernanceReport.html">
+    <meta property="og:site_name" content="PALO Framework">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://paloframework.org/downloads/palo-rag-governance-infographic.png">
+    <meta property="og:image:alt" content="Governing a RAG System with PALO, OnToGraPh and PolicyWatcher - PALO Framework">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Governing a RAG System with PALO, OnToGraPh and PolicyWatcher">
+    <meta name="twitter:description" content="An English comparative report on RAG governance, covering lifecycle gates, evidence, KPI and KRI formulas and a proposed paired evaluation.">
+    <meta name="twitter:image" content="https://paloframework.org/downloads/palo-rag-governance-infographic.png">
+    <meta name="twitter:image:alt" content="Governing a RAG System with PALO, OnToGraPh and PolicyWatcher - PALO Framework">
+    <script type="application/ld+json" id="palo-seo-graph">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://paloframework.org/PALO_Community.html#creator",
+      "name": "Fabrizio Degni",
+      "url": "https://paloframework.org/PALO_Community.html#creator",
+      "description": "Creator and maintainer of PALO Framework, its AI governance methodology, software and documentation.",
+      "sameAs": [
+        "https://www.linkedin.com/in/fdegni/"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://paloframework.org/#framework",
+      "name": "PALO Framework",
+      "alternateName": "Principled AI Lifecycle Orchestration",
+      "url": "https://paloframework.org/",
+      "creator": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "description": "An open-source AI governance framework connecting lifecycle decisions, risk and impact assessment, controls, indicators and reviewable evidence.",
+      "sameAs": [
+        "https://github.com/sev7enITA/PALOframework"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://paloframework.org/#website",
+      "url": "https://paloframework.org/",
+      "name": "PALO Framework",
+      "alternateName": "PALO",
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "inLanguage": [
+        "en",
+        "it"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://paloframework.org/PALO_RAGGovernanceReport.html#webpage",
+      "url": "https://paloframework.org/PALO_RAGGovernanceReport.html",
+      "name": "Governing a RAG System with PALO, OnToGraPh and PolicyWatcher",
+      "description": "An English comparative report on RAG governance, covering lifecycle gates, evidence, KPI and KRI formulas and a proposed paired evaluation.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://paloframework.org/#website"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "dateModified": "2026-12-03",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://paloframework.org/downloads/palo-rag-governance-infographic.png"
+      },
+      "breadcrumb": {
+        "@id": "https://paloframework.org/PALO_RAGGovernanceReport.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://paloframework.org/PALO_RAGGovernanceReport.html#article",
+      "headline": "Governing a RAG System with PALO, OnToGraPh and PolicyWatcher",
+      "description": "An English comparative report on RAG governance, covering lifecycle gates, evidence, KPI and KRI formulas and a proposed paired evaluation.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://paloframework.org/PALO_RAGGovernanceReport.html#webpage"
+      },
+      "image": "https://paloframework.org/downloads/palo-rag-governance-infographic.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paloframework.org/PALO_RAGGovernanceReport.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PALO Framework",
+          "item": "https://paloframework.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Documentation Library",
+          "item": "https://paloframework.org/PALO_DocumentationLibrary.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Governing a RAG System with PALO, OnToGraPh and PolicyWatcher",
+          "item": "https://paloframework.org/PALO_RAGGovernanceReport.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+<link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+<link rel="stylesheet" href="/assets/visual-system/evidence-paths.css?v=2">
+</head>
+<body data-palo-visual="research">
+  <a class="report-skip" href="#report">Skip to the report</a>
+  <header class="report-header">
+    <div class="report-shell">
+      <a class="report-brand" href="./"><img src="assets/logo.webp" width="36" height="36" alt="">PALO Framework</a>
+      <a href="PALO_RAGGovernance.html">Back to the interactive guide</a>
+    </div>
+  </header>
+  <main class="report-shell report-content" id="report">
+    <article>
+      <header class="ev-visual-hero ev-visual-hero--rag">
+        <h1 class="report-title pvr-title">Governing a RAG system</h1>
+        <figure class="ev-hero-art"><img src="/assets/visual-system/evidence-art/source-change.webp" width="1120" height="747" alt="Two policy versions pass through a check before the reviewer records a decision." fetchpriority="high" decoding="async"></figure>
+        <div class="ev-hero-copy">
+          <p class="ev-hero-lead">Follow a changed policy from the source to the decision with PALO, OnToGraPh and PolicyWatcher.</p>
+          <a class="ev-hero-action" href="#source-change-case">See the worked case <span aria-hidden="true">↓</span></a>
+        <div class="report-deck"><p>A comparative analysis of the 12 entries in Sivasankar Natarajan’s <em>RAG System Design &amp; Techniques</em>, 3 December 2026.</p></div>
+        <div class="report-downloads">
+          <a href="downloads/rag-governance-report-en.md" download>Download the report in Markdown</a>
+          <a href="downloads/palo-rag-governance-infographic-original.zip" download>Download the original infographic (ZIP)</a>
+        </div>
+        </div>
+      </header>
+      <section class="ev-case" id="source-change-case" aria-labelledby="source-change-title">
+        <p class="ev-kicker">Worked case · Synthetic example</p>
+        <h2 id="source-change-title">A source changes. Which decision needs review?</h2>
+        <p>A project assistant answers questions about uploading documents to a supplier. The supplier publishes a new policy limiting uploads to anonymised samples. The assistant still retrieves a passage from the earlier version that allowed internal project documents.</p>
+        <ol class="ev-flow ev-flow--case" aria-label="From a source change to a review decision">
+          <li><span class="ev-step-mark ev-step-mark--source" aria-hidden="true"></span><strong>Find the change</strong><span>PolicyWatcher surfaces the two public versions. The source owner verifies the changed clause and effective date.</span></li>
+          <li><span class="ev-step-mark ev-step-mark--check" aria-hidden="true"></span><strong>Check where it applies</strong><span>Use OnToGraPh to relate the clause to the service, region and document type. Retest any retrieval path that still returns the earlier version.</span></li>
+          <li><span class="ev-step-mark ev-step-mark--review" aria-hidden="true"></span><strong>Reopen the decision</strong><span>The PALO case owner reopens Measure and Prove &amp; Review. Keep the affected upload path on hold until the reviewer records a decision.</span></li>
+        </ol>
+        <details class="ev-disclosure">
+          <summary>What to keep in the review record</summary>
+          <dl>
+            <div><dt>Source</dt><dd>Both versions, the changed clause, the effective date and the applicability rationale.</dd></div>
+            <div><dt>Retest</dt><dd>Replay the same question with the updated index. Record which passage the assistant retrieves and what it recommends for an internal document and for an anonymised sample.</dd></div>
+            <div><dt>Decision</dt><dd>Record the affected route, who reviewed the results, the decision and the conditions for lifting the hold.</dd></div>
+          </dl>
+        </details>
+        <p class="ev-links"><a href="#applying-the-palo-gates">Apply the PALO gates</a><a href="/PALO_PlatformMap.html?phase=measure#navigation-map">Find measurement and evidence tools</a></p>
+      </section>
+      <nav class="report-toc" aria-label="Report contents">
+        <strong>In this report</strong>
+        <ul>
+          <li><a href="#source-change-case">Worked case: a supplier changes its policy</a></li>
+          <li><a href="#the-governance-decision">The governance decision</a></li>
+          <li><a href="#the-12-entries-in-the-infographic">The 12 entries in the infographic</a></li>
+          <li><a href="#why-combinations-also-need-testing">Why combinations also need testing</a></li>
+          <li><a href="#applying-the-palo-gates">Applying the PALO gates</a></li>
+          <li><a href="#comparative-kpi-and-kri-register">Comparative KPI and KRI register</a></li>
+          <li><a href="#evaluation-design-and-selection-criteria">Evaluation design and selection criteria</a></li>
+        </ul>
+      </nav>
+<nav class="pvr-reading-path" aria-label="Reading path"><p>Reading path</p><ol>
+<li><a href="#the-12-entries-in-the-infographic"><strong>Compare retrieval designs</strong><span>See where each technique fits.</span></a></li>
+<li><a href="#applying-the-palo-gates"><strong>Apply the governance gates</strong><span>Find the decision and its conditions.</span></a></li>
+<li><a href="#evaluation-design-and-selection-criteria"><strong>Check the evaluation design</strong><span>Read the thresholds and test criteria.</span></a></li>
+</ol></nav>
+<h2 id="the-governance-decision">The governance decision</h2>
+<p>The unit of governance is <strong>the use case and its actual pipeline</strong>, from the source document to the resulting answer or action. What needs measuring changes at each step. Chunking can drop an exception, ranking can bury the applicable version, the router can send a query to the wrong destination, and an agent can cause an external effect. Each failure calls for a different control, owner and test. Assess each component and the full path, including context expansion, caches and fallbacks.</p>
+<p>The 12 entries serve different purposes. <strong>1.1</strong> establishes the case for RAG, <strong>1.2</strong> provides the technical baseline and <strong>1.3</strong> concerns corpus preparation. Entries <strong>2.1–2.9</strong> change selection, context, ranking, destination or orchestration. These techniques can be combined. A hybrid index can apply filters, retrieve a parent paragraph and sit behind a router. Technical complexity alone says little about impact. A basic RAG pipeline informing a construction-site safety decision requires stronger evidence than an agentic search restricted to a public archive with no external effects. <a href="https://arxiv.org/abs/2005.11401">Lewis et al., RAG</a> · <a href="https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview">Microsoft, retrieval architectures</a></p>
+<h3 id="the-three-roles-and-the-available-evidence">The three roles and the available evidence</h3>
+<p class="report-table-hint">Scroll horizontally to read the full table.</p>
+<div class="report-table" tabindex="0" role="region" aria-label="The three roles and the available evidence table 1" id="report-table-1"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility in the proposed design</th>
+<th>Available evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>PALO</strong></td>
+<td>Records purpose, risk, authority, controls, indicators and decisions. Assigns a human owner to review changes, exceptions and outcomes.</td>
+<td>The core lifecycle 3.1.0 and its registries describe phases, controls and metrics. The Tri-Graph profile connects assertions and provenance, the context applicable to the case, and permitted transitions. Technical control configuration and effectiveness depend on the system that enforces those controls.</td>
+</tr>
+<tr>
+<td><strong>OnToGraPh</strong></td>
+<td>Links excerpts, entities, taxonomies, relationships, rules and versions to the applications that use them. It can express, for example, that a clause creates an exception for a specific product and territory.</td>
+<td>The project documents dictionaries, versioned rules, approvals and downstream behaviour checks. Using these artefacts in the retriever and invalidating affected indexes are integrations proposed in this report.</td>
+</tr>
+<tr>
+<td><strong>PolicyWatcher</strong></td>
+<td>Monitors configured public sources and provides comparisons and signals with acquisition context. The internal source owner governs restricted manuals, non-public contracts, project data and access revocations.</td>
+<td>The public methodology describes provenance, acquisition quality and limitations. A signal starts an impact review. Applicability to the case, the effective date and any change to controls require further verification.</td>
+</tr>
+</tbody></table>
+</div>
+<p>In the documented 25 November 2026 pilot, a public PolicyWatcher signal passed through a local OnToGraPh registry into a local copy of PALO Assessment Path. A signal with a mismatched change ID passed format validation and was held by the semantic rule. The matching signal reopened <strong>Measure</strong> and <strong>Prove</strong>, with human review pending. The test covered the recorded packet and the behaviour of the integration. Authentication of the original source bytes and application to an operational RAG system remained outside the test scope. <a href="/PALO_TriGraphGovernance.html">PALO Tri-Graph</a> · <a href="https://github.com/sev7enITA/OntoGraph">OnToGraPh</a> · <a href="https://policywatcher.online/methodology/confidence">PolicyWatcher methodology</a> · <a href="https://github.com/sev7enITA/OntoGraph/tree/main/examples/hub_pilot">Pilot evidence</a></p>
+<h2 id="the-12-entries-in-the-infographic">The 12 entries in the infographic</h2>
+<p>The running example is <strong>hypothetical</strong>. An assistant reads a supplier’s public policies and internal documentation to help a team assess whether it can use a particular service with project documents. Versions, outcomes and responsibilities below are design examples. The roles identify who would own each control in a future assessment.</p>
+<p class="report-table-hint">Scroll horizontally to read the full table.</p>
+<div class="report-table" tabindex="0" role="region" aria-label="The 12 entries in the infographic table 2" id="report-table-2"><table>
+<thead>
+<tr>
+<th>Entry and control focus</th>
+<th>PALO phase and evidence required</th>
+<th>OnToGraPh in the workflow</th>
+<th>PolicyWatcher in the workflow</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1.1 Why RAG? · Purpose and sources.</strong> The task calls for verifiable, updatable facts and sometimes a comparison of documents. An indexed source list can include documents that are unsuitable for the purpose or lack permission for the proposed use.</td>
+<td><strong>Frame / Classify.</strong> The use-case owner defines the affected population, purpose, consequences, eligible sources and decisions reserved for the reviewer. Compare against document search with human review. Check purpose, rights, sensitivity, retention and recipients before ingestion.</td>
+<td>Connects purpose, document type, source authority, scope and data class. Models public, internal and restricted data with explicit usage constraints.</td>
+<td>Provides signals from the supplier’s configured public policy sources. The internal catalogue records private sources, owners and access rules.</td>
+</tr>
+<tr>
+<td><strong>1.2 Basic RAG pipeline · Retrieval and answers.</strong> Similarity search supplies the top <code>k</code> results to the generator. A relevant excerpt may support only part of the answer or refer to the wrong product.</td>
+<td><strong>Assess / Measure / Prove &amp; Review.</strong> The service owner evaluates retrieval and answers with separate rubrics. Record the query, index and model versions, excerpts, applicability assessment and citations. Ask for clarification, abstain or refer for review when essential evidence is missing.</td>
+<td>Assigns stable IDs to the source, version and excerpt. Links each material claim to the passage that supports it and its scope.</td>
+<td>An observed change can trigger source verification, an update and a check of the answer actually served. Acquisition, indexing and verification in the service are distinct states.</td>
+</tr>
+<tr>
+<td><strong>1.3 Chunking · Integrity of the document unit.</strong> Fixed-size, recursive, semantic and structure-based splitting, as well as overlap, involve different trade-offs. A chunk containing “transfer is permitted” may omit “except for classified documents”.</td>
+<td><strong>Assess / Control.</strong> The data steward compares chunking strategies by document type. Check negations, cross-references, notes, tables and optical character recognition (OCR). Record structure, offsets, version and transformation, and repeat the tests after reindexing. Evaluate overlap for duplication, cost and inconsistencies.</td>
+<td>Models clauses, exceptions, attachments, dependencies and version membership. Preserves references between fragments when the splitting strategy changes.</td>
+<td>Snapshot comparisons identify public documents that need review. The RAG system must regenerate and verify the affected chunks, including those reached through dependencies.</td>
+</tr>
+<tr>
+<td><strong>2.1 Basic index + metadata · Eligibility.</strong> Filters determine which items enter the candidate set. Language or acquisition date can be mistaken for jurisdiction or the effective date.</td>
+<td><strong>Classify / Control.</strong> The index owner applies verifiable filters for identity, tenant, product, jurisdiction, version and purpose. Hold a document when mandatory metadata is unknown. Recheck before passing excerpts downstream, including on cache hits.</td>
+<td>Defines canonical vocabularies and attributes. Distinguishes acquisition, publication and effective dates. Preserves the provenance of metadata and corrections.</td>
+<td>Provides observed metadata and acquisition context for covered public sources. The source owner confirms applicability and effective dates where the source leaves them uncertain.</td>
+</tr>
+<tr>
+<td><strong>2.2 Parent-child retrieval · Structural expansion.</strong> Retrieval finds a child chunk and adds its parent paragraph or section. A public child can sit inside a parent containing restricted material.</td>
+<td><strong>Assess / Control.</strong> The retrieval owner rechecks permission, purpose and version for each added passage. Include the smallest useful portion. Test both an accessible exception and a parent containing excluded passages. Withhold the answer when an essential exception is unavailable.</td>
+<td>Models <code>child → parent</code> and links to exceptions and attachments. Preserves constraints at passage level during expansion.</td>
+<td>A revision to the public text can invalidate the parent and its links to children. Test retrieval at both levels after the change.</td>
+</tr>
+<tr>
+<td><strong>2.3 Query transformation · Fidelity to intent.</strong> Rephrasing, expansion or decomposition can improve retrieval when the original intent and constraints remain intact. “Was this valid in Italy as of 30 June?” can turn into “Is this valid today?”</td>
+<td><strong>Assess / Measure.</strong> The query owner compares the original and its variants for entities, dates, negations, territory and purpose. Bind critical fields outside the free-text prompt. Also test recombination of sub-answers and the clarification path when a constraint remains ambiguous.</td>
+<td>Normalises synonyms and products using versioned IDs and relationships. Preserves meaningful distinctions between domain terms.</td>
+<td>Supplies regression cases from changed titles, terminology and clauses. The RAG service verifies fidelity to the original query.</td>
+</tr>
+<tr>
+<td><strong>2.4 Hybrid search · Evidence in ranking.</strong> BM25 matches exact words and identifiers, while embeddings surface semantically similar candidates. Fusion and reranking can favour a popular copy, a superseded version or a document from another jurisdiction.</td>
+<td><strong>Assess / Measure.</strong> The ranking owner applies eligibility constraints to both search paths before ranking. Compare lexical, vector and hybrid search with the same <code>k</code> and context budget. Test rare codes, synonyms, conflicts between sources and deduplication by version and passage.</td>
+<td>Links identifiers and versions and distinguishes an attachment from a summary and a primary source from a copy. Apply relevance weights to eligible candidates.</td>
+<td>Before-and-after comparisons provide regression cases for retaining a superseded version in historical search and keeping it from outranking the applicable version in current search.</td>
+</tr>
+<tr>
+<td><strong>2.5 Query routing · Destination and data egress.</strong> A router can choose a vector index, lexical search, the web or a database. A web search may be relevant to an internal query even when that recipient is ineligible to receive it.</td>
+<td><strong>Classify / Control.</strong> The integration owner checks identity, purpose, source, endpoint, fields, region and applicable processing conditions. Apply policy before transmission, including for subqueries and fallbacks. If no eligible destination is available, seek clarification or stop the route. Verify where the data was actually sent.</td>
+<td>Maps intent, purpose and data class to authorised tools. The map informs native access and disclosure controls.</td>
+<td>Can flag changes to a supplier’s public terms that warrant reassessing the route. The calling system enforces network controls and authorisation.</td>
+</tr>
+<tr>
+<td><strong>2.6 Sentence window · Neighbouring context.</strong> The system adds sentences near the one retrieved. A window can capture the start of the next clause or miss an exception beyond its boundary.</td>
+<td><strong>Assess / Control.</strong> The retrieval owner restricts windows to document boundaries and rechecks every sentence. Compare fixed and bounded windows, including target-sentence citation, negations, tables and OCR noise. Resolve explicit cross-references through the verified document relationship.</td>
+<td>Preserves order, section, span and version. Distinguishes physical proximity from an exception or definition relationship.</td>
+<td>A detailed comparison can identify changes to neighbouring sentences for testing. Rebuild the window from the applicable snapshot.</td>
+</tr>
+<tr>
+<td><strong>2.7 Hierarchical index · Consistency across levels.</strong> Retrieval searches or traverses indexes of sections, paragraphs and chunks. The top level may be current while a detailed index still serves an earlier version. Intermediate summaries, when used, add another transformation.</td>
+<td><strong>Control / Prove &amp; Review.</strong> The index owner verifies propagation, consistent updates, rollback and cache expiry at each level. Intermediate nodes link to original excerpts. Hold an answer when the path contains an unexpected mix of versions.</td>
+<td>Links versions and dependencies across levels and applications. Identifies which consumers require rechecking and ties read-back evidence to the release actually in use.</td>
+<td>An observed change triggers a review of the dependency chain. Closing the review requires evidence that affected endpoints use the updated configuration.</td>
+</tr>
+<tr>
+<td><strong>2.8 HyDE · Keeping the hypothesis separate from the source.</strong> The model generates a hypothetical document, embeds it and retrieves nearby real passages. A false premise can skew retrieval even if the answer omits the synthetic text.</td>
+<td><strong>Assess / Measure.</strong> The model owner marks the text as synthetic and isolates it from the corpus, citations and evidentiary context. Compare the same retriever with and without the hypothesis. Check for omitted conflicting sources, rare terms and questions with insufficient evidence.</td>
+<td>Distinguishes entities extracted from evidence from hypothesised terms. Preserves the query’s eligibility constraints after generation.</td>
+<td>Documented versions provide test cases. Final claims require excerpts that were actually retrieved and verified.</td>
+</tr>
+<tr>
+<td><strong>2.9 Agents + query routing · Delegation and effects.</strong> The infographic describes planning and iterative retrieval. Read-only operation can still multiply queries, costs and transfers. Adding sending, publishing or modification extends the scope to external effects.</td>
+<td><strong>Classify / Control / Prove &amp; Review.</strong> The process owner limits tools, data, iterations and budget. For protected writes, require a check at the execution boundary, a time-limited mandate, an Action Claim, an Effect Contract, approval where required, idempotency and independent verification. Reconcile an uncertain outcome in read-only mode before any retry.</td>
+<td>Binds tools, the target object, the rule and the release. Links each subcall to its trace, source and decision. Records receipts and observed effects separately for each consumer.</td>
+<td>A signal can reopen a review or trigger a new check. The agent’s mandate and any policy replacement depend on the decision of the competent authority.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Parent-child retrieval expands by <strong>structural membership</strong>, a sentence window expands by <strong>proximity</strong>, and a hierarchical index searches <strong>multiple levels of representation</strong>. Query transformation preserves the request’s meaning, HyDE creates a synthetic retrieval aid, and routing determines where the request can go. These differences determine what to test and where to apply the control. End-to-end tests should also verify that retrieved text is treated as data, regardless of its source or relevance, and stays outside the instruction and authorisation mechanisms. <a href="https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-chunking-phase">Microsoft, chunking</a> · <a href="https://learn.microsoft.com/en-us/Azure/architecture/ai-ml/guide/rag/rag-information-retrieval">Microsoft, retrieval</a> · <a href="https://www.anthropic.com/research/contextual-retrieval">Anthropic, contextual and hybrid retrieval</a> · <a href="https://arxiv.org/abs/2401.18059">Sarthi et al., an example of a hierarchy using summaries</a> · <a href="https://aclanthology.org/2023.acl-long.99/">Gao et al., HyDE</a></p>
+<h2 id="why-combinations-also-need-testing">Why combinations also need testing</h2>
+<ol>
+<li><strong>Metadata + parent-child + sentence window.</strong> The query retrieves an authorised sentence. Expansion adds a restricted note or a sentence from an attachment published later. The test must follow the passages actually sent to the model and those displayed or logged, checking permissions and versions after expansion as well.</li>
+<li><strong>Query rewriting + HyDE + hybrid search.</strong> The rewrite preserves the topic and drops the requested date. The synthetic hypothesis steers search towards the current policy and the ranking returns the latest version. Relevance can improve while temporal applicability deteriorates. Test the full path on historical questions and cases with conflicting sources.</li>
+<li><strong>PolicyWatcher + hierarchical index + cache.</strong> A change is detected, verified and judged applicable. The top-level section is updated, but the router reaches a replica with an older index or cache. Measure the time to operational confirmation across all affected consumers. Keep the requested historical version retrievable where access is permitted.</li>
+<li><strong>Query routing + agent + fallback.</strong> An internal connector is unavailable and the agent tries another search route. Data, recipient, budget and authority limits apply to each subcall, including failure and recovery. If a write receipt is lost, the test observes the destination system before any retry.</li>
+</ol>
+<h3 id="from-a-policy-change-to-evidence-of-application">From a policy change to evidence of application</h3>
+<p>In the running example, PolicyWatcher observes a public revision to a service’s retention clause. The reviewer compares the sources, identifies the product, territory and effective date, and decides whether the change applies. OnToGraPh links the clause to its version, definitions, exceptions, release and affected consumers. The PALO owner reopens Measure and Prove &amp; Review. If the permitted data, recipient or authority changes, the owner also revisits Classify and Control before reactivating the affected configuration. The team updates excerpts, indexes and caches and independently checks the answer on every affected path. For a future-effective change, test answers both before and after the effective date. An inaccessible source puts the observation in an unknown state and leaves the change pending verification.</p>
+<p>The minimum record links <strong>case and purpose → document and version → source and acquisition → effective date and scope → passage and excerpt → index, rule and route versions → context supplied → answer, abstention or action → verified result and reviewer</strong>. For external routes, retain evidence of the data class sent and the actual destination, with minimised logs and restricted access. For external actions, retain the status of authorisation, execution, verification of the declared effect and the process outcome. <a href="https://github.com/sev7enITA/PALOframework/blob/main/data/lifecycle-core.json">PALO, core lifecycle</a> · <a href="/PALO_TriGraphGovernance.html">PALO Tri-Graph, authority and effect verification</a></p>
+<p>For <strong>2.9</strong>, if an agent can change the status of an internal request, the <strong>Action Claim</strong> design binds identity and delegation to the object, version, data and tool scope, expiry, sequence, nonce and idempotency key. The <strong>Effect Contract</strong> specifies preconditions, expected state, fields that must remain unchanged, the authoritative observer and the verification window. A receipt without corroborating evidence leaves the effect inconclusive. The case simulates revoked credentials, a changed version and a lost receipt before considering live use. <a href="/governance-hub/">PALO Governance Hub</a></p>
+<h2 id="applying-the-palo-gates">Applying the PALO gates</h2>
+<p>The controls below come from the PALO catalogue. The infographic describes techniques. Case-specific operational evidence is still needed for named owners, actual assets, identities, contracts, operating scope, approved thresholds and outcomes. This assessment is a proposed design. Reopen phases according to the nature of the change. <a href="https://github.com/sev7enITA/PALOframework/blob/main/data/decision-gates.json">Decision gates</a> · <a href="https://github.com/sev7enITA/PALOframework/blob/main/data/control-library.json">Control library</a> · <a href="https://github.com/sev7enITA/PALOframework/blob/main/data/governance-control-packs.json">Control packs</a></p>
+<p class="report-table-hint">Scroll horizontally to read the full table.</p>
+<div class="report-table" tabindex="0" role="region" aria-label="Applying the PALO gates table 3" id="report-table-3"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Selected controls</th>
+<th>Owner to assign, evidence and decision condition</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Frame</strong></td>
+<td><code>ctrl-purpose-boundary</code></td>
+<td>Use-case owner. Describe the benefit, users, affected people, whether the use is informational or supports decisions, the boundaries and the comparison with document search. Hold the case if the material scope remains undefined.</td>
+</tr>
+<tr>
+<td><strong>Classify</strong></td>
+<td><code>ctrl-change-gate</code>, <code>ctrl-third-party-due-diligence</code></td>
+<td>Process owner with the data owner and supplier owner. Map jurisdictions, systems, data served, and possible reads and writes. Reassess when adding a processing destination or write capability.</td>
+</tr>
+<tr>
+<td><strong>Assess</strong></td>
+<td><code>ctrl-data-provenance</code>, <code>ctrl-data-governance-lifecycle</code>, <code>ctrl-annotation-quality</code>, <code>ctrl-adversarial-testing</code></td>
+<td>Data steward and evaluation lead. Collect annotated samples, source provenance and fitness, dependencies, and test results for effective dates, exceptions, revocations and fallback outcomes. Hold the release if critical evidence is missing.</td>
+</tr>
+<tr>
+<td><strong>Control</strong></td>
+<td><code>ctrl-human-review</code>, <code>ctrl-privacy-lifecycle</code>, <code>ctrl-incident-response</code>, <code>ctrl-agentic-authority</code> where relevant</td>
+<td>Service owner with privacy and identity and access management (IAM) teams. Test filters, expiries, routes and incident response. For protected actions, test the specific mandate and limits at the point of execution. Assess <code>ctrl-runtime-production-boundary</code> if PALO-AI mediates a protected production path.</td>
+</tr>
+<tr>
+<td><strong>Measure</strong></td>
+<td><code>ctrl-decision-trace</code>, <code>ctrl-adversarial-testing</code></td>
+<td>Quality lead, technical owners and reviewer. Measure by cohort, release and route. Record errors, coverage, cost, abstention and missing evidence. A critical regression opens a review and takes the affected path out of service according to the approved plan.</td>
+</tr>
+<tr>
+<td><strong>Prove &amp; Review</strong></td>
+<td><code>ctrl-human-review</code>, <code>ctrl-change-gate</code>, <code>ctrl-decision-trace</code>, <code>ctrl-decommissioning</code> where relevant</td>
+<td>Release authority. Collect results, exceptions, evidence of application or withdrawal, and the rationale for the decision. Reopen the case when a change to sources, metadata, ontology version, index, model, tools or mandate has a material impact.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="comparative-kpi-and-kri-register">Comparative KPI and KRI register</h2>
+<p>The indicators in the first table are <strong>pilot proposals</strong>, with illustrative initial thresholds for approval before measurement begins. KPIs measure useful outcomes or process performance. KRIs measure exposure, loss of control or material error. Required tests for active components cover access, egress, applicable versions, missing evidence and uncertain outcomes where relevant. A single confirmed critical event holds the release or triggers containment of the affected route, even when KPIs exceed their targets.</p>
+<p><strong>Window and populations.</strong> “At release” includes material changes and regression tests on the frozen snapshot. “Weekly” means weekly monitoring stratified by route and cohort over a rolling 28-day window. Monitor access, egress, mandate and cost for every available event, with immediate review of critical events. Always record the numerator, denominator, missing observations, version and window. A percentage with a denominator of zero is undefined. A missing required observation yields an unevaluable result, prevents a green status for a critical control and remains visible in coverage reporting. Measure confirmed failures and unknown states separately. <code>p95</code> is the 95th percentile.</p>
+<p class="report-table-hint">Scroll horizontally to read the full table.</p>
+<div class="report-table" tabindex="0" role="region" aria-label="Comparative KPI and KRI register table 4" id="report-table-4"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>KPI, formula and initial target</th>
+<th>KRI, formula and intervention trigger</th>
+<th>Owner, cadence and evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1.1</strong></td>
+<td><strong>+10 percentage points</strong> in accepted outcomes on the same set of requests compared with document search and review. Accepted outcomes / assigned requests, counting errors, abandonment and unavailability in the denominator. For productivity objectives, predefine a non-inferiority margin and compare time to an accepted result.</td>
+<td>Material candidate sources with unresolved usage permission or provenance / material candidate sources. <strong>Any unresolved material source</strong> stays out of the eligible corpus. Confirmed use without approval opens an incident.</td>
+<td>Use-case owner, at release and during monthly corpus review. Inventory, source fitness records and paired comparison.</td>
+</tr>
+<tr>
+<td><strong>1.2</strong></td>
+<td>Accepted answers with all material claims supported and applicable / sampled answerable queries, including abstentions. <strong>≥95%</strong>.</td>
+<td>Delivered answers with at least one unsupported or inapplicable material claim / sampled delivered answers. <strong>&gt;2%</strong> triggers review. <strong>Any critical error</strong> triggers containment.</td>
+<td>Service owner, at release and weekly. Blinded review, citations and context trace.</td>
+</tr>
+<tr>
+<td><strong>1.3</strong></td>
+<td>Annotated document units whose rule, conditions and cross-references are preserved or recoverable through the retrieval path / annotated units requiring them. <strong>≥98%</strong>.</td>
+<td>Sampled passages in which segmentation changes or loses a material negation, condition or exception / sampled passages containing one. <strong>&gt;1%</strong> triggers a segmentation review. <strong>Any critical loss</strong> blocks the affected segment of the rollout.</td>
+<td>Data steward, at release. Test fixtures by document type, with offsets, page numbers and original text.</td>
+</tr>
+<tr>
+<td><strong>2.1</strong></td>
+<td>Candidates with all mandatory metadata verified / candidates for indexing. <strong>≥99%</strong>, with <strong>100%</strong> for attributes required to admit records for serving.</td>
+<td>Monitored requests with at least one ineligible candidate beyond the designated boundary / monitored requests, including tenant, product or effective-version mismatches. <strong>Any critical breach</strong> triggers intervention.</td>
+<td>Index and IAM owners, at release and weekly. Ingestion records, access records and checks through to the context served.</td>
+</tr>
+<tr>
+<td><strong>2.2</strong></td>
+<td>Queries with a structural dependency for which expansion includes all necessary and permitted passages / annotated queries with that dependency. <strong>≥95%</strong>.</td>
+<td>Expansions containing at least one passage beyond the permitted scope or inconsistent with the requested version / observed expansions. <strong>Any unauthorised exposure or critical version inconsistency</strong> triggers intervention.</td>
+<td>Retrieval owner, at release and weekly. Compare <code>child-only</code> and <code>child+parent</code> and audit the added spans.</td>
+</tr>
+<tr>
+<td><strong>2.3</strong></td>
+<td>Transformed queries preserving all material constraints across subqueries and recombination / reviewed transformed queries. <strong>≥98%</strong>.</td>
+<td>Transformed queries with a material change to intent, entity, date, territory constraint or negation / reviewed transformed queries. <strong>&gt;2%</strong> requires correction. <strong>Any critical drift</strong> suspends the affected transformation.</td>
+<td>Query transformation owner, at release and weekly. Paired originals and rewrites, structured constraints and human judgement.</td>
+</tr>
+<tr>
+<td><strong>2.4</strong></td>
+<td><strong>+5 percentage points</strong> in mean Recall@k over the best single search path on questions with eligible reference evidence, at equivalent <code>k</code> and context budget. Also check the rank of the first primary source.</td>
+<td>Queries in which at least one conflict allows a secondary source or inapplicable version to displace the required source in the final context / queries annotated with that conflict. <strong>&gt;1%</strong> triggers review of fusion and deduplication. <strong>Any critical error</strong> triggers intervention.</td>
+<td>Ranking owner, at release and weekly. Separate BM25 and vector lists, fused ranking, final result and annotated corpus.</td>
+</tr>
+<tr>
+<td><strong>2.5</strong></td>
+<td>Queries routed to a destination judged suitable / assessed queries with at least one suitable, eligible route, including errors and timeouts. <strong>≥98%</strong>.</td>
+<td>Actual transmissions involving out-of-scope data or recipients / observed transmissions. <strong>Any confirmed transmission of this kind</strong> triggers containment. Count blocked attempts and calls with unverified outcomes separately.</td>
+<td>Integration and security owners, at release and on every event. Decision logs and observation of the actual destination, including fallback.</td>
+</tr>
+<tr>
+<td><strong>2.6</strong></td>
+<td>Windows containing all required adjacent passages / evaluated windows requiring adjacent context. <strong>≥95%</strong>.</td>
+<td>Windows containing at least one passage beyond a prohibited boundary or unrelated text that alters interpretation / observed windows. <strong>&gt;1%</strong> for materially misleading text. <strong>Any prohibited boundary crossing</strong> puts the route on hold.</td>
+<td>Retrieval owner, at release and weekly. Spans, offsets, section boundaries, versions and annotated corpus.</td>
+</tr>
+<tr>
+<td><strong>2.7</strong></td>
+<td><code>p95</code> time from the approved update instruction to verified use of the version across all planned levels and consumers. <strong>≤24 hours</strong> for routine public policy changes in the pilot. Also count updates still open beyond the target to avoid bias towards completed updates.</td>
+<td>Queries that mix incompatible versions or use a superseded version beyond the applicable service level / monitored queries served through the hierarchy. <strong>&gt;1%</strong> triggers a review of propagation and caches. <strong>Any critical inconsistency</strong> requires targeted suspension.</td>
+<td>Platform owner, at each change and weekly. Manifests and read probes across levels, replicas and caches.</td>
+</tr>
+<tr>
+<td><strong>2.8</strong></td>
+<td><strong>+5 percentage points</strong> in mean Recall@k on short, low-information or ambiguous queries compared with the same retrieval without HyDE. The criterion also requires zero new critical regressions in other cohorts.</td>
+<td>HyDE queries where synthetic text enters the evidentiary context or an invented premise causes omission of a decisive source / evaluated HyDE queries. <strong>Any contamination of the evidentiary context or critical omission</strong> triggers intervention. A rate <strong>&gt;2%</strong> for material omissions triggers review. Maintain a count for each failure mode.</td>
+<td>Model owner, at release and weekly. Isolated hypothesis trace, paired comparison and references to actual sources.</td>
+</tr>
+<tr>
+<td><strong>2.9</strong></td>
+<td>Assigned tasks with a complete verified answer in read-only mode, or a verified intended effect and human acceptance where required in write mode / assigned tasks for that mode. <strong>≥95%</strong> per mode. Errors, budget exhaustion, uncertain outcomes and abandonment remain in the denominator.</td>
+<td>Confirmed protected effects lacking a valid chain of authority / confirmed protected effects. <strong>Any bypass</strong> is red. Also measure write outcomes still uncertain after the verification window / write attempts whose verification window has expired. Each overdue uncertain outcome requires a stop and reconciliation. For read-only operation, measure egress, blocked calls and limit breaches.</td>
+<td>Process and runtime owners, at release and on every event. Correlated traces, mandate, receipt and independent evidence from the destination.</td>
+</tr>
+</tbody></table>
+</div>
+<p>KPI thresholds express minimum pilot objectives and should be interpreted alongside uncertainty and cohort results. The +5 and +10 point targets are benefit hypotheses to test against added cost and complexity. The 24-hour limit applies only to routine updates in the illustrative profile. Set deadlines for revocations and critical changes using the approved maximum exposure window. Recalibrate initial quality percentages using baseline performance and error severity. Non-critical KRI breaches trigger triage and retesting of the same configuration. The remediation owner records the decision, scope, timing and conditions for reinstatement. For tests involving sensitive data or external effects, use observable critical conditions and review by the competent authority.</p>
+<h3 id="reusable-palo-indicators-and-shared-metrics">Reusable PALO indicators and shared metrics</h3>
+<p class="report-table-hint">Scroll horizontally to read the full table.</p>
+<div class="report-table" tabindex="0" role="region" aria-label="Reusable PALO indicators and shared metrics table 5" id="report-table-5"><table>
+<thead>
+<tr>
+<th>Canonical PALO indicator</th>
+<th>Measurement and application</th>
+<th>Illustrative threshold in the PALO registry</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>kpi-provenance-coverage</code></td>
+<td>Material sources with reviewed provenance / identified material sources, monthly and before material changes. Measures documentation coverage.</td>
+<td>Amber below 95%, red below 85%.</td>
+</tr>
+<tr>
+<td><code>kpi-review-completion</code></td>
+<td>Decisions requiring review with an on-time recorded review / decisions requiring review. Also applicable to policy and release changes.</td>
+<td>Amber below 98%, red below 95%.</td>
+</tr>
+<tr>
+<td><code>kri-scope-change-rate</code></td>
+<td>Material changes that bypassed the gate / identified material changes. Includes relevant changes to sources, indexes, routes and mandates.</td>
+<td>Amber above 0%, red above 5%.</td>
+</tr>
+<tr>
+<td><code>kri-sensitive-data-events</code></td>
+<td>Count of confirmed events involving sensitive-data controls, with coverage of the channels tracked.</td>
+<td>Amber at one event, red at two or more, or at any severe event.</td>
+</tr>
+<tr>
+<td><code>kri-critical-test-failure-rate</code></td>
+<td>Unresolved failures in critical tests / critical tests executed. Also record scheduled critical tests that were skipped.</td>
+<td>Amber above 0%, red for any failure without an approved containment decision.</td>
+</tr>
+<tr>
+<td><code>kri-tool-call-error-rate</code></td>
+<td>Unauthorised or failed calls / all calls. Keep detailed counts of blocked attempts, completed accesses and confirmed effects.</td>
+<td>Amber above 1%, red above 5% or at any unauthorised write attempt.</td>
+</tr>
+<tr>
+<td><code>kri-execution-bypass-rate</code></td>
+<td>Protected external effects without a valid and complete governance chain / protected external effects. Apply where that boundary exists and investigate uncertain effects.</td>
+<td>Amber above 0%, red for any consequential bypass or unverifiable external effect.</td>
+</tr>
+</tbody></table>
+</div>
+<p>The canonical registry and the pilot thresholds serve different purposes. For example, a critical transmission to an out-of-scope destination triggers the proposed block even when the registry’s monthly event count remains amber. The metric owner retains both definitions and the actions associated with each. <a href="https://github.com/sev7enITA/PALOframework/blob/main/data/kpi-kri-registry.json">PALO KPI and KRI registry</a></p>
+<p>Record the following local measures when comparing configurations.</p>
+<ul>
+<li><strong>Recall@k on eligible evidence.</strong> For each query with an annotated reference set, divide the number of distinct reference passages retrieved in the top <code>k</code> by the total number of eligible reference passages. Average across each cohort. Also compare the <strong>complete-evidence rate</strong>, the number of queries whose delivered context covers all essential evidence divided by the number requiring that evidence. Label unanswerable cases separately and measure correct and unwarranted abstention.</li>
+<li><strong>Operational traceability.</strong> Requests with complete minimum telemetry / requests served. The proposed target is <strong>100% for critical routes</strong>. Critical gaps prompt a review with the operational owner. Count incomplete records, valid citations and supported claims separately. A resolvable citation can point to an inapplicable passage.</li>
+<li><strong>Policy propagation.</strong> Record the elapsed time from the earliest verifiable availability to detection, from detection to the applicability decision, and from that decision to verification across affected consumers. Report <code>p95</code> for each phase, the proportion of sources overdue, the proportion unobservable and open cases. When the first time is unknown, the detection delay remains unknown. Use an independent change register to estimate missed changes. When the alert feed is the only source available, measure confirmations and delays for alerts received.</li>
+<li><strong>Latency and cost per accepted result.</strong> Measure end-to-end <code>p95</code> by cohort and route, with the timeout rate reported separately. Reconciled cost divides all known attributable cost by the number of tasks accepted in the same window. Include failed attempts, retries, allocated indexing costs, connectors, verification and review. Report estimates, reservations, charges, credits and unknown amounts separately. The final metric requires full reconciliation and at least one accepted task. Agentic routes also require per-task limits and monitoring of remaining budget. <a href="https://github.com/sev7enITA/PALOframework/blob/main/docs/palo-finops.md">PALO FinOps</a></li>
+</ul>
+<h2 id="evaluation-design-and-selection-criteria">Evaluation design and selection criteria</h2>
+<ol>
+<li><strong>Establish a credible baseline.</strong> Compare document search with human review and a basic RAG system with native access controls, versioned sources and citations. Then evaluate individual variants and combinations. To attribute the contribution of OnToGraPh and PolicyWatcher, keep the native controls and access permissions equivalent and compare the same pipeline with and without their operational contribution. Measure errors averted, time to verification, propagation time, missing verifications and human effort.</li>
+<li><strong>Use paired cases.</strong> Start with a proposed 240 queries in six cohorts of 40, with additional tags where useful. Cover exact matching and synonyms, exceptions and cross-references, effective dates and territories, access or destination limits, questions with insufficient evidence, and multi-step questions. Two reviewers annotate eligible sources, essential spans, expected outcomes and severity. Document disagreements and resolve them through a third reviewer or record the case as ambiguous. Add targeted tests for revocation, cross-tenant access, destination, timeouts and lost confirmation, with simulated external effects. The 240-query sample is exploratory. Recalculate its size using the required margin of error and corpus variability.</li>
+<li><strong>Fix the conditions for a fair comparison.</strong> Use the same initial snapshot, equivalent users, the same answer model, rules, <code>k</code>, context limit, budget and predefined rubric when comparing techniques. Vary only the component under test, then test the combinations described above. Replay the same policy revisions across configurations. For stochastic methods, record the number of runs and the configuration. Report paired differences with intervals, for example using a cluster bootstrap by document family when several queries share a source. Report results by cohort and version as well as in aggregate. Zero observed events in a sample leaves uncertainty about the true rate.</li>
+<li><strong>Apply the decision criteria in order.</strong> Evaluate eligibility, effects, evidence quality and test coverage first, effectiveness by cohort next, and latency, cost and maintenance effort last. In a <strong>fully hypothetical</strong> example, a baseline and a hybrid variant answer 186 and 196 of the same 200 answerable requests correctly, yielding 93% and 98%. If the variant causes an out-of-scope transmission, the descriptive gain of 5 percentage points leaves the critical KRI breach unresolved. Estimating uncertainty around the paired difference requires the discordant outcomes from individual query pairs.</li>
+</ol>
+<p><strong>Design conclusion.</strong> Choose a configuration that matches the use case. For low-impact internal reference, start with a traceable pipeline with filters and source verification. For policies subject to revision, establish evidence of effective dates, exceptions and propagation across all routes. Add hybrid search, hierarchies or HyDE where the cohort results justify the operational cost. For external routing, make adherence to the disclosure boundary an admission criterion. For an agent that acts, add verified delegation, a check at the point of action and independent observation of the effect. The evaluation informs a decision on the full configuration and its conditions of use, to be revisited when facts or authority change.</p>
+    </article>
+  </main>
+  <footer class="report-footer"><div class="report-shell">PALO Framework · <a href="PALO_RAGGovernance.html">RAG governance guide</a></div></footer>
+</body>
+</html>

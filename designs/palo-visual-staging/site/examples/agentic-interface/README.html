@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PALO Agentic Interface (PALO-AI) - Full-Cycle Developer Preview | PALO Documentation</title>
+  <link rel="icon" type="image/webp" href="../../assets/logo.webp">
+  <link rel="stylesheet" href="../../assets/palo-icons.css?v=3.1.0-2140f91eb421cb89">
+  <link rel="stylesheet" href="../../assets/palo-v21.css?v=3.1.0-dffc45de998d7015">
+  <link rel="stylesheet" href="../../assets/palo-docs.css?v=3.1.0-ddd04330b05868ab">
+  <script src="../../assets/palo-icons.js?v=3.1.0-c07be8daa6f1971f" defer></script>
+  <script src="../../assets/palo-v21.js?v=3.1.0-46dec1ba310fa4e3" defer></script>
+  <script src="../../assets/palo-docs.js?v=3.1.0-ab530e5da828995e" defer></script>
+    <link rel="stylesheet" href="../../assets/palo-authorship.css?v=3.1.0-5d2afd7a8195555d" data-palo-authorship-style="true">
+    <meta name="description" content="Explore PALO-AI's developer-preview contracts and reference runtime for agent authority, data fitness, disclosures and verifiable outcomes.">
+    <meta name="author" content="Fabrizio Degni">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://paloframework.org/examples/agentic-interface/README.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="PALO Agentic Interface (PALO-AI) - Full-Cycle Developer Preview | PALO Documentation">
+    <meta property="og:description" content="Explore PALO-AI's developer-preview contracts and reference runtime for agent authority, data fitness, disclosures and verifiable outcomes.">
+    <meta property="og:url" content="https://paloframework.org/examples/agentic-interface/README.html">
+    <meta property="og:site_name" content="PALO Framework">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta property="og:image:alt" content="PALO Agentic Interface (PALO-AI) - Full-Cycle Developer Preview | PALO Documentation - PALO Framework">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PALO Agentic Interface (PALO-AI) - Full-Cycle Developer Preview | PALO Documentation">
+    <meta name="twitter:description" content="Explore PALO-AI's developer-preview contracts and reference runtime for agent authority, data fitness, disclosures and verifiable outcomes.">
+    <meta name="twitter:image" content="https://paloframework.org/assets/seo/palo-governance.png">
+    <meta name="twitter:image:alt" content="PALO Agentic Interface (PALO-AI) - Full-Cycle Developer Preview | PALO Documentation - PALO Framework">
+    <script type="application/ld+json" id="palo-seo-graph">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://paloframework.org/PALO_Community.html#creator",
+      "name": "Fabrizio Degni",
+      "url": "https://paloframework.org/PALO_Community.html#creator",
+      "description": "Creator and maintainer of PALO Framework, its AI governance methodology, software and documentation.",
+      "sameAs": [
+        "https://www.linkedin.com/in/fdegni/"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://paloframework.org/#framework",
+      "name": "PALO Framework",
+      "alternateName": "Principled AI Lifecycle Orchestration",
+      "url": "https://paloframework.org/",
+      "creator": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "description": "An open-source AI governance framework connecting lifecycle decisions, risk and impact assessment, controls, indicators and reviewable evidence.",
+      "sameAs": [
+        "https://github.com/sev7enITA/PALOframework"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://paloframework.org/#website",
+      "url": "https://paloframework.org/",
+      "name": "PALO Framework",
+      "alternateName": "PALO",
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "inLanguage": [
+        "en",
+        "it"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://paloframework.org/examples/agentic-interface/README.html#webpage",
+      "url": "https://paloframework.org/examples/agentic-interface/README.html",
+      "name": "PALO Agentic Interface (PALO-AI) - Full-Cycle Developer Preview | PALO Documentation",
+      "description": "Explore PALO-AI's developer-preview contracts and reference runtime for agent authority, data fitness, disclosures and verifiable outcomes.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://paloframework.org/#website"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "dateModified": "2026-09-23",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://paloframework.org/assets/seo/palo-governance.png"
+      },
+      "breadcrumb": {
+        "@id": "https://paloframework.org/examples/agentic-interface/README.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://paloframework.org/examples/agentic-interface/README.html#article",
+      "headline": "PALO Agentic Interface (PALO-AI) - Full-Cycle Developer Preview",
+      "description": "Explore PALO-AI's developer-preview contracts and reference runtime for agent authority, data fitness, disclosures and verifiable outcomes.",
+      "inLanguage": "en",
+      "dateModified": "2026-09-23",
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://paloframework.org/examples/agentic-interface/README.html#webpage"
+      },
+      "image": "https://paloframework.org/assets/seo/palo-governance.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paloframework.org/examples/agentic-interface/README.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PALO Framework",
+          "item": "https://paloframework.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Documentation Library",
+          "item": "https://paloframework.org/PALO_DocumentationLibrary.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "PALO Agentic Interface (PALO-AI) - Full-Cycle Developer Preview",
+          "item": "https://paloframework.org/examples/agentic-interface/README.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+<link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+</head>
+<body class="palo-v21 palo-doc-page" data-doc-source="examples/agentic-interface/README.md" data-palo-visual="orientation">
+  <a class="palo-skip-link" href="#main-content">Skip to main content</a>
+  <header class="palo-site-header"><div class="palo-shell palo-header-inner">
+    <a class="palo-brand" href="../../"><img src="../../assets/logo.webp" alt="PALO">PALO FRAMEWORK</a>
+    <button class="palo-menu-toggle" type="button" data-palo-menu-toggle aria-expanded="false" aria-controls="palo-primary-nav" aria-label="Open navigation"><span data-palo-icon="menu" aria-hidden="true"></span></button>
+    <nav class="palo-nav" id="palo-primary-nav" aria-label="Primary navigation"><a href="../../designs/theory-to-practice-infographic/">Start</a><a href="../../PALO_AIGovernance.html">Agentic Governance</a><a href="../../governance-hub/">Governance Hub</a><a href="../../#guided-journeys">Tools</a><a href="../../PALO_DocumentationLibrary.html" aria-current="page">Documentation</a><a href="../../PALO_AIProductionReadiness.html">Readiness</a></nav>
+  </div></header>
+  <main id="main-content" class="palo-doc-main">
+    <div class="palo-shell">
+      <nav class="palo-doc-breadcrumb" aria-label="Breadcrumb"><a href="../../">PALO Framework</a><span aria-hidden="true">/</span><a href="../../PALO_DocumentationLibrary.html">Documentation Library</a><span aria-hidden="true">/</span><span aria-current="page">PALO Agentic Interface (PALO-AI) - Full-Cycle Developer Preview</span></nav>
+      <header class="palo-doc-hero pvr-intro"><p class="palo-eyebrow">Templates and examples | Public documentation</p><h1 class="pvr-title">PALO Agentic Interface (PALO-AI) - Full-Cycle Developer Preview</h1><p class="palo-lead">Explore PALO-AI&#039;s developer-preview contracts and reference runtime for agent authority, data fitness, disclosures and verifiable outcomes.</p><p class="palo-small">By <a href="../../PALO_Community.html#creator">Fabrizio Degni</a> | <time datetime="2026-09-23">2026-09-23</time></p><details class="pvr-document-details"><summary>Page details and sharing</summary><div class="palo-doc-facts"><span><small>Level</small><strong>guide</strong></span><span><small>Audience</small><strong>governance | technical | builder</strong></span><span><small>Product</small><strong>PALO-AI</strong></span><span><small>Status</small><strong>Current Guidance</strong></span><span><small>Lifecycle</small><strong>Current</strong></span><span><small>Read</small><strong>5 min</strong></span></div><p class="palo-doc-source">Published HTML view | Source: <code>examples/agentic-interface/README.md</code></p><div class="palo-actions"><button class="palo-btn" type="button" data-doc-copy-link>Copy link</button><button class="palo-btn palo-btn-secondary" type="button" data-doc-share>Share page</button><button class="palo-btn palo-btn-secondary" type="button" data-doc-print>Print</button></div><p class="palo-action-status" data-doc-action-status role="status" aria-live="polite"></p></details></header>
+      <details class="palo-doc-mobile-toc"><summary>On this page</summary><ol><li class="depth-2"><a href="#demonstrated-trust-model-and-missing-production-controls">Demonstrated trust model and missing production controls</a></li><li class="depth-2"><a href="#canonical-contracts">Canonical contracts</a></li><li class="depth-2"><a href="#run-and-validate">Run and validate</a></li><li class="depth-2"><a href="#optional-microsoft-agt-acs-provider">Optional Microsoft AGT ACS provider</a></li><li class="depth-2"><a href="#mcp-tools">MCP tools</a></li><li class="depth-2"><a href="#approval-delivery-boundary">Approval delivery boundary</a></li><li class="depth-2"><a href="#known-limitations-before-production-use">Known limitations before production use</a></li></ol></details>
+      <div class="palo-doc-layout"><aside class="palo-doc-sidebar" aria-label="On this page"><strong>On this page</strong><ol><li class="depth-2"><a href="#demonstrated-trust-model-and-missing-production-controls">Demonstrated trust model and missing production controls</a></li><li class="depth-2"><a href="#canonical-contracts">Canonical contracts</a></li><li class="depth-2"><a href="#run-and-validate">Run and validate</a></li><li class="depth-2"><a href="#optional-microsoft-agt-acs-provider">Optional Microsoft AGT ACS provider</a></li><li class="depth-2"><a href="#mcp-tools">MCP tools</a></li><li class="depth-2"><a href="#approval-delivery-boundary">Approval delivery boundary</a></li><li class="depth-2"><a href="#known-limitations-before-production-use">Known limitations before production use</a></li></ol></aside><article class="palo-doc-content"><span id="palo-agentic-interface-palo-ai---full-cycle-developer-preview" class="palo-doc-heading-anchor" aria-hidden="true"></span><p>PALO-AI v2.7 publishes governance and data-assurance contracts plus a non-production reference runtime for autonomous agents and agent teams. It demonstrates external context references, purpose-bound Data Fitness Decisions, signed Data Disclosure Contracts and Receipts, AI system registry, continuous invalidation, fail-closed Action Claim 1.4, durable approval and verification tasks, Effect Contract 1.1, one-time capabilities, authoritative outcome attestations and held incidents. Action Claim 1.1/1.2/1.3 remain compatible.</p>
+<blockquote>
+<p><strong>Do not use this developer preview to authorize or execute production tools, access sensitive data, or support consequential decisions.</strong> It is not an audited security boundary, compliance certification, exactly-once executor, production identity service, trusted human-approval system, or production evidence platform. Mode A is partially prototyped; Mode B collaborative agent teams remain specified only.</p>
+</blockquote>
+<h2 id="demonstrated-trust-model-and-missing-production-controls">Demonstrated trust model and missing production controls<a class="palo-doc-anchor" href="#demonstrated-trust-model-and-missing-production-controls" aria-label="Link to Demonstrated trust model and missing production controls">#</a></h2><ul>
+<li>The MCP Streamable HTTP resource can authenticate OIDC/JWKS principals and separate agent, reviewer, auditor, observer and administrator scopes. It does not issue tokens, implement EMA ID-JAG exchange, attest publishers/connectors/workloads, provide proof-of-possession or isolate production tenants. Action Claim 1.3 still requires a host-provided <code>authorityVerifier</code>; issuer labels alone fail closed.</li>
+<li>Internal contract signing secrets stay in <code>PALO_HMAC_KEYS_JSON</code> or the deployment secret manager. Evidence Envelope 2.0 can use an independently verifiable Ed25519 key, while production KMS/HSM custody remains outside this preview.</li>
+<li>The operational Dify and n8n examples are thin clients of the authenticated PALO Gateway. Separately, their knowledge-Q&amp;A paths can use the Reader/Curator MCP endpoints; neither path decides locally or signs operational evidence.</li>
+<li>OPA outages, malformed claims, missing adapters and failed authoritative reads fail closed. Exactly-once external execution is claimed only where the connector provides reliable idempotency; multi-replica durability remains future work.</li>
+<li>Tool arguments are schema-validated and their canonical digest is verified. Evidence is redacted; secrets must never be admitted by a tool argument schema.</li>
+<li>The default gateway binds to <code>127.0.0.1</code>. The included bearer token is a developer control only and does not provide principal identity, role separation, workload identity, reviewer authentication, administrative authorization, rotation, transport-level rate limiting, or TLS termination.</li>
+<li>For remote clients, use the repository's VPS topology and public HTTPS Gateway/MCP endpoints; <code>127.0.0.1</code> remains only the local default or a VPS-local administration binding.</li>
+</ul>
+<h2 id="canonical-contracts">Canonical contracts<a class="palo-doc-anchor" href="#canonical-contracts" aria-label="Link to Canonical contracts">#</a></h2><div class="palo-doc-table-wrap" tabindex="0" aria-label="Scrollable documentation table"><table>
+<thead>
+<tr>
+<th>Contract</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>schemas/palo-agentic-interface.schema.json</code></td>
+<td>Trusted identity and authority profile</td>
+</tr>
+<tr>
+<td><code>schemas/palo-agentic-action-claim.schema.json</code></td>
+<td>Expiring, replay-resistant proposed action</td>
+</tr>
+<tr>
+<td><code>schemas/palo-agentic-effect-contract.schema.json</code></td>
+<td>Preconditions, intended effects and forbidden effects</td>
+</tr>
+<tr>
+<td><code>schemas/palo-agentic-policy.schema.json</code></td>
+<td>Trusted versioned OPA policy registration</td>
+</tr>
+<tr>
+<td><code>schemas/palo-agentic-policy-input.schema.json</code></td>
+<td>Exact fail-closed OPA input envelope</td>
+</tr>
+<tr>
+<td><code>schemas/palo-agentic-enforcement-provider.schema.json</code></td>
+<td>Vendor-neutral pre-action enforcement-provider manifest</td>
+</tr>
+<tr>
+<td><code>schemas/palo-agentic-policy-decision.schema.json</code></td>
+<td>Policy decision, obligations and provider evidence reference</td>
+</tr>
+<tr>
+<td><code>schemas/palo-agentic-approval.schema.json</code></td>
+<td>Human approval bound to an exact claim digest</td>
+</tr>
+<tr>
+<td><code>schemas/palo-agentic-evidence-envelope.schema.json</code></td>
+<td>Redacted, hash-chained HMAC 1.0 or RFC 8785/Ed25519 2.0 audit event</td>
+</tr>
+<tr>
+<td><code>schemas/palo-agentic-execution-capability.schema.json</code></td>
+<td>Short-lived, one-time execution authority</td>
+</tr>
+<tr>
+<td><code>schemas/palo-agentic-execution-receipt.schema.json</code></td>
+<td>Trusted record of the actual execution attempt</td>
+</tr>
+<tr>
+<td><code>schemas/palo-agentic-outcome-attestation.schema.json</code></td>
+<td>Verified, mismatched or inconclusive observed outcome</td>
+</tr>
+<tr>
+<td><code>schemas/palo-agentic-assurance-incident.schema.json</code></td>
+<td>Human resolution record and resource hold</td>
+</tr>
+</tbody></table></div>
+<h2 id="run-and-validate">Run and validate<a class="palo-doc-anchor" href="#run-and-validate" aria-label="Link to Run and validate">#</a></h2><figure class="palo-doc-code"><figcaption>bash code</figcaption><pre tabindex="0"><code class="language-bash">npm ci
+npm run opa:install
+.tools/opa/opa run --server examples/policy-as-code/agent-delegation.rego</code></pre></figure><p>In a second shell:</p>
+<figure class="palo-doc-code"><figcaption>bash code</figcaption><pre tabindex="0"><code class="language-bash">export PALO_OPA_URL=http://127.0.0.1:8181
+export PALO_HMAC_KEYS_JSON='{"key-support-2026":"replace-with-at-least-32-secret-bytes"}'
+npm run palo:mcp</code></pre></figure><p>Use <code>PALO_MCP_HTTP_TOKEN=... npm run palo:mcp:http</code> only for isolated shared-token testing, or configure the OIDC variables documented in <a href="../../packages/palo-mcp-server/README.html"><code>packages/palo-mcp-server/README.md</code></a> for the scoped resource-server path. Use <code>npm run palo:gateway</code> with a strong <code>PALO_GATEWAY_TOKEN</code> only for local evaluation of Web, Android, Dify and n8n examples. Run <code>npm run validate:agentic</code> to validate all thirteen contracts, compile and test Rego, exercise modern and legacy MCP transports, test replay, approval, governed execution, mismatch and incident behavior, and verify the SQLite hash chain. Passing these tests does not establish production readiness.</p>
+<p>For a source-grounded PALO copilot, use the paired <a href="https://github.com/sev7enITA/PALOframework/tree/main/examples/agentic-interface/knowledge-copilot/" target="_blank" rel="noopener noreferrer">Knowledge Copilot host examples</a> and the <a href="../../docs/palo-knowledge-copilot-integrations.html">integration matrix</a>. The Reader and Curator catalogs are deliberately separate from operational governance tools. <code>npm run validate:knowledge-copilot</code> checks the 11 named host paths and qualification template; a live result still requires the <a href="../../docs/palo-mcp-host-qualification.html">host qualification procedure</a>.</p>
+<h2 id="optional-microsoft-agt-acs-provider">Optional Microsoft AGT ACS provider<a class="palo-doc-anchor" href="#optional-microsoft-agt-acs-provider" aria-label="Link to Optional Microsoft AGT ACS provider">#</a></h2><p>The <a href="https://github.com/sev7enITA/PALOframework/tree/main/examples/agentic-interface/integrations/microsoft-agt" target="_blank" rel="noopener noreferrer">Microsoft AGT integration proposal</a> maps an immutable PALO Action Claim and digest-bound approval to ACS <code>pre_tool_call</code>, while PALO retains capability issuance, governed execution and authoritative outcome verification. It is optional, version-pinned and maintained by PALO; Microsoft has not endorsed or accepted it at the time of publication.</p>
+<h2 id="mcp-tools">MCP tools<a class="palo-doc-anchor" href="#mcp-tools" aria-label="Link to MCP tools">#</a></h2><p>The executable catalog is synchronized with <code>mcp-server-spec.json</code>:</p>
+<ul>
+<li><code>palo_register_agent</code></li>
+<li><code>palo_explain_framework</code></li>
+<li><code>palo_infer_governance_route</code></li>
+<li><code>palo_plan_product_integration</code></li>
+<li><code>palo_list_knowledge_sources</code></li>
+<li><code>palo_search_knowledge</code></li>
+<li><code>palo_get_knowledge_record</code></li>
+<li><code>palo_submit_knowledge_draft</code></li>
+<li><code>palo_list_knowledge_drafts</code></li>
+<li><code>palo_get_knowledge_draft</code></li>
+<li><code>palo_review_knowledge_draft</code></li>
+<li><code>palo_register_policy</code></li>
+<li><code>palo_register_executor</code></li>
+<li><code>palo_register_verifier</code></li>
+<li><code>palo_get_registry</code></li>
+<li><code>palo_import_context_evidence</code></li>
+<li><code>palo_list_context_evidence</code></li>
+<li><code>palo_register_data_fitness_policy</code></li>
+<li><code>palo_evaluate_data_fitness</code></li>
+<li><code>palo_get_data_fitness_decision</code></li>
+<li><code>palo_register_disclosure_contract</code></li>
+<li><code>palo_get_disclosure_contract</code></li>
+<li><code>palo_register_ai_system</code></li>
+<li><code>palo_get_ai_system</code></li>
+<li><code>palo_list_ai_systems</code></li>
+<li><code>palo_ingest_assurance_signal</code></li>
+<li><code>palo_list_assurance_signals</code></li>
+<li><code>palo_verify_action_authority</code></li>
+<li><code>palo_execute_governed_action</code></li>
+<li><code>palo_get_execution_status</code></li>
+<li><code>palo_verify_outcome</code></li>
+<li><code>palo_request_approval</code></li>
+<li><code>palo_get_approval_status</code></li>
+<li><code>palo_list_approvals</code></li>
+<li><code>palo_resolve_approval</code></li>
+<li><code>palo_get_assurance_task</code></li>
+<li><code>palo_list_assurance_tasks</code></li>
+<li><code>palo_process_due_tasks</code></li>
+<li><code>palo_get_operational_snapshot</code></li>
+<li><code>palo_submit_evidence</code></li>
+<li><code>palo_verify_evidence</code></li>
+<li><code>palo_verify_ledger</code></li>
+<li><code>palo_list_incidents</code></li>
+<li><code>palo_get_incident</code></li>
+<li><code>palo_resolve_incident</code></li>
+</ul>
+<p>An allowed policy decision remains only permission to attempt the action. Full-cycle assurance is established separately through the capability, trusted receipt and Outcome Attestation. The legacy <code>palo_submit_evidence</code> tool is retained for local compatibility, while the REST equivalent is disabled by default because caller-supplied success is not trusted evidence.</p>
+<h2 id="approval-delivery-boundary">Approval delivery boundary<a class="palo-doc-anchor" href="#approval-delivery-boundary" aria-label="Link to Approval delivery boundary">#</a></h2><p>The reference runtime provides a prototype approval state machine and MCP/gateway resolution endpoints. OIDC-protected MCP resolutions bind the reviewer to the verified token subject/client; the shared-token MCP fallback and REST Gateway do not. No path provides a production approval roster, sufficient human-readable action context, device attestation or hosted push notifications. Web and mobile clients demonstrate the contract only; they must not be used for real authorization decisions.</p>
+<h2 id="known-limitations-before-production-use">Known limitations before production use<a class="palo-doc-anchor" href="#known-limitations-before-production-use" aria-label="Link to Known limitations before production use">#</a></h2><ul>
+<li>Separate and authenticate administrator, agent, reviewer, auditor, and connector roles.</li>
+<li>Replace the single-instance SQLite/outbox/task preview with PostgreSQL, durable multi-replica leases and explicit connector idempotency contracts.</li>
+<li>Integrate the <code>authorityVerifier</code> with authenticated OIDC/workload-attestation material and separate transport roles.</li>
+<li>Attest executor and verifier workloads, protect their credentials and separate their identities from agent callers.</li>
+<li>Move HMAC and Ed25519 private material to organization-owned KMS/HSM custody, rotation, revocation and external anchoring.</li>
+<li>Replace self-attested Vibe Gate metadata with trusted signed gate evidence and an unavoidable tool proxy.</li>
+<li>Preserve the exact immutable claim across connector retries and approval resume.</li>
+<li>Implement the Mode B Team Registry, Shared Task Claim, peer assignment, leases, conflicts, and team evidence model.</li>
+<li>Connect the telemetry sink to OpenTelemetry with redaction, then complete threat modelling, security testing, backup/restore, retention, incident response, and a distributed staging E2E.</li>
+</ul>
+</article></div>
+      <aside class="palo-doc-next"><div><small>Prerequisite</small><strong>No specialist prerequisite stated</strong></div><div><small>Recommended next step</small><strong>Return to the Documentation Library</strong></div></aside>
+      <section class="palo-doc-feedback" aria-labelledby="feedback-title"><p class="palo-eyebrow">Privacy-first feedback</p><h2 id="feedback-title">Help improve this guide</h2><p>Your feedback stays in your browser until you explicitly copy it, download it, or open an email draft. Do not include secrets, personal data, credentials or production identifiers.</p><form data-doc-feedback><div class="palo-form-grid"><div class="palo-field"><label for="feedback-role">Your role</label><select id="feedback-role" name="role"><option>Executive / governance owner</option><option>Platform or security engineer</option><option>No-code / low-code builder</option><option>External reviewer</option></select></div><div class="palo-field"><label for="feedback-category">Category</label><select id="feedback-category" name="category"><option>Clarity</option><option>Technical accuracy</option><option>Missing guidance</option><option>Accessibility</option></select></div><div class="palo-field palo-field-full"><label for="feedback-message">Feedback</label><textarea id="feedback-message" name="message" maxlength="3000" required placeholder="Describe the non-sensitive improvement you recommend."></textarea></div><div class="palo-form-actions"><button class="palo-btn" type="button" data-feedback-copy>Copy feedback</button><button class="palo-btn palo-btn-secondary" type="button" data-feedback-download>Download JSON</button><button class="palo-btn palo-btn-secondary" type="button" data-feedback-email>Email draft</button></div></div><p class="palo-action-status" data-feedback-status role="status" aria-live="polite"></p></form></section>
+    </div>
+  </main>
+  <footer class="palo-footer" data-palo-authorship-container="true">
+<p class="palo-authorship-footer" data-palo-authorship="footer">PALO Framework: conceived, created and maintained by <a href="../../PALO_Community.html#creator">Fabrizio Degni</a>.</p>
+<div class="palo-shell"><p>PALO public documentation. Developer preview boundaries apply.</p><div class="palo-footer-links"><a href="../../PALO_AIGovernance.html">PALO-AI</a><a href="../../governance-hub/">Governance Hub</a><a href="../../PALO_AgenticCapabilityMatrix.html">Capability Matrix</a><a href="../../PALO_AIProductionReadiness.html">Production Readiness</a><a href="../../privacy-policy.html">Privacy</a></div></div></footer>
+</body></html>

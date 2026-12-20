@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG Governance | PALO Framework</title>
+  <link rel="icon" href="assets/logo.webp">
+  <link rel="stylesheet" href="assets/rag-governance/rag-governance.css">
+  <script src="assets/rag-governance/rag-governance.js" defer></script>
+    <meta name="description" content="Explore 12 RAG techniques, replay governance failures and compare evidence, controls, KPIs and KRIs with PALO, OnToGraPh and PolicyWatcher.">
+    <meta name="author" content="Fabrizio Degni">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://paloframework.org/PALO_RAGGovernance.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="RAG Governance | PALO Framework">
+    <meta property="og:description" content="Explore 12 RAG techniques, replay governance failures and compare evidence, controls, KPIs and KRIs with PALO, OnToGraPh and PolicyWatcher.">
+    <meta property="og:url" content="https://paloframework.org/PALO_RAGGovernance.html">
+    <meta property="og:site_name" content="PALO Framework">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://paloframework.org/downloads/palo-rag-governance-infographic.png">
+    <meta property="og:image:alt" content="RAG Governance | PALO Framework - PALO Framework">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RAG Governance | PALO Framework">
+    <meta name="twitter:description" content="Explore 12 RAG techniques, replay governance failures and compare evidence, controls, KPIs and KRIs with PALO, OnToGraPh and PolicyWatcher.">
+    <meta name="twitter:image" content="https://paloframework.org/downloads/palo-rag-governance-infographic.png">
+    <meta name="twitter:image:alt" content="RAG Governance | PALO Framework - PALO Framework">
+    <script type="application/ld+json" id="palo-seo-graph">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://paloframework.org/PALO_Community.html#creator",
+      "name": "Fabrizio Degni",
+      "url": "https://paloframework.org/PALO_Community.html#creator",
+      "description": "Creator and maintainer of PALO Framework, its AI governance methodology, software and documentation.",
+      "sameAs": [
+        "https://www.linkedin.com/in/fdegni/"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://paloframework.org/#framework",
+      "name": "PALO Framework",
+      "alternateName": "Principled AI Lifecycle Orchestration",
+      "url": "https://paloframework.org/",
+      "creator": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "description": "An open-source AI governance framework connecting lifecycle decisions, risk and impact assessment, controls, indicators and reviewable evidence.",
+      "sameAs": [
+        "https://github.com/sev7enITA/PALOframework"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://paloframework.org/#website",
+      "url": "https://paloframework.org/",
+      "name": "PALO Framework",
+      "alternateName": "PALO",
+      "publisher": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "inLanguage": [
+        "en",
+        "it"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://paloframework.org/PALO_RAGGovernance.html#webpage",
+      "url": "https://paloframework.org/PALO_RAGGovernance.html",
+      "name": "RAG Governance | PALO Framework",
+      "description": "Explore 12 RAG techniques, replay governance failures and compare evidence, controls, KPIs and KRIs with PALO, OnToGraPh and PolicyWatcher.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://paloframework.org/#website"
+      },
+      "about": {
+        "@id": "https://paloframework.org/#framework"
+      },
+      "author": {
+        "@id": "https://paloframework.org/PALO_Community.html#creator"
+      },
+      "dateModified": "2026-12-03",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://paloframework.org/downloads/palo-rag-governance-infographic.png"
+      }
+    }
+  ]
+}
+    </script>
+<link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+<link rel="stylesheet" href="/assets/visual-system/editorial.css?v=20261218">
+</head>
+<body data-pvr-editorial="rag" data-palo-visual="research">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./"><img src="assets/logo.webp" width="36" height="36" alt=""> <span>PALO Framework</span></a>
+      <nav aria-label="On this page">
+        <a href="#techniques">Techniques</a>
+        <a href="#rehearsal">Rehearsal</a>
+        <a href="#lifecycle">Lifecycle</a>
+      </nav>
+      <a class="top-report" href="PALO_RAGGovernanceReport.html">Full report <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy pvr-intro">
+          <p class="eyebrow">Research / Retrieval-augmented generation</p>
+          <h1 id="page-title" class="pvr-title">RAG systems differ. <strong>So does their governance.</strong></h1>
+          <p class="lead">Trace twelve design choices from source evidence to an answer or action. See where the risk changes, who owns the control and what to measure.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#techniques">Explore the 12 techniques <span aria-hidden="true">↓</span></a>
+            <a class="button pvr-editorial-secondary" href="#rehearsal">Replay a decision</a><a class="text-action" href="PALO_RAGGovernanceReport.html">Read the report <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <figure class="hero-figure" id="hero-figure">
+          <figcaption class="figure-heading"><span>Evidence to outcome</span><button type="button" class="replay" data-replay hidden><span aria-hidden="true">▷</span> Trace flow</button></figcaption>
+          <ol class="trace-map" aria-label="Governed RAG flow">
+            <li class="trace-node source" data-node="source"><span class="node-icon" aria-hidden="true">▤</span><div><strong>Source</strong><small>Provenance + version</small></div></li>
+            <li class="trace-node scope" data-node="scope"><span class="node-icon" aria-hidden="true">◇</span><div><strong>Scope check</strong><small>Rights + applicability</small></div></li>
+            <li class="trace-node context" data-node="context"><span class="node-icon" aria-hidden="true">≡</span><div><strong>Retrieved context</strong><small>Passages + exceptions</small></div></li>
+            <li class="trace-node answer" data-node="answer"><span class="node-icon" aria-hidden="true">↳</span><div><strong>Answer</strong><small>Check each material claim</small></div></li>
+            <li class="trace-node action" data-node="action"><span class="node-icon" aria-hidden="true">↱</span><div><strong>Action, if authorised</strong><small>Check delegated authority</small></div></li>
+            <li class="trace-node verify" data-node="verify"><span class="node-icon" aria-hidden="true">✓</span><div><strong>Verified outcome</strong><small>Observable evidence</small></div></li>
+          </ol>
+          <p class="figure-note">Past a scope check, the context still needs proof.<span class="figure-mark" aria-hidden="true">◆</span></p>
+        </figure>
+      </div>
+    </section>
+
+    <section id="techniques" class="content-section wrap" aria-labelledby="techniques-title">
+      <div class="section-intro">
+        <h2 id="techniques-title">Twelve places where <br>the control changes.</h2>
+        <p>Open a row to see the PALO stage, the test to run, and the proposed KPI and KRI. The techniques can work together in one pipeline.</p>
+      </div>
+      <div class="matrix-tools" data-filters hidden>
+        <div class="segmented" role="group" aria-label="Filter techniques by control focus">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="foundations" aria-pressed="false">Foundations</button>
+          <button type="button" data-filter="evidence" aria-pressed="false">Evidence</button>
+          <button type="button" data-filter="query" aria-pressed="false">Query &amp; ranking</button>
+          <button type="button" data-filter="orchestration" aria-pressed="false">Orchestration</button>
+        </div>
+        <p data-result-count role="status">12 techniques</p>
+      </div>
+      <div class="matrix" aria-label="RAG technique comparison">
+        <div class="matrix-head" aria-hidden="true"><span>Technique</span><span>Control focus</span><span>Evidence at risk</span><span></span></div>
+        <details class="case" data-group="foundations" id="case-1-1">
+          <summary><span class="case-name"><span class="case-id">1.1</span><strong>Why RAG?</strong></span><span class="case-focus">Purpose and source fitness</span><span class="case-risk">A source is unsuitable or outside permitted use.</span><span class="case-toggle" aria-hidden="true"></span></summary>
+          <div class="case-panel">
+            <div class="case-control"><p class="eyebrow">Frame · Classify</p><h3>Control to test</h3><p>Define the intended use and compare it with document search plus human review. Check rights, scope and retention before ingestion.</p></div>
+            <div class="case-metric"><h3>KPI</h3><p>Accepted outcomes ÷ assigned requests</p></div>
+            <div class="case-metric risk-metric"><h3>KRI</h3><p>Candidate sources with unresolved use or provenance ÷ material candidate sources</p></div>
+          </div>
+        </details>
+        <details class="case" data-group="foundations" id="case-1-2">
+          <summary><span class="case-name"><span class="case-id">1.2</span><strong>Basic RAG pipeline</strong></span><span class="case-focus">Claim support and applicability</span><span class="case-risk">A relevant passage supports the wrong product or only part of the claim.</span><span class="case-toggle" aria-hidden="true"></span></summary>
+          <div class="case-panel">
+            <div class="case-control"><p class="eyebrow">Assess · Measure · Prove &amp; Review</p><h3>Control to test</h3><p>Verify retrieval and answer quality separately. Record the source version and cite the passages that support each material claim.</p></div>
+            <div class="case-metric"><h3>KPI</h3><p>Fully supported, applicable answers ÷ sampled answerable queries</p></div>
+            <div class="case-metric risk-metric"><h3>KRI</h3><p>Answers with an unsupported or inapplicable claim ÷ sampled delivered answers</p></div>
+          </div>
+        </details>
+        <details class="case" data-group="foundations" id="case-1-3">
+          <summary><span class="case-name"><span class="case-id">1.3</span><strong>Chunking</strong></span><span class="case-focus">Document integrity</span><span class="case-risk">A split drops a condition, negation or exception.</span><span class="case-toggle" aria-hidden="true"></span></summary>
+          <div class="case-panel">
+            <div class="case-control"><p class="eyebrow">Assess · Control</p><h3>Control to test</h3><p>Test by document type and check that rules, exceptions and cross-references are recoverable from the chunks.</p></div>
+            <div class="case-metric"><h3>KPI</h3><p>Recoverable annotated units ÷ units requiring linked context</p></div>
+            <div class="case-metric risk-metric"><h3>KRI</h3><p>Material conditions, negations or exceptions lost or altered ÷ passages containing them</p></div>
+          </div>
+        </details>
+        <details class="case" data-group="evidence" id="case-2-1">
+          <summary><span class="case-name"><span class="case-id">2.1</span><strong>Index and metadata</strong></span><span class="case-focus">Candidate eligibility</span><span class="case-risk">Acquisition date is mistaken for the effective date.</span><span class="case-toggle" aria-hidden="true"></span></summary>
+          <div class="case-panel">
+            <div class="case-control"><p class="eyebrow">Classify · Control</p><h3>Control to test</h3><p>Verify tenant, product, territory, version and purpose before retrieval. Recheck permissions before serving, including cache hits.</p></div>
+            <div class="case-metric"><h3>KPI</h3><p>Candidates with verified mandatory metadata ÷ candidates for indexing</p></div>
+            <div class="case-metric risk-metric"><h3>KRI</h3><p>Monitored requests with an ineligible candidate past the filter ÷ monitored requests</p></div>
+          </div>
+        </details>
+        <details class="case" data-group="evidence" id="case-2-2">
+          <summary><span class="case-name"><span class="case-id">2.2</span><strong>Parent-child retrieval</strong></span><span class="case-focus">Structural expansion</span><span class="case-risk">An allowed child pulls in restricted parent content.</span><span class="case-toggle" aria-hidden="true"></span></summary>
+          <div class="case-panel">
+            <div class="case-control"><p class="eyebrow">Assess · Control</p><h3>Control to test</h3><p>Recheck permission, purpose and version on each added span. Hold when an essential exception is unavailable.</p></div>
+            <div class="case-metric"><h3>KPI</h3><p>Queries retrieving all necessary permitted spans ÷ annotated queries with the dependency</p></div>
+            <div class="case-metric risk-metric"><h3>KRI</h3><p>Expansions carrying restricted or wrong-version spans ÷ observed expansions</p></div>
+          </div>
+        </details>
+        <details class="case" data-group="query" id="case-2-3">
+          <summary><span class="case-name"><span class="case-id">2.3</span><strong>Query transformation</strong></span><span class="case-focus">Fidelity to intent</span><span class="case-risk">A rewrite changes the date, territory, entity or negation.</span><span class="case-toggle" aria-hidden="true"></span></summary>
+          <div class="case-panel">
+            <div class="case-control"><p class="eyebrow">Assess · Measure</p><h3>Control to test</h3><p>Bind critical constraints outside free text. Compare the original with each rewrite and the recombined answer.</p></div>
+            <div class="case-metric"><h3>KPI</h3><p>Transformations preserving all material constraints ÷ reviewed transformations</p></div>
+            <div class="case-metric risk-metric"><h3>KRI</h3><p>Transformations changing a material constraint ÷ reviewed transformations</p></div>
+          </div>
+        </details>
+        <details class="case" data-group="query" id="case-2-4">
+          <summary><span class="case-name"><span class="case-id">2.4</span><strong>Hybrid search</strong></span><span class="case-focus">Ranking eligible evidence</span><span class="case-risk">Fusion displaces an applicable source with a secondary or older one.</span><span class="case-toggle" aria-hidden="true"></span></summary>
+          <div class="case-panel">
+            <div class="case-control"><p class="eyebrow">Assess · Measure</p><h3>Control to test</h3><p>Apply eligibility to both ranking paths. Compare lexical, vector and hybrid search at the same top-k and context budget.</p></div>
+            <div class="case-metric"><h3>KPI</h3><p>Mean Recall@k gain over the best single search path</p></div>
+            <div class="case-metric risk-metric"><h3>KRI</h3><p>Cases where a conflicting source displaces the required source ÷ annotated conflict queries</p></div>
+          </div>
+        </details>
+        <details class="case" data-group="orchestration" id="case-2-5">
+          <summary><span class="case-name"><span class="case-id">2.5</span><strong>Query routing</strong></span><span class="case-focus">Destination and disclosure</span><span class="case-risk">A relevant search endpoint receives data outside its scope.</span><span class="case-toggle" aria-hidden="true"></span></summary>
+          <div class="case-panel">
+            <div class="case-control"><p class="eyebrow">Classify · Control</p><h3>Control to test</h3><p>Check the destination, region and permitted data before every send. Apply the same rules to subqueries and fallback routes.</p></div>
+            <div class="case-metric"><h3>KPI</h3><p>Queries sent to a suitable eligible destination ÷ queries with one available</p></div>
+            <div class="case-metric risk-metric"><h3>KRI</h3><p>Confirmed out-of-scope transmissions ÷ observed transmissions</p></div>
+          </div>
+        </details>
+        <details class="case" data-group="evidence" id="case-2-6">
+          <summary><span class="case-name"><span class="case-id">2.6</span><strong>Sentence window</strong></span><span class="case-focus">Neighbouring context</span><span class="case-risk">A window crosses a boundary or omits an adjacent exception.</span><span class="case-toggle" aria-hidden="true"></span></summary>
+          <div class="case-panel">
+            <div class="case-control"><p class="eyebrow">Assess · Control</p><h3>Control to test</h3><p>Restrict window boundaries, check all added sentences and resolve cross-references against the source.</p></div>
+            <div class="case-metric"><h3>KPI</h3><p>Windows including every required neighbouring passage ÷ windows requiring adjacent context</p></div>
+            <div class="case-metric risk-metric"><h3>KRI</h3><p>Windows crossing a prohibited boundary or changing interpretation ÷ observed windows</p></div>
+          </div>
+        </details>
+        <details class="case" data-group="evidence" id="case-2-7">
+          <summary><span class="case-name"><span class="case-id">2.7</span><strong>Hierarchical index</strong></span><span class="case-focus">Version consistency</span><span class="case-risk">Upper and lower index levels serve incompatible versions.</span><span class="case-toggle" aria-hidden="true"></span></summary>
+          <div class="case-panel">
+            <div class="case-control"><p class="eyebrow">Control · Prove &amp; Review</p><h3>Control to test</h3><p>Validate all required levels, replicas and caches after a change. Verify the version in use with read probes.</p></div>
+            <div class="case-metric"><h3>KPI</h3><p>95th-percentile time to verify the approved version across all affected consumers</p></div>
+            <div class="case-metric risk-metric"><h3>KRI</h3><p>Queries mixing versions or serving a superseded version past the service level ÷ monitored hierarchy queries</p></div>
+          </div>
+        </details>
+        <details class="case" data-group="query" id="case-2-8">
+          <summary><span class="case-name"><span class="case-id">2.8</span><strong>HyDE</strong></span><span class="case-focus">Synthetic retrieval hypotheses</span><span class="case-risk">An invented premise steers search away from decisive evidence.</span><span class="case-toggle" aria-hidden="true"></span></summary>
+          <div class="case-panel">
+            <div class="case-control"><p class="eyebrow">Assess · Measure</p><h3>Control to test</h3><p>Keep the hypothetical document out of the evidence and citations. Compare against identical retrieval without HyDE.</p></div>
+            <div class="case-metric"><h3>KPI</h3><p>Mean Recall@k gain on low-information or ambiguous queries</p></div>
+            <div class="case-metric risk-metric"><h3>KRI</h3><p>Hypothesis enters evidence or causes a decisive omission ÷ evaluated HyDE queries</p></div>
+          </div>
+        </details>
+        <details class="case" data-group="orchestration" id="case-2-9">
+          <summary><span class="case-name"><span class="case-id">2.9</span><strong>Agents and query routing</strong></span><span class="case-focus">Delegation and effects</span><span class="case-risk">Iterative search expands egress, or a protected write lacks a valid mandate.</span><span class="case-toggle" aria-hidden="true"></span></summary>
+          <div class="case-panel">
+            <div class="case-control"><p class="eyebrow">Classify · Control · Prove &amp; Review</p><h3>Control to test</h3><p>Bound tools, data, budget and iteration. Check authority at execution and independently verify protected effects before any retry.</p></div>
+            <div class="case-metric"><h3>KPI</h3><p>Verified and accepted tasks ÷ assigned tasks, by mode</p></div>
+            <div class="case-metric risk-metric"><h3>KRI</h3><p>Protected effects without valid authority ÷ confirmed protected effects. Track uncertain write outcomes separately.</p></div>
+          </div>
+        </details>
+      </div>
+      <p class="section-note">Read definitions, thresholds, owners and cadence in the <a href="PALO_RAGGovernanceReport.html#comparative-kpi-and-kri-register">KPI and KRI register</a>.</p>
+    </section>
+
+    <section id="rehearsal" class="demo-section" aria-labelledby="rehearsal-title">
+      <div class="wrap content-section">
+        <div class="section-intro"><h2 id="rehearsal-title">Where the pipeline <br>should stop.</h2><p>Step through three synthetic failures. Each combines techniques that may pass when tested in isolation.</p></div>
+        <div class="simulation" data-simulation>
+          <div class="simulation-panel">
+            <div class="segmented scenario-picker" role="group" aria-label="Choose a failure scenario" data-scenarios hidden>
+              <button type="button" data-scenario="expansion" aria-pressed="true">Restricted parent</button>
+              <button type="button" data-scenario="stale" aria-pressed="false">Stale replica</button>
+              <button type="button" data-scenario="fallback" aria-pressed="false">Agent fallback</button>
+            </div>
+            <p class="scenario-intro" data-scenario-description>A valid match does not establish that its parent section can be revealed.</p>
+            <ol class="scenario-track" data-scenario-track aria-label="Scenario workflow">
+              <li><span class="step-code">01</span><strong>Apply metadata filters</strong><small>Allowed child excerpt</small></li>
+              <li><span class="step-code">02</span><strong>Expand to parent</strong><small>Restricted note added</small></li>
+              <li><span class="step-code">03</span><strong>Recheck every span</strong><small>Hold restricted context</small></li>
+              <li><span class="step-code">04</span><strong>Send to the model</strong><small>Blocked by scope check</small></li>
+            </ol>
+            <div class="simulation-bottom">
+              <p class="run-state" data-run-state role="status"><strong>Control to test</strong><span>Verify access again after expansion and before passing context to the model.</span></p>
+              <div class="simulation-actions" data-simulation-actions hidden>
+                <button type="button" class="button primary" data-advance>Start walkthrough <span aria-hidden="true">→</span></button>
+                <button type="button" class="button secondary" data-reset>Reset</button>
+              </div>
+            </div>
+          </div>
+          <noscript><p class="section-note">A stale replica is held when a read probe cannot match the applicable version. An agent fallback is stopped when the proposed external destination cannot accept the query data.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section id="lifecycle" class="wrap content-section" aria-labelledby="lifecycle-title">
+      <div class="section-intro"><h2 id="lifecycle-title">From a policy change <br>to verified application.</h2><p>In the proposed workflow, a supplier revises a retention clause. Three complementary roles carry the evidence to a reviewable decision.</p></div>
+      <ol class="handoff" aria-label="Evidence handoff">
+        <li><span class="handoff-label">Observe</span><h3>PolicyWatcher</h3><p>Capture the public change, source, version and acquisition context.</p><span class="handoff-output">Change signal</span></li>
+        <li><span class="handoff-label">Map</span><h3>OnToGraPh</h3><p>Connect the clause to its territory, effective date, exceptions and affected consumers.</p><span class="handoff-output">Versioned dependencies</span></li>
+        <li><span class="handoff-label">Review and verify</span><h3>PALO</h3><p>Assign a reviewer, decide applicability and request proof from the paths that serve answers.</p><span class="handoff-output">Decision and evidence record</span></li>
+      </ol>
+      <div class="lifecycle-strip">
+        <h3>The six PALO phases</h3>
+        <ol aria-label="PALO lifecycle">
+          <li><strong>Frame</strong><span>Purpose</span></li>
+          <li><strong>Classify</strong><span>Scope</span></li>
+          <li><strong>Assess</strong><span>Impact</span></li>
+          <li><strong>Control</strong><span>Safeguards</span></li>
+          <li><strong>Measure</strong><span>Indicators</span></li>
+          <li><strong>Prove &amp; Review</strong><span>Evidence</span></li>
+        </ol>
+        <p>Reopen Measure and Prove &amp; Review after a relevant change. Revisit Classify and Control when permitted data, destination or authority changes.</p>
+      </div>
+      <p class="evidence-note">The local hub pilot passed a matching PolicyWatcher signal through OnToGraPh to PALO Assessment Path and reopened review. A mismatched change ID passed schema validation and was held by the semantic control. The RAG architecture above is proposed. <a href="https://github.com/sev7enITA/OntoGraph/tree/main/examples/hub_pilot">Inspect the pilot evidence</a>.</p>
+    </section>
+
+    <section class="result-section" id="evaluation" aria-labelledby="evaluation-title">
+      <div class="wrap content-section">
+        <div class="section-intro"><h2 id="evaluation-title">Compare quality after <br>the critical checks.</h2><p>A proposed pilot uses paired queries and the same permissions, sources and context budget. Illustrative results below explain how to read a KPI alongside a KRI.</p></div>
+        <div class="evaluation-grid">
+          <figure class="performance" aria-labelledby="performance-title">
+            <figcaption id="performance-title">Illustrative KPI · Accepted answers out of 200</figcaption>
+            <div class="bar-item"><span>Baseline</span><strong>93%</strong><span class="bar-track" aria-hidden="true"><span class="bar-fill baseline-bar"></span></span><small>186 accepted</small></div>
+            <div class="bar-item"><span>Hybrid variant</span><strong>98%</strong><span class="bar-track" aria-hidden="true"><span class="bar-fill variant-bar"></span></span><small>196 accepted</small></div>
+          </figure>
+          <article class="risk-result"><span class="risk-signal" aria-hidden="true">!</span><p class="eyebrow">Illustrative critical KRI</p><h3>One out-of-scope transmission</h3><p>Hold the affected route. The five-point KPI gain does not resolve a disclosure breach.</p></article>
+        </div>
+        <ol class="pilot-steps" aria-label="Proposed evaluation design">
+          <li><strong>Establish the baseline</strong><span>Document search with human review, then basic RAG with native controls.</span></li>
+          <li><strong>Use paired cases</strong><span>240 exploratory queries in six cohorts with annotated reference evidence.</span></li>
+          <li><strong>Compare the full path</strong><span>Critical failures and coverage first, followed by quality, latency and cost.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap content-section downloads" id="report" aria-labelledby="report-title">
+      <div>
+        <p class="eyebrow">PALO Framework research · 3 December 2026</p>
+        <h2 id="report-title">Read, compare and share.</h2>
+        <p>Use the full English report to trace each control to its owner, evidence and decision threshold. The infographic is a shareable reference to the same twelve entries.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="PALO_RAGGovernanceReport.html">Read the full report <span aria-hidden="true">↗</span></a>
+          <a class="text-action" href="downloads/rag-governance-report-en.md" download>Download Markdown <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <aside class="poster-link" aria-labelledby="poster-title">
+        <a class="poster-preview" href="downloads/palo-rag-governance-infographic.png" aria-label="Open the RAG governance infographic online"><img src="downloads/palo-rag-governance-infographic.webp" alt="PALO infographic preview showing twelve RAG governance controls" width="1440" height="2150" loading="lazy" decoding="async"></a>
+        <div><h3 id="poster-title">RAG governance infographic</h3><p>12 entries with a control, KPI and KRI for each.</p><a href="downloads/palo-rag-governance-infographic-original.zip" download>Download original PNG (ZIP) <span aria-hidden="true">↓</span></a></div>
+      </aside>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <a class="brand" href="./"><img src="assets/logo.webp" width="36" height="36" alt=""> <span>PALO Framework</span></a>
+      <p>Study by Fabrizio Degni. Technique taxonomy adapted from Sivasankar Natarajan’s <cite>RAG System Design &amp; Techniques</cite>.</p>
+      <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

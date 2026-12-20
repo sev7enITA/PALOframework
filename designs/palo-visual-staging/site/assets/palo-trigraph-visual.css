@@ -1,0 +1,75 @@
+.tri-header { gap: .65rem 1.2rem; padding-block: .68rem }
+.tri-header .brand { white-space: nowrap }
+.tri-header nav { gap: 0 1.05rem }
+.tri-header nav a { min-height: 44px; display: inline-flex; align-items: center }
+.tri-page { padding-inline: clamp(.85rem, 3vw, 2rem) }
+.tri-page > section { padding-block: clamp(1.65rem, 4vw, 3.5rem) }
+.tri-page h1, .tri-page h2 { letter-spacing: -.042em; text-wrap: balance }
+.tri-page h1 { margin: .55rem 0 .85rem; font-size: clamp(2.15rem, 5.2vw, 4.65rem); line-height: 1.02; max-width: 13ch }
+.tri-page h2 { margin: 0 0 .65rem; font-size: clamp(1.65rem, 3.55vw, 2.85rem); line-height: 1.14 }
+.tri-kicker { color: #155967; font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; margin: 0 0 .6rem }
+.tri-hero { display: grid; align-items: center; grid-template-columns: minmax(0, .98fr) minmax(0, 1fr); gap: clamp(1.25rem, 5vw, 4.75rem) }
+.tri-lead { color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.17rem); max-width: 40ch }
+.tri-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .85rem }
+.tri-actions a, .tri-case-link a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; font-weight: 750 }
+.tri-actions a.tri-primary { color: #fff; background: #14626d; text-decoration: none; border-radius: 6px; padding: .56rem .8rem }
+.tri-primary:hover { text-decoration: underline }
+.tri-status { color: var(--muted); font-size: .77rem; margin-bottom: 0 }
+.tri-figure { margin: 0; padding: clamp(1.05rem, 3vw, 1.9rem); border-radius: 13px; border-top: 4px solid #e8ba63; background: #132d45; color: #fff; box-shadow: 0 8px 24px #172e4a22 }
+.tri-figure figcaption { font-size: clamp(1rem, 2vw, 1.45rem); font-weight: 800; letter-spacing: -.025em; margin-bottom: .67rem }
+.tri-map { display: grid; gap: .48rem; padding: 0; margin: 0; list-style: none }
+.tri-map li { position: relative; border: 1px solid #4f6576; border-radius: 6px; background: #203d55 }
+.tri-map li > a { display:flex; align-items:center; gap:.7rem; min-height:48px; color:#fff; text-decoration:none; padding:.38rem .55rem; border-radius:5px }
+.tri-map li > a:hover strong { text-decoration:underline }
+.tri-map li > a:focus-visible { outline-color:#f2d189; outline-offset:2px }
+.tri-map li + li::before, .map-output::before { content: ''; position: absolute; width: 2px; height: .55rem; background: #88aaa9; top: -.55rem; left: 1.31rem }
+.tri-map li span:not(.map-symbol), .map-output span { display: block; color: #e2eef3; font-size: .84rem; line-height: 1.38 }
+.map-symbol { width: 1.4rem; height: 1.4rem; flex: none; border-radius: 50%; border: .29rem solid #efd08e }
+.map-context .map-symbol { border-color: #9ce2d7; border-radius: 5px }
+.map-procedure .map-symbol { border-color: #b7d6a5; rotate: 45deg; border-radius: 5px; scale: .8 }
+.map-output { position: relative; background: #2a514c; border-radius: 6px; margin-top: .48rem; padding: .47rem .62rem }
+.tri-case-heading { display: flex; align-items: end; justify-content: space-between; gap: .8rem 1rem; margin-bottom: .85rem; flex-wrap: wrap }
+.tri-case-heading h2 { margin: 0; max-width: 27ch }
+.tri-retention { display: flex; gap: .55rem }
+.tri-retention > div { background: #e4f1ef; border: 1px solid #bbd4d0; border-radius: 8px; padding: .42rem .65rem; display: flex; gap: .55rem; align-items: center }
+.tri-retention > div:first-child { background: #fff3d4; border-color: #e2ce9b }
+.tri-retention strong { font-size: 1.72rem; line-height: 1 }
+.tri-retention span { font-size: .73rem; line-height: 1.2 }
+.tri-steps { display: grid; gap: .58rem; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: start }
+.tri-step { margin: 0; padding: 0; border: 1px solid #c8d6dd; background: #f7fafb; border-radius: 8px; overflow: hidden }
+.tri-step summary { position: relative; display: grid; padding: .58rem 1.65rem .58rem .72rem; grid-template-columns: 2rem 1fr; gap: .08rem .56rem; cursor: pointer; min-height: 64px; align-items: center; background: #e6f3f1; list-style-type: none }
+.tri-step summary::-webkit-details-marker { display: none }
+.tri-step summary::after { content: ''; position: absolute; right: .6rem; width: .43rem; height: .43rem; border-right: 2px solid #285d64; border-bottom: 2px solid #285d64; transform: rotate(45deg); top: 1.05rem }
+.tri-step[open] summary::after { transform: rotate(225deg); top: 1.23rem }
+.tri-step summary:hover strong { text-decoration: underline }
+.tri-step[open] { border-color: #548585 }
+.tri-step .step-number { grid-row: span 2; background: #104c57; color: #fff; border-radius: 50%; display: grid; place-items: center; width: 2rem; height: 2rem; font-weight: 800 }
+.tri-step small { color: #34545e; font-size: .78rem }
+.tri-step > div { padding: .65rem .82rem; font-size: .93rem }
+.tri-step > div p { margin: .2rem 0 .52rem }
+.step-knowledge summary { background: #fcf1d6 }
+.step-procedure summary { background: #e8f2e3 }
+.tri-case-link { margin: .62rem 0 0 }
+.tri-page .tri-visual { display: grid; grid-template-columns: minmax(6.6rem, 9.5rem) minmax(0, 1fr); align-items: center; gap: clamp(.9rem, 3vw, 2.7rem); padding-block: 1.6rem }
+.tri-poster { display: grid; overflow: hidden; border-radius: 8px; border: 1px solid #c4d2d7; background: #e5eeef; align-self: stretch }
+.tri-poster img { width: 100%; height: auto; aspect-ratio: 9/11; object-fit: cover; object-position: top }
+.tri-visual p { max-width: 55ch; color: var(--muted) }
+.tri-drawer { margin: .55rem 0; border: 1px solid #cbd9df; border-radius: 8px; padding: 0; background: #f4f8fa }
+.tri-drawer > summary { cursor: pointer; min-height: 52px; padding: .55rem .85rem; font-weight: 740 }
+.tri-drawer > summary strong { font-size: 1.05rem }
+.tri-drawer > summary small { display: block; color: var(--muted); font-size: .8rem; font-weight: 500; margin-left: 1.12rem }
+.tri-drawer-body { padding: .6rem .88rem; background: #fff; border-top: 1px solid #cbd9df; min-width: 0 }
+.tri-drawer .table-scroll { overflow-x: auto }
+.tri-drawer pre { overflow: auto }
+.tri-page :focus-visible { outline: 3px solid #ae6315; outline-offset: 3px }
+.tri-step summary:focus-visible { outline-offset: -4px }
+@media (max-width: 760px) {
+  .tri-header { align-items: start; padding-inline: .85rem }
+  .tri-header nav { gap: 0 .7rem; font-size: .8rem }
+  .tri-hero { grid-template-columns: 1fr }
+  .tri-steps { grid-template-columns: 1fr }
+  .tri-page .tri-visual { grid-template-columns: 6.4rem minmax(0,1fr); align-items: start }
+  .tri-visual .tri-actions { align-items: start; flex-direction: column }
+  .tri-drawer-body { padding-inline: .54rem }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }

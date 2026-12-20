@@ -1,0 +1,135 @@
+.regulatory-watch-visual-hero {
+    display: grid;
+    grid-template-areas: "heading art" "copy art";
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    grid-template-rows: 1fr 1fr;
+    gap: .75rem clamp(1.25rem, 3vw, 2.75rem);
+    margin-block-start: clamp(.65rem, 2vw, 1.5rem);
+    padding: clamp(.75rem, 3vw, 2.25rem);
+    background: var(--pvr-navy);
+    border-bottom: 4px solid var(--pvr-amber);
+    border-radius: var(--pvr-radius);
+}
+
+.regulatory-watch-visual-heading {
+    grid-area: heading;
+    align-self: end;
+}
+
+.regulatory-watch-visual-heading .palo-eyebrow {
+    margin: 0 0 .35rem;
+    color: #b6eedb;
+}
+
+.regulatory-watch-visual-heading h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(1.6rem, 4.65vw, 4rem);
+    line-height: 1.07;
+}
+
+.regulatory-watch-visual-art {
+    display: block;
+    grid-area: art;
+    align-self: center;
+    width: 100%;
+    height: auto;
+    border: 1px solid #41627b;
+    border-radius: 9px;
+}
+
+.regulatory-watch-visual-copy {
+    grid-area: copy;
+    align-self: start;
+    min-width: 0;
+}
+
+.regulatory-watch-visual-copy p {
+    max-width: 46ch;
+    margin: 0 0 .5rem;
+    color: #e6f4f3;
+    font-size: clamp(.91rem, 1.45vw, 1.1rem);
+    line-height: 1.4;
+}
+
+.regulatory-watch-visual-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .1rem .75rem;
+}
+
+.regulatory-watch-visual-hero .regulatory-watch-visual-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 44px;
+    color: #b6eedb;
+    text-decoration: underline;
+    font-size: .88rem;
+    font-weight: 750;
+}
+
+.regulatory-watch-visual-hero .regulatory-watch-visual-actions .regulatory-watch-visual-primary {
+    padding: .5rem .75rem;
+    color: #10283e;
+    background: #b6eedb;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.regulatory-watch-visual-actions .regulatory-watch-visual-primary:hover { background: #e2fbf2; }
+.regulatory-watch-visual-actions a:focus-visible { outline: 2px solid var(--pvr-amber); outline-offset: 3px; }
+
+#watch-timeline .palo-status {
+    display: block;
+    line-height: 1.6;
+}
+
+#watch-timeline .palo-status time { white-space: nowrap; }
+
+#watch-timeline article.palo-card {
+    border-inline-start: 4px solid #238272;
+}
+
+#watch-timeline article.palo-card:nth-child(n + 4) {
+    border-inline-start-color: #b07a1e;
+}
+
+.regulatory-watch-scroll-hint { display: none; }
+
+.regulatory-watch-response-table {
+    border: 1px solid #cadbe4;
+    border-radius: var(--pvr-radius);
+}
+
+.regulatory-watch-response-table:focus-visible {
+    outline: 2px solid #0a6b60;
+    outline-offset: 3px;
+}
+
+.regulatory-watch-response-table .palo-table { min-width: 38rem; }
+
+@media (max-width: 720px) {
+    .regulatory-watch-visual-hero {
+        grid-template-areas: "heading" "art" "copy";
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        gap: .55rem;
+    }
+
+    .regulatory-watch-visual-art {
+        aspect-ratio: 1.7;
+        object-fit: cover;
+        object-position: center 30%;
+    }
+
+    .regulatory-watch-scroll-hint {
+        display: block;
+        margin: 1rem 0 .4rem;
+        color: #35556c;
+        font-size: .88rem;
+    }
+
+    .regulatory-watch-response-table { margin-block-start: 0; }
+}

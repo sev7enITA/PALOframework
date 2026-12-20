@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent memory governance | PALO Framework Academy</title>
+  <meta name="description" content="A six-minute PALO Academy lesson on agent memory, the 30/90-day retention case, and how to review it with the PALO Tri-Graph.">
+  <link rel="canonical" href="https://paloframework.org/academy/agent-memory/">
+  <meta property="og:title" content="Agent memory governance | PALO Framework Academy">
+  <meta property="og:image" content="https://paloframework.org/academy/agent-memory/cover.jpg">
+  <style>
+    :root{color-scheme:light;--ink:#09294c;--muted:#355570;--blue:#1467c8;--green:#00695a;--paper:#fff;--line:#bdd8ef;--tint:#e7f3ff}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f2f8fe;font:1rem/1.53 system-ui,sans-serif}
+    header,main,footer{max-width:70rem;margin:auto;padding:0 clamp(1rem,4vw,2.4rem)}
+    header{padding-top:2rem;padding-bottom:1.75rem}h1{font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.03;margin:.6rem 0;letter-spacing:-.043em}
+    h2{line-height:1.13;font-size:clamp(1.5rem,3vw,2rem);margin:.1rem 0 1rem}h3{margin-top:0;font-size:1.12rem}
+    p{margin:.5rem 0 1rem}.brand{font-weight:750;letter-spacing:.11em;color:var(--blue)}.intro{max-width:42rem;color:var(--muted)}
+    a{color:#0752a2;text-underline-offset:.18em}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #00695a;outline-offset:3px}
+    nav{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1rem}
+    section{margin-bottom:1.25rem;padding:clamp(1rem,4vw,1.8rem);background:var(--paper);border:1px solid var(--line);border-radius:1rem}
+    .player{background:#09294c;color:#fff}.player a{color:#d4eeff}video{display:block;width:100%;border-radius:.5rem;background:#061b32}
+    .chapter-menu{margin-top:.7rem;display:flex;gap:.45rem;flex-wrap:wrap}.chapter-menu button{background:#d7ebff;color:#09294c;padding:.48rem .7rem}
+    .grid,.sources,.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.9rem}
+    .tile{padding:.9rem;background:#ecf6ff;border-radius:.65rem}.tile p:last-child{margin-bottom:0}
+    label{display:block;font-weight:700;margin-bottom:.65rem}
+    input,textarea{font:inherit;width:100%;display:block;min-height:2.55rem;background:#fff;border:1px solid #8daccc;border-radius:.36rem;margin-top:.18rem;padding:.32rem .55rem;color:var(--ink)}
+    textarea{min-height:4.7rem}button,.cta{border:0;border-radius:.5rem;font:600 .94rem system-ui;cursor:pointer;display:inline-block;background:var(--green);color:white;padding:.65rem .95rem;text-decoration:none}
+    button.secondary{background:#d9ecff;color:#09294c}.actions{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-top:.6rem}
+    .table{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:37rem}th,td{text-align:left;padding:.64rem;border-bottom:1px solid var(--line);vertical-align:top}th{background:#ecf6ff}
+    pre{background:#09294c;color:#fff;padding:.85rem 1rem;overflow:auto;border-radius:.55rem}code{font-family:ui-monospace,monospace}
+    .sources a{display:block;padding:.76rem;background:#eaf5ff;border:1px solid var(--line);border-radius:.5rem}.boundary{padding:.9rem;background:#fff5da;border-left:4px solid #a56906}
+    footer{padding-bottom:2rem;color:var(--muted)}
+    @media print{body{background:#fff;font-size:10.5pt}header,main,footer{max-width:none;padding-inline:0}.player,.actions,nav{display:none}section{break-inside:avoid;border:0;padding:0;margin:0 0 1rem}pre{white-space:pre-wrap}}
+  </style>
+<link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+</head>
+<body data-palo-visual="learning">
+<header>
+  <a class="brand" href="/academy/">PALO Framework Academy</a>
+  <h1 class="pvr-title">Agent memory governance</h1>
+  <p>Fabrizio Degni · 6 minutes · English narration · Italian subtitles</p>
+  <p class="intro">A supplier extends chat retention to 90 days. Your organisation permits 30. Follow a synthetic day-31 case through PolicyWatcher, OnToGraPh and the PALO Tri-Graph, then apply the same review to one of your own workflows.</p>
+  <nav aria-label="Sections"><a href="#presentation">Presentation</a><a href="#business">Business worksheet</a><a href="#engineering">Engineering lab</a><a href="#resources">Resources</a></nav>
+</header>
+<main>
+
+<nav class="pvr-guide " aria-label="Use the lesson"><p class="pvr-guide__title">Use the lesson</p><ul class="pvr-guide__grid"><li><a href="#presentation">Watch the film<small>English narration · Italian subtitles</small></a></li><li><a href="#business">Business worksheet<small>Work through the decision</small></a></li><li><a href="#engineering">Technical replay<small>Reproduce the synthetic checks</small></a></li></ul></nav>
+<section class="player" id="presentation">
+  <h2>Six-minute STAR presentation</h2>
+  <video id="film" controls playsinline preload="metadata" width="1920" height="1080" style="height:auto;aspect-ratio:16/9" poster="cover.jpg" aria-label="Agent Memory Governance in English, with Italian subtitles">
+    <source src="Agent-Memory-STAR-360.mp4" type="video/mp4">
+    <a href="Agent-Memory-STAR-360.mp4">Open the video file</a>
+  </video>
+  <div id="chapters" class="chapter-menu" aria-label="Video chapters"><button type="button" data-seek="0">00:00 Opening</button><button type="button" data-seek="19">00:19 Memory types</button><button type="button" data-seek="101">01:41 Governance task</button><button type="button" data-seek="126">02:06 Tri-Graph</button><button type="button" data-seek="220">03:40 Staging results</button><button type="button" data-seek="244">04:04 Business</button><button type="button" data-seek="268">04:28 Engineering</button><button type="button" data-seek="315">05:15 QR resources</button></div>
+  <p><a href="Agent-Memory-STAR.it.srt" download>Italian subtitle file (SRT)</a> · <a href="https://www.youtube.com/watch?v=Xl_0g-50_O0">Watch on YouTube</a></p>
+</section>
+<section id="business">
+  <h2>Business worksheet / 20 minutes</h2>
+  <div class="grid">
+    <article class="tile"><h3>5 min / Scope</h3><p>Choose one process, one decision and one kind of data the agent needs. Name its owner and the reviewer who can approve an exception.</p></article>
+    <article class="tile"><h3>10 min / Criteria</h3><p>Agree the purpose, any excluded data, when reuse expires, and which versions control the decision. Include the checkpoint and restored-copy paths.</p></article>
+    <article class="tile"><h3>5 min / Evidence</h3><p>Agree a denied expired read and an allowed eligible read. Name an observer, decide what failure triggers a hold, and set a review date.</p></article>
+  </div>
+  <p class="boundary"><strong>Worked case.</strong> The fictional supplier announced 90 days. The organisation retains its 30-day rule. On day 31, the old item is blocked by the tested access paths. The review record distinguishes the supplier statement, the internal decision and the observed result.</p>
+  <form id="worksheet">
+    <div class="grid">
+      <label>Workflow and decision<input name="Workflow and decision" required placeholder="Support assistant / reusing a conversation"></label>
+      <label>Accountable owner and reviewer<input name="Accountable owner and reviewer" required placeholder="Support owner / privacy or assurance reviewer"></label>
+      <label>Purpose and applicability<input name="Purpose and applicability" placeholder="Product, plan, region and permitted purpose"></label>
+      <label>Memory type and data paths<input name="Memory type and data paths" placeholder="Episodic / thread checkpoint, cache and backup"></label>
+      <label>Authorised use and expiry<textarea name="Authorised use and expiry" required placeholder="Allow eligible support-case reuse before day 30"></textarea></label>
+      <label>Evidence and stop rule<textarea name="Evidence and stop rule" required placeholder="Expected denied and allowed tests; who holds the workflow if they fail"></textarea></label>
+      <label>Review date and change trigger<input name="Review date and change trigger" placeholder="Date, source update, policy change or missed probe"></label>
+      <label>Case File reference<input name="Case File reference" placeholder="Case ID or link"></label>
+    </div>
+    <div class="actions">
+      <button type="submit">Download this review as Markdown</button>
+      <button class="secondary" type="button" id="print">Print this kit</button>
+      <a href="/PALO_AssessmentPath.html">Open PALO Assessment Path</a>
+      <span role="status" id="status"></span>
+    </div>
+  </form>
+</section>
+<section id="engineering">
+  <h2>Engineering lab</h2>
+  <p><a class="cta" href="risorse/Agent-Memory-Technical-Starter.zip" download>Download the runnable starter</a></p>
+  <p>Unpack the ZIP. Run the synthetic replay with Python 3.10+ and Node.js 22+. It uses the archived PolicyWatcher signal, the OnToGraPh intake and the PALO evaluator. The script prints the receipt path and compares its result with the verified staging receipt.</p>
+  <pre><code>cd Agent-Memory-Technical-Starter
+sh replay.sh</code></pre>
+  <div class="table"><table>
+    <thead><tr><th>Tri-Graph view</th><th>Minimum inputs</th><th>Test in your system</th></tr></thead>
+    <tbody>
+      <tr><td>Knowledge</td><td>Source version and digest, captured passage, effective date, scope, dependencies.</td><td>Swap in a sibling region or older clause. Confirm the new rule is held or out of scope.</td></tr>
+      <tr><td>Context</td><td>Case, tenant, purpose, selected assertion versions, exclusions and current policy epoch.</td><td>Resume a stale checkpoint and restore a backup. Compare allowed day-29 and denied day-31 reads.</td></tr>
+      <tr><td>Procedure</td><td>Role and mandate, intended transition, read and write gates, retry key, expected and observed effects.</td><td>Interrupt the writer before commit. Verify hold, fresh eligibility at retry and no duplicate effect.</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Evidence to record.</strong> Store the expected decision and actual decision per tested path, policy version, scope, observation time and observer. Count expired reads allowed / expired reads attempted, and eligible reads returned / eligible reads attempted. The fixture expects zero expired reads returned and one successful positive control per declared path.</p>
+  <p class="boundary">The scope and effective-date check, day-31 access check, and interrupted background-write recovery check passed on synthetic records. The case stayed pending human review. Runtime or storage claims require evidence from the system serving the data.</p>
+</section>
+<section id="resources">
+  <h2>Resources</h2>
+  <div class="sources"><a href="/PALO_AssessmentPath.html">PALO Assessment Path</a><a href="/docs/palo-tri-graph-governance.html">Tri-Graph specification</a><a href="https://github.com/sev7enITA/PALOframework/pull/74">Staging pilot and code</a><a href="https://github.com/sev7enITA/policywatcher/pull/135">PolicyWatcher classifier</a><a href="https://github.com/sev7enITA/OntoGraph/pull/39">OnToGraPh review intake</a><a href="https://github.com/sev7enITA/PALOframework/blob/e1330a953e89ccbf5dd7090eb0584091b26615c6/research/agent-memory/evidence.json">Verified test evidence</a><a href="https://arxiv.org/abs/2309.02427">CoALA research paper</a><a href="https://docs.langchain.com/oss/python/concepts/memory">LangGraph memory overview</a><a href="https://huggingface.co/hexgrad/Kokoro-82M">Local narration model</a></div>
+</section>
+</main>
+<footer><p>English narration generated locally with the Kokoro Emma voice. Italian subtitles accompany the film. The business worksheet stays in the page until you explicitly export it.</p></footer>
+<script>
+  const film = document.getElementById('film');
+  for (const chapter of document.querySelectorAll('[data-seek]')) {
+    chapter.addEventListener('click', () => { film.currentTime = Number(chapter.dataset.seek); film.focus(); });
+  }
+  document.getElementById('print').addEventListener('click', () => window.print());
+  document.getElementById('worksheet').addEventListener('submit', event => {
+    event.preventDefault();
+    let content = '# Agent Memory Governance review\n';
+    for (const [label, value] of new FormData(event.currentTarget).entries()) {
+      content += '\n## ' + label + '\n\n' + (String(value).trim() || 'To be confirmed') + '\n';
+    }
+    const href = URL.createObjectURL(new Blob([content], {type:'text/markdown;charset=utf-8'}));
+    const a = document.createElement('a');
+    a.href = href; a.download = 'Agent-Memory-Governance-Review.md'; a.click();
+    setTimeout(() => URL.revokeObjectURL(href), 1000);
+    document.getElementById('status').textContent = 'Review exported.';
+  });
+</script>
+</body>
+</html>

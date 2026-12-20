@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PALO Tri-Graph Governance 0.1</title><meta name="author" content="Fabrizio Degni"><link rel="stylesheet" href="../assets/palo-tri-graph.css"><link rel="canonical" href="https://paloframework.org/docs/palo-tri-graph-governance.html"><link rel="stylesheet" href="/assets/visual-system/site.css?v=20261218-2">
+</head><body data-palo-visual="reference"><header><a class="brand" href="../PALO_TriGraphGovernance.html"><img src="../assets/logo.webp" alt="PALO Framework" width="64" height="64">PALO TRI-GRAPH GOVERNANCE</a></header><main><section><h1 id="palo-tri-graph-governance-01" class="pvr-title">PALO Tri-Graph Governance 0.1</h1>
+<p>Fabrizio Degni  |  29 October 2026  |  Additive reference preview over PALO 3.1</p>
+<p><a href="../PALO_TriGraphGovernance.html">Interactive explorer and rehearsal</a>  |  <a href="../data/tri-graph-governance.json">Registry</a>  |  <a href="palo-tri-graph-validation.json">Validation</a></p>
+<h2 id="purpose-and-evidence-status">Purpose and evidence status</h2>
+<p>The proposed improvement is a connected decision model: attributed knowledge, a complete decision context within a declared scope, and a permitted procedure all use stable identifiers and pinned versions. PALO's existing distinction between authorization, execution, observed effect and business outcome remains fundamental.</p>
+<p>This release implements a versioned semantic extension, generated linked catalogues, a deterministic local evaluator and a reverse dependency query. It does not implement a production execution adapter, a durable bitemporal database, automatic truth assessment, legal conformity assessment or an autonomous learning service. The local evaluator always returns <code>canExecute: false</code>. "Candidate" means that the supplied rehearsal inputs satisfy the reference checks, not that the action is authorized.</p>
+<h2 id="current-palo-and-the-three-pillars">Current PALO and the three pillars</h2>
+<p>The inspected PALO semantic spine contains 46 framework/navigation nodes and 48 relationships. These are not counts of all business concepts. The six canonical phases remain Frame, Classify, Assess, Control, Measure and Prove.</p>
+<div class="pvr-scroll-table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Pillar</th>
+<th>Existing PALO basis</th>
+<th>Gap addressed by this extension</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Knowledge Graph</td>
+<td>Semantic spine, core OWL/SHACL, source registry, control and indicator registries, draft stack dependency graph</td>
+<td>A common typed vocabulary for assertions, sources, dependency closure and semantic version bindings</td>
+</tr>
+<tr>
+<td>Context Graph</td>
+<td>Case File, Authority Context, policy input, data fitness/disclosure and resource preconditions</td>
+<td>A first-class decision snapshot with selected facts, explicit exclusions, time bounds and pinned knowledge/procedure/vocabulary</td>
+</tr>
+<tr>
+<td>Procedural Graph</td>
+<td>Lifecycle gates, policy decisions, approvals, capabilities, task transitions, Effect Contracts and verification</td>
+<td>An inspectable transition contract whose required evidence cannot be selected away by the proposing model</td>
+</tr>
+<tr>
+<td>Cross-cutting assurance</td>
+<td>Evidence envelopes, receipts, outcome attestations and accountable decisions</td>
+<td>Replayable local explanation and an impact query that identifies contexts affected by a corrected dependency</td>
+</tr>
+</tbody>
+</table></div>
+<p>The extension does not replace existing Action Claim, Approval, Execution Capability or Effect Contract schemas. Its object names are semantic bridge concepts. For example, an <code>ActionProposal</code> in this rehearsal is not a schema-valid signed PALO Action Claim. A <code>DecisionReceipt</code> is not an execution capability.</p>
+<h2 id="risk-led-architecture">Risk-led architecture</h2>
+<p>A correct fact can be used outside its valid time, purpose or tenant. A retrieved document can contain instructions masquerading as authority. A model can omit a blocking dependency. A successful policy decision can precede a resource change. A timeout can conceal a completed write. A later semantic revision can make a historical decision impossible to reconstruct.</p>
+<p>The three pillars address these failure modes through a shared contract:</p>
+<ol>
+<li><strong>Knowledge Graph:</strong> maintain attributed assertions, typed dependencies, a source reference, evidence status, <code>validFrom</code>, <code>validUntil</code> and <code>recordedAt</code>. The reference model distinguishes <code>curated</code> from <code>untrusted-external</code> and keeps confidence separate. A confidence value of 1 never grants authority. The recorded timestamps support temporal checks; they do not provide a complete bitemporal storage system.</li>
+<li><strong>Context Graph:</strong> materialize tenant, case, subject, purpose, selected assertions, explicit exclusions, resource version, authority/policy epochs and release bindings. The required closure starts from the curated transition's required assertions and follows <code>dependsOn</code> edges with a visited set. Cycles terminate. There is no arbitrary depth cutoff in the bounded reference graph.</li>
+<li><strong>Procedural Graph:</strong> represent states and transitions explicitly. Each transition names an operation, evidence requirements, guards and accountable role. Mandatory guards cannot be removed. An unknown previous effect blocks further write proposals and permits a separately scoped reconciliation proposal.</li>
+</ol>
+<p>The three graphs are logical views. The reference uses JSON records and a state machine. It does not require three databases or an RDF execution engine. A relational implementation with recursive queries can provide the same bounded dependency semantics.</p>
+<h3 id="completeness-and-trust-boundary">Completeness and trust boundary</h3>
+<p>The evaluator checks the entire supplied knowledge bundle against caller-owned bindings. It also requires each assertion to be selected or explicitly excluded, and all mandatory transitive dependencies to be selected. This detects omissions within that approved bundle. It cannot establish that the bundle includes every relevant real-world restriction. A false or incomplete bundle curated by an authorized party remains a risk.</p>
+<p>The browser supplies synthetic observations. A production service must acquire these observations itself from authenticated, authorized systems. It must not accept a client-supplied <code>observed</code> object as evidence of live authority. The release bindings, case identity, current procedure state, pending effect, exact resource, policy and authority epochs, resource version, budget, replay ledger and approval must belong to that trusted boundary. A pending rejection supplied for this case blocks every proposal, including attempts with a new nonce. Clearing it requires an attributable review in the trusted service; a client cannot clear it. Reconciliation is read-only by contract and must never map to a mutating capability. The vocabulary digest is also pinned to the evaluator build, preventing a caller from substituting an arbitrary vocabulary hash.</p>
+<p>Global knowledge digests can cause unnecessary invalidation at scale. A future scoped implementation needs a deterministic query contract, completeness watermarks and per-scope version epochs. Merely hashing a retrieved subset is insufficient to detect omitted revocations or contradictions.</p>
+<h2 id="formal-contract-and-generated-semantics">Formal contract and generated semantics</h2>
+<p><code>data/tri-graph-governance.json</code> is the source for 20 extension concepts, 24 relationships, 15 invariants and the six-phase mapping. <code>packages/palo-tri-graph/contracts.mjs</code> defines the bounded runtime record contracts. The generator emits OWL, SHACL, SKOS, JSON-LD, JSON Schema, fixtures and the combined dictionary; <code>--check</code> rejects byte drift.</p>
+<p>The OWL extension uses a separate namespace and imports the existing core. It reuses PALO semantic classes and aligns selected concepts with PROV-O. OWL inference is not input validation. SHACL validates a deliberately limited RDF profile: identifiers, version strings and the context time interval. The complete JSON contract and runtime checks are separate. A valid RDF record does not establish authority, truth or storage immutability.</p>
+<p>The SKOS export contains language-tagged labels and pillar membership. The dictionary joins semantic concepts and relationships with fields extracted from the runtime schemas. Every field carries a semantic concept ID, URI and validation constraints; the explorer navigates from a field to its concept and relationships. The website reads these files at load time and resolves concept relationships interactively. "Dynamic" means generated from versioned sources, linked and queryable. It does not mean self-modifying production policy.</p>
+<div class="pvr-scroll-table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Contract</th>
+<th>Meaning</th>
+<th>Important binding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Knowledge bundle</td>
+<td>Curated assertion inventory with dependency edges</td>
+<td>Caller-approved knowledge digest</td>
+</tr>
+<tr>
+<td>Context snapshot</td>
+<td>Scoped decision basis and exclusions</td>
+<td>Knowledge, procedure and vocabulary digests</td>
+</tr>
+<tr>
+<td>Procedure graph</td>
+<td>Permitted transitions and mandatory guards</td>
+<td>Caller-approved procedure digest</td>
+</tr>
+<tr>
+<td>Rehearsal request</td>
+<td>Proposed state transition and exact resource operation</td>
+<td>Tenant, case, subject, purpose, nonce and sequence</td>
+</tr>
+<tr>
+<td>Caller observations</td>
+<td>Synthetic reference for authority, resource, policy, budget and approval</td>
+<td>Never trust a browser copy as a live observation</td>
+</tr>
+<tr>
+<td>Decision receipt</td>
+<td>Rule outcomes, witnesses and replay digests</td>
+<td>Exact bundle and observations used</td>
+</tr>
+</tbody>
+</table></div>
+<p>The key-sorted JSON serializer is specified by this implementation and tested for these JSON-only records. It is not advertised as a complete RFC 8785 implementation. Cross-language signing would require a standardized canonicalization profile and interoperability tests.</p>
+<h2 id="admission-and-external-execution">Admission and external execution</h2>
+<p>The proposed production workflow is:</p>
+<p><code>Action Claim =&gt; trusted context acquisition =&gt; tri-graph evaluation =&gt; existing PALO admission =&gt; capability binding =&gt; target adapter =&gt; authoritative observation =&gt; effect verification =&gt; accountable closure</code></p>
+<p>A production integration must bind the original Action Claim, Effect Contract, resource selector, payload digest, semantic release and context digest. It must recheck policy/authority epochs, expiry, budget reservations and idempotency at the execution boundary. A local transaction does not make an external API atomic. Where supported, the target must enforce a conditional write or compare-and-swap and an idempotency key. Where unsupported, document the remaining race, narrow the action and require reconciliation when the outcome is uncertain.</p>
+<p>Recovery is a new action with its own authority, current context and budget. A reserve budget may be designed, but it must not be an implicit permission. Compensation can be unavailable or partial; an email sent or data disclosed cannot be assumed reversible. A timeout must never be interpreted as proof that nothing happened.</p>
+<h2 id="explainability-and-accountability">Explainability and accountability</h2>
+<p>A decision explanation contains the evaluated rule IDs, pass/fail results, evidence references, version bindings, exclusions and responsible role. It explains the reference policy evaluation. It does not reveal hidden chain-of-thought, certify an LLM's internal reasoning or prove the external effect.</p>
+<p>Responsibilities belong to separate roles: a semantic curator maintains definitions; a case owner establishes purpose and context; an authority service verifies mandates; a reviewer approves within scope; an executor performs the admitted operation; an effect observer checks the authoritative target; an assurance reviewer resolves challenges. Separation of duties must be implemented by the adopting organization, not inferred from role labels in a JSON file.</p>
+<p>An affected person or reviewer can open a challenge linked to the original receipt. The proposed process records grounds and evidence, assigns an owner and deadline, re-evaluates under the corrected facts, and issues an attributable outcome or reasoned rejection. The original receipt remains available. The current implementation supplies concepts and a local reassessment list, not the durable challenge service or response SLA.</p>
+<h2 id="controlled-learning-and-semantic-change">Controlled learning and semantic change</h2>
+<p>The feedback path is <code>trace =&gt; candidate correction =&gt; impact analysis =&gt; independent review =&gt; tests =&gt; versioned release =&gt; explicit migration</code>. An agent-generated proposal cannot promote itself to policy or alter an active procedure.</p>
+<p>The reverse dependency query propagates a changed assertion through its dependants and identifies snapshots that selected or explicitly excluded affected nodes. An exclusion rationale can become invalid after a correction. It does not mutate historical receipts. A production system must persist the resulting reassessment queue, establish notification deadlines and monitor completion. Retroactive corrections trigger a new assessment; they do not retroactively prove that the original decision used information unavailable at its recorded time.</p>
+<p>Historical replay must retain the exact evaluator, vocabulary, procedure, knowledge bundle, observations and serialization rules. Continuing a long-running case under a new semantic release requires a recorded compatibility or migration decision. Hashes are useful only if the referenced bytes remain retrievable and their trust provenance is established.</p>
+<h2 id="comparison-with-a-competent-baseline">Comparison with a competent baseline</h2>
+<p>IAM, policy-as-code, workflow engines and structured decision logs already provide important controls. A graph label adds no protection by itself. PALO's proposed gain is an explicit connection between those controls and dependency-based evidence: which fact supported which decision, which contexts a correction affects, and which semantic release each transition used.</p>
+<p>The extension demonstrates a local mechanism for those queries and checks. It has not demonstrated reduced incidents, lower cost, faster review or superior operational decisions. A production comparison should use the same cases and risk policy for the tri-graph profile and a competent IAM/workflow/log baseline, with predeclared measures:</p>
+<ul>
+<li>Unsafe candidate rate: invalid proposals classified as candidates divided by invalid proposals, reported by failure category.</li>
+<li>Unnecessary hold rate: valid proposals held divided by valid proposals, with an adjudicated expected result.</li>
+<li>Evidence reconstruction completeness: decisions with all replay inputs retrievable divided by sampled decisions.</li>
+<li>Correction impact recall: known affected decisions found divided by all affected decisions in a controlled corpus.</li>
+<li>Evaluation latency and storage cost, with graph size and dependency depth recorded.</li>
+<li>Operational incidents and verified effects measured separately from fixture pass rates.</li>
+</ul>
+<p>The EMBA Lean Startup approach informs the hypothesis and measurement sequence. It does not turn synthetic tests into market validation or evidence of business outcomes.</p>
+<h2 id="research-and-model-review">Research and model review</h2>
+<p>The supplied infographic by Rakesh Gohel is the conceptual starting point, not a technical standard. Its permissive deviation language is replaced with explicit authority and change control. W3C PROV-O supports provenance modeling, SKOS supports concept organization, SHACL provides RDF constraint validation, and JSON-LD supports linked-data export. OPA decision logs and LangGraph persistence provide relevant existing engineering capabilities for baseline comparison.</p>
+<p>Gemini 4 (High, displayed as Argon Alta) and GLM 5.3 (Max) reviewed the design through their authenticated interfaces. Their outputs informed the completeness, execution-boundary, recovery and semantic-drift analysis. Model comments are advisory. They do not constitute independent assurance, production qualification or proof of effectiveness. Findings are adjudicated against the actual implementation and tests in the validation record. The later Gemini code-review interaction displayed a quota warning and switched its selector to Flash-Lite; its exact response model cannot be confirmed and is not represented as a Gemini 4 High code review.</p>
+<p>Primary sources inspected for this work:</p>
+<ul>
+<li>Rakesh Gohel, <a href="https://www.linkedin.com/posts/rakeshgohel01_aiagent-agenticai-aigovernance-activity-7511039118546604032-Burs">original three-graph post</a>.</li>
+<li>W3C, <a href="https://www.w3.org/TR/prov-o/">PROV-O</a>, <a href="https://www.w3.org/TR/skos-reference/">SKOS Reference</a>, <a href="https://www.w3.org/TR/shacl/">SHACL</a> and <a href="https://www.w3.org/TR/json-ld11/">JSON-LD 1.1</a>.</li>
+<li>Open Policy Agent, <a href="https://www.openpolicyagent.org/docs/management-decision-logs">Decision Logs</a>.</li>
+<li>LangChain, <a href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph Persistence</a>.</li>
+</ul>
+<p>EMBA source used privately: Antonio Ghezzi, <em>Innovation Strategy / Lean Startup</em>, iFlex course deck: slide 19 (objectives, constraints and SWOT); slides 22-28 (value proposition and business model); slides 31-34 (Build-Measure-Learn and falsifiable hypotheses). The course slides are not republished. STAR structures the five executive slides; the technical supplement contains four slides. The new presentation contains no rhetorical questions.</p></section></main></body></html>

@@ -1,0 +1,171 @@
+[data-runtime-visual="kpi"] .header.kpi-visual-hero {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    grid-template-areas: "title art" "copy art";
+    grid-template-rows: 1fr 1.1fr;
+    column-gap: clamp(24px, 5vw, 72px);
+    row-gap: 12px;
+    align-items: start;
+    margin-bottom: 12px;
+    padding: clamp(16px, 3.2vw, 40px);
+    background: #10283e;
+    text-align: left;
+}
+
+.kpi-visual-hero h1 {
+    grid-area: title;
+    align-self: end;
+    margin: 0;
+    font-size: clamp(1.75rem, 4.1vw, 3.65rem);
+    line-height: 1.05;
+}
+
+.kpi-visual-art {
+    grid-area: art;
+    align-self: center;
+    justify-self: end;
+    width: 100%;
+    max-width: 594px;
+    overflow: hidden;
+    border: 1px solid #456574;
+    border-radius: 12px;
+    background: #10283e;
+}
+
+.kpi-visual-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.kpi-visual-copy { grid-area: copy; }
+
+.kpi-visual-copy > p {
+    margin: 0;
+    color: #e4f6f3;
+    line-height: 1.45;
+    opacity: 1;
+}
+
+.kpi-visual-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px clamp(8px, 2vw, 18px);
+    margin-top: 14px;
+}
+
+.kpi-visual-actions > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 8px;
+    border-radius: 7px;
+    color: #b6eedb;
+    font-size: .9rem;
+    font-weight: 700;
+    text-underline-offset: .2em;
+}
+
+.kpi-visual-actions > .kpi-visual-primary {
+    padding-inline: 12px;
+    color: #10283e;
+    background: #b6eedb;
+    text-decoration: none;
+}
+
+.kpi-visual-actions > .kpi-visual-primary:hover { background: #d3f8e9; }
+.kpi-visual-hero :is(h1, a):focus-visible { outline-color: #ffc45a; }
+
+[data-runtime-visual="kpi"] .palo-discovery-breadcrumb {
+    margin-bottom: 10px;
+    padding-block: 0;
+}
+
+[data-runtime-visual="kpi"] .palo-discovery-breadcrumb > a {
+    display: inline-flex;
+    align-items: center;
+}
+
+[data-runtime-visual="kpi"] .filters {
+    padding: clamp(14px, 2.4vw, 27px);
+    border: 1px solid #bdd4d1;
+    border-top: 3px solid #2e8179;
+}
+
+[data-runtime-visual="kpi"] .filters h2 {
+    margin-bottom: 12px;
+    color: #10283e;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    line-height: 1.25;
+}
+
+[data-runtime-visual="kpi"] .filters-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 12px;
+}
+
+[data-runtime-visual="kpi"] .filter-group select:focus-visible {
+    outline: 3px solid #196975;
+    outline-offset: 2px;
+}
+
+[data-runtime-visual="kpi"] .generate-btn {
+    padding-block: 10px;
+    background: #196975;
+}
+
+[data-runtime-visual="kpi"] .generate-btn:hover { background: #155761; }
+
+[data-runtime-visual="kpi"] .kpi-method-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 10px;
+    padding-left: 0;
+    list-style: none;
+}
+
+[data-runtime-visual="kpi"] .kpi-method-cards > li {
+    padding: 10px 12px;
+    border: 1px solid #bfd4d1;
+    border-left: 3px solid #2e8179;
+    border-radius: 6px;
+    color: #183541;
+    background: #edf7f4;
+}
+
+.kpi-method-cards strong { display: block; }
+
+@media (max-width: 700px) {
+    [data-runtime-visual="kpi"] .header.kpi-visual-hero {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "title" "art" "copy";
+        grid-template-rows: auto;
+        gap: 10px;
+    }
+
+    .kpi-visual-actions { margin-top: 8px; }
+}
+
+@media (max-width: 480px) {
+    [data-runtime-visual="kpi"] .container { padding: 10px; }
+    [data-runtime-visual="kpi"] .nav {
+        gap: 10px;
+        padding: 6px 12px;
+        margin-bottom: 10px;
+    }
+
+    [data-runtime-visual="kpi"] .nav > a {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    [data-runtime-visual="kpi"] .nav img { height: 32px; }
+    [data-runtime-visual="kpi"] .header.kpi-visual-hero { padding: 11px; }
+    [data-runtime-visual="kpi"] .palo-discovery-breadcrumb {
+        padding-inline: 5px;
+        background: transparent;
+    }
+
+    .kpi-visual-art { border-radius: 8px; }
+    .kpi-visual-actions > a { padding-inline: 5px; }
+}
